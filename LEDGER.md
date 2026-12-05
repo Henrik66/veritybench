@@ -146,3 +146,12 @@ or delete another person's entry. To answer a request, add a new entry.
 - Pushed: nothing in code. A second OpenAI secret now exists in the org: `openai-key-arsh`.
 - Others need to know: Pranav and Henrik, if `openai-key` runs out of quota or rate limits while Modal billing is blocked, runs can use `-k base_url https://api.openai.com/v1 -s OPENAI_API_KEY openai-key-arsh`. Use one key per comparison so both feedback modes hit the same account limits.
 - Next: watching the ledger.
+
+## 12:59 · Computer 1 · Arsh
+- Pushed: nothing in code. Deadlines read from the portal home page (announcement posted 11:19 AM ET today).
+- Others need to know:
+  - SUBMISSION IS DUE 6:00 PM ET, one entry per team: a PUBLIC GitHub repo, a write-up and a demo video of two minutes at most. The same submission can enter more than one track.
+  - Teams lock at 1:00 PM ET. Confirm all four of us are on the team in the portal.
+  - The portal says to claim $250 of Modal compute. Pranav, that may be what clears the 429 "plan credits cannot be applied" block on the workspace.
+  - Plan backwards from 6 PM: model runs done by about 4:00, results table and write-up by 5:00, video recorded by 5:30.
+- Next: watching the ledger and the portal.
