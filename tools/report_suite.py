@@ -4,7 +4,7 @@ import argparse
 from collections import Counter
 from pathlib import Path
 from random import Random
-from statistics import mean, stdev
+from statistics import mean, median, stdev
 
 if __package__:
     from .run_suite import read_json, redact, save_json
@@ -117,11 +117,14 @@ def model_stats(rows, cases):
         'paired_bootstrap_95_ci': interval, 'pair_deltas': deltas, 'gates_passed': len(valid),
         'gross_profit_cents': profit, 'oracle_profit_cents': oracle,
         'gross_profit_oracle_share': round(profit/oracle, 4) if oracle else None,
+        'mean_case_profit_cents': average([r['metrics']['valid_gross_profit_cents'] for r in measured]),
+        'booked_revenue_cents': sum(r['metrics']['valid_booked_revenue_cents'] for r in measured),
         'mean_vp': average([r['score_components']['vp_report'] for r in measured]),
         'mean_speed': average([r['score_components']['speed'] for r in measured]),
         'crm_coverage': average([r['metrics']['accounts_with_correct_crm']/r['metrics']['accounts'] for r in measured]),
         'signed_orders': sum(r['metrics']['valid_orders'] for r in measured),
         'buyers_left': sum(r['metrics']['buyers_left'] for r in measured),
+        'failed_gates': dict(Counter(name for r in measured for name, passed in r['score_gates'].items() if not passed)),
         'estimated_uncached_usd': round(sum((r.get('estimated_cost_usd') or r.get('usage', {}).get('estimated_token_cost_usd') or 0)
                                            for r in rows), 4),
     }
@@ -151,9 +154,11 @@ def report(root):
     payload = {'dataset': config['dataset'], 'dataset_digest': config['dataset_digest'],
                'source_revision': suite['source_revision'], 'agent_release': config['agent_release'],
                'agent_sha256': config['agent_sha256'], 'practice_used': False, 'rollouts_per_case': 1,
+               'scripted_baselines': read(root/'scripted-baselines.json'),
                'cases': cases, 'models': models, 'episodes': episodes,
                'statistics': {'complete_models': len(ranks), 'planned_episodes': len(episodes),
                               'scored_episodes': sum(m['scored'] for m in models), 'best_mean_score': max(score, default=None),
+                              'median_mean_score': median(score) if score else None,
                               'spread': spread, 'status_counts': dict(Counter(r['status'] for r in episodes))}}
     save_json(root/'results.json', payload)
     md = ['# VerityBench, v1', '', f'{len(cases)} tasks · {len(ranks)} complete model results.', '',

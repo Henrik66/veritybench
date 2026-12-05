@@ -200,6 +200,42 @@ def fetch_hosted(valk, args, config, cases, job, entry):
     return True
 
 
+def retry_hosted(valk, args, job, entry):
+    """Retry only unscored cases with an observed transient provider failure."""
+    folder = args.output / 'modal' / job['slug']
+    collected = folder / 'collected.json'
+    history = folder / 'retry-1'
+    if not collected.is_file() or history.exists():
+        return
+    run_id = entry['run_id']
+    retry = []
+    for task in read_json(collected)['tasks']:
+        if task['status'].upper() != 'ERROR':
+            continue
+        case = task['task_id']
+        logs = subprocess.run(valk + ['run', 'logs', run_id, '--task-id', case],
+                              text=True, capture_output=True, timeout=25)
+        if not logs.returncode and re.search(r'Model API could not be reached or timed out|'
+                                              r'Model API returned HTTP (?:429|50[0-4]|529)\b', logs.stdout):
+            retry.append(case)
+    if not retry:
+        return
+    history.mkdir()
+    shutil.copyfile(collected, history / 'collected.json')
+    save_json(history / 'requested.json', {'run_id': run_id, 'case_ids': retry})
+    for case in retry:
+        previous = folder / case
+        if previous.is_dir():
+            shutil.copytree(previous, history / case)
+    result = subprocess.run(valk + ['run', 'retry', run_id, '--task-ids', ','.join(retry),
+                                    '--concurrency', str(args.modal_concurrency)],
+                            text=True, capture_output=True, timeout=75)
+    if result.returncode:
+        raise RuntimeError(f'Valkyrie did not confirm the retry for {job["id"]}.')
+    collected.unlink()
+    print(f'{job["id"]}: retrying {len(retry)} provider-failed tasks', flush=True)
+
+
 def hosted(args, config, cases, valk):
     manifest = args.output / 'hosted-runs.json'
     rows = read_json(manifest) if manifest.is_file() else {}
@@ -216,6 +252,13 @@ def hosted(args, config, cases, valk):
             save_json(manifest, rows)
             print(f'{job["id"]}: {entry.get("run_id") or entry["start_error"]}', flush=True)
         waiting = [job for job in jobs if rows[job['id']].get('run_id')]
+        if args.retry_modal_errors:
+            retries = {pool.submit(retry_hosted, valk, args, job, rows[job['id']]): job for job in waiting}
+            for future in as_completed(retries):
+                try:
+                    future.result()
+                except (OSError, ValueError, RuntimeError, KeyError, subprocess.SubprocessError) as exc:
+                    print(redact(str(exc)), flush=True)
         failures = {}
         while waiting:
             checks = {pool.submit(fetch_hosted, valk, args, config, cases, job, rows[job['id']]): job for job in waiting}
@@ -257,6 +300,7 @@ def main():
     parser.add_argument('--provider-concurrency', type=int, default=8)
     parser.add_argument('--modal-concurrency', type=int, default=2)
     parser.add_argument('--retry-local-errors', action='store_true')
+    parser.add_argument('--retry-modal-errors', action='store_true')
     parser.add_argument('--dry-run', action='store_true', help='Check the pinned scope without starting any episodes.')
     args = parser.parse_args()
     args.tasks, args.output = args.tasks.resolve(), args.output.resolve()

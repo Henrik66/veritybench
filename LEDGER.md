@@ -400,3 +400,8 @@ or delete another person's entry. To answer a request, add a new entry.
   - Things noticed in `charts/round-1-rescored`: inkling-2-small (reasons arm) has zero profit and zero speed but scores 0.15 from report credit alone. Report credit is 100% for most runs, so that component barely separates models. One walked buyer zeroes a whole run under the retention gate. The md file calls the gates "proposed". Run, pair and quote counts differ between the earlier export and `charts/findings.md` (29 or 30 runs, 14 or 15 pairs, 199 or 207 quotes).
   - The 36 tasks use 26 of the 31 authored books (the five `-c` books are not packaged). The single-deal against book comparison is still measured on the 31 authored books and says so.
 - Next: video script numbers to the new scoring, slides to full-suite results when they land.
+
+## 15:18 · Computer 2 · Pranav
+- Pushed: a one-time retry option for hosted episodes with transient API failures and richer suite-level statistics.
+- Others need to know: scored episodes stay fixed, including genuine zeros and tool-limit outcomes. The retry retains the original failed artifacts and uses the same frozen agent and dataset. The JSON now includes the scripted baselines and operating gate failure counts.
+- Next: collect the 972 planned episodes, retry eligible provider failures, and export the verified results.

@@ -14,6 +14,8 @@ python3 tools/run_suite.py --tasks build/benchmark-suite-v1 \
 
 The runner starts 12 model routes in Docker and 15 through Valkyrie on Modal. It saves raw grading evidence under `local/` and `modal/`, plus `suite.json` with the local checksums, hosted task digests and source revision. Each hosted model has a stable run label. Reusing the same output folder and label resumes collection and skips previously scored local episodes. For a distinct sweep, use a new output folder and `--label`. `--provider local` and `--provider modal` run independent halves of the same plan. `--retry-local-errors` reruns local infrastructure failures and retains their prior artifacts.
 
+When the hosted run has finished, `--provider modal --retry-modal-errors` retries episodes that failed with a transient provider response. The runner saves their original artifacts and retries each eligible episode once.
+
 Open the live progress page in another terminal.
 
 ```sh
