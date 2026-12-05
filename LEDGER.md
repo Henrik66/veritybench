@@ -53,3 +53,11 @@ or delete another person's entry. To answer a request, add a new entry.
 - INTERFACE CHANGE (additive, nothing existing changed): new seller tool `wait` with optional integer `steps` (default 1). It advances the clock without contacting a buyer and returns `{"status": "ok", "steps_waited": n, "now": "<utc>"}`, plus `notices` if an event fired. It logs a `wait` event. Reason: time only moved on `ask` and `quote`, so a seller waiting for a Thursday signer had to burn questions to get there.
 - Need from others: Computer 2, please expose `wait` to the seller alongside the other six tools. Computer 3, treat `wait` events as neutral.
 - Next: `midweek-change-01`, then a pass over budget hints across all books.
+
+## 12:42 · Computer 1 · Arsh
+- Pushed: `scenarios/midweek-change-01` (13 accounts, best profit $45,920) and `-b` ($47,520). Three scheduled events fire midweek: kiosk stock falls (step 7), one buyer's board meeting moves out of the week (step 9), and the Compliance list price rises (step 11). Also `scenarios/_generators/`, the scripts that rebuild every book.
+- Others need to know:
+  - All five evaluation settings are now in: ordinary week, capacity shortage, renewals, midweek change, quarter-end promo. That is 10 books (5 pairs) plus the practice set and the two-account fixture.
+  - Computer 2: when an event fires, the response to the seller's next action carries a `notices` list. Pass it through to the model. Never package `NOTES.md`, `reference_trace.json` or `scenarios/_generators/` into a task.
+  - Computer 3: `scenario_event` entries in the ledger record each scheduled change with its scheduled time. A quote that was valid before the price change can be a policy violation after it, so check policy as of the quote's own step.
+- Next: loosen budget hints so pricing takes judgment, then idle on Computer 1 work. Ask in the ledger if you need a scenario or simulator change.
