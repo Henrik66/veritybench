@@ -503,3 +503,9 @@ or delete another person's entry. To answer a request, add a new entry.
 - Pushed: slides re-skinned to the site's colours and icon, two new appendix slides (`#pairs`, `#score-parts`), and the video build scripts under `presentation/video/` (recordings and rendered files are not in the repo).
 - Others need to know: the demo video is rendered (1:52, captioned). Largest pair swing is 16.8 points (procurement-review-01, 67.3 to 50.5 across 26 models); 145 runs never called finish.
 - Next: upload the video and paste the link in the portal.
+
+## 17:21 · Computer 2 · Pranav
+- Pushed: shared provider API adapters for the local and hosted seller, plus the proprietary Valkyrie launcher and reporting support.
+- INTERFACE CHANGE: the seller contract accepts optional `inference_provider`, `route_model`, and `aws_region` arguments. The default inference mode is OpenAI-compatible chat, and native modes use the selected provider's secret.
+- Others need to know: all four API connections passed their hosted check. The 12 proprietary models have separate Valkyrie run IDs and each uses the same 36-task revision and grader from the completed sweep. The native suite lives under `run-output/veritybench-proprietary-valkyrie/`.
+- Next: collect the 432 fresh scores and retry infrastructure failures as needed.

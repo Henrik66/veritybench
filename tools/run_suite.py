@@ -133,6 +133,21 @@ def run_local(args, config, cases):
     return subprocess.run(command).returncode
 
 
+def modal_inference(valk, args, config, job):
+    info = cli_json(['uvx', '--cache-dir', args.uv_cache, '--from', 'modal', 'modal', 'endpoint', 'info',
+                     '-e', args.modal_environment, '--json', job['endpoint']])
+    url = urlsplit(info.get('service_url') or '')
+    if not (info.get('repo_id') == job['id'] and info.get('serving_mode') == 'shared'
+            and url.scheme == 'https' and url.hostname and url.hostname.endswith(('.modal.direct', '.modal.run'))
+            and not url.username and not url.password and not url.query and not url.fragment):
+        raise ValueError(f'The expected shared Modal endpoint is unavailable for {job["id"]}.')
+    settings = {'base_url': url.geturl().rstrip('/') + '/v1', 'completion_tokens': config['completion_tokens'],
+                'feedback_mode': 'outcome_only', 'practice_used': 'false',
+                'request_bytes': 1048576, 'max_requests': 75, 'request_timeout': 150,
+                'token_budget_cents': 3000, 'input_price': job['input_price'], 'output_price': job['output_price']}
+    return settings, ('OPENAI_API_KEY', args.modal_secret)
+
+
 def begin(valk, args, config, job, case_count):
     label = f'{args.label}-{job["slug"]}'
     found = cli_json(valk + ['run', 'list', '--label', label, '--limit', '2', '--json'])
@@ -155,21 +170,17 @@ def begin(valk, args, config, job, case_count):
             raise ValueError(f'The existing run with label {label} is for a different suite.')
         return {'model': job['id'], 'label': label, 'run_id': run_id}
 
-    info = cli_json(['uvx', '--cache-dir', args.uv_cache, '--from', 'modal', 'modal', 'endpoint', 'info',
-                     '-e', args.modal_environment, '--json', job['endpoint']])
-    url = urlsplit(info.get('service_url') or '')
-    if not (info.get('repo_id') == job['id'] and info.get('serving_mode') == 'shared'
-            and url.scheme == 'https' and url.hostname and url.hostname.endswith(('.modal.direct', '.modal.run'))
-            and not url.username and not url.password and not url.query and not url.fragment):
-        raise ValueError(f'The expected shared Modal endpoint is unavailable for {job["id"]}.')
-    settings = {'base_url': url.geturl().rstrip('/') + '/v1', 'completion_tokens': config['completion_tokens'],
-                'feedback_mode': 'outcome_only', 'practice_used': 'false',
-                'request_bytes': 1048576, 'max_requests': 75, 'request_timeout': 150,
-                'token_budget_cents': 3000, 'input_price': job['input_price'], 'output_price': job['output_price']}
+    native = job.get('native_api')
+    if native:
+        settings, secret = native['kwargs'], native['secret_mapping']
+        concurrency = native['concurrency']
+    else:
+        settings, secret = modal_inference(valk, args, config, job)
+        concurrency = args.modal_concurrency
     command = valk + [
         'run', 'start', '--agent', config['agent'], '--dataset', config['dataset'], '--provider', 'modal',
-        '--model', job['id'], '--concurrency', str(args.modal_concurrency), '--label', label,
-        '-s', 'OPENAI_API_KEY', args.modal_secret, '--json',
+        '--model', job['id'], '--concurrency', str(concurrency), '--label', label,
+        '-s', *secret, '--json',
     ]
     for key, value in settings.items():
         command.extend(('-k', key, str(value)))
@@ -243,7 +254,8 @@ def retry_hosted(valk, args, job, entry):
         logs = subprocess.run(valk + ['run', 'logs', run_id, '--task-id', case],
                               text=True, capture_output=True, timeout=25)
         if not logs.returncode and re.search(r'Model API could not be reached or timed out|'
-                                              r'Model API returned HTTP (?:429|50[0-4]|529)\b', logs.stdout):
+                                              r'(?:Model API returned|openai|anthropic|google|bedrock) HTTP (?:429|50[0-4]|529)\b|'
+                                              r'(?:openai|anthropic|google|bedrock) connection or response error', logs.stdout):
             retry.append(case)
     if not retry:
         return

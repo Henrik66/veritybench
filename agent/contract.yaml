@@ -5,6 +5,7 @@ allow_provider_tools: false
 run_cmd: >-
   PYTHONPATH=/bundle/revenue-seller python3 -m seller.run "{problem_statement_path}"
   --model "{model}" --base-url "{base_url}" --feedback-mode "{feedback_mode}"
+  --inference-provider "{inference_provider}" --route-model "{route_model}" --aws-region "{aws_region}"
   --practice-used "{practice_used}"
   --completion-tokens "{completion_tokens}" --request-bytes "{request_bytes}"
   --max-requests "{max_requests}" --request-timeout "{request_timeout}"
@@ -17,7 +18,21 @@ defaults:
 kwargs:
   base_url:
     type: str
-    required: true
+    required: false
+    default: ""
+  inference_provider:
+    type: str
+    required: false
+    default: chat
+    choices: [chat, openai, anthropic, google, bedrock]
+  route_model:
+    type: str
+    required: false
+    default: ""
+  aws_region:
+    type: str
+    required: false
+    default: us-east-1
   feedback_mode:
     type: str
     required: false

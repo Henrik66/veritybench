@@ -69,6 +69,8 @@ def hosted_episodes(root, cases, job, manifest):
     collected = read(folder/'collected.json', {})
     status_by_case = {row['task_id']: row for row in collected.get('tasks', [])}
     recoveries = hosted_recoveries(root, job)
+    native = job.get('native_api', {}).get('kwargs')
+    inference = {'inference_provider': native['inference_provider'], 'inference_model': native['route_model']} if native else {}
     for case in cases:
         task = status_by_case.get(case, {})
         fallback = ('start_error' if entry.get('start_error') else 'collection_error' if entry.get('collection_error')
@@ -93,7 +95,7 @@ def hosted_episodes(root, cases, job, manifest):
         yield episode(case, job['id'], 'Valkyrie on Modal', status, audit, artifacts, root,
                       provider='modal', valkyrie_run_id=entry.get('run_id'),
                       error=redact(task.get('error_message') or entry.get('start_error') or entry.get('collection_error')),
-                      failure_category=task.get('failure_category'))
+                      failure_category=task.get('failure_category'), **inference)
 
 
 def average(rows):
@@ -156,7 +158,8 @@ def model_stats(rows, cases):
                   **{key: sum(row.get(key) or 0 for row in usage) for key in
                      ('requests', 'successful_requests', 'input_tokens', 'cached_input_tokens', 'output_tokens')}},
         'failed_gates': dict(Counter(name for r in measured for name, passed in r['score_gates'].items() if not passed)),
-        'estimated_uncached_usd': round(sum((r.get('estimated_cost_usd') or r.get('usage', {}).get('estimated_token_cost_usd') or 0)
+        'estimated_uncached_usd': round(sum((r.get('estimated_cost_usd') or r.get('usage', {}).get('estimated_token_cost_usd')
+                                            or r.get('usage', {}).get('uncached_price_estimate_usd') or 0)
                                            for r in rows), 4),
     }
 

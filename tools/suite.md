@@ -41,3 +41,16 @@ python3 tools/suite_progress.py --tasks build/benchmark-suite-v1 \
 The dashboard at `http://127.0.0.1:8765/` refreshes every five seconds. The complete report consists of `results.json`, `results.md`, and `veritybench-v1.svg` in the output folder. To refresh these files from the saved runs, use `python3 tools/report_suite.py run-output/veritybench-v1`.
 
 Model means use all 36 tasks with equal weights. Each task has one rollout. Incomplete model coverage is visible alongside the results. Complete models get uncertainty intervals by resampling the 18 scenario pairs.
+
+## Proprietary model reruns in Valkyrie
+
+The `veritybench-native-seller` agent uses the same OpenAI Responses, Anthropic Messages, Gemini, and Bedrock adapters as the Docker seller. The hosted run references one Valkyrie secret for its selected API. The published dataset, task hashes, simulator, and grading still come from the original 36-task suite.
+
+The output folder records the four one-task connection checks, the full suite configuration, and all twelve run IDs. Resume collecting the existing runs with the original organization selected in the `vals` profile.
+
+```sh
+python3.12 tools/run_proprietary_hosted.py --env-file ../.env \
+  --output run-output/veritybench-proprietary-valkyrie
+```
+
+The local environment file supplies the Bedrock region during initialization. Each run reads its credential from its Valkyrie organization secret. Open the run browser with `valk -p vals tui`, or pass any recorded ID to `valk -p vals run show RUN_ID`.

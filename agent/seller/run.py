@@ -1,4 +1,5 @@
 import argparse
+from decimal import Decimal
 import json
 import os
 from pathlib import Path
@@ -6,6 +7,7 @@ from pathlib import Path
 from simulator import FEEDBACK_MODES, Simulator
 
 from .model import ChatModel
+from .native import KEY_NAMES, ProviderModel
 from .runner import evaluate
 
 
@@ -38,11 +40,32 @@ def read_practice(scenario_path, mode, *, enabled=False):
     return practice
 
 
+def make_model(args):
+    if args.inference_provider == 'chat':
+        return ChatModel(args.model, args.base_url, os.environ.get('OPENAI_API_KEY', ''),
+                         completion_tokens=args.completion_tokens, request_bytes=args.request_bytes,
+                         max_requests=args.max_requests, request_timeout=args.request_timeout,
+                         token_budget_cents=args.token_budget_cents,
+                         input_price=args.input_price, output_price=args.output_price)
+    provider = args.inference_provider
+    key = KEY_NAMES[provider]
+    if not os.environ.get(key):
+        raise ValueError(f'{key} is missing. Map the model credential into the run.')
+    candidate = {'provider': provider, 'id': args.route_model or args.model,
+                 'input_price': args.input_price, 'output_price': args.output_price}
+    settings = {key: os.environ[key], 'AWS_REGION': args.aws_region}
+    return ProviderModel(candidate, settings, Decimal(args.token_budget_cents) / 100,
+                         args.completion_tokens, args.request_timeout, log_connection=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('instruction', type=Path)
     parser.add_argument('--model', required=True)
-    parser.add_argument('--base-url', required=True)
+    parser.add_argument('--base-url', default='')
+    parser.add_argument('--inference-provider', choices=('chat', *KEY_NAMES), default='chat')
+    parser.add_argument('--route-model', default='')
+    parser.add_argument('--aws-region', default='us-east-1')
     parser.add_argument('--feedback-mode', choices=FEEDBACK_MODES, default='outcome_only')
     parser.add_argument('--practice-used', type=str.lower, choices=('true', 'false'), default='false')
     parser.add_argument('--completion-tokens', type=int, default=4096)
@@ -59,11 +82,7 @@ def main():
     try:
         scenario = json.loads(args.scenario.read_text(encoding='utf-8'))
         practice = read_practice(args.scenario, args.feedback_mode, enabled=args.practice_used == 'true')
-        model = ChatModel(args.model, args.base_url, os.environ.get('OPENAI_API_KEY', ''),
-                          completion_tokens=args.completion_tokens, request_bytes=args.request_bytes,
-                          max_requests=args.max_requests, request_timeout=args.request_timeout,
-                          token_budget_cents=args.token_budget_cents,
-                          input_price=args.input_price, output_price=args.output_price)
+        model = make_model(args)
         evaluate(
             scenario=scenario,
             practice=practice,
