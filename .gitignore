@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 run-output/
 .DS_Store
+build/
