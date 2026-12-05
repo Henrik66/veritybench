@@ -18,8 +18,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'agent'))
 sys.path.insert(0, str(ROOT))
 from grader.grade import grade, write_outputs  # noqa: E402
+from seller.run import read_practice  # noqa: E402
 from seller.runner import PRACTICE_INSTRUCTION, evaluate, write_json  # noqa: E402
 from simulator import Simulator  # noqa: E402
+from tools.profit_score import grade_profit  # noqa: E402
 
 KEY_NAMES = {'openai': 'OPENAI_API_KEY', 'anthropic': 'ANTHROPIC_API_KEY',
              'google': 'GOOGLE_API_KEY', 'bedrock': 'AWS_BEARER_TOKEN_BEDROCK'}
@@ -29,9 +31,9 @@ ADAPTIVE_CLAUDE = {'claude-fable-5-2', 'claude-opus-5-5', 'claude-sonnet-5-5', '
 ERGO_PROFILES = {'us.amazon.ergo-1.0', 'global.amazon.ergo-1.0'}
 
 
-def read_settings(path):
+def read_settings(path, *, extra_names=()):
     settings = {}
-    names = {*KEY_NAMES.values(), 'AWS_REGION'}
+    names = {*KEY_NAMES.values(), 'AWS_REGION', *extra_names}
     for line in path.read_text().splitlines():
         match = re.fullmatch(r'\s*(?:export\s+)?([A-Za-z_]\w*)\s*=\s*(.+)', line)
         if match and match[1] in names:
@@ -194,7 +196,10 @@ def run_one(job, settings, task, output, max_tokens):
     scenario_path = task / 'environment/scenario.json'
     scenario = json.loads(scenario_path.read_text())
     mode = job['mode']
-    practice = task / f'environment/practice_{mode}.md'
+    practice_used = job.get('practice_used', False)
+    if type(practice_used) is not bool:
+        raise ValueError('practice_used must be a JSON boolean.')
+    practice = read_practice(scenario_path, mode, enabled=practice_used)
     model_id = job['id']
     folder = output / job['slug'] / mode
     folder.mkdir(parents=True, exist_ok=True)
@@ -210,7 +215,7 @@ def run_one(job, settings, task, output, max_tokens):
         runtime_error = None
         run = None
         try:
-            run = evaluate(scenario=scenario, practice=practice.read_text() if practice.is_file() else '',
+            run = evaluate(scenario=scenario, practice=practice,
                            instruction=(task / 'instruction.md').read_text(),
                            simulator=Simulator(scenario, feedback_mode='outcome_only'), model=model, model_name=model_id,
                            feedback_mode=mode, output=destination)
@@ -227,19 +232,23 @@ def run_one(job, settings, task, output, max_tokens):
         if run is None:
             continue
         case_oracle = task / 'tests' / 'oracle.json'
-        audit = grade(scenario_path, destination, oracle_path=case_oracle if case_oracle.is_file() else None)
+        scorer = grade_profit if scenario.get('score_objective') == 'gross_profit' else grade
+        audit = scorer(scenario_path, destination, oracle_path=case_oracle if case_oracle.is_file() else None)
         write_outputs(audit, destination / 'verifier')
         break
     else:
         run = None
     row = {'provider': job['routes'][0]['provider'], 'model': model_id, 'case_id': scenario['case_id'],
-           'mode': mode, 'attempts': attempts, 'reserved_usd': float(job['budget']),
+           'mode': mode, 'practice_used': practice_used, 'attempts': attempts, 'reserved_usd': float(job['budget']),
            'estimated_cost_usd': sum(a['charged_estimate_usd'] for a in attempts)}
     if run is not None:
         row.update(status='finished' if run['finished'] else 'incomplete', score=audit['reward'],
                    metrics=audit['metrics'], components=audit['score_components'], gates=audit['gates'],
                    wall_seconds=run['wall_seconds'], tool_calls=run['tool_calls'],
                    chosen_route=attempts[-1]['route']['provider'])
+        for key in ('score_objective', 'score_gates', 'score_before_gates', 'vp_components'):
+            if key in audit:
+                row[key] = audit[key]
     else:
         row.update(status='provider_error', score=None)
     write_json(folder / 'summary.json', row)

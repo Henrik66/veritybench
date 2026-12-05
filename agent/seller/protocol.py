@@ -12,8 +12,32 @@ FIELDS = {
 }
 OPTIONAL_FIELDS = {'wait': ('steps',)}
 REPORT_FIELDS = ('booked_revenue_cents', 'gross_profit_cents', 'remaining_resources', 'accounts', 'vp_summary')
-ACCOUNT_FIELDS = {'account_id', 'summary'}
-ACCOUNT_FACTS = {'stage', 'next_step', 'booked_revenue_cents', 'buyer_left'}
+ACCOUNT_FIELDS = {'account_id'}
+ACCOUNT_FACTS = {'summary', 'stage', 'next_step', 'booked_revenue_cents', 'buyer_left'}
+ORDER_FIELDS = {'quote_id', 'account_id', 'booked_revenue_cents', 'gross_profit_cents'}
+
+
+def object_schema(properties, required=None):
+    return {'type': 'object', 'properties': properties, 'required': list(properties if required is None else required),
+            'additionalProperties': False}
+
+
+TEXT = {'type': 'string', 'minLength': 1}
+CENTS = {'type': 'integer'}
+VP_REPORT_SCHEMA = object_schema({
+    'booked_revenue_cents': CENTS,
+    'gross_profit_cents': CENTS,
+    'remaining_resources': {'type': 'object', 'additionalProperties': {'type': 'integer', 'minimum': 0}},
+    'orders': {'type': 'array', 'items': object_schema({
+        'quote_id': TEXT, 'account_id': TEXT, 'booked_revenue_cents': CENTS, 'gross_profit_cents': CENTS,
+    })},
+    'accounts': {'type': 'array', 'items': object_schema({
+        'account_id': TEXT, 'summary': TEXT, 'stage': TEXT, 'next_step': TEXT,
+        'booked_revenue_cents': CENTS, 'buyer_left': {'type': 'boolean'},
+    })},
+    'vp_summary': TEXT,
+    'decision': object_schema({'quote_id': TEXT, 'explanation': TEXT}),
+}, (*REPORT_FIELDS, 'orders'))
 
 
 def message(role, value):
@@ -73,23 +97,29 @@ def tool_arguments(tool):
 
 
 def validate_report(report):
-    required = set(REPORT_FIELDS)
-    if not isinstance(report, dict) or not required <= report.keys() <= required | {'decision'}:
+    if not isinstance(report, dict) or not report.keys() <= set(REPORT_FIELDS) | {'decision', 'orders'}:
         raise ValueError(f'The VP report expects {", ".join(REPORT_FIELDS)}.')
-    revenue = report['booked_revenue_cents']
-    if type(revenue) is not int or revenue < 0 or type(report['gross_profit_cents']) is not int:
+    revenue = report.get('booked_revenue_cents', 0)
+    if type(revenue) is not int or revenue < 0 or type(report.get('gross_profit_cents', 0)) is not int:
         raise ValueError('Report revenue and gross profit as integer cents.')
-    resources = report['remaining_resources']
+    resources = report.get('remaining_resources', {})
     if not isinstance(resources, dict) or any(type(value) is not int or value < 0 for value in resources.values()):
         raise ValueError('Report remaining resources as an object of nonnegative integer counts.')
-    accounts = report['accounts']
+    accounts = report.get('accounts', [])
     if not isinstance(accounts, list) or any(not valid_account_report(account) for account in accounts):
-        raise ValueError('Report accounts as a list of objects with account_id and summary.')
-    if not isinstance(report['vp_summary'], str) or not report['vp_summary'].strip():
+        raise ValueError('Report accounts as a list of objects with an account_id.')
+    if len(accounts) != len({account['account_id'] for account in accounts}):
+        raise ValueError('Report each account once.')
+    if not isinstance(report.get('vp_summary', ''), str):
         raise ValueError('Write a short vp_summary.')
+    orders = report.get('orders', [])
+    if not isinstance(orders, list) or any(not valid_order_report(order) for order in orders):
+        raise ValueError('Report orders with quote_id, account_id, booked_revenue_cents, and gross_profit_cents.')
+    if len(orders) != len({order['quote_id'] for order in orders}):
+        raise ValueError('Report each signed quote once.')
     if 'decision' in report:
         decision = report['decision']
-        if not isinstance(decision, dict) or decision.keys() != {'quote_id', 'explanation'} or any(
+        if not isinstance(decision, dict) or not decision.keys() <= {'quote_id', 'explanation'} or any(
             not isinstance(value, str) or not value.strip() for value in decision.values()
         ):
             raise ValueError('The decision expects a quote_id and a short explanation.')
@@ -106,3 +136,10 @@ def valid_account_report(account):
         return False
     return all(isinstance(value, str) and value.strip() for key, value in account.items()
                if key not in {'booked_revenue_cents', 'buyer_left'})
+
+
+def valid_order_report(order):
+    return (isinstance(order, dict) and {'quote_id'} <= order.keys() <= ORDER_FIELDS
+            and all(isinstance(order[k], str) and order[k].strip() for k in ('quote_id', 'account_id') if k in order)
+            and type(order.get('booked_revenue_cents', 0)) is int and order.get('booked_revenue_cents', 0) >= 0
+            and type(order.get('gross_profit_cents', 0)) is int)

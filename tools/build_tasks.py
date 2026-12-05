@@ -75,6 +75,10 @@ def package_tasks(sources, grader, output, practice=None):
             if case_id in oracles:
                 (tests / 'oracle.json').write_text(json.dumps(oracles[case_id], indent=2) + '\n', encoding='utf-8')
             test = tests / 'test.sh'
+            if scenario.get('score_objective') == 'gross_profit':
+                shutil.copyfile(ROOT / 'tools' / 'profit_score.py', tests / 'profit_score.py')
+                shutil.copyfile(ROOT / 'tools' / 'round_two_score.py', tests / 'round_two_score.py')
+                shutil.copyfile(ROOT / 'tools' / 'profit_verifier.sh', test)
             test.chmod(test.stat().st_mode | 0o100)
         staged.replace(output)
     return len(scenarios)

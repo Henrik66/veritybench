@@ -1,0 +1,17 @@
+[
+  {
+    "id": "gpt-6.2-sol",
+    "slug": "gpt-6-2-sol",
+    "routes": [
+      {
+        "provider": "openai",
+        "id": "gpt-6.2-sol",
+        "input_price": 4,
+        "output_price": 20
+      }
+    ],
+    "mode": "outcome_only",
+    "budget": 5,
+    "practice_used": false
+  }
+]

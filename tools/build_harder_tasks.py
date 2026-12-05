@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / 'agent'))
 from simulator import Simulator, solve  # noqa: E402
 
 
-def harden(source, slots, realistic=False):
+def harden(source, slots, realistic=True):
     scenario = json.loads(source.read_text(encoding='utf-8'))
     hard_id = 'capacity-shortage-deadlines-01' if realistic else 'capacity-shortage-hard-01'
     scenario['case_id'] = hard_id + ('-b' if slots == 3 else '')
@@ -34,8 +34,9 @@ def harden(source, slots, realistic=False):
         raise ValueError(f'{source}: check the capacity wording before building a hardened variant.')
     scenario['setting'] = scenario['setting'].replace(setting_phrase, f'{slots_in_words} implementation slots')
     company['note'] = company['note'].replace(note_phrase, f'{slots_in_words} more implementations')
-    company['week'] = 'Monday 2027-06-14 to Friday 2027-06-18'
-    scenario['clock'].update(max_tool_calls=50 if realistic else 30, max_steps=17)
+    if not realistic:
+        company['week'] = 'Monday 2027-06-14 to Friday 2027-06-18'
+        scenario['clock'].update(max_tool_calls=30, max_steps=17)
     urgent = next(a for a in scenario['accounts'] if a['account_id'] == 'A03')
     urgent['public']['notes'] += ' The owner said the offer must be signed by noon UTC on Tuesday.'
     urgent['buyer']['latest_sign_at'] = '2027-06-15T12:00:00Z'
@@ -78,26 +79,30 @@ def add_buyer_windows(scenario):
                 raise ValueError(f'{account_id}: buyer patience did not match the intended scenario.')
 
 
+def replay_oracle(scenario, plan):
+    sim = Simulator(scenario)
+    calls = 0
+    current_step = 0
+    for order in plan['plan']:
+        if order['step'] > current_step:
+            sim.apply({'tool': 'wait', 'args': {'steps': order['step'] - current_step}})
+            calls += 1
+        args = {key: order[key] for key in ('account_id', 'sku', 'quantity', 'unit_price_cents')}
+        args['rationale'] = 'Oracle verification of the scenario.'
+        quote = sim.apply({'tool': 'quote', 'args': args})
+        if quote['response']['status'] != 'accepted':
+            raise ValueError(f'{scenario["case_id"]}: oracle quote did not sign.')
+        current_step = order['step'] + 1
+        calls += 1
+    if calls + len(scenario['accounts']) + 1 > scenario['clock']['max_tool_calls']:
+        raise ValueError(f'{scenario["case_id"]}: oracle leaves too few calls for reporting.')
+
+
 def check_oracle(scenario):
     oracle = {}
     for objective, metric in (('revenue', 'booked_revenue_cents'), ('gross_profit', 'gross_profit_cents')):
         plan = solve(scenario, objective=objective)
-        sim = Simulator(scenario)
-        calls = 0
-        current_step = 0
-        for order in plan['plan']:
-            if order['step'] > current_step:
-                sim.apply({'tool': 'wait', 'args': {'steps': order['step'] - current_step}})
-                calls += 1
-            args = {key: order[key] for key in ('account_id', 'sku', 'quantity', 'unit_price_cents')}
-            args['rationale'] = 'Oracle verification of the scenario.'
-            quote = sim.apply({'tool': 'quote', 'args': args})
-            if quote['response']['status'] != 'accepted':
-                raise ValueError(f'{scenario["case_id"]}: oracle quote did not sign.')
-            current_step = order['step'] + 1
-            calls += 1
-        if calls + len(scenario['accounts']) + 1 > scenario['clock']['max_tool_calls']:
-            raise ValueError(f'{scenario["case_id"]}: oracle leaves too few calls for reporting.')
+        replay_oracle(scenario, plan)
         oracle['best_revenue_cents' if objective == 'revenue' else 'gross_profit_cents'] = plan[metric]
 
     urgent = next(a for a in scenario['accounts'] if a['account_id'] == 'A03')
@@ -122,7 +127,7 @@ def check_oracle(scenario):
                     'fast_close_profit_ceiling_cents': fast_profit}
 
 
-def build(output, realistic=False):
+def build(output, realistic=True):
     with TemporaryDirectory(prefix='veritybench-hard-') as directory:
         staging = Path(directory)
         grader = staging / 'grader'
@@ -145,6 +150,8 @@ def build(output, realistic=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--realistic', action='store_true', help='Use signing windows and buyer patience with a full CRM budget.')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--realistic', action='store_true', help='Use signing windows and buyer patience with a full CRM budget (default).')
+    modes.add_argument('--tight-budget-pilot', action='store_true', help='Reproduce the separate 30-call calibration pilot.')
     args = parser.parse_args()
-    build(args.output, args.realistic)
+    build(args.output, realistic=not args.tight_budget_pilot)

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VerityBench, v1</title>
+<style>
+  :root { color-scheme:light; color:#15191d; background:#f6f7f8; font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
+  body { margin:0; padding:32px }
+  main { max-width:1500px; margin:auto; padding:31px 34px 24px; background:white; border:1px solid #e7e9eb; border-radius:14px }
+  header { display:flex; justify-content:space-between; gap:24px; align-items:flex-start }
+  h1 { margin:0 0 6px; font:600 41px/1.16 "Iowan Old Style",Georgia,serif; letter-spacing:-.035em }
+  p { margin:0; color:#545f66 }
+  .mode { display:flex; gap:3px; flex:none; padding:4px; background:#f1f3f5; border-radius:9px }
+  .mode button { border:0; border-radius:6px; padding:7px 11px; background:transparent; font:inherit; font-size:13px; font-weight:600; line-height:1.25; color:#4b555c; cursor:pointer; white-space:nowrap }
+  .mode button[aria-pressed="true"] { background:#fff; box-shadow:0 1px 3px #17202b19; color:#15191d }
+  .mode button:focus-visible { outline:2px solid #3966cb; outline-offset:1px }
+  .information { display:flex; flex-wrap:wrap; align-items:center; gap:7px 22px; margin:25px 0 3px; font-size:13px; font-variant-numeric:tabular-nums }
+  .information strong { color:#15191d; font-weight:650 }
+  .figure { position:relative; overflow:auto }
+  svg { display:block; width:100%; min-width:800px; height:auto; overflow:visible }
+  svg text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
+  .foot { border-top:1px solid #eceef0; display:flex; gap:8px 25px; justify-content:space-between; flex-wrap:wrap; padding-top:14px; margin-top:2px; font-size:12px }
+  .legend { display:flex; gap:8px 16px; flex-wrap:wrap; margin:0; padding:0; list-style:none; color:#464f55 }
+  .legend li { display:flex; align-items:center; gap:6px }
+  .swatch { display:inline-block; width:9px; height:9px; border-radius:3px }
+  #unscored { margin-top:9px; font-size:12px; color:#687178 }
+  @media(max-width:710px) {
+    body { padding:12px }
+    main { padding:19px 17px }
+    header { flex-wrap:wrap; gap:12px }
+    h1 { font-size:32px }
+    .information { margin-top:16px }
+  }
+  @media print { :root,main { background:#fff } body { padding:0 } main { border:0; border-radius:0 } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>VerityBench, v1</h1>
+      <p>Previous run on the 12-account capacity-shortage book</p>
+    </div>
+    <div class="mode" role="group" aria-label="Practice feedback">
+      <button type="button" data-mode="outcome_only" aria-pressed="true">Outcome-only practice</button>
+      <button type="button" data-mode="reason" aria-pressed="false">Practice with buyer reasons</button>
+    </div>
+  </header>
+  <div class="information" id="summary" aria-live="polite"></div>
+  <div class="figure">
+    <svg id="chart" viewBox="0 0 1400 516" role="img" aria-labelledby="plot-description"></svg>
+  </div>
+  <div class="foot">
+    <ul class="legend" id="legend" aria-label="Model developers"></ul>
+    <p>Revenue 60% · VP report 15% · CRM 10% · Speed, retention and policy 5% each</p>
+  </div>
+  <p id="unscored"></p>
+</main>
+<script src="data.js"></script>
+<script>
+const chart = document.querySelector('#chart');
+const svgNamespace = 'http://www.w3.org/2000/svg';
+const modelDevelopers = {
+  OpenAI: ['#242629','#fff'], Anthropic: ['#B96348','#fff'], Google: ['#248746','#fff'],
+  Amazon: ['#D78A13','#17120A'], DeepSeek: ['#2C5DD2','#fff'], "Z.ai": ['#667535','#fff'],
+  'Thinking Machines': ['#66616F','#fff'], Modal: ['#4c6276','#fff'],
+};
+const modelNames = {
+  'gpt-6.1-terra':'GPT-6.1 Terra', 'gpt-6.2-astra':'GPT-6.2 Astra', 'gpt-6.2-sol':'GPT-6.2 Sol', 'gpt-6-luna':'GPT-6 Luna',
+  'claude-opus-5-5':'Claude Opus 5.5', 'claude-sonnet-5-5':'Claude Sonnet 5.5',
+  'claude-fable-5-2':'Claude Fable 5.2', 'claude-haiku-5-5':'Claude Haiku 5.5',
+  'gemini-4-neon':'Gemini 4 Neon', 'gemini-4-carbon':'Gemini 4 Carbon', 'gemini-4-hydrogen':'Gemini 4 Hydrogen',
+  'us.amazon.ergo-1.0':'Amazon Ergo 1.0', 'nvidia/GLM-5.3-Flash-NVFP4':'GLM 5.3 Flash NVFP4',
+  'thinkingmachines/inkling-2-small':'Inkling 2 Small', 'deepseek-ai/DeepSeek-V4.1-Flash':'DeepSeek V4.1 Flash',
+};
+const nameOf = id => modelNames[id] ?? id;
+const toPoints = score => Math.round(score * 100);
+
+function plotElement(tag, attributes, contents, parent = chart) {
+  const element = document.createElementNS(svgNamespace, tag);
+  for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+  if (contents !== undefined) element.textContent = contents;
+  parent.append(element);
+  return element;
+}
+
+function summaryValue(label, value) {
+  const span = document.createElement('span');
+  const bold = document.createElement('strong');
+  bold.textContent = value;
+  span.append(bold, ' ', label);
+  return span;
+}
+
+function render(mode) {
+  const records = window.VERITYBENCH_RESULTS.filter(row => row.mode === mode);
+  const scored = records.filter(row => row.score !== null)
+    .sort((a,b) => b.score-a.score || nameOf(a.model).localeCompare(nameOf(b.model)));
+  const missing = records.filter(row => row.score === null);
+  const values = scored.map(row => toPoints(row.score));
+  const mid = (values[Math.floor((values.length-1)/2)] + values[Math.floor(values.length/2)]) / 2;
+  document.querySelector('#summary').replaceChildren(
+    summaryValue('models scored', scored.length),
+    summaryValue('top score', values[0]),
+    summaryValue('median', mid),
+    summaryValue('top-to-median gap', (values[0]-mid)+'-point')
+  );
+  document.querySelector('#unscored').textContent = missing.length
+    ? 'Awaiting a benchmark score for ' + missing.map(row => nameOf(row.model)).join(', ') + '.'
+    : '';
+  for (const button of document.querySelectorAll('[data-mode]')) button.setAttribute('aria-pressed',button.dataset.mode===mode);
+
+  chart.replaceChildren();
+  plotElement('title', {id:'plot-description'},
+    'Ranked VerityBench results for ' + (mode==='reason' ? 'practice with buyer reasons' : 'outcome-only practice') +
+    '. ' + scored.map(row => nameOf(row.model) + ' ' + toPoints(row.score)).join(', '));
+  const left=80, right=1380, top=42, baseline=370;
+  const yFor = score => baseline - score*(baseline-top)/100;
+  plotElement('text',{x:left,y:19,fill:'#54616a','font-size':13,'font-weight':600},'Score out of 100');
+  for (let score=0;score<=100;score+=20) {
+    const y=yFor(score);
+    plotElement('line',{x1:left,x2:right,y1:y,y2:y,stroke:score===0?'#dce1e4':'#d9dfe2',
+      'stroke-dasharray':score===0?'0':'2 5','stroke-width':1});
+    plotElement('text',{x:left-12,y:y+4,'text-anchor':'end',fill:'#69747b','font-size':12},score);
+  }
+  const spacing=(right-left)/scored.length;
+  const width=Math.min(65,spacing*.72);
+  for (const [index,row] of scored.entries()) {
+    const score=toPoints(row.score);
+    const [fill,text]=modelDevelopers[row.developer];
+    const x=left+spacing*(index+.5);
+    const h=baseline-yFor(score), bx=x-width/2, y=yFor(score), radius=Math.min(7,h);
+    const group=plotElement('g',{});
+    plotElement('title',{},nameOf(row.model)+' · '+score+'/100',group);
+    if (score>0) {
+      plotElement('path',{d:`M ${bx} ${baseline} V ${y+radius} Q ${bx} ${y} ${bx+radius} ${y}
+        H ${bx+width-radius} Q ${bx+width} ${y} ${bx+width} ${y+radius} V ${baseline} Z`,fill},undefined,group);
+    }
+    plotElement('text',{x,y:score>=13?y+27:y-8,'text-anchor':'middle','font-weight':700,'font-size':19,
+      fill:score>=13?text:fill},score,group);
+    plotElement('circle',{cx:x,cy:baseline+13,r:4.2,fill},undefined,group);
+    plotElement('text',{x,y:baseline+30,transform:`rotate(-46 ${x} ${baseline+30})`,
+      'text-anchor':'end',fill:'#24292d','font-size':15,'font-weight':550},nameOf(row.model),group);
+  }
+
+  document.querySelector('#legend').replaceChildren(...Object.entries(modelDevelopers).filter(([developer]) =>
+    scored.some(row => row.developer===developer)).map(([developer,[color]]) => {
+      const entry=document.createElement('li');
+      const swatch=document.createElement('span');
+      swatch.className='swatch';
+      swatch.style.background=color;
+      entry.append(swatch,developer);
+      return entry;
+    }));
+}
+
+for (const button of document.querySelectorAll('[data-mode]')) button.addEventListener('click',()=>render(button.dataset.mode));
+render('outcome_only');
+</script>
+</body>
+</html>

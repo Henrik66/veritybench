@@ -5,8 +5,10 @@ allow_provider_tools: false
 run_cmd: >-
   PYTHONPATH=/bundle/revenue-seller python3 -m seller.run "{problem_statement_path}"
   --model "{model}" --base-url "{base_url}" --feedback-mode "{feedback_mode}"
+  --practice-used "{practice_used}"
   --completion-tokens "{completion_tokens}" --request-bytes "{request_bytes}"
   --max-requests "{max_requests}" --request-timeout "{request_timeout}"
+  --token-budget-cents "{token_budget_cents}" --input-price "{input_price}" --output-price "{output_price}"
 final_output: /logs/revenue-benchmark
 defaults:
   model:
@@ -21,6 +23,10 @@ kwargs:
     required: false
     default: outcome_only
     choices: [outcome_only, reason]
+  practice_used:
+    type: bool
+    required: false
+    default: false
   completion_tokens:
     type: int
     required: false
@@ -37,3 +43,15 @@ kwargs:
     type: int
     required: false
     default: 45
+  token_budget_cents:
+    type: int
+    required: false
+    default: 0
+  input_price:
+    type: float
+    required: false
+    default: 0.0
+  output_price:
+    type: float
+    required: false
+    default: 0.0

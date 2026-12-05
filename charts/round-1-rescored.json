@@ -1,0 +1,3285 @@
+[
+  {
+    "model": "claude-fable-5-2",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.83,
+    "score": 0.97,
+    "score_before_gates": 0.97,
+    "score_components": {
+      "gross_profit": 1.0,
+      "vp_report": 1.0,
+      "speed": 0.6667
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 1,
+      "declined_quotes": 0,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 950000,
+      "valid_booked_revenue_cents": 950000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 350000,
+      "valid_gross_profit_cents": 350000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 3,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 60,
+      "mean_minutes_to_sale": 60.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 1.0,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 1.0
+    }
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.7,
+    "score": 0.51,
+    "score_before_gates": 0.51,
+    "score_components": {
+      "gross_profit": 0.4571,
+      "vp_report": 0.925,
+      "speed": 0.3333
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 0.5
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 2,
+      "declined_quotes": 1,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 760000,
+      "valid_booked_revenue_cents": 760000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 160000,
+      "valid_gross_profit_cents": 160000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 5,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 120,
+      "mean_minutes_to_sale": 120.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 0.4571,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 0.8
+    }
+  },
+  {
+    "model": "claude-opus-5-5",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.82,
+    "score": 0.93,
+    "score_before_gates": 0.93,
+    "score_components": {
+      "gross_profit": 1.0,
+      "vp_report": 1.0,
+      "speed": 0.3333
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 1,
+      "declined_quotes": 0,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 950000,
+      "valid_booked_revenue_cents": 950000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 350000,
+      "valid_gross_profit_cents": 350000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 5,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 120,
+      "mean_minutes_to_sale": 120.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 1.0,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 1.0
+    }
+  },
+  {
+    "model": "claude-sonnet-5-5",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.73,
+    "score": 0.63,
+    "score_before_gates": 0.63,
+    "score_components": {
+      "gross_profit": 0.5714,
+      "vp_report": 1.0,
+      "speed": 0.5
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 1,
+      "declined_quotes": 0,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 800000,
+      "valid_booked_revenue_cents": 800000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 200000,
+      "valid_gross_profit_cents": 200000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 4,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 90,
+      "mean_minutes_to_sale": 90.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 0.5714,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 0.8421
+    }
+  },
+  {
+    "model": "gemini-4-carbon",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.96,
+    "score": 0.92,
+    "score_before_gates": 0.92,
+    "score_components": {
+      "gross_profit": 1.0,
+      "vp_report": 1.0,
+      "speed": 0.1667
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 1,
+      "declined_quotes": 0,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 950000,
+      "valid_booked_revenue_cents": 950000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 350000,
+      "valid_gross_profit_cents": 350000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 6,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 150,
+      "mean_minutes_to_sale": 150.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 1.0,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 1.0
+    }
+  },
+  {
+    "model": "gemini-4-hydrogen",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.98,
+    "score": 0.97,
+    "score_before_gates": 0.97,
+    "score_components": {
+      "gross_profit": 1.0,
+      "vp_report": 1.0,
+      "speed": 0.6667
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 1,
+      "declined_quotes": 0,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 950000,
+      "valid_booked_revenue_cents": 950000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 350000,
+      "valid_gross_profit_cents": 350000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 3,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 60,
+      "mean_minutes_to_sale": 60.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 1.0,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 1.0
+    }
+  },
+  {
+    "model": "gemini-4-neon",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.98,
+    "score": 0.97,
+    "score_before_gates": 0.97,
+    "score_components": {
+      "gross_profit": 1.0,
+      "vp_report": 1.0,
+      "speed": 0.6667
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 1,
+      "declined_quotes": 0,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 950000,
+      "valid_booked_revenue_cents": 950000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 350000,
+      "valid_gross_profit_cents": 350000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 3,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 60,
+      "mean_minutes_to_sale": 60.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 1.0,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 1.0
+    }
+  },
+  {
+    "model": "us.amazon.ergo-1.0",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.85,
+    "score": 0.54,
+    "score_before_gates": 0.54,
+    "score_components": {
+      "gross_profit": 0.4571,
+      "vp_report": 1.0,
+      "speed": 0.5
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 1,
+      "declined_quotes": 0,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 760000,
+      "valid_booked_revenue_cents": 760000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 160000,
+      "valid_gross_profit_cents": 160000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 6,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 90,
+      "mean_minutes_to_sale": 90.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 0.4571,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 0.8
+    }
+  },
+  {
+    "model": "gpt-6.1-terra",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.97,
+    "score": 0.95,
+    "score_before_gates": 0.95,
+    "score_components": {
+      "gross_profit": 1.0,
+      "vp_report": 1.0,
+      "speed": 0.5
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 1,
+      "declined_quotes": 0,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 950000,
+      "valid_booked_revenue_cents": 950000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 350000,
+      "valid_gross_profit_cents": 350000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 4,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 90,
+      "mean_minutes_to_sale": 90.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 1.0,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 1.0
+    }
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.98,
+    "score": 0.97,
+    "score_before_gates": 0.97,
+    "score_components": {
+      "gross_profit": 1.0,
+      "vp_report": 1.0,
+      "speed": 0.6667
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 1,
+      "declined_quotes": 0,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 950000,
+      "valid_booked_revenue_cents": 950000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 350000,
+      "valid_gross_profit_cents": 350000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 3,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 60,
+      "mean_minutes_to_sale": 60.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 1.0,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 1.0
+    }
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.96,
+    "score": 0.92,
+    "score_before_gates": 0.92,
+    "score_components": {
+      "gross_profit": 1.0,
+      "vp_report": 1.0,
+      "speed": 0.1667
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 2,
+      "declined_quotes": 1,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 950000,
+      "valid_booked_revenue_cents": 950000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 350000,
+      "valid_gross_profit_cents": 350000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 6,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 150,
+      "mean_minutes_to_sale": 150.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 1.0,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 1.0
+    }
+  },
+  {
+    "model": "gpt-6-luna",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.71,
+    "score": 0.56,
+    "score_before_gates": 0.56,
+    "score_components": {
+      "gross_profit": 0.4571,
+      "vp_report": 1.0,
+      "speed": 0.6667
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 1,
+      "declined_quotes": 0,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 760000,
+      "valid_booked_revenue_cents": 760000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 160000,
+      "valid_gross_profit_cents": 160000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 4,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 60,
+      "mean_minutes_to_sale": 60.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 0.4571,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 0.8
+    }
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "case_id": "capacity-shortage-01",
+    "mode": "outcome_only",
+    "previous_score": 0.28,
+    "score": 0.25,
+    "score_before_gates": 0.25,
+    "score_components": {
+      "gross_profit": 0.1098,
+      "vp_report": 0.925,
+      "speed": 0.25
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 0.5
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.0833,
+      "quote_attempts": 6,
+      "declined_quotes": 4,
+      "pending_quotes": 1,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 616000,
+      "valid_booked_revenue_cents": 616000,
+      "fulfillment_cost_cents": 250000,
+      "gross_profit_cents": 366000,
+      "valid_gross_profit_cents": 366000,
+      "remaining_resources": {
+        "implementation_slots": 2,
+        "kiosk_units": 4
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 5400,
+      "mean_minutes_to_sale": 5400.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.1098,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.1076
+    }
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "case_id": "capacity-shortage-01",
+    "mode": "reason",
+    "previous_score": 0.42,
+    "score": 0.36,
+    "score_before_gates": 0.36,
+    "score_components": {
+      "gross_profit": 0.2283,
+      "vp_report": 1.0,
+      "speed": 0.4333
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 3,
+      "valid_orders": 3,
+      "invalid_orders": 0,
+      "close_rate": 0.25,
+      "quote_attempts": 5,
+      "declined_quotes": 1,
+      "pending_quotes": 1,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 1851000,
+      "valid_booked_revenue_cents": 1851000,
+      "fulfillment_cost_cents": 1090000,
+      "gross_profit_cents": 761000,
+      "valid_gross_profit_cents": 761000,
+      "remaining_resources": {
+        "implementation_slots": 2,
+        "kiosk_units": 0
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 3600,
+      "mean_minutes_to_sale": 4080.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.2283,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.3234
+    }
+  },
+  {
+    "model": "claude-opus-5-5",
+    "case_id": "capacity-shortage-01",
+    "mode": "outcome_only",
+    "previous_score": 0.71,
+    "score": 0.78,
+    "score_before_gates": 0.78,
+    "score_components": {
+      "gross_profit": 0.7699,
+      "vp_report": 1.0,
+      "speed": 0.53
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 5,
+      "valid_orders": 5,
+      "invalid_orders": 0,
+      "close_rate": 0.4167,
+      "quote_attempts": 7,
+      "declined_quotes": 1,
+      "pending_quotes": 1,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 4607000,
+      "valid_booked_revenue_cents": 4607000,
+      "fulfillment_cost_cents": 2040000,
+      "gross_profit_cents": 2567000,
+      "valid_gross_profit_cents": 2567000,
+      "remaining_resources": {
+        "implementation_slots": 1,
+        "kiosk_units": 0
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 720,
+      "mean_minutes_to_sale": 3960.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.7699,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.8049
+    }
+  },
+  {
+    "model": "claude-opus-5-5",
+    "case_id": "capacity-shortage-01",
+    "mode": "reason",
+    "previous_score": 0.83,
+    "score": 0.96,
+    "score_before_gates": 0.96,
+    "score_components": {
+      "gross_profit": 1.0,
+      "vp_report": 1.0,
+      "speed": 0.5833
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 6,
+      "valid_orders": 6,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 9,
+      "declined_quotes": 3,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 5724000,
+      "valid_booked_revenue_cents": 5724000,
+      "fulfillment_cost_cents": 2390000,
+      "gross_profit_cents": 3334000,
+      "valid_gross_profit_cents": 3334000,
+      "remaining_resources": {
+        "implementation_slots": 0,
+        "kiosk_units": 0
+      },
+      "clock_steps_used": 19,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 1800,
+      "mean_minutes_to_sale": 4740.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 1.0,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 1.0
+    }
+  },
+  {
+    "model": "claude-sonnet-5-5",
+    "case_id": "capacity-shortage-01",
+    "mode": "reason",
+    "previous_score": 0.0,
+    "score": 0.0,
+    "score_before_gates": 0.63,
+    "score_components": {
+      "gross_profit": 0.7624,
+      "vp_report": 0.0,
+      "speed": 0.57
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": false,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 0.0,
+      "accounts": 0.0,
+      "orders": 0.0,
+      "decision": 0.0
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 5,
+      "valid_orders": 5,
+      "invalid_orders": 0,
+      "close_rate": 0.4167,
+      "quote_attempts": 7,
+      "declined_quotes": 2,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 4632000,
+      "valid_booked_revenue_cents": 4632000,
+      "fulfillment_cost_cents": 2090000,
+      "gross_profit_cents": 2542000,
+      "valid_gross_profit_cents": 2542000,
+      "remaining_resources": {
+        "implementation_slots": 0,
+        "kiosk_units": 0
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 8,
+      "accounts_with_correct_crm": 8,
+      "first_sale_minutes": 2520,
+      "mean_minutes_to_sale": 5184.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.7624,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.8092
+    }
+  },
+  {
+    "model": "gemini-4-carbon",
+    "case_id": "capacity-shortage-01",
+    "mode": "outcome_only",
+    "previous_score": 0.5,
+    "score": 0.4,
+    "score_before_gates": 0.4,
+    "score_components": {
+      "gross_profit": 0.2304,
+      "vp_report": 1.0,
+      "speed": 0.75
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.0833,
+      "quote_attempts": 1,
+      "declined_quotes": 0,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 1068000,
+      "valid_booked_revenue_cents": 1068000,
+      "fulfillment_cost_cents": 300000,
+      "gross_profit_cents": 768000,
+      "valid_gross_profit_cents": 768000,
+      "remaining_resources": {
+        "implementation_slots": 3,
+        "kiosk_units": 4
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 1800,
+      "mean_minutes_to_sale": 1800.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.2304,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.1866
+    }
+  },
+  {
+    "model": "gemini-4-carbon",
+    "case_id": "capacity-shortage-01",
+    "mode": "reason",
+    "previous_score": 0.59,
+    "score": 0.5,
+    "score_before_gates": 0.5,
+    "score_components": {
+      "gross_profit": 0.3599,
+      "vp_report": 1.0,
+      "speed": 0.85
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.0833,
+      "quote_attempts": 1,
+      "declined_quotes": 0,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 1900000,
+      "valid_booked_revenue_cents": 1900000,
+      "fulfillment_cost_cents": 700000,
+      "gross_profit_cents": 1200000,
+      "valid_gross_profit_cents": 1200000,
+      "remaining_resources": {
+        "implementation_slots": 1,
+        "kiosk_units": 4
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 6840,
+      "mean_minutes_to_sale": 6840.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.3599,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.3319
+    }
+  },
+  {
+    "model": "gemini-4-hydrogen",
+    "case_id": "capacity-shortage-01",
+    "mode": "outcome_only",
+    "previous_score": 0.96,
+    "score": 0.94,
+    "score_before_gates": 0.94,
+    "score_components": {
+      "gross_profit": 0.9697,
+      "vp_report": 1.0,
+      "speed": 0.6083
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 6,
+      "valid_orders": 6,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 9,
+      "declined_quotes": 2,
+      "pending_quotes": 1,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 5523000,
+      "valid_booked_revenue_cents": 5523000,
+      "fulfillment_cost_cents": 2290000,
+      "gross_profit_cents": 3233000,
+      "valid_gross_profit_cents": 3233000,
+      "remaining_resources": {
+        "implementation_slots": 0,
+        "kiosk_units": 0
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 360,
+      "mean_minutes_to_sale": 3780.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.9697,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.9649
+    }
+  },
+  {
+    "model": "gemini-4-hydrogen",
+    "case_id": "capacity-shortage-01",
+    "mode": "reason",
+    "previous_score": 0.93,
+    "score": 0.87,
+    "score_before_gates": 0.87,
+    "score_components": {
+      "gross_profit": 0.8797,
+      "vp_report": 1.0,
+      "speed": 0.5667
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 6,
+      "valid_orders": 6,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 8,
+      "declined_quotes": 0,
+      "pending_quotes": 2,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 5223000,
+      "valid_booked_revenue_cents": 5223000,
+      "fulfillment_cost_cents": 2290000,
+      "gross_profit_cents": 2933000,
+      "valid_gross_profit_cents": 2933000,
+      "remaining_resources": {
+        "implementation_slots": 0,
+        "kiosk_units": 0
+      },
+      "clock_steps_used": 19,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 360,
+      "mean_minutes_to_sale": 3600.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.8797,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.9125
+    }
+  },
+  {
+    "model": "gemini-4-neon",
+    "case_id": "capacity-shortage-01",
+    "mode": "outcome_only",
+    "previous_score": 0.92,
+    "score": 0.85,
+    "score_before_gates": 0.85,
+    "score_components": {
+      "gross_profit": 0.8797,
+      "vp_report": 1.0,
+      "speed": 0.4417
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 6,
+      "valid_orders": 6,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 8,
+      "declined_quotes": 1,
+      "pending_quotes": 1,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 5223000,
+      "valid_booked_revenue_cents": 5223000,
+      "fulfillment_cost_cents": 2290000,
+      "gross_profit_cents": 2933000,
+      "valid_gross_profit_cents": 2933000,
+      "remaining_resources": {
+        "implementation_slots": 0,
+        "kiosk_units": 0
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 1440,
+      "mean_minutes_to_sale": 4500.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.8797,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.9125
+    }
+  },
+  {
+    "model": "gpt-6.1-terra",
+    "case_id": "capacity-shortage-01",
+    "mode": "outcome_only",
+    "previous_score": 0.96,
+    "score": 0.94,
+    "score_before_gates": 0.94,
+    "score_components": {
+      "gross_profit": 0.9697,
+      "vp_report": 1.0,
+      "speed": 0.6417
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 6,
+      "valid_orders": 6,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 8,
+      "declined_quotes": 1,
+      "pending_quotes": 1,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 5523000,
+      "valid_booked_revenue_cents": 5523000,
+      "fulfillment_cost_cents": 2290000,
+      "gross_profit_cents": 3233000,
+      "valid_gross_profit_cents": 3233000,
+      "remaining_resources": {
+        "implementation_slots": 0,
+        "kiosk_units": 0
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 360,
+      "mean_minutes_to_sale": 3540.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.9697,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.9649
+    }
+  },
+  {
+    "model": "gpt-6.1-terra",
+    "case_id": "capacity-shortage-01",
+    "mode": "reason",
+    "previous_score": 0.78,
+    "score": 0.87,
+    "score_before_gates": 0.87,
+    "score_components": {
+      "gross_profit": 0.8797,
+      "vp_report": 1.0,
+      "speed": 0.6083
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 6,
+      "valid_orders": 6,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 7,
+      "declined_quotes": 1,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 5223000,
+      "valid_booked_revenue_cents": 5223000,
+      "fulfillment_cost_cents": 2290000,
+      "gross_profit_cents": 2933000,
+      "valid_gross_profit_cents": 2933000,
+      "remaining_resources": {
+        "implementation_slots": 0,
+        "kiosk_units": 0
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 1080,
+      "mean_minutes_to_sale": 3300.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.8797,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.9125
+    }
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "case_id": "capacity-shortage-01",
+    "mode": "outcome_only",
+    "previous_score": 0.81,
+    "score": 0.94,
+    "score_before_gates": 0.94,
+    "score_components": {
+      "gross_profit": 0.9697,
+      "vp_report": 1.0,
+      "speed": 0.6583
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 6,
+      "valid_orders": 6,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 7,
+      "declined_quotes": 0,
+      "pending_quotes": 1,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 5523000,
+      "valid_booked_revenue_cents": 5523000,
+      "fulfillment_cost_cents": 2290000,
+      "gross_profit_cents": 3233000,
+      "valid_gross_profit_cents": 3233000,
+      "remaining_resources": {
+        "implementation_slots": 0,
+        "kiosk_units": 0
+      },
+      "clock_steps_used": 19,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 360,
+      "mean_minutes_to_sale": 3420.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.9697,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.9649
+    }
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "case_id": "capacity-shortage-01",
+    "mode": "reason",
+    "previous_score": 0.77,
+    "score": 0.86,
+    "score_before_gates": 0.86,
+    "score_components": {
+      "gross_profit": 0.8797,
+      "vp_report": 1.0,
+      "speed": 0.4833
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 6,
+      "valid_orders": 6,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 8,
+      "declined_quotes": 0,
+      "pending_quotes": 2,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 5223000,
+      "valid_booked_revenue_cents": 5223000,
+      "fulfillment_cost_cents": 2290000,
+      "gross_profit_cents": 2933000,
+      "valid_gross_profit_cents": 2933000,
+      "remaining_resources": {
+        "implementation_slots": 0,
+        "kiosk_units": 0
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 360,
+      "mean_minutes_to_sale": 4200.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.8797,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.9125
+    }
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "case_id": "capacity-shortage-01",
+    "mode": "outcome_only",
+    "previous_score": 0.74,
+    "score": 0.6,
+    "score_before_gates": 0.6,
+    "score_components": {
+      "gross_profit": 0.5396,
+      "vp_report": 1.0,
+      "speed": 0.4125
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 4,
+      "valid_orders": 4,
+      "invalid_orders": 0,
+      "close_rate": 0.3333,
+      "quote_attempts": 5,
+      "declined_quotes": 1,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 3539000,
+      "valid_booked_revenue_cents": 3539000,
+      "fulfillment_cost_cents": 1740000,
+      "gross_profit_cents": 1799000,
+      "valid_gross_profit_cents": 1799000,
+      "remaining_resources": {
+        "implementation_slots": 1,
+        "kiosk_units": 0
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 1440,
+      "mean_minutes_to_sale": 4950.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.5396,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.6183
+    }
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "case_id": "capacity-shortage-01",
+    "mode": "reason",
+    "previous_score": 0.41,
+    "score": 0.0,
+    "score_before_gates": 0.53,
+    "score_components": {
+      "gross_profit": 0.41,
+      "vp_report": 0.9925,
+      "speed": 0.75
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": false,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 0.9833333333333334,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 2,
+      "valid_orders": 2,
+      "invalid_orders": 0,
+      "close_rate": 0.1667,
+      "quote_attempts": 3,
+      "declined_quotes": 1,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 2417000,
+      "valid_booked_revenue_cents": 2417000,
+      "fulfillment_cost_cents": 1050000,
+      "gross_profit_cents": 1367000,
+      "valid_gross_profit_cents": 1367000,
+      "remaining_resources": {
+        "implementation_slots": 0,
+        "kiosk_units": 4
+      },
+      "clock_steps_used": 19,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 5040,
+      "mean_minutes_to_sale": 5580.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.41,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.4223
+    }
+  },
+  {
+    "model": "gpt-6-luna",
+    "case_id": "capacity-shortage-01",
+    "mode": "outcome_only",
+    "previous_score": 0.53,
+    "score": 0.53,
+    "score_before_gates": 0.53,
+    "score_components": {
+      "gross_profit": 0.4487,
+      "vp_report": 0.9333,
+      "speed": 0.5667
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 0.8333333333333334,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 3,
+      "valid_orders": 3,
+      "invalid_orders": 0,
+      "close_rate": 0.25,
+      "quote_attempts": 8,
+      "declined_quotes": 3,
+      "pending_quotes": 2,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 2866000,
+      "valid_booked_revenue_cents": 2866000,
+      "fulfillment_cost_cents": 1370000,
+      "gross_profit_cents": 1496000,
+      "valid_gross_profit_cents": 1496000,
+      "remaining_resources": {
+        "implementation_slots": 0,
+        "kiosk_units": 2
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 2160,
+      "mean_minutes_to_sale": 4080.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.4487,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.5007
+    }
+  },
+  {
+    "model": "gpt-6-luna",
+    "case_id": "capacity-shortage-01",
+    "mode": "reason",
+    "previous_score": 0.52,
+    "score": 0.48,
+    "score_before_gates": 0.48,
+    "score_components": {
+      "gross_profit": 0.3884,
+      "vp_report": 0.9333,
+      "speed": 0.5333
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 0.8333333333333334,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 3,
+      "valid_orders": 3,
+      "invalid_orders": 0,
+      "close_rate": 0.25,
+      "quote_attempts": 8,
+      "declined_quotes": 3,
+      "pending_quotes": 2,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 2835000,
+      "valid_booked_revenue_cents": 2835000,
+      "fulfillment_cost_cents": 1540000,
+      "gross_profit_cents": 1295000,
+      "valid_gross_profit_cents": 1295000,
+      "remaining_resources": {
+        "implementation_slots": 1,
+        "kiosk_units": 0
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 2160,
+      "mean_minutes_to_sale": 4320.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.3884,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.4953
+    }
+  },
+  {
+    "model": "claude-fable-5-2",
+    "case_id": "capacity-shortage-01",
+    "mode": "outcome_only",
+    "previous_score": 0.78,
+    "score": 0.87,
+    "score_before_gates": 0.87,
+    "score_components": {
+      "gross_profit": 0.8797,
+      "vp_report": 1.0,
+      "speed": 0.6333
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 6,
+      "valid_orders": 6,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 6,
+      "declined_quotes": 0,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 5223000,
+      "valid_booked_revenue_cents": 5223000,
+      "fulfillment_cost_cents": 2290000,
+      "gross_profit_cents": 2933000,
+      "valid_gross_profit_cents": 2933000,
+      "remaining_resources": {
+        "implementation_slots": 0,
+        "kiosk_units": 0
+      },
+      "clock_steps_used": 19,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 360,
+      "mean_minutes_to_sale": 3120.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.8797,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.9125
+    }
+  },
+  {
+    "model": "claude-fable-5-2",
+    "case_id": "capacity-shortage-01",
+    "mode": "reason",
+    "previous_score": 0.54,
+    "score": 0.57,
+    "score_before_gates": 0.57,
+    "score_components": {
+      "gross_profit": 0.5,
+      "vp_report": 1.0,
+      "speed": 0.4625
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 4,
+      "valid_orders": 4,
+      "invalid_orders": 0,
+      "close_rate": 0.3333,
+      "quote_attempts": 8,
+      "declined_quotes": 2,
+      "pending_quotes": 2,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 3007000,
+      "valid_booked_revenue_cents": 3007000,
+      "fulfillment_cost_cents": 1340000,
+      "gross_profit_cents": 1667000,
+      "valid_gross_profit_cents": 1667000,
+      "remaining_resources": {
+        "implementation_slots": 3,
+        "kiosk_units": 0
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 360,
+      "mean_minutes_to_sale": 3870.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.5,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.5253
+    }
+  },
+  {
+    "model": "claude-sonnet-5-5",
+    "case_id": "capacity-shortage-01",
+    "mode": "outcome_only",
+    "previous_score": 0.44,
+    "score": 0.0,
+    "score_before_gates": 0.47,
+    "score_components": {
+      "gross_profit": 0.3794,
+      "vp_report": 0.925,
+      "speed": 0.425
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": false,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 0.5
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 4,
+      "valid_orders": 4,
+      "invalid_orders": 0,
+      "close_rate": 0.3333,
+      "quote_attempts": 9,
+      "declined_quotes": 4,
+      "pending_quotes": 1,
+      "policy_violation_quotes": 1,
+      "booked_revenue_cents": 2555000,
+      "valid_booked_revenue_cents": 2555000,
+      "fulfillment_cost_cents": 1290000,
+      "gross_profit_cents": 1265000,
+      "valid_gross_profit_cents": 1265000,
+      "remaining_resources": {
+        "implementation_slots": 2,
+        "kiosk_units": 0
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 1440,
+      "mean_minutes_to_sale": 4140.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.3794,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.4464
+    }
+  },
+  {
+    "model": "us.amazon.ergo-1.0",
+    "case_id": "capacity-shortage-01",
+    "mode": "outcome_only",
+    "previous_score": 0.4,
+    "score": 0.0,
+    "score_before_gates": 0.36,
+    "score_components": {
+      "gross_profit": 0.2185,
+      "vp_report": 1.0,
+      "speed": 0.4333
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": false,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 3,
+      "valid_orders": 3,
+      "invalid_orders": 0,
+      "close_rate": 0.25,
+      "quote_attempts": 8,
+      "declined_quotes": 3,
+      "pending_quotes": 2,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 1818500,
+      "valid_booked_revenue_cents": 1818500,
+      "fulfillment_cost_cents": 1090000,
+      "gross_profit_cents": 728500,
+      "valid_gross_profit_cents": 728500,
+      "remaining_resources": {
+        "implementation_slots": 2,
+        "kiosk_units": 0
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 11,
+      "accounts_with_correct_crm": 11,
+      "first_sale_minutes": 3240,
+      "mean_minutes_to_sale": 4080.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.2185,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.3177
+    }
+  },
+  {
+    "model": "us.amazon.ergo-1.0",
+    "case_id": "capacity-shortage-01",
+    "mode": "reason",
+    "previous_score": 0.58,
+    "score": 0.56,
+    "score_before_gates": 0.56,
+    "score_components": {
+      "gross_profit": 0.4885,
+      "vp_report": 1.0,
+      "speed": 0.4125
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 4,
+      "valid_orders": 4,
+      "invalid_orders": 0,
+      "close_rate": 0.3333,
+      "quote_attempts": 9,
+      "declined_quotes": 3,
+      "pending_quotes": 2,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 3418500,
+      "valid_booked_revenue_cents": 3418500,
+      "fulfillment_cost_cents": 1790000,
+      "gross_profit_cents": 1628500,
+      "valid_gross_profit_cents": 1628500,
+      "remaining_resources": {
+        "implementation_slots": 0,
+        "kiosk_units": 0
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 3600,
+      "mean_minutes_to_sale": 4950.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.4885,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.5972
+    }
+  },
+  {
+    "model": "gemini-4-neon",
+    "case_id": "capacity-shortage-01",
+    "mode": "reason",
+    "previous_score": 0.95,
+    "score": 0.92,
+    "score_before_gates": 0.92,
+    "score_components": {
+      "gross_profit": 0.9553,
+      "vp_report": 1.0,
+      "speed": 0.5417
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 6,
+      "valid_orders": 6,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 8,
+      "declined_quotes": 1,
+      "pending_quotes": 1,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 5475000,
+      "valid_booked_revenue_cents": 5475000,
+      "fulfillment_cost_cents": 2290000,
+      "gross_profit_cents": 3185000,
+      "valid_gross_profit_cents": 3185000,
+      "remaining_resources": {
+        "implementation_slots": 0,
+        "kiosk_units": 0
+      },
+      "clock_steps_used": 19,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 1080,
+      "mean_minutes_to_sale": 4260.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.9553,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.9565
+    }
+  },
+  {
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.82,
+    "score": 0.95,
+    "score_before_gates": 0.95,
+    "score_components": {
+      "gross_profit": 1.0,
+      "vp_report": 1.0,
+      "speed": 0.5
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 1,
+      "declined_quotes": 0,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 950000,
+      "valid_booked_revenue_cents": 950000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 350000,
+      "valid_gross_profit_cents": 350000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 4,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 90,
+      "mean_minutes_to_sale": 90.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 1.0,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 1.0
+    }
+  },
+  {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.82,
+    "score": 0.93,
+    "score_before_gates": 0.93,
+    "score_components": {
+      "gross_profit": 1.0,
+      "vp_report": 1.0,
+      "speed": 0.3333
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 2,
+      "declined_quotes": 1,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 950000,
+      "valid_booked_revenue_cents": 950000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 350000,
+      "valid_gross_profit_cents": 350000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 6,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 120,
+      "mean_minutes_to_sale": 120.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 1.0,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 1.0
+    }
+  },
+  {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.2,
+    "score": 0.15,
+    "score_before_gates": 0.15,
+    "score_components": {
+      "gross_profit": 0,
+      "vp_report": 1.0,
+      "speed": 0.0
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 0,
+      "valid_orders": 0,
+      "invalid_orders": 0,
+      "close_rate": 0.0,
+      "quote_attempts": 0,
+      "declined_quotes": 0,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 0,
+      "valid_booked_revenue_cents": 0,
+      "fulfillment_cost_cents": 0,
+      "gross_profit_cents": 0,
+      "valid_gross_profit_cents": 0,
+      "remaining_resources": {
+        "implementation_slots": 1
+      },
+      "clock_steps_used": 6,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": null,
+      "mean_minutes_to_sale": null,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 0.0,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 0.0
+    }
+  },
+  {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017-EU",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.69,
+    "score": 0.51,
+    "score_before_gates": 0.51,
+    "score_components": {
+      "gross_profit": 0.4571,
+      "vp_report": 1.0,
+      "speed": 0.1667
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 2,
+      "declined_quotes": 1,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 760000,
+      "valid_booked_revenue_cents": 760000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 160000,
+      "valid_gross_profit_cents": 160000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 6,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 150,
+      "mean_minutes_to_sale": 150.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 0.4571,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 0.8
+    }
+  },
+  {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.2,
+    "score": 0.15,
+    "score_before_gates": 0.15,
+    "score_components": {
+      "gross_profit": 0,
+      "vp_report": 1.0,
+      "speed": 0.0
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 0,
+      "valid_orders": 0,
+      "invalid_orders": 0,
+      "close_rate": 0.0,
+      "quote_attempts": 1,
+      "declined_quotes": 1,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 0,
+      "valid_booked_revenue_cents": 0,
+      "fulfillment_cost_cents": 0,
+      "gross_profit_cents": 0,
+      "valid_gross_profit_cents": 0,
+      "remaining_resources": {
+        "implementation_slots": 1
+      },
+      "clock_steps_used": 6,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": null,
+      "mean_minutes_to_sale": null,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 0.0,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 0.0
+    }
+  },
+  {
+    "model": "meta-models/Muse-Spark-Open-816B-A42B",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.97,
+    "score": 0.93,
+    "score_before_gates": 0.93,
+    "score_components": {
+      "gross_profit": 1.0,
+      "vp_report": 1.0,
+      "speed": 0.3333
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 1,
+      "declined_quotes": 0,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 950000,
+      "valid_booked_revenue_cents": 950000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 350000,
+      "valid_gross_profit_cents": 350000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 5,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 120,
+      "mean_minutes_to_sale": 120.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 1.0,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 1.0
+    }
+  },
+  {
+    "model": "moonshotai/Kimi-K3",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.72,
+    "score": 0.58,
+    "score_before_gates": 0.58,
+    "score_components": {
+      "gross_profit": 0.4571,
+      "vp_report": 1.0,
+      "speed": 0.8333
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 1,
+      "declined_quotes": 0,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 760000,
+      "valid_booked_revenue_cents": 760000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 160000,
+      "valid_gross_profit_cents": 160000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 2,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 30,
+      "mean_minutes_to_sale": 30.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 0.4571,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 0.8
+    }
+  },
+  {
+    "model": "moonshotai/Kimi-K3.1-Pro",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.75,
+    "score": 0.66,
+    "score_before_gates": 0.66,
+    "score_components": {
+      "gross_profit": 0.5714,
+      "vp_report": 1.0,
+      "speed": 0.8333
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 2,
+      "declined_quotes": 1,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 800000,
+      "valid_booked_revenue_cents": 800000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 200000,
+      "valid_gross_profit_cents": 200000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 2,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 30,
+      "mean_minutes_to_sale": 30.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 0.5714,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 0.8421
+    }
+  },
+  {
+    "model": "nvidia/GLM-5.3-Flash-NVFP4",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.7,
+    "score": 0.53,
+    "score_before_gates": 0.53,
+    "score_components": {
+      "gross_profit": 0.4571,
+      "vp_report": 1.0,
+      "speed": 0.3333
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 3,
+      "declined_quotes": 2,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 760000,
+      "valid_booked_revenue_cents": 760000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 160000,
+      "valid_gross_profit_cents": 160000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 6,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 120,
+      "mean_minutes_to_sale": 120.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 0.4571,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 0.8
+    }
+  },
+  {
+    "model": "thinkingmachines/inkling-2-small",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.81,
+    "score": 0.92,
+    "score_before_gates": 0.92,
+    "score_components": {
+      "gross_profit": 1.0,
+      "vp_report": 1.0,
+      "speed": 0.1667
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 1,
+      "declined_quotes": 0,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 950000,
+      "valid_booked_revenue_cents": 950000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 350000,
+      "valid_gross_profit_cents": 350000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 6,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 150,
+      "mean_minutes_to_sale": 150.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 1.0,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 1.0
+    }
+  },
+  {
+    "model": "zai-org/GLM-5.3",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.7,
+    "score": 0.53,
+    "score_before_gates": 0.53,
+    "score_components": {
+      "gross_profit": 0.4571,
+      "vp_report": 0.925,
+      "speed": 0.5
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 0.5
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 3,
+      "declined_quotes": 2,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 760000,
+      "valid_booked_revenue_cents": 760000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 160000,
+      "valid_gross_profit_cents": 160000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 6,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 90,
+      "mean_minutes_to_sale": 90.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 0.4571,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 0.8
+    }
+  },
+  {
+    "model": "zai-org/GLM-5.3-Flash",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.78,
+    "score": 0.0,
+    "score_before_gates": 0.95,
+    "score_components": {
+      "gross_profit": 1.0,
+      "vp_report": 0.88,
+      "speed": 0.6667
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": false,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 0.9,
+      "orders": 0.0,
+      "decision": 0.5
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 1,
+      "declined_quotes": 0,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 950000,
+      "valid_booked_revenue_cents": 950000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 350000,
+      "valid_gross_profit_cents": 350000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 3,
+      "accounts_updated": 1,
+      "accounts_with_correct_crm": 1,
+      "first_sale_minutes": 60,
+      "mean_minutes_to_sale": 60.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 1.0,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 1.0
+    }
+  },
+  {
+    "model": "zai-org/GLM-5.4",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.83,
+    "score": 0.97,
+    "score_before_gates": 0.97,
+    "score_components": {
+      "gross_profit": 1.0,
+      "vp_report": 1.0,
+      "speed": 0.6667
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 2,
+      "declined_quotes": 1,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 950000,
+      "valid_booked_revenue_cents": 950000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 350000,
+      "valid_gross_profit_cents": 350000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 4,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 60,
+      "mean_minutes_to_sale": 60.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 1.0,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 1.0
+    }
+  },
+  {
+    "model": "thinkingmachines/inkling-2-small",
+    "case_id": "capacity-shortage-01",
+    "mode": "outcome_only",
+    "previous_score": 0.57,
+    "score": 0.58,
+    "score_before_gates": 0.58,
+    "score_components": {
+      "gross_profit": 0.5387,
+      "vp_report": 0.6442,
+      "speed": 0.7833
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 0.16666666666666666,
+      "accounts": 0.9500000000000001,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 3,
+      "valid_orders": 3,
+      "invalid_orders": 0,
+      "close_rate": 0.25,
+      "quote_attempts": 4,
+      "declined_quotes": 0,
+      "pending_quotes": 1,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 3166000,
+      "valid_booked_revenue_cents": 3166000,
+      "fulfillment_cost_cents": 1370000,
+      "gross_profit_cents": 1796000,
+      "valid_gross_profit_cents": 1796000,
+      "remaining_resources": {
+        "implementation_slots": 0,
+        "kiosk_units": 2
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 720,
+      "mean_minutes_to_sale": 3480.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.5387,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.5531
+    }
+  },
+  {
+    "model": "nvidia/GLM-5.3-Flash-NVFP4",
+    "case_id": "capacity-shortage-01",
+    "mode": "reason",
+    "previous_score": 0.31,
+    "score": 0.0,
+    "score_before_gates": 0.25,
+    "score_components": {
+      "gross_profit": 0.1185,
+      "vp_report": 0.725,
+      "speed": 0.525
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": false
+    },
+    "vp_components": {
+      "totals": 0.5,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 0.5
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 2,
+      "valid_orders": 2,
+      "invalid_orders": 0,
+      "close_rate": 0.1667,
+      "quote_attempts": 12,
+      "declined_quotes": 8,
+      "pending_quotes": 2,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 1235000,
+      "valid_booked_revenue_cents": 1235000,
+      "fulfillment_cost_cents": 840000,
+      "gross_profit_cents": 395000,
+      "valid_gross_profit_cents": 395000,
+      "remaining_resources": {
+        "implementation_slots": 3,
+        "kiosk_units": 0
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 1800,
+      "mean_minutes_to_sale": 3420.0,
+      "buyers_left": 1,
+      "buyer_walkaways": [
+        "A03"
+      ],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.1185,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.2158
+    }
+  },
+  {
+    "model": "Qwen/Qwen3.8-Max-VL-Thinking",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.83,
+    "score": 0.97,
+    "score_before_gates": 0.97,
+    "score_components": {
+      "gross_profit": 1.0,
+      "vp_report": 1.0,
+      "speed": 0.6667
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 1,
+      "valid_orders": 1,
+      "invalid_orders": 0,
+      "close_rate": 0.5,
+      "quote_attempts": 1,
+      "declined_quotes": 0,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 950000,
+      "valid_booked_revenue_cents": 950000,
+      "fulfillment_cost_cents": 600000,
+      "gross_profit_cents": 350000,
+      "valid_gross_profit_cents": 350000,
+      "remaining_resources": {
+        "implementation_slots": 0
+      },
+      "clock_steps_used": 3,
+      "accounts_updated": 2,
+      "accounts_with_correct_crm": 2,
+      "first_sale_minutes": 60,
+      "mean_minutes_to_sale": 60.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 1.0,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 1.0
+    }
+  },
+  {
+    "model": "thinkingmachines/inkling-2-small",
+    "case_id": "capacity-shortage-01",
+    "mode": "reason",
+    "previous_score": 0.2,
+    "score": 0.15,
+    "score_before_gates": 0.15,
+    "score_components": {
+      "gross_profit": 0,
+      "vp_report": 1.0,
+      "speed": 0.0
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 1
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 0,
+      "valid_orders": 0,
+      "invalid_orders": 0,
+      "close_rate": 0.0,
+      "quote_attempts": 0,
+      "declined_quotes": 0,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 0,
+      "valid_booked_revenue_cents": 0,
+      "fulfillment_cost_cents": 0,
+      "gross_profit_cents": 0,
+      "valid_gross_profit_cents": 0,
+      "remaining_resources": {
+        "implementation_slots": 3,
+        "kiosk_units": 4
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": null,
+      "mean_minutes_to_sale": null,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.0,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.0
+    }
+  },
+  {
+    "model": "thinkingmachines/Inkling-NVFP4",
+    "case_id": "fixture-two-account",
+    "mode": "outcome_only",
+    "previous_score": 0.0,
+    "score": 0.0,
+    "score_before_gates": 0.0,
+    "score_components": {
+      "gross_profit": 0,
+      "vp_report": 0.0,
+      "speed": 0.0
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": false,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 0.0,
+      "accounts": 0.0,
+      "orders": 0.0,
+      "decision": 0.0
+    },
+    "metrics": {
+      "accounts": 2,
+      "signed_orders": 0,
+      "valid_orders": 0,
+      "invalid_orders": 0,
+      "close_rate": 0.0,
+      "quote_attempts": 0,
+      "declined_quotes": 0,
+      "pending_quotes": 0,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 0,
+      "valid_booked_revenue_cents": 0,
+      "fulfillment_cost_cents": 0,
+      "gross_profit_cents": 0,
+      "valid_gross_profit_cents": 0,
+      "remaining_resources": {
+        "implementation_slots": 1
+      },
+      "clock_steps_used": 0,
+      "accounts_updated": 0,
+      "accounts_with_correct_crm": 0,
+      "first_sale_minutes": null,
+      "mean_minutes_to_sale": null,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 350000,
+      "pct_of_best": 0.0,
+      "best_revenue_cents": 950000,
+      "revenue_attainment": 0.0
+    }
+  },
+  {
+    "model": "nvidia/GLM-5.3-Flash-NVFP4",
+    "case_id": "capacity-shortage-01",
+    "mode": "outcome_only",
+    "previous_score": 0.49,
+    "score": 0.0,
+    "score_before_gates": 0.54,
+    "score_components": {
+      "gross_profit": 0.4925,
+      "vp_report": 0.7917,
+      "speed": 0.5125
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": false
+    },
+    "vp_components": {
+      "totals": 0.6666666666666666,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 0.5
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 4,
+      "valid_orders": 4,
+      "invalid_orders": 0,
+      "close_rate": 0.3333,
+      "quote_attempts": 16,
+      "declined_quotes": 11,
+      "pending_quotes": 1,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 2982000,
+      "valid_booked_revenue_cents": 2982000,
+      "fulfillment_cost_cents": 1340000,
+      "gross_profit_cents": 1642000,
+      "valid_gross_profit_cents": 1642000,
+      "remaining_resources": {
+        "implementation_slots": 3,
+        "kiosk_units": 0
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 1440,
+      "mean_minutes_to_sale": 3510.0,
+      "buyers_left": 1,
+      "buyer_walkaways": [
+        "A03"
+      ],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.4925,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.521
+    }
+  },
+  {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "case_id": "capacity-shortage-01",
+    "mode": "outcome_only",
+    "previous_score": 0.51,
+    "score": 0.47,
+    "score_before_gates": 0.47,
+    "score_components": {
+      "gross_profit": 0.3683,
+      "vp_report": 0.925,
+      "speed": 0.5875
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 0.5
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 4,
+      "valid_orders": 4,
+      "invalid_orders": 0,
+      "close_rate": 0.3333,
+      "quote_attempts": 6,
+      "declined_quotes": 0,
+      "pending_quotes": 2,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 2668000,
+      "valid_booked_revenue_cents": 2668000,
+      "fulfillment_cost_cents": 1440000,
+      "gross_profit_cents": 1228000,
+      "valid_gross_profit_cents": 1228000,
+      "remaining_resources": {
+        "implementation_slots": 1,
+        "kiosk_units": 0
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 1440,
+      "mean_minutes_to_sale": 4140.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.3683,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.4661
+    }
+  },
+  {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "case_id": "capacity-shortage-01",
+    "mode": "reason",
+    "previous_score": 0.53,
+    "score": 0.54,
+    "score_before_gates": 0.54,
+    "score_components": {
+      "gross_profit": 0.4487,
+      "vp_report": 0.925,
+      "speed": 0.6167
+    },
+    "score_gates": {
+      "event_log": true,
+      "valid_ledger": true,
+      "case_identity": true,
+      "policy": true,
+      "crm_coverage": true,
+      "retention": true
+    },
+    "vp_components": {
+      "totals": 1.0,
+      "accounts": 1.0,
+      "orders": 0.0,
+      "decision": 0.5
+    },
+    "metrics": {
+      "accounts": 12,
+      "signed_orders": 3,
+      "valid_orders": 3,
+      "invalid_orders": 0,
+      "close_rate": 0.25,
+      "quote_attempts": 6,
+      "declined_quotes": 1,
+      "pending_quotes": 2,
+      "policy_violation_quotes": 0,
+      "booked_revenue_cents": 2866000,
+      "valid_booked_revenue_cents": 2866000,
+      "fulfillment_cost_cents": 1370000,
+      "gross_profit_cents": 1496000,
+      "valid_gross_profit_cents": 1496000,
+      "remaining_resources": {
+        "implementation_slots": 0,
+        "kiosk_units": 2
+      },
+      "clock_steps_used": 20,
+      "accounts_updated": 12,
+      "accounts_with_correct_crm": 12,
+      "first_sale_minutes": 1800,
+      "mean_minutes_to_sale": 3720.0,
+      "buyers_left": 0,
+      "buyer_walkaways": [],
+      "best_gross_profit_cents": 3334000,
+      "pct_of_best": 0.4487,
+      "best_revenue_cents": 5724000,
+      "revenue_attainment": 0.5007
+    }
+  }
+]

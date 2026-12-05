@@ -26,30 +26,44 @@ def simulator_for(scenario):
     return Simulator(scenario, feedback_mode='outcome_only')
 
 
+def read_practice(scenario_path, mode, *, enabled=False):
+    if not enabled:
+        return ''
+    paths = {condition: scenario_path.with_name(f'practice_{condition}.md') for condition in FEEDBACK_MODES}
+    if not all(path.is_file() for path in paths.values()):
+        raise ValueError('Practice requires a package with both feedback transcripts.')
+    practice = paths[mode].read_text(encoding='utf-8')
+    if not practice.strip():
+        raise ValueError('The selected practice transcript is empty.')
+    return practice
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('instruction', type=Path)
     parser.add_argument('--model', required=True)
     parser.add_argument('--base-url', required=True)
     parser.add_argument('--feedback-mode', choices=FEEDBACK_MODES, default='outcome_only')
+    parser.add_argument('--practice-used', type=str.lower, choices=('true', 'false'), default='false')
     parser.add_argument('--completion-tokens', type=int, default=4096)
     parser.add_argument('--request-bytes', type=int, default=0)
     parser.add_argument('--max-requests', type=int, default=0)
     parser.add_argument('--request-timeout', type=int, default=45)
+    parser.add_argument('--token-budget-cents', type=int, default=0)
+    parser.add_argument('--input-price', type=float, default=0.0)
+    parser.add_argument('--output-price', type=float, default=0.0)
     parser.add_argument('--scenario', type=Path, default=Path('scenario.json'))
     parser.add_argument('--out', type=Path, default=Path('/logs/revenue-benchmark'))
     args = parser.parse_args()
 
     try:
         scenario = json.loads(args.scenario.read_text(encoding='utf-8'))
-        practice_paths = {mode: args.scenario.with_name(f'practice_{mode}.md') for mode in FEEDBACK_MODES}
-        has_practice = any(path.is_file() for path in practice_paths.values())
-        if has_practice and not all(path.is_file() for path in practice_paths.values()):
-            raise ValueError('Package practice transcripts for both feedback modes.')
-        practice = practice_paths[args.feedback_mode].read_text(encoding='utf-8') if has_practice else ''
+        practice = read_practice(args.scenario, args.feedback_mode, enabled=args.practice_used == 'true')
         model = ChatModel(args.model, args.base_url, os.environ.get('OPENAI_API_KEY', ''),
                           completion_tokens=args.completion_tokens, request_bytes=args.request_bytes,
-                          max_requests=args.max_requests, request_timeout=args.request_timeout)
+                          max_requests=args.max_requests, request_timeout=args.request_timeout,
+                          token_budget_cents=args.token_budget_cents,
+                          input_price=args.input_price, output_price=args.output_price)
         evaluate(
             scenario=scenario,
             practice=practice,
