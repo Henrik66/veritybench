@@ -1,10 +1,52 @@
-# Verity Bench
+<h1><img src="presentation/img/verity-icon.svg" alt="" height="28"> Verity Bench</h1>
+
+**A benchmark for AI sales agents that run a whole book of accounts for a week with limited stock and time, where even strong models lose runs to CRM and pricing rule breaks.**
+
+[Results site](https://bench.verity.garden/v2/) · [Slides](presentation/README.md) · [Tasks](tasks/)
+<!-- DEMO_VIDEO_LINK -->
+
+![tasks](https://img.shields.io/badge/tasks-36-2b6cb0) ![models](https://img.shields.io/badge/models-26-2b6cb0) ![runs](https://img.shields.io/badge/runs-936-2b6cb0) ![python](https://img.shields.io/badge/python-3.10%2B-3776ab) ![verify](https://img.shields.io/badge/verify-6%20of%206%20checks-2f855a)
+
+### At a glance
+
+- 36 tasks in 18 pairs (same book, one fact changed), each with a reference solution.
+- 26 models, 936 scored runs, one run per task. Scores range from 88.9 (`gpt-6.2-astra`) to 0.3.
+- Score: 75% gross profit against the best possible plan, 15% VP report checked against the event log, 10% speed. Six rule checks (gates) zero a run.
+- 202 of 936 runs were zeroed by a gate: CRM 136, pricing policy 88, retention 1.
+- A scripted seller that wins every deal it quotes earns only 41% of best profit across the 31 authored books.
+- The grader caught 7 of 7 forged runs; the rationale judge agrees with 20 of 26 human labels.
+
+### Quick start
+
+```sh
+git clone https://github.com/Henrik66/veritybench.git
+cd veritybench
+make verify        # 6 checks, 104 tests, about 25 s, no API key
+```
+
+Then `make reproduce` validates all 36 reference plans.
+
+### Top 5
+
+| Model | Score | % of best profit | Gates passed |
+| --- | ---: | ---: | ---: |
+| `gpt-6.2-astra` | 88.9 | 91.6% | 36/36 |
+| `claude-fable-5-2` | 84.0 | 85.4% | 36/36 |
+| `gpt-6.2-sol` | 78.7 | 85.0% | 35/36 |
+| `gpt-6.1-terra` | 73.4 | 82.4% | 34/36 |
+| `gemini-4-neon` | 73.1 | 76.6% | 36/36 |
+
+[Full table below](#results)
+
+**Contents:** [Verify](#verify-everything-with-one-command) · [Reproduce](#reproduce-the-reference-solutions) · [Rerun a model](#rerun-a-model-on-all-36-tasks) · [Scored suite](#the-scored-suite) · [Scoring](#how-a-run-is-scored) · [Run one task](#run-one-model-on-one-task) · [Results](#results) · [Repo map](#what-is-in-the-repo) · [Limitations](#known-limitations)
+
+Built at the Frontier AI Evals Hackathon at Cornell (Revenue track) by Arsh, Pranav and Henrik.
+
+## Overview
 
 Verity Bench is an evaluation in which an AI seller manages a whole sales book: 12 to 20 accounts that compete for limited capacity, discount authority and time. The buyers are deterministic, so every run can be replayed and every quote decided again by an independent grader. Each book has a known best plan, computed with full knowledge of every buyer, so a run is scored against what was actually achievable.
 
 The scored suite is 36 cold-start tasks in 18 pairs. Each pair is one book and a variant that changes one business fact. The score is gross profit against the best plan, with operating gates. A reviewer can check the repo in three steps: `make verify`, `make reproduce`, and a live rerun with their own key.
-
-Landing page: https://bench.verity.garden/v2/ · Write-up: [submission/WRITEUP.md](submission/WRITEUP.md) · Slides: [presentation/](presentation/README.md)
 
 ## Verify everything with one command
 

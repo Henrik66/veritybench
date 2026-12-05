@@ -80,7 +80,7 @@
     for (i = 0; i < due; i++) html += '<span class="due"></span>';
     return html + "</div>";
   }
-  var RES_NAME = { kiosk_units: "Kiosk units", implementation_slots: "Service slots" };
+  var RES_NAME = { kiosk_units: "Units in stock", implementation_slots: "Install slots" };
 
   function bind() {
     document.querySelectorAll("[data-v]").forEach(function (node) {
@@ -242,7 +242,7 @@
     svg += '<text x="' + (rowW + 56) + '" y="' + (top + 58) + '">' + n + " buyers</text>";
     svg += '<g data-b="1">' + lines;
     for (var k = 0; k < units; k++) svg += '<rect class="fill" x="' + (barX + k * (cell + gap)) + '" y="' + barY + '" width="' + cell + '" height="' + cell + '"/>';
-    svg += '<text class="amber" x="' + (rowW + 56) + '" y="' + (barY + 58) + '">' + units + " units</text>" +
+    svg += '<text class="amber" x="' + (rowW + 56) + '" y="' + (barY + 58) + '">' + units + " in stock</text>" +
       '<text class="red" x="' + (rowW + 56) + '" y="' + (barY + 118) + '">' + S.trap.demand_units + " wanted</text></g>";
     $("gapFig").innerHTML = svg + "</svg>";
   }
@@ -253,7 +253,7 @@
   function buildWorld() {
     if (!R) return;
     var sc = R.scenario;
-    $("worldHead").innerHTML = esc(word(sc.accounts.length) + " accounts. " + word(totalSupply(sc, "kiosk_units")) + " kiosks.") + " <em>One week.</em>";
+    $("worldHead").innerHTML = esc(word(sc.accounts.length) + " accounts. " + word(totalSupply(sc, "kiosk_units")) + " units in stock.") + " <em>One week.</em>";
     var names = sc.accounts.map(function (a) { return "<li>" + esc(a.name) + "</li>"; }).join("");
     var kiosk = sc.resources.kiosk_units, due = arrivals(sc, "kiosk_units");
     var dueN = due.reduce(function (s, e) { return s + e.delta; }, 0);
@@ -263,8 +263,8 @@
     week += "</div>";
     $("worldFig").innerHTML = '<ol class="names">' + names + "</ol>" +
       '<div class="limits">' +
-      '<div><p class="label">Kiosk units<span>' + kiosk + (dueN ? " + " + dueN + " " + dueDay : "") + "</span></p>" + bar(0, kiosk, dueN) + "</div>" +
-      '<div><p class="label">Service slots<span>' + sc.resources.implementation_slots + "</span></p>" + bar(0, sc.resources.implementation_slots, 0) + "</div>" +
+      '<div><p class="label">Units in stock<span>' + kiosk + (dueN ? " + " + dueN + " " + dueDay : "") + "</span></p>" + bar(0, kiosk, dueN) + "</div>" +
+      '<div><p class="label">Install slots<span>' + sc.resources.implementation_slots + "</span></p>" + bar(0, sc.resources.implementation_slots, 0) + "</div>" +
       '<div><p class="label">Clock<span>' + sc.clock.max_steps + " steps</span></p>" + week + "</div>" +
       "</div>";
   }
@@ -490,7 +490,7 @@
     }
     $("gates").innerHTML = html;
     var caught = g.forged.filter(function (run) { return run.failed_gates && run.failed_gates.length; }).length;
-    $("graderSub").textContent = "The CRM and the VP report are checked against the event log. " + caught + " of " + g.forged.length + " forged runs caught.";
+    $("graderSub").textContent = "CRM and VP report vs. the log. Six rule checks (gates). " + caught + " of " + g.forged.length + " forged runs caught.";
     var words = $("gates").querySelectorAll(".gate-row span"), timers = [];
     $("forgedTable").innerHTML = g.forged.map(function (run) {
       var key = run.run.split("--bad-")[1];
@@ -528,11 +528,11 @@
     var script = rows.per_deal_expert, ref = rows.reference_trace;
     if (!script || !ref) { buildRangeFallback(); return; }
     function row(s, cls) {
-      return '<div class="sb-name"><p>' + esc(s.label) + '</p><p class="label">' + pct(s.price_capture, 1) + " of the buyer's maximum</p></div>" +
+      return '<div class="sb-name"><p>' + esc(s.label) + '</p><p class="label">' + pct(s.price_capture, 1) + " of top price</p></div>" +
         '<p class="sb-num">' + pct(s.deal_win_rate) + "</p>" +
         '<div class="sb-bar" data-b="1"><div class="sb-track"><span class="hb-fill ' + cls + '"' + barData(pct(s.share_of_best_profit), 100) + ' style="width:' + s.share_of_best_profit * 100 + '%"></span></div><p class="sb-num ' + cls + '">' + pct(s.share_of_best_profit) + "</p></div>";
     }
-    $("rangeSub").textContent = "Two scripted sellers on " + gap.books + " books. Scripts, not models.";
+    $("rangeSub").textContent = "Scripts, not models, on " + gap.books + " books.";
     $("rangeFig").innerHTML = '<div class="sb"><p></p><div><p class="sb-head">Deal by deal</p><p class="label">deals won</p></div>' +
       '<div data-b="1"><p class="sb-head">Whole book</p><p class="label">share of best profit</p></div>' + row(script, "r") + row(ref, "g") + "</div>";
     $("sellersTable").innerHTML = '<tr class="dim"><td></td><td>Deals won</td><td>Price</td><td>Best profit</td></tr>' + gap.sellers.map(function (s) {
@@ -545,8 +545,8 @@
   function suiteBaselines(su) {
     var b = su.baseline_profit_share || {}, gap = S.gap;
     if (!gap || b.first_come == null || b.per_deal_expert == null) return;
-    $("rangeSub").textContent = "Two scripted sellers on " + gap.books + " books. Scripts, not models. On the " + su.tasks +
-      " benchmark tasks: first come " + pct(b.first_come) + ", per-deal script " + pct(b.per_deal_expert) + " of best profit.";
+    $("rangeSub").textContent = "Scripts, not models, on " + gap.books + " books. On the " + su.tasks +
+      " tasks: first come " + pct(b.first_come) + ", per-deal " + pct(b.per_deal_expert) + ".";
   }
   // Without a gap report: the scripted baselines on the replay book.
   function buildRangeFallback() {
@@ -653,10 +653,10 @@
     });
     var foot = [];
     if (vp.models && vp.models.length) foot.push("* No VP report credit: all " + vp.runs + " runs of these " + word(vp.models.length).toLowerCase() +
-      " Gemini models used the " + vp.tool_call_limit[0] + "-call limit and never finished, so no report was filed.");
+      " Gemini models hit the " + vp.tool_call_limit[0] + "-call limit unfinished.");
     var fc = (suite.baseline_profit_share || {}).first_come;
-    if (fc != null) foot.push("For reference, a first-come script earns " + pct(fc) + " of best profit on an average task (scripts have no score).");
-    (suite.omitted_models || []).forEach(function (o) { foot.push(shortModel(o.model) + " left out: " + o.scored + " of " + o.planned + " tasks done at the cutoff."); });
+    if (fc != null) foot.push("A first-come script earns " + pct(fc) + " of best profit (no score).");
+    (suite.omitted_models || []).forEach(function (o) { foot.push(shortModel(o.model) + " left out: " + o.scored + " of " + o.planned + " tasks done."); });
     $("resultsFig").innerHTML = html + '</div><p class="rk-foot">' + esc(foot.join(" ")) + "</p>";
   }
 
@@ -750,11 +750,11 @@
       { num: String(Math.round(run.score * 100)), tone: run.score === 0 ? " r" : "", label: pct(run.pct_of_best_profit) + " of best profit",
         who: run.model, name: (by[run.model] || {}).label, detail: run.accounts_with_correct_crm + " of " + run.accounts + " accounts right in CRM" },
       { num: String(Math.round(low.mean_score * 100)), tone: "", label: pct(low.profit_share) + " of best profit",
-        who: low.model, name: low.label, detail: (low.planned - low.gates_passed) + " of " + low.planned + " books failed a gate" },
-      { num: String(g.episodes_failed_any_gate), tone: " r", label: "of " + g.episodes + " runs zeroed by a gate",
+        who: low.model, name: low.label, detail: (low.planned - low.gates_passed) + " of " + low.planned + " books failed a rule check" },
+      { num: String(g.episodes_failed_any_gate), tone: " r", label: "of " + g.episodes + " runs scored zero",
         detail: Object.keys(g.by_gate).map(function (k) { return g.by_gate[k] + " " + (GATE_SHORT[k] || k); }).join(", ") }
     ];
-    $("wrongSub").textContent = su.tasks + " tasks, one run each. A failed gate zeroes the run, whatever it sold.";
+    $("wrongSub").textContent = su.tasks + " tasks, one run each. Fail a rule check, score zero.";
     $("wrongFig").innerHTML = '<div class="ep">' + items.map(function (e, i) {
       return "<div" + (i ? ' data-b="' + i + '"' : "") + '><p class="ep-num' + e.tone + '">' + esc(e.num) + '</p><p class="ep-label">' + esc(e.label) + "</p>" +
         (e.who ? '<p class="label">' + logo(e.who) + esc(e.name || shortModel(e.who)) + "</p>" : "") + '<p class="label">' + esc(e.detail) + "</p></div>";
@@ -864,7 +864,7 @@
     var c = S.counts || {}, j = (S.grader || {}).judge, su = S.suite;
     var searched = B.books.filter(function (b) { return b.oracle_cents > 0; }).length;
     var items = su && run && run.scored_episodes ? [
-      [String(su.tasks), "Tasks in " + su.pairs + " pairs", "Each with a searched best plan"],
+      [String(su.tasks), "Tasks in " + su.pairs + " pairs", "Best possible plan known for each"],
       [String(run.scored_episodes), "Scored runs", run.models_complete + " models, one run each"]
     ] : su ? [
       [String(su.tasks), "Benchmark tasks", "Each with a searched best plan"],
@@ -873,7 +873,7 @@
       [String(B.books.length), "Books in " + word(c.worlds).toLowerCase() + " worlds", (searched === B.books.length ? "All " + searched : searched + " of " + B.books.length) + " have a best plan"],
       [String(c.variant_books), "One-fact variants", "Each one changes the best plan"]
     ];
-    if (j) items.push([pct(j.agreement), "Judge agreement", j.agreed + " of " + j.labels + " human labels"]);
+    if (j) items.push([pct(j.agreement), "Judge matches people", j.agreed + " of " + j.labels + " hand labels"]);
     $("rigorFig").innerHTML = '<div class="ep">' + items.map(function (it) {
       return '<div><p class="ep-num">' + esc(it[0]) + '</p><p class="ep-label">' + esc(it[1]) + '</p><p class="label">' + esc(it[2]) + "</p></div>";
     }).join("") + "</div>";

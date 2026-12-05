@@ -25,7 +25,7 @@
 
 <section class="slide" id="gap">
   <div class="wrap">
-    <h2>One deal is easy. <em>A book</em> is not.</h2>
+    <h2>Buyers want more than <em>you can sell</em>.</h2>
     <div class="fig" id="gapFig"></div>
   </div>
   <p class="note">The sales eval we started from scores a single buyer decision in isolation. We make no claim about every sales eval, but that is the gap we set out to fill. In a book, deals compete for the same stock, so a quote that is right on its own can be wrong for the week. In this book twelve buyers draw on ten kiosk units, and the buyers who could sign want twenty-six. The seller also has to keep the CRM current and report to its VP, and both are checked.</p>
@@ -70,7 +70,7 @@
 
 <section class="slide" id="range">
   <div class="wrap">
-    <h2 id="rangeTitle"><em>Same win rate.</em> Very different quarter.</h2>
+    <h2 id="rangeTitle"><em>Wins every deal.</em> Loses the quarter.</h2>
     <p class="sub small" id="rangeSub"></p>
     <div class="fig" id="rangeFig"></div>
   </div>
@@ -79,7 +79,7 @@
 
 <section class="slide" id="grader">
   <div class="wrap">
-    <h2>What it says, checked against <em>what happened</em>.</h2>
+    <h2>Every claim is checked against <em>the log</em>.</h2>
     <p class="sub small" id="graderSub"></p>
     <div class="fig gates" id="gates"></div>
   </div>
@@ -97,7 +97,7 @@
 
 <section class="slide" id="wrong" data-builds="2">
   <div class="wrap">
-    <h2 id="wrongHead">Selling well is not <em>finishing well</em>.</h2>
+    <h2 id="wrongHead">Sold well, broke a rule, <em>scored zero</em>.</h2>
     <p class="sub small" id="wrongSub"></p>
     <div class="fig" id="wrongFig"></div>
   </div>
@@ -106,7 +106,7 @@
 
 <section class="slide" id="rigor">
   <div class="wrap">
-    <h2>Every book has a <em>known best answer</em>.</h2>
+    <h2>Every task has a <em>known best plan</em>.</h2>
     <div class="fig" id="rigorFig"></div>
   </div>
   <p class="note">Rigor in one slide. The benchmark is revenue-hackathon/seller-benchmark-v1@5: 36 cold-start tasks in 18 pairs, where the second task of each pair changes one business fact and the best plan with it. Every task has a best achievable profit found by a search that knows every buyer's private data and obeys the clock, the stock and the pricing policy, so a score is always a share of what was possible. How the 36 relate to our books: the team hand-authored 31 books in scenarios/ across four seller companies (25 software, 2 each in produce, heavy equipment and surplus lots). The packager takes the 26 that are not third variants (it leaves out the five books ending in -c). Of those 26, 18 go in unchanged, the two capacity-shortage-01 books are hardened, the two capacity-shortage-02 books are replaced by a 20-account installation pair built from that book, and the four ordinary-week-01 and 02 books become buyer-shortage cases with ample stock and stalled approvals. Ten expansion tasks in five pairs are added, which makes 36. A separate judge model reads each quote's rationale without seeing the outcome, and agrees with 20 of 26 labels the team wrote by hand (77%). It also caught 5 of 5 forged rationales. Limits to say if asked: the team wrote the books and the labels, and no outside sales practitioner has reviewed them yet. The scripted-seller numbers on slide 5 and the appendix are measured on the 31 authored books. The middle number is the full run: 26 models times 36 tasks, 936 scored runs of 972 scheduled; the 36 missing are the excluded Qwen3.8-Max-VL-Thinking. Scripted baselines on the 36 tasks, as the mean share of best profit per task: first come 32%, per-deal script 31%, greedy by value 27%, discount first 24%; given every buyer's answers for free, 66% and 79%.</p>
@@ -218,8 +218,8 @@
 
 <section class="slide" id="pairs">
   <div class="wrap">
-    <h2>Same book, <em>one fact changed</em>.</h2>
-    <p class="sub small">Change in mean score across 26 models, base book to its twin. Points out of 100.</p>
+    <h2>Change one fact, <em>scores swing</em>.</h2>
+    <p class="sub small">Mean score change across 26 models, base book to its twin.</p>
     <div class="fig pr-wrap">
       <div class="pr">
       <p class="pr-name">procurement-review-01</p><div class="pr-track"><span class="pr-bar neg" style="left:7.885%;width:42.115%"></span></div><p class="pr-val neg">-16.8</p>
@@ -243,7 +243,7 @@
       </div>
       <div class="pr-take">
         <p class="pr-num r">-16.8</p>
-        <p class="label">points: the largest swing, procurement-review-01 (67.3 to 50.5).</p>
+        <p class="label">points, biggest drop (67.3 to 50.5).</p>
         <p class="label">Biggest gain: buyer-shortage-01, +11.5.</p>
       </div>
     </div>
@@ -253,18 +253,18 @@
 
 <section class="slide" id="score-parts">
   <div class="wrap">
-    <h2>What the score is <em>made of</em>.</h2>
+    <h2>The score is <em>mostly profit</em>.</h2>
     <div class="fig sp">
       <div class="sp-stack">
-        <div class="sp-seg a" style="flex:75 1 0"><b>75%</b><span>Gross profit against the best plan</span></div>
-        <div class="sp-seg b" style="flex:15 1 0"><b>15%</b><span>VP report, checked against the log</span></div>
+        <div class="sp-seg a" style="flex:75 1 0"><b>75%</b><span>Profit vs. best possible plan</span></div>
+        <div class="sp-seg b" style="flex:15 1 0"><b>15%</b><span>VP report</span></div>
         <div class="sp-seg c" style="flex:10 1 0"><b>10%</b><span>Speed</span></div>
       </div>
-      <p class="sp-gates">Six gates come first. Fail any one and the run scores zero.</p>
+      <p class="sp-gates">Six rule checks (gates) first. Fail one, score zero.</p>
       <div class="sp-facts">
-        <div><p class="sp-num r">202</p><p class="label">of 936 runs zeroed by a gate</p></div>
+        <div><p class="sp-num r">202</p><p class="label">of 936 runs scored zero</p></div>
         <div><p class="sp-num">136 <i>/</i> 88 <i>/</i> 1</p><p class="label">CRM / pricing policy / retention</p></div>
-        <div><p class="sp-num">145</p><p class="label">runs never called finish</p></div>
+        <div><p class="sp-num">145</p><p class="label">runs never finished</p></div>
       </div>
     </div>
   </div>

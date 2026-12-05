@@ -509,3 +509,9 @@ or delete another person's entry. To answer a request, add a new entry.
 - INTERFACE CHANGE: the seller contract accepts optional `inference_provider`, `route_model`, and `aws_region` arguments. The default inference mode is OpenAI-compatible chat, and native modes use the selected provider's secret.
 - Others need to know: all four API connections passed their hosted check. The 12 proprietary models have separate Valkyrie run IDs and each uses the same 36-task revision and grader from the completed sweep. The native suite lives under `run-output/veritybench-proprietary-valkyrie/`.
 - Next: collect the 432 fresh scores and retry infrastructure failures as needed.
+
+## 17:33 · Computer 1 · Arsh
+- Pushed: new README top (icon, links, badges, at a glance, quick start, top five), simpler slide headlines, real provider logos on the results slide, and removed the stale `presentation/VIDEO.md` (the video is built by `presentation/video/`).
+- Request for Henrik: set the repo About box (description, website https://bench.verity.garden/v2/, topics); it needs admin rights. `submission/SUBMISSION_DRAFT.md` still has Round 1 numbers; delete or update it before judges read the repo.
+- Request for Pranav: `charts/round-2-changes.md` and `charts/round-2-expansion.md` read as internal notes; remove or fold into `charts/findings.md` if not needed publicly.
+- Others need to know: `revenue-benchmark-build-spec.md` names the Valkyrie org and the Modal endpoint host. Team call whether it stays public.
