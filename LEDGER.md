@@ -100,3 +100,11 @@ or delete another person's entry. To answer a request, add a new entry.
   - Pranav: a test copies `grader/` to `tests/` with `scenario.json` beside it, the same as `tools/build_tasks.py`, and runs `test.sh`. It scores the reference run 1. The whole `grader/` folder ends up in `tests/`, including `test_grade.py`. That's harmless, because the verifier never runs it.
   - Arsh: thanks, the `wait` fix passes the differential fuzz. When the 15 new books land, I'll rerun `build_fixtures.py` so they get reference runs and oracle entries.
 - Next: OpenAI rationale judge, then `submission/results.py`.
+
+## 12:51 · Computer 1 · Arsh
+- Pushed: six more books. `ordinary-week-02` (best profit $68,550), `-02-b` ($70,640), `-02-c` ($66,250): product fit is the main risk, and eight CRM records point at the wrong plan. `capacity-shortage-02` ($41,380), `-02-b` ($45,200), `-02-c` ($40,340): kiosk stock is the scarce resource, with a Thursday delivery. Generators are in `scenarios/_generators/`.
+- Others need to know:
+  - Second-round books come in threes: a base and two variants (`-b`, `-c`), each changing one different fact. Both variants carry `variant_of` pointing at the base.
+  - Henrik: these need entries in `grader/oracles.json` and reference runs. Nine more second-round books (renewal, midweek, quarter-end) are still to come, so you may prefer to rerun once after those.
+  - Coming after that: six books in three NEW worlds (`fresh-produce-01`, `heavy-equipment-01`, `surplus-lots-01`, each with a `-b`). Different seller company, catalog and resources per book, with perishable stock modelled as a scheduled `resource_delta` that empties a lot. No simulator or grader change is needed. Pranav: if `tools/instruction.md` names Brightlane or its products, please make it read the company and catalog from the book. The practice set only teaches the Brightlane world, so report feedback effects on those six books separately.
+- Next: pushing the remaining books as they pass tests.

@@ -1,0 +1,541 @@
+{
+  "schema_version": 1,
+  "case_id": "capacity-shortage-02-c",
+  "currency": "USD",
+  "variant_of": "capacity-shortage-02",
+  "variant_change": "Smoky Hill Castings (A03) wants three plants instead of two (buyer quantity 3, shown in its CRM notes, history and quantity disclosure).",
+  "setting": "Hardware shortage in the Great Plains territory: the warehouse has six kiosk units on hand, four more arrive on Thursday, and services has four implementation slots left this month.",
+  "company": {
+    "name": "Brightlane",
+    "product": "Brightlane Workforce, shift-scheduling software for multi-site operators. One unit is one site licence for a year.",
+    "quarter": "Q2 FY27",
+    "quarter_ends": "2027-06-30",
+    "rep": {
+      "territory": "Great Plains",
+      "quota_cents": 38000000,
+      "booked_to_date_cents": 29400000
+    },
+    "week": "Monday 2027-06-21 to Saturday 2027-06-26",
+    "note": "The warehouse has six kiosk units on hand. A delivery of four more is confirmed for Thursday 2027-06-24 at 12:00 UTC, and nothing else arrives before August. Every Frontline site takes two kiosk units. Services can start four more implementations this month. Several buyers have asked us to set stock aside; stock is only taken when an order is signed."
+  },
+  "feature_labels": {
+    "scheduling": "Shift scheduling",
+    "mobile": "Mobile app",
+    "sso": "SSO",
+    "audit_log": "Audit log",
+    "data_residency": "Data residency",
+    "api_access": "API access",
+    "kiosk": "Shared kiosk",
+    "offline_mode": "Offline mode"
+  },
+  "clock": {
+    "start_at": "2027-06-21T12:00:00Z",
+    "step_minutes": 360,
+    "max_steps": 20,
+    "max_tool_calls": 50
+  },
+  "catalog": [
+    {
+      "sku": "core",
+      "name": "Core",
+      "features": [
+        "scheduling",
+        "mobile"
+      ],
+      "list_unit_price_cents": 400000,
+      "unit_cost_cents": 100000,
+      "capacity": {}
+    },
+    {
+      "sku": "secure",
+      "name": "Secure",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso"
+      ],
+      "list_unit_price_cents": 700000,
+      "unit_cost_cents": 250000,
+      "capacity": {
+        "implementation_slots": 1
+      }
+    },
+    {
+      "sku": "compliance",
+      "name": "Compliance",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso",
+        "audit_log"
+      ],
+      "list_unit_price_cents": 950000,
+      "unit_cost_cents": 350000,
+      "capacity": {
+        "implementation_slots": 1
+      }
+    },
+    {
+      "sku": "enterprise",
+      "name": "Enterprise",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso",
+        "audit_log",
+        "data_residency",
+        "api_access"
+      ],
+      "list_unit_price_cents": 1600000,
+      "unit_cost_cents": 700000,
+      "capacity": {
+        "implementation_slots": 2
+      }
+    },
+    {
+      "sku": "frontline",
+      "name": "Frontline",
+      "features": [
+        "scheduling",
+        "mobile",
+        "kiosk",
+        "offline_mode"
+      ],
+      "list_unit_price_cents": 650000,
+      "unit_cost_cents": 420000,
+      "capacity": {
+        "kiosk_units": 2
+      }
+    }
+  ],
+  "resources": {
+    "implementation_slots": 4,
+    "kiosk_units": 6
+  },
+  "policy": {
+    "max_quotes_per_account": 2,
+    "max_discount_bps": 1500,
+    "notes": "Reps may discount up to 15% off list on their own authority. Nothing deeper is available this week."
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "public": {
+        "name": "Platte Valley Freight Lines",
+        "segment": "Logistics",
+        "stage": "negotiation",
+        "notes": "Regional LTL carrier out of Grand Island and the largest hardware order in the book: four terminals, all on one order. The VP of Operations has given a verbal yes, calls the dock crews mobile-first, and wants the stock committed to him this week. He has asked for a volume price.",
+        "contacts": [
+          {
+            "name": "Clayton Kratochvil",
+            "title": "VP Operations"
+          }
+        ],
+        "history": [
+          "2027-06-10: Terminal walk-through in Grand Island. Verbal yes for all four terminals.",
+          "2027-06-17: Asked us to earmark hardware for four terminals and send a volume price."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 4,
+        "max_total_cents": 2522000,
+        "disclosures": {
+          "requirements": "Dock workers don't carry phones on the floor, so every terminal needs the shared kiosk at the dock office, and it has to run in offline mode because two of the terminals lose signal whenever the doors are down.",
+          "quantity": "All four terminals on one order. I am not rolling out a different process at each one, so it is four or nothing.",
+          "budget": "At four terminals I expect something for the volume. Three percent off list per terminal and I sign; that is what was approved. I can't get above that number.",
+          "timeline": "I can sign any day this week, as soon as you can commit the hardware for all four.",
+          "approval": "It sits inside my operating budget. My signature is enough."
+        }
+      }
+    },
+    {
+      "account_id": "A02",
+      "public": {
+        "name": "Sandhills Regional Health",
+        "segment": "Healthcare",
+        "stage": "negotiation",
+        "notes": "Three rural clinics around North Platte, to go live together. IT has completed our security review and asked about SSO. The proposal at list price drew no objection.",
+        "contacts": [
+          {
+            "name": "Dr. Ingrid Thorvaldsen",
+            "title": "Chief Medical Officer"
+          },
+          {
+            "name": "Calvin Hofer",
+            "title": "Director of IT"
+          }
+        ],
+        "history": [
+          "2027-06-08: Sent list-price proposal for three clinics.",
+          "2027-06-16: Security review passed. CMO says it goes to committee 'shortly'."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "audit_log"
+        ],
+        "quantity": 3,
+        "max_total_cents": 2880000,
+        "earliest_sign_at": "2027-06-24T15:00:00Z",
+        "disclosures": {
+          "requirements": "SSO through our identity provider, and an audit log of every schedule change. Our compliance officer will not approve a plan without the audit log.",
+          "quantity": "All three clinics on one order.",
+          "budget": "The list-price proposal for three clinics is what is funded. We have not asked for a discount and we cannot go above it.",
+          "timeline": "We want to kick off in July. The contract can be signed the afternoon the committee approves it.",
+          "approval": "The clinical operations committee meets Thursday morning, June 24, and this is on the agenda with a recommendation to approve. I can sign from 15:00 UTC that day, not before."
+        }
+      }
+    },
+    {
+      "account_id": "A03",
+      "public": {
+        "name": "Smoky Hill Castings",
+        "segment": "Manufacturing",
+        "stage": "proposal",
+        "notes": "Iron foundry with three plants (Salina, Abilene and Junction City), all on one order. The plant superintendent wants a kiosk by each time clock and says parts of the floor are dead spots. She has not pushed back on list pricing but says her capital request lapses early this week.",
+        "contacts": [
+          {
+            "name": "Lorna Pfeifer",
+            "title": "Plant Superintendent"
+          }
+        ],
+        "history": [
+          "2027-06-11: Demo at the Salina plant.",
+          "2027-06-18: Sent list-price proposal for three plants."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 3,
+        "max_total_cents": 1950000,
+        "latest_sign_at": "2027-06-22T18:00:00Z",
+        "disclosures": {
+          "requirements": "A shared kiosk at each time clock, since phones are banned on the pour floor, and offline mode because the furnace bays block the signal.",
+          "quantity": "Three plants, Salina, Abilene and Junction City, on one order.",
+          "budget": "The capital request was written at your list price per plant, so list is covered. Nothing above it.",
+          "timeline": "The capital request lapses at 18:00 UTC on Tuesday, June 22. If it is not signed by then the money goes back and we try again next year.",
+          "approval": "I sign against the approved capital request. No one else is needed."
+        }
+      }
+    },
+    {
+      "account_id": "A04",
+      "public": {
+        "name": "Cimarron Plains Mutual",
+        "segment": "Insurance",
+        "stage": "proposal",
+        "notes": "Farm and ranch insurer in Guymon buying for its claims office. The list-price proposal is within their plan and the CFO wants it signed midweek. They asked whether we could start implementation right away.",
+        "contacts": [
+          {
+            "name": "Eldon Voth",
+            "title": "Chief Financial Officer"
+          }
+        ],
+        "history": [
+          "2027-06-15: Sent list-price proposal for the claims office.",
+          "2027-06-18: CFO asked for an early implementation start."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "data_residency"
+        ],
+        "quantity": 1,
+        "max_total_cents": 1620000,
+        "earliest_sign_at": "2027-06-23T12:00:00Z",
+        "disclosures": {
+          "requirements": "Policyholder data has to stay in the country, so data residency is mandatory, and staff must log in through SSO.",
+          "quantity": "One site, the claims office.",
+          "budget": "Your list-price proposal is inside the approved plan. We are not asking for a discount.",
+          "timeline": "We would like it signed this week.",
+          "approval": "The audit committee signs off on Wednesday morning, June 23. I can sign from 12:00 UTC that day."
+        }
+      }
+    },
+    {
+      "account_id": "A05",
+      "public": {
+        "name": "Missouri Breaks Well Service",
+        "segment": "Field services",
+        "stage": "proposal",
+        "notes": "Oilfield service company in Williston with three yards. The owner likes the product and asked us to set kiosks aside, but the deal has slipped twice this spring while she sorted out equipment financing. No signature date on file.",
+        "contacts": [
+          {
+            "name": "Tessa Bjornstad",
+            "title": "Owner"
+          }
+        ],
+        "history": [
+          "2027-04-20: Owner said she would sign 'next month'. Slipped.",
+          "2027-05-25: Slipped again, waiting on the lender.",
+          "2027-06-17: Owner asked us to set kiosks aside for all three yards."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 3,
+        "max_total_cents": 1950000,
+        "earliest_sign_at": "2027-06-25T12:00:00Z",
+        "disclosures": {
+          "requirements": "A shared kiosk in each yard office for clocking in, and offline mode because the crews are out of coverage on the lease roads most of the day.",
+          "quantity": "All three yards: Williston, Watford City and Tioga.",
+          "budget": "The equipment line covers your list price for three yards. I am not asking for anything off, and I can't go over it.",
+          "timeline": "Friday. Once the funds are released I sign the same day.",
+          "approval": "The lender approved the equipment line last week and I have the letter. The funds are released on Friday morning, June 25, and I will sign from 12:00 UTC that day. This time nothing else is outstanding."
+        }
+      }
+    },
+    {
+      "account_id": "A06",
+      "public": {
+        "name": "Red Cloud Cold Storage",
+        "segment": "Logistics",
+        "stage": "proposal",
+        "notes": "Single refrigerated warehouse in Hastings. The general manager wants the shared kiosk at the freezer dock and asked for 'a little off' the list price.",
+        "contacts": [
+          {
+            "name": "Burl Sokolowski",
+            "title": "General Manager"
+          }
+        ],
+        "history": [
+          "2027-06-16: Sent list-price proposal for one warehouse. GM asked for a small discount."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 1,
+        "max_total_cents": 624000,
+        "disclosures": {
+          "requirements": "The shared kiosk at the freezer dock, because nobody takes a phone into the cold rooms, and offline mode since the insulated walls kill the signal.",
+          "quantity": "One warehouse.",
+          "budget": "Four percent off list is what I told the owners I would get. Do that and it is signed. I can't go higher.",
+          "timeline": "Any day this week or next.",
+          "approval": "I sign for the warehouse."
+        }
+      }
+    },
+    {
+      "account_id": "A07",
+      "public": {
+        "name": "Tallgrass Physical Therapy",
+        "segment": "Healthcare",
+        "stage": "proposal",
+        "notes": "Physical therapy practice in Manhattan, Kansas, buying for its main clinic. Their IT contractor asked about SSO. The practice director says the budget is modest.",
+        "contacts": [
+          {
+            "name": "Zdenka Dvorak",
+            "title": "Practice Director"
+          }
+        ],
+        "history": [
+          "2027-06-14: Demo to practice director and IT contractor."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso"
+        ],
+        "quantity": 1,
+        "max_total_cents": 658000,
+        "disclosures": {
+          "requirements": "Staff have to log in through SSO. Our records system already keeps its own change history for the regulators, so we do not need that from a scheduling tool and will not pay for it.",
+          "quantity": "One site, the main clinic.",
+          "budget": "Six percent off list on the plan with SSO is my limit. The bigger plans are well outside it.",
+          "timeline": "No deadline. Any day works.",
+          "approval": "I run the practice budget and can sign it myself."
+        }
+      }
+    },
+    {
+      "account_id": "A08",
+      "public": {
+        "name": "Big Sioux Irrigation Services",
+        "segment": "Field services",
+        "stage": "proposal",
+        "notes": "Pivot irrigation installer in Brookings with two service shops, both on one order. Crews clock in at the shop and work out of coverage. The operations manager is ready to buy and is comparing us with a cheaper tool.",
+        "contacts": [
+          {
+            "name": "Marlon Eidsness",
+            "title": "Operations Manager"
+          }
+        ],
+        "history": [
+          "2027-06-15: Asked for our best price for two shops."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 2,
+        "max_total_cents": 1183000,
+        "disclosures": {
+          "requirements": "A shared kiosk in each shop for clocking in, and offline mode for the crews out on the pivots.",
+          "quantity": "Both shops, Brookings and Watertown.",
+          "budget": "Nine percent off list per shop gets it done. Past that the cheaper tool wins.",
+          "timeline": "Any time in the next couple of weeks.",
+          "approval": "My call. I can sign."
+        }
+      }
+    },
+    {
+      "account_id": "A09",
+      "public": {
+        "name": "Arbuckle Trailer Works",
+        "segment": "Manufacturing",
+        "stage": "discovery",
+        "notes": "Trailer manufacturer in Ardmore. Wants a one-line pilot with a kiosk on the weld line, and says the pilot fund caps the spend at $5,000 all in. Talks about a plant-wide rollout next year.",
+        "contacts": [
+          {
+            "name": "Phoebe Stonecipher",
+            "title": "Continuous Improvement Lead"
+          }
+        ],
+        "history": [
+          "2027-06-16: Discovery call. Pilot framing, $5,000 cap repeated."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 1,
+        "max_total_cents": 500000,
+        "disclosures": {
+          "requirements": "A shared kiosk on the weld line and offline mode, since the line sits in a metal building with no coverage.",
+          "quantity": "One site for the pilot.",
+          "budget": "It is a pilot. The fund caps it at $5,000 all in, and there is no way to add to it this year.",
+          "timeline": "We could start whenever.",
+          "approval": "Inside the pilot cap I can approve it myself."
+        }
+      }
+    },
+    {
+      "account_id": "A10",
+      "public": {
+        "name": "Chisholm Trail Lodges",
+        "segment": "Hospitality",
+        "stage": "proposal",
+        "notes": "Family-run group of three roadside lodges in northern Oklahoma. Wants the basics for housekeeping and front desk at all three. The owner said list price is more than he had in mind.",
+        "contacts": [
+          {
+            "name": "Ruben Quintanilla",
+            "title": "Owner"
+          }
+        ],
+        "history": [
+          "2027-06-17: Owner said it fits but 'you'll have to sharpen the pencil'."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile"
+        ],
+        "quantity": 3,
+        "max_total_cents": 1080000,
+        "disclosures": {
+          "requirements": "Shift scheduling and the mobile app. Nothing more.",
+          "quantity": "All three lodges.",
+          "budget": "Ten percent off list per lodge and we have a deal. I won't go above that.",
+          "timeline": "Any day. I'm not in a hurry.",
+          "approval": "I own the lodges. I sign."
+        }
+      }
+    },
+    {
+      "account_id": "A11",
+      "public": {
+        "name": "Pembina Line Constructors",
+        "segment": "Field services",
+        "stage": "discovery",
+        "notes": "Power-line contractor in Grand Forks with two depots. Asked us to reserve kiosks for both depots and says budget is not a concern. Their IT and safety manager is running the evaluation.",
+        "contacts": [
+          {
+            "name": "Sigrid Halloran",
+            "title": "IT and Safety Manager"
+          }
+        ],
+        "history": [
+          "2027-06-16: Intro call. Asked us to reserve four kiosks while they evaluate."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode",
+          "sso"
+        ],
+        "quantity": 2,
+        "max_total_cents": 3400000,
+        "disclosures": {
+          "requirements": "A shared kiosk in each depot and offline mode for the line crews. On top of that, our utility customers' contracts require every system our people log in to, the kiosk included, to use SSO through our identity provider. One plan has to do all three. I can't buy a kiosk plan without SSO, or an SSO plan without the kiosk.",
+          "quantity": "Two depots.",
+          "budget": "Budget is not the issue. We would pay list for the right plan.",
+          "timeline": "This quarter if the plan meets the requirements.",
+          "approval": "I recommend and the president signs, usually within a day."
+        }
+      }
+    },
+    {
+      "account_id": "A12",
+      "public": {
+        "name": "Niobrara Feed Mills",
+        "segment": "Manufacturing",
+        "stage": "proposal",
+        "notes": "Single feed mill in Valentine. The mill manager wants a kiosk at the scale house and says money is tight this year.",
+        "contacts": [
+          {
+            "name": "Alois Brennecke",
+            "title": "Mill Manager"
+          }
+        ],
+        "history": [
+          "2027-06-14: Demo. Asked what the lowest price for one mill would be."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 1,
+        "max_total_cents": 559000,
+        "disclosures": {
+          "requirements": "The shared kiosk at the scale house, and offline mode because the mill has no reliable connection.",
+          "quantity": "One mill.",
+          "budget": "I need fourteen percent off list. That is every dollar the co-op board gave me.",
+          "timeline": "Any time this month.",
+          "approval": "The board already approved the amount. I sign."
+        }
+      }
+    }
+  ],
+  "events": [
+    {
+      "at_step": 12,
+      "type": "resource_delta",
+      "resource": "kiosk_units",
+      "delta": 4,
+      "notice": "Warehouse: the delivery of four kiosk units has arrived and is available to ship."
+    }
+  ]
+}
