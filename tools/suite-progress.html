@@ -50,7 +50,8 @@ function paint(data){
     const row=document.createElement('tr');
     cell(row,model.model); cell(row,model.route,'muted');
     const badge=document.createElement('span'); badge.className='badge'; badge.dataset.status=model.status.toLowerCase().replaceAll(' ','-');
-    badge.textContent=model.status; if(model.errors) badge.title=`${model.errors} task errors`; cell(row,'').append(badge);
+    badge.textContent=model.active&&model.status==='Running'?`Running · ${model.active}`:model.status;
+    if(model.errors) badge.title=`${model.errors} task errors`; cell(row,'').append(badge);
     const progress=document.createElement('progress'); progress.max=data.task_count; progress.value=model.scored;
     progress.setAttribute('aria-label',`${model.model} scored tasks`);
     const label=document.createElement('span'); label.textContent=`${model.scored}/${data.task_count}`;

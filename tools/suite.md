@@ -23,4 +23,4 @@ python3 tools/suite_progress.py --tasks build/benchmark-suite-v1 \
 
 The dashboard at `http://127.0.0.1:8765/` refreshes every five seconds. The complete report consists of `results.json`, `results.md`, and `veritybench-v1.svg` in the output folder. To refresh these files from the saved runs, use `python3 tools/report_suite.py run-output/veritybench-v1`.
 
-Model means use all 36 tasks with equal weights. Each task has one rollout. Incomplete model coverage is visible alongside the results. Complete models get uncertainty intervals by resampling the 18 scenario pairs. Cognition SWE-2 requires a Devin identity with the explicit model mode enabled.
+Model means use all 36 tasks with equal weights. Each task has one rollout. Incomplete model coverage is visible alongside the results. Complete models get uncertainty intervals by resampling the 18 scenario pairs.

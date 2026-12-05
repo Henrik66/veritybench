@@ -49,9 +49,10 @@ def snapshot(output, defaults, expected):
         raw = read(folder/'progress.json', {})
         collected = read(folder/'collected.json', {})
         scored = min(len(cases), raw.get('finished_tasks', 0))
-        counts = raw.get('task_breakdown') or {}
-        errors = counts.get('error', 0) if isinstance(counts, dict) else 0
-        active = sum(counts.get(name, 0) for name in ('building', 'in_progress', 'evaluating')) if isinstance(counts, dict) else 0
+        breakdown = raw.get('task_breakdown') or {}
+        counts = {name.lower(): value for name, value in breakdown.items()} if isinstance(breakdown, dict) else {}
+        errors = counts.get('error', 0)
+        active = sum(counts.get(name, 0) for name in ('building', 'in_progress', 'evaluating'))
         if collected:
             scored = sum((folder/case/'verifier_output/verifier/audit.json').is_file() for case in cases)
         status = 'Complete' if collected and scored == len(cases) else (
@@ -64,6 +65,8 @@ def snapshot(output, defaults, expected):
     external = read(output/'external-status.json', {})
     for job in config.get('external_models', []):
         result = external.get(job['id'], {})
+        if result.get('status', 'excluded') == 'excluded':
+            continue
         rows.append({'model': job['id'], 'route': 'Devin', 'status': result.get('display_status', 'Unavailable'),
                      'scored': 0, 'active': 0, 'errors': 0, 'mean': None})
     return {'dataset': config['dataset'], 'task_count': len(cases), 'models': rows,

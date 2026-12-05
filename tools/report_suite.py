@@ -137,6 +137,8 @@ def report(root):
                   + [list(hosted_episodes(root, cases, job, manifest)) for job in config['modal']])
     for job in config.get('external_models', []):
         entry = external.get(job['id'], {})
+        if entry.get('status', 'excluded') == 'excluded':
+            continue
         selections.append([{'model': job['id'], 'source': 'Devin session', 'case_id': case,
                             'status': entry.get('status', 'unavailable'), 'score': None,
                             'error': redact(entry.get('error'))} for case in cases])

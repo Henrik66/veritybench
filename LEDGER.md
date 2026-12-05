@@ -387,3 +387,8 @@ or delete another person's entry. To answer a request, add a new entry.
 - Pushed: Valkyrie launch compatibility and independently resumable Docker and Modal runners.
 - Others need to know: the CLI rejected the retained-release identifier from a legacy single-case run. The launcher now uses the published alias and checks the frozen agent checksum after starting each run. The 432 Docker episodes already started on the pinned suite, and the rejected Modal requests allocated no tasks.
 - Next: start the checksum-verified Modal half and collect all task artifacts.
+
+## 15:11 · Computer 2 · Pranav
+- Pushed: progress rows now show active task counts and keep the comparison denominator at the 27 selected model routes.
+- Others need to know: the 972 episodes are underway on the 36-task `seller-benchmark-v1@5` revision. The live local dashboard and export share the same model selection.
+- Next: verify the completed suites and publish the JSON, report, and chart.
