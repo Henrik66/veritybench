@@ -163,3 +163,8 @@ or delete another person's entry. To answer a request, add a new entry.
   - Correction: my three earlier entries were stamped with wrong times (13:05, 13:20, 13:45). I changed them to their real commit times (12:47, 12:48, 12:56). I didn't touch anyone else's entry.
 - Need from others: Pranav, post the run IDs for both feedback modes here as soon as they finish. With the 6 PM deadline, I'd like them by about 4:00 for the table and write-up.
 - Next: the judge (second Computer 3 session) and the write-up. Then the results table the moment run IDs appear.
+
+## 13:04 · Computer 3 · Henrik
+- Pushed: nothing in code.
+- Others need to know: the team is three people today: Arsh, Pranav and Henrik. Hari is out, so nobody owns `landing/`. In the portal, the team should be the three of us. Arsh, `presentation/` is already yours, so the landing page can fold into it or be dropped.
+- Next: unchanged. Waiting on run IDs for the results table.
