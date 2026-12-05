@@ -38,7 +38,7 @@ Then `make reproduce` validates all 36 reference plans.
 
 [Full table below](#results)
 
-**Contents:** [Verify](#verify-everything-with-one-command) · [Reproduce](#reproduce-the-reference-solutions) · [Rerun a model](#rerun-a-model-on-all-36-tasks) · [Scored suite](#the-scored-suite) · [Scoring](#how-a-run-is-scored) · [Run one task](#run-one-model-on-one-task) · [Results](#results) · [Repo map](#what-is-in-the-repo) · [Limitations](#known-limitations)
+**Contents:** [Verify](#verify-everything-with-one-command) · [Reproduce](#reproduce-the-reference-solutions) · [Rerun a model](#rerun-a-model-on-all-36-tasks) · [Valkyrie](#run-on-valkyrie) · [Scored suite](#the-scored-suite) · [Scoring](#how-a-run-is-scored) · [Run one task](#run-one-model-on-one-task) · [Results](#results) · [Repo map](#what-is-in-the-repo) · [Limitations](#known-limitations)
 
 Built at the Frontier AI Evals Hackathon at Cornell (Revenue track) by Arsh, Pranav and Henrik.
 
@@ -104,7 +104,39 @@ cp .env.example .env           # then fill in the key for the provider you use
 python3 tools/run_suite.py --tasks tasks --provider local --model gpt-6.2-sol --env-file .env --output run-output/gpt-6.2-sol
 ```
 
-Needs Docker, network and your own provider key. `--model` takes a model ID from `tools/suite-models.json` (12 local routes). The runner writes per-task evidence, a summary JSON and a chart to the output folder. Live model calls can make different decisions between attempts, so a rerun is a fresh sample, not a bit-for-bit replay. Cost and run time are not documented. The full 27-route lineup and the progress page are in [tools/suite.md](tools/suite.md).
+Needs Docker, network and your own provider key. `--model` takes a model ID from `tools/suite-models.json` (12 local routes). The runner writes per-task evidence, a summary JSON and a chart to the output folder. Live model calls can make different decisions between attempts, so a rerun is a fresh sample, not a bit-for-bit replay. The full 27-route lineup and the progress page are in [tools/suite.md](tools/suite.md).
+
+## Run on Valkyrie
+
+Valkyrie is the hosted eval platform the hackathon uses. It hosts the task containers, runs the seller agent against each of the 36 tasks in `revenue-hackathon/seller-benchmark-v1@5`, runs our grader, and records a run ID for every run.
+
+Prerequisites: the `valk` CLI logged in with the `vals` profile and the team organization selected, access to the dataset, and the provider secrets set in Valkyrie by name (`modal-model-key` for the hosted suite routes, `veritybench-proprietary-<provider>` for the proprietary reruns). Secrets live in Valkyrie secrets, never in the repo. A local `.env` (copied from `.env.example`) only supplies values such as `AWS_REGION`.
+
+The seller contract ([agent/contract.yaml](agent/contract.yaml)) takes optional `inference_provider` (`chat`, `openai`, `anthropic`, `google`, `bedrock`; default `chat`, an OpenAI-compatible chat call), `route_model` and `aws_region` (default `us-east-1`). Native modes read the selected provider's secret.
+
+Run one hosted model on all 36 tasks (the local route is in [Rerun a model](#rerun-a-model-on-all-36-tasks)):
+
+```sh
+python3 tools/run_suite.py --build --provider modal --model MODEL_ID --env-file .env --output run-output/veritybench-v1
+```
+
+`MODEL_ID` comes from the `modal` list in `tools/suite-models.json`. Add `--dry-run` to check the hosted revision without starting episodes, `--label` for a distinct sweep, `--modal-concurrency` for active tasks per run, and `--retry-modal-errors` to retry transient provider failures once. Reusing the output folder and label resumes collection.
+
+Run the proprietary models (separate Valkyrie run IDs, same 36-task revision and grader):
+
+```sh
+python3.12 tools/run_proprietary_hosted.py --env-file .env --output run-output/veritybench-proprietary-valkyrie
+```
+
+Inspect runs with `valk -p vals tui` or `valk -p vals run show RUN_ID`.
+
+Results land under `run-output/` (local, not committed): raw grading evidence under `modal/` and `suite.json` with task digests and run labels. Build the results table with:
+
+```sh
+python3 tools/report_suite.py run-output/veritybench-v1
+```
+
+This writes `results.json`, `results.md` and `veritybench-v1.svg` to the same folder.
 
 ## The scored suite
 
