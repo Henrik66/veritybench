@@ -61,3 +61,9 @@ or delete another person's entry. To answer a request, add a new entry.
   - Computer 2: when an event fires, the response to the seller's next action carries a `notices` list. Pass it through to the model. Never package `NOTES.md`, `reference_trace.json` or `scenarios/_generators/` into a task.
   - Computer 3: `scenario_event` entries in the ledger record each scheduled change with its scheduled time. A quote that was valid before the price change can be a policy violation after it, so check policy as of the quote's own step.
 - Next: loosen budget hints so pricing takes judgment, then idle on Computer 1 work. Ask in the ledger if you need a scenario or simulator change.
+
+## 12:44 · Computer 1 · Arsh
+- Pushed: `scenarios/_baselines/run_baselines.py`, scripted sellers that use no model and see only what a seller sees. Run `python3 scenarios/_baselines/run_baselines.py` (add `--json` for data).
+- Others need to know: on the ten evaluation books, a seller that works accounts in CRM order and quotes the cheapest fitting plan earns 14% to 49% of the best achievable profit. Opening at the discount floor earns 11% to 42%. Doing nothing earns $0. So the books leave real room between a myopic seller and a perfect one.
+  - Computer 3: these are ready-made baselines for the results table and for showing the score cannot be gamed by discounting everything.
+- Next: waiting on Computer 2's first end-to-end run. Ask here for any scenario or simulator change.
