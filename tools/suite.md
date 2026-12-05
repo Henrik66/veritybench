@@ -1,16 +1,24 @@
-# Run the full VerityBench suite
+# Reproduce the VerityBench leaderboard
+
+With the released evidence bundle in `charts/`, a fresh checkout can recompute the two oracles, verify each recorded episode using the independent grader, and rebuild the headline scores and chart with one command. Use Python 3.10 or newer. This works offline with no provider credentials.
+
+```sh
+python3 tools/reproduce.py
+```
+
+The command writes `build/reproduced-v1/results.json` and `build/reproduced-v1/veritybench-v1.svg`. Its inputs are the recorded grading artifacts, the published scenario bytes, and the checked-in grader version.
+
+## Run the full VerityBench suite live
 
 The main dataset is `revenue-hackathon/seller-benchmark-v1@5`. It contains 36 cold-start tasks in 18 pairs, including the ten expansion tasks. Every route starts with the CRM and catalog and uses the same profit rubric. The included model manifest pins the hosted agent release and dataset digest.
 
 Prepare Docker and a local `.env` using the example at the repository root. For hosted trials, select the team organization in the `vals` Valkyrie profile and use the active Modal workspace. The team’s existing shared endpoints and Valkyrie model secret are listed by name in the manifest and runner settings.
 
 ```sh
-python3 tools/build_tasks.py --output build/benchmark-suite-v1
-python3 tools/run_suite.py --tasks build/benchmark-suite-v1 \
-  --env-file .env --output run-output/veritybench-v1 --dry-run
-python3 tools/run_suite.py --tasks build/benchmark-suite-v1 \
-  --env-file .env --output run-output/veritybench-v1
+python3 tools/run_suite.py --build --env-file .env --output run-output/veritybench-v1
 ```
+
+Add `--dry-run` to check the local task bundle and hosted revision without starting any episodes. Live model calls can make different decisions across attempts.
 
 The runner starts 12 model routes in Docker and 15 through Valkyrie on Modal. It saves raw grading evidence under `local/` and `modal/`, plus `suite.json` with the local checksums, hosted task digests and source revision. Each hosted model has a stable run label. Reusing the same output folder and label resumes collection and skips previously scored local episodes. For a distinct sweep, use a new output folder and `--label`. `--provider local` and `--provider modal` run independent halves of the same plan. `--retry-local-errors` reruns local infrastructure failures and retains their prior artifacts.
 

@@ -48,13 +48,14 @@ def snapshot(output, defaults, expected):
         folder = output/'modal'/job['slug']
         raw = read(folder/'progress.json', {})
         collected = read(folder/'collected.json', {})
-        scored = min(len(cases), raw.get('finished_tasks', 0))
         breakdown = raw.get('task_breakdown') or {}
         counts = {name.lower(): value for name, value in breakdown.items()} if isinstance(breakdown, dict) else {}
         errors = counts.get('error', 0)
+        scored = min(len(cases), counts.get('finished', raw.get('finished_tasks', 0) - errors))
         active = sum(counts.get(name, 0) for name in ('building', 'in_progress', 'evaluating'))
         if collected:
-            scored = sum((folder/case/'verifier_output/verifier/audit.json').is_file() for case in cases)
+            audits = (read(folder/case/'verifier_output/verifier/audit.json', {}) for case in cases)
+            scored = sum(audit.get('reward') is not None and 'error' not in audit for audit in audits)
         status = 'Complete' if collected and scored == len(cases) else (
             'Needs attention' if collected or item.get('start_error') or item.get('collection_error') else (
                 'Running' if item.get('run_id') else 'Queued'))

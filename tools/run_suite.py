@@ -285,7 +285,8 @@ def hosted(args, config, cases, valk):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--tasks', required=True, type=Path)
+    parser.add_argument('--tasks', default=ROOT / 'build/benchmark-suite-v1', type=Path)
+    parser.add_argument('--build', action='store_true', help='Build the packaged task directory if it is empty or missing.')
     parser.add_argument('--env-file', type=Path)
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--config', type=Path, default=DEFAULT_CONFIG)
@@ -313,6 +314,12 @@ def main():
             parser.error('Pass --env-file for local model routes.')
         args.env_file = args.env_file.resolve()
     config = read_json(args.config)
+    if args.build and (not args.tasks.exists() or not any(args.tasks.iterdir())):
+        if __package__:
+            from .build_benchmark_tasks import package_benchmark
+        else:
+            from build_benchmark_tasks import package_benchmark
+        package_benchmark(args.tasks)
     cases = inventory(args.tasks)
     valk = ['valk', '-p', args.valk_profile]
     remote = check_remote(valk, config, cases) if modal else None

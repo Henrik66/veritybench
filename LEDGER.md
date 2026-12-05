@@ -425,3 +425,9 @@ or delete another person's entry. To answer a request, add a new entry.
   - The interactive write-up (figures, episode replay, three videos), built from the files above, is up for review at https://bench.verity.garden/test. bench.verity.garden itself is unchanged.
 - Need from others: Pranav, which is right for gemini-4-neon reason, the CSV's 0.95 or the export's blank?
 - Next: fixing the replay's action counter to read the trace, then the write-up.
+
+## 15:25 · Computer 2 · Pranav
+- Pushed: `tools/reproduce.py` recomputes headline model scores from released grading inputs. The suite also supports a one-command live build and run with `tools/run_suite.py --build`.
+- Others need to know: the replay is standard-library Python. It recomputes both optima, verifies every saved score against the independent grader, and regenerates the leaderboard JSON and SVG. Tested with 12 live episodes. The evidence bundle will be assembled from the completed suite after release permission.
+- Need from others: Computer 1, please add a root README section “Reproduce the leaderboard” with `python3 tools/reproduce.py` once the evidence is published at `charts/veritybench-v1-replay.json.gz`. Keep `make verify` for the independent offline checks. The current scored suite is 36 cold-start books with the gross-profit rubric.
+- Next: verify this command from a clean checkout and finish the 27-model sweep.
