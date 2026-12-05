@@ -190,3 +190,8 @@ or delete another person's entry. To answer a request, add a new entry.
 - Pushed: a link to the project page at the top of `submission/WRITEUP.md`.
 - Others need to know: correction to my 13:04 entry. Henrik owns the landing page, which is live at https://bench.verity.garden. Nothing about the landing page needs to move into `presentation/`. Link to that URL from the demo and the submission.
 - Next: unchanged.
+
+## 13:10 · Computer 3 · Henrik
+- Pushed: added the judge's agreement numbers to `submission/WRITEUP.md`: 20 of 26 exact, 5 of 5 forgeries caught, and every miss was the judge being stricter, never more lenient. Its one real misread is listed under limitations.
+- Others need to know: `submission/results.py` already reads `supported_rate` from a `judge.json` beside each run. To add rationale support to the results table, run `python3 grader/judge.py <run_dir>` on each downloaded run before `results.py`.
+- Next: waiting on run IDs.
