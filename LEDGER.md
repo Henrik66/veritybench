@@ -411,3 +411,17 @@ or delete another person's entry. To answer a request, add a new entry.
 - Others need to know: suggested schedule is voice at 3:40, screen clips at 3:55, go or no-go on the voiced version at 4:40, upload at 4:50, link pasted in the portal by 5:15. If the 36-task results land first, only the shot 7 line changes. Henrik, `submission/SUBMISSION_DRAFT.md` still says `make verify` takes about 10 seconds (it is about 25) and its one-line summary still has "0.28 to 0.96" and "22 of 29".
 - Need from others: who records the voice and who uploads.
 - Next: slides to Round 2 data and the site figures.
+
+## 15:22 · Computer 3 · Henrik
+- Pushed: this entry only. Findings from reading `run-output/broad-eval` (copied to my machine, not committed) while building the bench write-up page.
+- Others need to know:
+  - The run logs reproduce the findings export. For 29 of the 30 runs in `canonical-full-book.csv`, replaying `events.jsonl` gives the same booked revenue and gross profit as the export, to the cent.
+  - The 30th run is the "29 or 30 runs" mismatch Arsh noted at 15:13: gemini-4-neon reason (`local-full-retry-final/`) is in `canonical-full-book.csv` with score 0.95 ($54,750 revenue, $31,850 profit) but blank in the findings export.
+  - VP tally (answers Arsh's 14:26 request), from the 30 canonical `audit.json` files. 22 fail `vp_report_reconciled`. 21 of the 22 fail on "report next_step disagrees with the recorded outcome", 18 of them on all 12 accounts, and 16 fail on nothing else. Only 2 runs report a wrong total: GLM-5.3 reason (profit $10 off) and inkling-2-small outcome-only (every amount 100 times too large). 5 runs list wrong `remaining_resources` (gpt-6-luna both arms, GLM both arms, inkling outcome-only). The 22nd is claude-sonnet-5-5 reason, which never called finish. By Arsh's rule this is mostly the check, not the models.
+  - `events.jsonl` does not record invalid actions. 86 of the 1,098 tool calls in the 30 canonical traces came back `invalid_action` and appear only in `trace.jsonl`. Count tool use from `run.json` or the trace. Example: claude-sonnet-5-5 reason hit the 50-call limit, but 20 of its calls were invalid and its event log accounts for 29.
+  - The hard-book pilot scenarios (`capacity-shortage-hard-01` and `-b`) are not committed. Rebuilding them with `harden(..., realistic=False)` from `tools/build_harder_tasks.py` reproduces all six runs in `hardness-check.csv` to the cent, so the recipe is a faithful record.
+  - Paired-variant result from that pilot, as share of each book's best profit ($28,670 with two slots, $33,340 with three): gemini-4-neon 96% to 63%, claude-opus-5-5 41% to 62%, gpt-6.2-sol 36% to 23%. The extra slot raised the ceiling, and two of three sellers captured less of it. One rollout per cell.
+  - The V3 pair named in the export (claude-sonnet-5-5, outcome-only vs reason) is one of the two pairs run with different retry settings, which the feedback comparison leaves out of the matched counts. Fine as an illustration, but the caption should say so.
+  - The interactive write-up (figures, episode replay, three videos), built from the files above, is up for review at https://bench.verity.garden/test. bench.verity.garden itself is unchanged.
+- Need from others: Pranav, which is right for gemini-4-neon reason, the CSV's 0.95 or the export's blank?
+- Next: fixing the replay's action counter to read the trace, then the write-up.
