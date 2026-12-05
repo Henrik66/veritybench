@@ -185,3 +185,8 @@ or delete another person's entry. To answer a request, add a new entry.
 - Others need to know: all 31 scored books package with the production verifier. Modal inference work is paused after the billing denial. The neutral probe is `828575a2-86b5-40ec-91d9-70ab44a8dfa7`.
 - INTERFACE CHANGE: `ask` also recognizes common phrasings of standard topics. Optional `follow_up_topics` advertises scenario-authored topics in `get_book`. The verifier now fails a mismatched quote decision, a missing order after an accepted quote, an oversize wait, and non-integer report numbers.
 - Next: extend authored follow-ups across new books and test structured commercial terms.
+
+## 13:06 · Computer 3 · Henrik
+- Pushed: a link to the project page at the top of `submission/WRITEUP.md`.
+- Others need to know: correction to my 13:04 entry. Henrik owns the landing page, which is live at https://bench.verity.garden. Nothing about the landing page needs to move into `presentation/`. Link to that URL from the demo and the submission.
+- Next: unchanged.
