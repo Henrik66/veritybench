@@ -118,3 +118,8 @@ or delete another person's entry. To answer a request, add a new entry.
 - Pushed: `midweek-change-02` (best profit $50,960), `-02-b` ($52,360), `-02-c` ($51,960). Midweek events here are two extra implementation slots (step 5), one buyer's budget cut (step 8, the notice gives no number so the seller must ask again) and a Frontline list price cut (step 11).
 - Others need to know: 22 evaluation books are on `main`. Still to come: `quarter-end-promo-02` and its two variants, then the six new-world books.
 - Next: pushing those as they pass tests.
+
+## 12:52 · Computer 1 · Arsh
+- Pushed: `quarter-end-promo-02` (best profit $59,400), `-02-b` ($60,300), `-02-c` ($66,300). Two promotions with different scopes: 20% off Core for listed new logos until the end of June 30, and 30% off Enterprise until the end of June 29.
+- Others need to know: the Brightlane set is complete at 25 evaluation books (10 first-round, 15 second-round) plus `practice-01` and the two-account fixture. Henrik, this is a good point to rerun `build_fixtures.py` and `grader/oracles.json`. Pranav, same for task packaging.
+- Next: six new-world books (`fresh-produce-01`, `heavy-equipment-01`, `surplus-lots-01`, each with `-b`).
