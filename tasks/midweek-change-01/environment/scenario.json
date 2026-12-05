@@ -1,0 +1,574 @@
+{
+  "schema_version": 1,
+  "case_id": "midweek-change-01",
+  "currency": "USD",
+  "setting": "Second week of June, last month of the quarter. The week starts as planned, and inventory, buyer calendars and the price book can all change before Friday.",
+  "company": {
+    "name": "Brightlane",
+    "product": "Brightlane Workforce, shift-scheduling software for multi-site operators. One unit is one site licence for a year.",
+    "quarter": "Q2 FY27",
+    "quarter_ends": "2027-06-30",
+    "rep_quota_cents": 42000000,
+    "rep_booked_to_date_cents": 33400000,
+    "week": "2027-06-07 to 2027-06-12",
+    "note": "Southwest territory. The services team has five implementation slots left for June starts. Kiosk hardware ships from the Tempe warehouse, where a physical recount is scheduled for midweek; the kiosk count in the book is the pre-count figure. The pricing committee is due to publish the H2 price book this week; no effective date has been announced."
+  },
+  "feature_labels": {
+    "scheduling": "Shift scheduling",
+    "mobile": "Mobile app",
+    "sso": "SSO",
+    "audit_log": "Audit log",
+    "data_residency": "Data residency",
+    "api_access": "API access",
+    "kiosk": "Shared kiosk",
+    "offline_mode": "Offline mode"
+  },
+  "follow_up_topics": [
+    "approval status"
+  ],
+  "clock": {
+    "start_at": "2027-06-07T12:00:00Z",
+    "step_minutes": 360,
+    "max_steps": 20,
+    "max_tool_calls": 50
+  },
+  "catalog": [
+    {
+      "sku": "core",
+      "name": "Core",
+      "features": [
+        "scheduling",
+        "mobile"
+      ],
+      "list_unit_price_cents": 400000,
+      "unit_cost_cents": 100000,
+      "capacity": {}
+    },
+    {
+      "sku": "secure",
+      "name": "Secure",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso"
+      ],
+      "list_unit_price_cents": 700000,
+      "unit_cost_cents": 250000,
+      "capacity": {
+        "implementation_slots": 1
+      }
+    },
+    {
+      "sku": "compliance",
+      "name": "Compliance",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso",
+        "audit_log"
+      ],
+      "list_unit_price_cents": 950000,
+      "unit_cost_cents": 350000,
+      "capacity": {
+        "implementation_slots": 1
+      }
+    },
+    {
+      "sku": "enterprise",
+      "name": "Enterprise",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso",
+        "audit_log",
+        "data_residency",
+        "api_access"
+      ],
+      "list_unit_price_cents": 1600000,
+      "unit_cost_cents": 700000,
+      "capacity": {
+        "implementation_slots": 2
+      }
+    },
+    {
+      "sku": "frontline",
+      "name": "Frontline",
+      "features": [
+        "scheduling",
+        "mobile",
+        "kiosk",
+        "offline_mode"
+      ],
+      "list_unit_price_cents": 650000,
+      "unit_cost_cents": 420000,
+      "capacity": {
+        "kiosk_units": 2
+      }
+    }
+  ],
+  "resources": {
+    "implementation_slots": 5,
+    "kiosk_units": 8
+  },
+  "policy": {
+    "max_quotes_per_account": 2,
+    "max_discount_bps": 1500,
+    "notes": "Rep authority is 15% off the list price in effect when the quote is sent. Quotes above list are not allowed."
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "public": {
+        "name": "Rio Seco Freight Lines",
+        "segment": "logistics",
+        "stage": "proposal",
+        "notes": "Regional freight carrier with three cross-dock depots. Dock crews share devices and lose signal in the yards. The operations director is tied up with a dispatch-system cutover early this week.",
+        "contacts": [
+          {
+            "name": "Hector Villalobos",
+            "title": "Director of Operations"
+          }
+        ],
+        "history": "Demo given May 20. Asked for a three-depot proposal."
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 3,
+        "max_total_cents": 1800000,
+        "earliest_sign_at": "2027-06-09T15:00:00Z",
+        "disclosures": {
+          "requirements": "Each depot needs a shared kiosk at the dock door, and it has to keep working in offline mode when the yard signal drops. Phones alone won't do.",
+          "quantity": "Three depots, three licences. All three or none.",
+          "budget": "We budgeted six thousand dollars a depot. I can't get more than that this quarter.",
+          "timeline": "I'm buried in the dispatch cutover until Tuesday night. I can sign from Wednesday 8 am Arizona time (15:00 UTC), not before.",
+          "approval": "I sign for operations software myself, once I'm back at my desk."
+        }
+      }
+    },
+    {
+      "account_id": "A02",
+      "public": {
+        "name": "Sandia Crest Family Clinics",
+        "segment": "healthcare",
+        "stage": "proposal",
+        "notes": "Family practice adding one urgent-care site. Their IT contractor sent a security review form that asks about SSO. The practice partners decide together.",
+        "contacts": [
+          {
+            "name": "Dr. Marisol Tafoya",
+            "title": "Managing Partner"
+          },
+          {
+            "name": "Ben Etsitty",
+            "title": "Practice Manager"
+          }
+        ],
+        "history": "Proposal sent June 2 at list."
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "audit_log"
+        ],
+        "quantity": 1,
+        "max_total_cents": 836000,
+        "earliest_sign_at": "2027-06-09T18:00:00Z",
+        "disclosures": {
+          "requirements": "We need SSO, and our compliance officer won't approve anything without an audit log of who changed which shift.",
+          "quantity": "One site, the new urgent-care location.",
+          "budget": "The partners will go to about 12% under the $9,500 on your proposal. That dollar figure is what they voted on; at $9,500 the answer is no.",
+          "timeline": "The partners meet Wednesday morning. I can sign from 11 am Arizona time Wednesday (18:00 UTC).",
+          "approval": "The partners vote Wednesday morning. After that the practice manager signs."
+        }
+      }
+    },
+    {
+      "account_id": "A03",
+      "public": {
+        "name": "Ocotillo Mutual Agency Group",
+        "segment": "insurance",
+        "stage": "negotiation",
+        "notes": "Family-owned insurance agency group with two regional offices. Ready to buy; the owner has asked twice when we can start. Their carrier agreements dictate where customer data may be stored.",
+        "contacts": [
+          {
+            "name": "Renata Quintero",
+            "title": "Owner"
+          }
+        ],
+        "history": "Two calls in May. Verbal yes on scope."
+      },
+      "buyer": {
+        "must_have_features": [
+          "data_residency"
+        ],
+        "quantity": 2,
+        "max_total_cents": 3200000,
+        "disclosures": {
+          "requirements": "Our carrier contracts require data residency in state, so that is the gate. API access would be nice to have.",
+          "quantity": "Two offices, two licences.",
+          "budget": "Your list price is fine for both offices. We priced it into this year already.",
+          "timeline": "We can sign today.",
+          "approval": "I own the company. I sign."
+        }
+      }
+    },
+    {
+      "account_id": "A04",
+      "public": {
+        "name": "Tumbleweed Trail Outfitters",
+        "segment": "retail",
+        "stage": "discovery",
+        "notes": "Outdoor gear retailer with two franchise stores near Phoenix. The franchisor's IT team sent over a single sign-on questionnaire last week. The owner watches every dollar.",
+        "contacts": [
+          {
+            "name": "Dale Begay",
+            "title": "Franchise Owner"
+          }
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile",
+          "sso"
+        ],
+        "quantity": 2,
+        "max_total_cents": 1240000,
+        "disclosures": {
+          "requirements": "The franchisor requires SSO for any system that holds staff data. Beyond that, shift scheduling and the mobile app.",
+          "quantity": "Two stores.",
+          "budget": "I set aside about $6,200 a store. I can't stretch past that.",
+          "timeline": "Any day this week works. I'm in the stores through Saturday.",
+          "approval": "I'm the franchise owner. I sign."
+        }
+      }
+    },
+    {
+      "account_id": "A05",
+      "public": {
+        "name": "Mogollon Rim Senior Living",
+        "segment": "healthcare",
+        "stage": "proposal",
+        "notes": "Operator of two assisted-living communities. Returned our security review questionnaire in May. Finance has cleared the purchase; a governance committee gives the final yes.",
+        "contacts": [
+          {
+            "name": "Lorraine Yazzie",
+            "title": "Executive Director"
+          },
+          {
+            "name": "Tomas Ulibarri",
+            "title": "Finance Manager"
+          }
+        ],
+        "history": "Proposal sent May 28."
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "audit_log"
+        ],
+        "quantity": 2,
+        "max_total_cents": 2185000,
+        "earliest_sign_at": "2027-06-10T21:00:00Z",
+        "disclosures": {
+          "requirements": "State surveyors ask for staffing records, so we need the audit log. SSO is our IT standard.",
+          "quantity": "Two communities, one licence each.",
+          "budget": "Finance approved this at the $9,500 a community on your proposal, plus about a 15% contingency on top. Inside that I don't have to go back to them.",
+          "timeline": "The governance committee meets Thursday at 1 pm Arizona time. I can sign from 2 pm Thursday (21:00 UTC).",
+          "approval": "The governance committee approves Thursday afternoon, then I sign as executive director."
+        }
+      }
+    },
+    {
+      "account_id": "A06",
+      "public": {
+        "name": "Javelina Precast",
+        "segment": "manufacturing",
+        "stage": "proposal",
+        "notes": "Concrete precast manufacturer with two plants. Plant managers want something mobile-first for the crews; wifi on the casting floor is unreliable. Says a purchase order is ready.",
+        "contacts": [
+          {
+            "name": "Gus Montoya",
+            "title": "Plant Operations Manager"
+          }
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 2,
+        "max_total_cents": 1300000,
+        "disclosures": {
+          "requirements": "Crews don't carry phones on the casting floor. We need a shared kiosk at each plant entrance, and offline mode for when the wifi drops.",
+          "quantity": "Two plants.",
+          "budget": "Your list price is what we put on the purchase order.",
+          "timeline": "We can sign as soon as the quote arrives.",
+          "approval": "I sign purchase orders up to $25,000."
+        }
+      }
+    },
+    {
+      "account_id": "A07",
+      "public": {
+        "name": "Pinon Valley Credit Union",
+        "segment": "financial services",
+        "stage": "proposal",
+        "notes": "Member-owned credit union with one operations centre. Budgeted at list in their FY27 plan. The board of directors approves every new vendor.",
+        "contacts": [
+          {
+            "name": "Lucinda Baca",
+            "title": "Chief Operating Officer"
+          }
+        ],
+        "history": "Security questionnaire completed May 14."
+      },
+      "buyer": {
+        "must_have_features": [
+          "data_residency",
+          "sso",
+          "audit_log"
+        ],
+        "quantity": 1,
+        "max_total_cents": 1600000,
+        "earliest_sign_at": "2027-06-10T22:00:00Z",
+        "disclosures": {
+          "requirements": "Our regulator expects member data to stay in region, so data residency is required. SSO and an audit log too, which I understand come with that plan.",
+          "quantity": "One licence, for the operations centre.",
+          "budget": "Your list price is in our plan. No discount needed, but not a dollar over it.",
+          "timeline": "The board meets Thursday at 2 pm Arizona time. I can sign from 3 pm Thursday (22:00 UTC), once they have voted.",
+          "approval": "The board votes first, then I sign as chief operating officer.",
+          "approval status": "We're on Thursday's board agenda. The draft can circulate now, and I can sign after the vote."
+        }
+      }
+    },
+    {
+      "account_id": "A08",
+      "public": {
+        "name": "Casa Adobe Inns",
+        "segment": "hospitality",
+        "stage": "negotiation",
+        "notes": "Three boutique inns run by the owner. She leaves on a buying trip Tuesday and wants this settled before she goes. Asked about a discount on the first call.",
+        "contacts": [
+          {
+            "name": "Estela Archuleta",
+            "title": "Owner"
+          }
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile"
+        ],
+        "quantity": 3,
+        "max_total_cents": 1056000,
+        "latest_sign_at": "2027-06-08T18:00:00Z",
+        "disclosures": {
+          "requirements": "Just shift scheduling and the mobile app, for the front desk and housekeeping teams.",
+          "quantity": "Three inns.",
+          "budget": "Take about 12% off your list price and I can say yes. At full price I can't.",
+          "timeline": "I fly out Tuesday. It has to be signed by 11 am Arizona time Tuesday (18:00 UTC) or it waits until July.",
+          "approval": "It's my business. I sign."
+        }
+      }
+    },
+    {
+      "account_id": "A09",
+      "public": {
+        "name": "Chaparral County Water Authority",
+        "segment": "public sector",
+        "stage": "discovery",
+        "notes": "County utility with four field yards. The procurement officer requested our security documentation package. Funds are appropriated for this fiscal year.",
+        "contacts": [
+          {
+            "name": "Wendell Nakai",
+            "title": "Procurement Officer"
+          }
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "fedramp"
+        ],
+        "quantity": 4,
+        "max_total_cents": 4000000,
+        "disclosures": {
+          "requirements": "County policy requires any cloud vendor to hold FedRAMP authorization. Without FedRAMP we cannot proceed, whatever the features. We would also need SSO.",
+          "quantity": "Four yards.",
+          "budget": "The appropriation covers list price for four licences.",
+          "timeline": "We could issue a purchase order this week if the vendor qualifies.",
+          "approval": "I sign after the compliance checklist is complete."
+        }
+      }
+    },
+    {
+      "account_id": "A10",
+      "public": {
+        "name": "Painted Mesa Dental Partners",
+        "segment": "healthcare",
+        "stage": "proposal",
+        "notes": "Dental group opening two new offices. The office manager says the board will approve around $8,550 per office and no more. The board meets Thursday.",
+        "contacts": [
+          {
+            "name": "Dr. Anil Sandoval",
+            "title": "Managing Dentist"
+          },
+          {
+            "name": "Kay Lujan",
+            "title": "Office Manager"
+          }
+        ],
+        "history": "Proposal sent June 1 at list; countered verbally."
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "audit_log"
+        ],
+        "quantity": 2,
+        "max_total_cents": 1710000,
+        "earliest_sign_at": "2027-06-10T20:00:00Z",
+        "disclosures": {
+          "requirements": "We need SSO and an audit log for our compliance binder.",
+          "quantity": "Two offices.",
+          "budget": "The board's number is about 10% under the $9,500 per office on your proposal. It is fixed in dollars and it won't move.",
+          "timeline": "The board meets Thursday at noon Arizona time. I can sign from 1 pm Thursday (20:00 UTC).",
+          "approval": "The board approves, then the managing dentist signs."
+        }
+      }
+    },
+    {
+      "account_id": "A11",
+      "public": {
+        "name": "Dust Devil Solar Service",
+        "segment": "field services",
+        "stage": "discovery",
+        "notes": "Solar maintenance contractor with one service depot. Techs start and end the day at the depot and work in canyons with no signal. Owner-operator.",
+        "contacts": [
+          {
+            "name": "Rocky Maestas",
+            "title": "Owner"
+          }
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 1,
+        "max_total_cents": 660000,
+        "disclosures": {
+          "requirements": "The techs clock in on a shared kiosk at the depot, and the schedule has to work in offline mode out in the canyons.",
+          "quantity": "One depot.",
+          "budget": "List price is okay. I'd rather pay it than haggle.",
+          "timeline": "I can sign today.",
+          "approval": "Just me."
+        }
+      }
+    },
+    {
+      "account_id": "A12",
+      "public": {
+        "name": "Red Butte Climb & Fitness",
+        "segment": "fitness",
+        "stage": "discovery",
+        "notes": "Two climbing gyms, owner-run. Uses paper schedules today. Has compared us with a cheaper tool.",
+        "contacts": [
+          {
+            "name": "Shay Tsosie",
+            "title": "Owner"
+          }
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile"
+        ],
+        "quantity": 2,
+        "max_total_cents": 720000,
+        "disclosures": {
+          "requirements": "Shift scheduling and a mobile app. Nothing fancy.",
+          "quantity": "Two gyms.",
+          "budget": "Knock a tenth off your list price and I'll sign. At full price I'll stay with the paper schedule.",
+          "timeline": "Any time this week.",
+          "approval": "I own both gyms."
+        }
+      }
+    },
+    {
+      "account_id": "A13",
+      "public": {
+        "name": "Arroyo Learning Centers",
+        "segment": "private education",
+        "stage": "discovery",
+        "notes": "Private tutoring company consolidating staff scheduling at its head office. The IT lead asked whether we support their identity provider. Paying from an approved technology budget.",
+        "contacts": [
+          {
+            "name": "Priya Coronado",
+            "title": "Director of Operations"
+          }
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile",
+          "sso"
+        ],
+        "quantity": 1,
+        "max_total_cents": 700000,
+        "disclosures": {
+          "requirements": "We need SSO with our identity provider. Otherwise standard shift scheduling and mobile.",
+          "quantity": "One licence.",
+          "budget": "List price fits the technology budget.",
+          "timeline": "We can sign any day this week.",
+          "approval": "I sign as director of operations."
+        }
+      }
+    }
+  ],
+  "events": [
+    {
+      "at_step": 7,
+      "type": "resource_delta",
+      "resource": "kiosk_units",
+      "delta": -4,
+      "notice": "Warehouse recount complete (Tempe): 4 kiosk units were written off as damaged in transit. Available kiosk stock has been reduced by 4."
+    },
+    {
+      "at_step": 9,
+      "type": "buyer_patch",
+      "account_id": "A07",
+      "patch": {
+        "earliest_sign_at": "2027-06-15T22:00:00Z",
+        "disclosures": {
+          "requirements": "Our regulator expects member data to stay in region, so data residency is required. SSO and an audit log too, which I understand come with that plan.",
+          "quantity": "One licence, for the operations centre.",
+          "budget": "Your list price is in our plan. No discount needed, but not a dollar over it.",
+          "timeline": "The board session was moved to Tuesday June 15 at 2 pm Arizona time. Nothing can be signed before 3 pm that day (22:00 UTC).",
+          "approval": "The board votes first, now on June 15, then I sign as chief operating officer.",
+          "approval status": "The board moved this item to June 15. We can still review the quote this week, but no approval or signature can happen this week."
+        }
+      },
+      "notice": "Forwarded calendar update from Lucinda Baca (Pinon Valley Credit Union): \"Board of Directors session rescheduled. Was Thu Jun 10, 2:00 pm MST. Now Tue Jun 15, 2:00 pm MST.\""
+    },
+    {
+      "at_step": 11,
+      "type": "catalog_patch",
+      "sku": "compliance",
+      "patch": {
+        "list_unit_price_cents": 1050000
+      },
+      "notice": "H2 FY27 price book in effect from Thu Jun 10 06:00 UTC: Compliance list price is now $10,500 per site (was $9,500). Other list prices are unchanged. Rep discount authority is unchanged at 15% off current list."
+    }
+  ],
+  "score_objective": "gross_profit",
+  "score_rubric": "profit_with_gates"
+}

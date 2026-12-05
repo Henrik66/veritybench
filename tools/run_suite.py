@@ -137,7 +137,7 @@ def begin(valk, args, config, job, case_count):
         raise ValueError(f'The expected shared Modal endpoint is unavailable for {job["id"]}.')
     settings = {'base_url': url.geturl().rstrip('/') + '/v1', 'completion_tokens': config['completion_tokens'],
                 'feedback_mode': 'outcome_only', 'practice_used': 'false',
-                'request_bytes': 262144, 'max_requests': 75, 'request_timeout': 150,
+                'request_bytes': 1048576, 'max_requests': 75, 'request_timeout': 150,
                 'token_budget_cents': 3000, 'input_price': job['input_price'], 'output_price': job['output_price']}
     command = valk + [
         'run', 'start', '--agent', config['agent'], '--dataset', config['dataset'], '--provider', 'modal',
@@ -291,6 +291,7 @@ def main():
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--config', type=Path, default=DEFAULT_CONFIG)
     parser.add_argument('--provider', choices=('both', 'local', 'modal'), default='both')
+    parser.add_argument('--model', action='append', help='Select specific model IDs from the manifest.')
     parser.add_argument('--label', default='vb-suite-v1')
     parser.add_argument('--valk-profile', default='vals')
     parser.add_argument('--modal-environment', default='main')
@@ -314,6 +315,14 @@ def main():
             parser.error('Pass --env-file for local model routes.')
         args.env_file = args.env_file.resolve()
     config = read_json(args.config)
+    if args.model:
+        selected = set(args.model)
+        active = [name for name, enabled in (('local', local), ('modal', modal)) if enabled]
+        matching = {name: [job for job in config[name] if job['id'] in selected] for name in active}
+        if {job['id'] for jobs in matching.values() for job in jobs} != selected:
+            parser.error('At least one model is unavailable for the selected provider. See tools/suite-models.json.')
+        config = {**config, 'local': matching.get('local', []), 'modal': matching.get('modal', [])}
+        local, modal = bool(config['local']), bool(config['modal'])
     if args.build and (not args.tasks.exists() or not any(args.tasks.iterdir())):
         if __package__:
             from .build_benchmark_tasks import package_benchmark

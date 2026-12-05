@@ -1,4 +1,4 @@
-"""Recompute the VerityBench headline from the released grading evidence."""
+"""Recompute public task references or regrade a supplied episode evidence bundle."""
 
 import argparse
 from collections import defaultdict
@@ -19,7 +19,6 @@ from tools.report_suite import model_stats  # noqa: E402
 from tools.run_suite import read_json, redact, save_json  # noqa: E402
 from tools.suite_chart import render  # noqa: E402
 
-RELEASE = ROOT / 'charts/veritybench-v1-replay.json.gz'
 GRADE_INPUTS = ('run.json', 'events.jsonl', 'crm.json', 'vp_report.json')
 GRADER_FILES = {
     'grader/grade.py': 'tests/grade.py',
@@ -154,19 +153,22 @@ def reproduce(archive, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--archive', type=Path, default=RELEASE)
+    parser.add_argument('--archive', type=Path, help='Path to an optional episode evidence bundle.')
     parser.add_argument('--output', type=Path, default=ROOT/'build/reproduced-v1')
     parser.add_argument('--capture', type=Path, metavar='RESULTS_JSON')
     parser.add_argument('--tasks', type=Path)
     args = parser.parse_args()
     if args.capture:
-        if args.tasks is None:
-            parser.error('Pass --tasks when capturing the evidence.')
+        if args.tasks is None or args.archive is None:
+            parser.error('Pass --tasks and --archive when capturing evidence.')
         capture(args.capture, args.tasks, args.archive)
-    elif not args.archive.is_file():
-        parser.error(f'Missing replay evidence at {args.archive}.')
-    else:
+    elif args.archive:
+        if not args.archive.is_file():
+            parser.error(f'Missing replay evidence at {args.archive}.')
         reproduce(args.archive, args.output)
+    else:
+        from tools.release_tasks import verify_release
+        verify_release(args.tasks or ROOT/'tasks')
 
 
 if __name__ == '__main__':

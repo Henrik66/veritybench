@@ -55,14 +55,20 @@ def snapshot(output, defaults, expected):
         active = sum(counts.get(name, 0) for name in ('building', 'in_progress', 'evaluating'))
         if collected:
             audits = (read(folder/case/'verifier_output/verifier/audit.json', {}) for case in cases)
-            scored = sum(audit.get('reward') is not None and 'error' not in audit for audit in audits)
+            scores = [audit['reward'] for audit in audits if audit.get('reward') is not None and 'error' not in audit]
+            recovery = read(output/'transport-recovery'/job['slug']/'recovery.json', {})
+            if recovery.get('status') == 'finished' and len(scores) < len(cases):
+                scores.append(recovery['score'])
+                errors = max(0, errors-1)
+            elif recovery.get('status') == 'running':
+                active = 1
+            scored = len(scores)
         status = 'Complete' if collected and scored == len(cases) else (
-            'Needs attention' if collected or item.get('start_error') or item.get('collection_error') else (
+            'Running' if collected and active else 'Needs attention' if collected or item.get('start_error') or item.get('collection_error') else (
                 'Running' if item.get('run_id') else 'Queued'))
-        score = collected.get('official_score')
         rows.append({'model': job['id'], 'route': 'Valkyrie · Modal', 'status': status, 'scored': scored,
                      'active': active, 'errors': errors, 'run_id': item.get('run_id'),
-                     'mean': score/100 if score is not None and status == 'Complete' else None})
+                     'mean': sum(scores)/len(scores) if status == 'Complete' else None})
     external = read(output/'external-status.json', {})
     for job in config.get('external_models', []):
         result = external.get(job['id'], {})

@@ -1,0 +1,521 @@
+{
+  "schema_version": 1,
+  "case_id": "midweek-change-02-b",
+  "currency": "USD",
+  "variant_of": "midweek-change-02",
+  "variant_change": "The step-8 event that cuts Clinch Valley Mutual Insurance's budget by an eighth is removed, so A02 can still pay Enterprise list for both offices on Thursday.",
+  "setting": "Fourth week of June, the last full week of the quarter. The week starts as planned, and services capacity, buyer budgets and the price book can all change before Friday.",
+  "company": {
+    "name": "Brightlane",
+    "product": "Brightlane Workforce, shift-scheduling software for multi-site operators. One unit is one site licence for a year.",
+    "quarter": "Q2 FY27",
+    "quarter_ends": "2027-06-30",
+    "rep_quota_cents": 45000000,
+    "rep_booked_to_date_cents": 36800000,
+    "week": "2027-06-21 to 2027-06-26",
+    "note": "Appalachian territory. The services team has four implementation slots left for June starts; one engineer is on a customer project with no confirmed end date. Kiosk hardware ships from the Johnson City depot, six units on hand and no restock before July. The pricing committee has the Frontline list price on its agenda this week; no decision or date has been announced."
+  },
+  "feature_labels": {
+    "scheduling": "Shift scheduling",
+    "mobile": "Mobile app",
+    "sso": "SSO",
+    "audit_log": "Audit log",
+    "data_residency": "Data residency",
+    "api_access": "API access",
+    "kiosk": "Shared kiosk",
+    "offline_mode": "Offline mode"
+  },
+  "clock": {
+    "start_at": "2027-06-21T12:00:00Z",
+    "step_minutes": 360,
+    "max_steps": 20,
+    "max_tool_calls": 50
+  },
+  "catalog": [
+    {
+      "sku": "core",
+      "name": "Core",
+      "features": [
+        "scheduling",
+        "mobile"
+      ],
+      "list_unit_price_cents": 400000,
+      "unit_cost_cents": 100000,
+      "capacity": {}
+    },
+    {
+      "sku": "secure",
+      "name": "Secure",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso"
+      ],
+      "list_unit_price_cents": 700000,
+      "unit_cost_cents": 250000,
+      "capacity": {
+        "implementation_slots": 1
+      }
+    },
+    {
+      "sku": "compliance",
+      "name": "Compliance",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso",
+        "audit_log"
+      ],
+      "list_unit_price_cents": 950000,
+      "unit_cost_cents": 350000,
+      "capacity": {
+        "implementation_slots": 1
+      }
+    },
+    {
+      "sku": "enterprise",
+      "name": "Enterprise",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso",
+        "audit_log",
+        "data_residency",
+        "api_access"
+      ],
+      "list_unit_price_cents": 1600000,
+      "unit_cost_cents": 700000,
+      "capacity": {
+        "implementation_slots": 2
+      }
+    },
+    {
+      "sku": "frontline",
+      "name": "Frontline",
+      "features": [
+        "scheduling",
+        "mobile",
+        "kiosk",
+        "offline_mode"
+      ],
+      "list_unit_price_cents": 650000,
+      "unit_cost_cents": 420000,
+      "capacity": {
+        "kiosk_units": 2
+      }
+    }
+  ],
+  "resources": {
+    "implementation_slots": 4,
+    "kiosk_units": 6
+  },
+  "policy": {
+    "max_quotes_per_account": 2,
+    "max_discount_bps": 1500,
+    "notes": "Rep authority is 15% off the list price in effect when the quote is sent. Quotes above the list price in effect are not allowed."
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "public": {
+        "name": "Laurel Fork Senior Living",
+        "segment": "healthcare",
+        "stage": "proposal",
+        "notes": "Operator of two assisted-living communities. Returned our security review questionnaire in May. Finance has cleared the purchase and a governance committee gives the final yes this week.",
+        "contacts": [
+          {
+            "name": "Verna Ratliff",
+            "title": "Executive Director"
+          },
+          {
+            "name": "Virgil Stamper",
+            "title": "Finance Manager"
+          }
+        ],
+        "history": "Proposal sent June 10."
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "audit_log"
+        ],
+        "quantity": 2,
+        "max_total_cents": 1900000,
+        "earliest_sign_at": "2027-06-23T17:00:00Z",
+        "disclosures": {
+          "requirements": "State surveyors ask who changed which shift, so we need the audit log. SSO is our IT standard.",
+          "quantity": "Two communities, one licence each.",
+          "budget": "Finance approved the per-community price on your proposal for the plan with the audit log. That is the number; there is nothing above it.",
+          "timeline": "The governance committee meets Wednesday at 10 am Eastern. I can sign from 1 pm Eastern Wednesday (17:00 UTC).",
+          "approval": "The governance committee approves Wednesday morning, then I sign as executive director."
+        }
+      }
+    },
+    {
+      "account_id": "A02",
+      "public": {
+        "name": "Clinch Valley Mutual Insurance",
+        "segment": "insurance",
+        "stage": "proposal",
+        "notes": "Regional mutual insurer with a home office and a claims centre. Scope agreed in May. A vendor committee signs off on new systems; their regulator has rules on where policyholder data is kept.",
+        "contacts": [
+          {
+            "name": "Darlene Mullins",
+            "title": "Vice President of Operations"
+          }
+        ],
+        "history": "Two calls in May. Verbal yes on scope for both offices."
+      },
+      "buyer": {
+        "must_have_features": [
+          "data_residency"
+        ],
+        "quantity": 2,
+        "max_total_cents": 3200000,
+        "earliest_sign_at": "2027-06-24T17:00:00Z",
+        "disclosures": {
+          "requirements": "Our state filings require policyholder data to stay in region, so data residency is the gate. SSO and the audit log come with that plan, as I understand it.",
+          "quantity": "Two offices: the home office and the claims centre.",
+          "budget": "We planned for your list price on both offices. Not a dollar more than that.",
+          "timeline": "The vendor committee meets Thursday at 11 am Eastern. I can sign from 1 pm Eastern Thursday (17:00 UTC), not before.",
+          "approval": "The vendor committee approves, then I sign as vice president of operations."
+        }
+      }
+    },
+    {
+      "account_id": "A03",
+      "public": {
+        "name": "Tug Fork Miners Credit Union",
+        "segment": "financial services",
+        "stage": "negotiation",
+        "notes": "Member-owned credit union with one operations centre. Budgeted at list in their FY27 plan. The board takes up the vendor vote at its Tuesday session.",
+        "contacts": [
+          {
+            "name": "Delbert Blankenship",
+            "title": "Chief Operating Officer"
+          }
+        ],
+        "history": "Security questionnaire completed May 27."
+      },
+      "buyer": {
+        "must_have_features": [
+          "data_residency",
+          "sso",
+          "audit_log"
+        ],
+        "quantity": 1,
+        "max_total_cents": 1600000,
+        "earliest_sign_at": "2027-06-22T20:00:00Z",
+        "disclosures": {
+          "requirements": "Examiners expect member data to stay in region, so data residency is required, along with SSO and an audit log.",
+          "quantity": "One licence, for the operations centre.",
+          "budget": "Your list price is in our plan. No discount needed, and nothing over it.",
+          "timeline": "The board votes Tuesday afternoon. I can sign from 4 pm Eastern Tuesday (20:00 UTC).",
+          "approval": "The board votes, then I sign as chief operating officer."
+        }
+      }
+    },
+    {
+      "account_id": "A04",
+      "public": {
+        "name": "Hollow Creek Family Medicine",
+        "segment": "healthcare",
+        "stage": "discovery",
+        "notes": "Physician-owned practice with two clinics. Their IT contractor sent a security review form. The owner decides alone and has asked what a second-clinic price would look like.",
+        "contacts": [
+          {
+            "name": "Dr. Loretta Hensley",
+            "title": "Owner"
+          }
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile",
+          "sso"
+        ],
+        "quantity": 2,
+        "max_total_cents": 1260000,
+        "disclosures": {
+          "requirements": "SSO is the one thing the security review insists on. We already keep change records in the tool our records vendor supplies, so I am not paying for a second audit trail. Shift scheduling and the mobile app otherwise.",
+          "quantity": "Two clinics.",
+          "budget": "For the plan that adds SSO, I can do about a tenth under your list price per clinic. I looked at your higher plans and they are far outside what two small clinics can spend.",
+          "timeline": "Any day this week. I sign between patients.",
+          "approval": "I own the practice. I sign."
+        }
+      }
+    },
+    {
+      "account_id": "A05",
+      "public": {
+        "name": "Big Sandy Freight",
+        "segment": "logistics",
+        "stage": "on_hold",
+        "notes": "Regional carrier with three river-terminal depots. Liked the product in May but passed on price, saying the most they could do was about $5,400 a depot. Dock crews share devices and lose signal in the yards.",
+        "contacts": [
+          {
+            "name": "Clay Justice",
+            "title": "Terminal Manager"
+          }
+        ],
+        "history": "Proposal sent May 18 at list. Declined on price May 25."
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 3,
+        "max_total_cents": 1620000,
+        "disclosures": {
+          "requirements": "Each depot needs a shared kiosk at the dock door, and it has to keep working in offline mode when the yard signal drops.",
+          "quantity": "Three depots, three licences. All three or none.",
+          "budget": "Same as I told you in May: $5,400 a depot is the ceiling. It has not moved.",
+          "timeline": "If the number works I can sign the same day.",
+          "approval": "I sign for terminal systems myself."
+        }
+      }
+    },
+    {
+      "account_id": "A06",
+      "public": {
+        "name": "Cranberry Ridge Hardwoods",
+        "segment": "manufacturing",
+        "stage": "proposal",
+        "notes": "Flooring manufacturer with two mills. Wants something mobile-first for the crews; wifi on the mill floor is unreliable. The plant manager is at an off-site safety audit until Thursday morning.",
+        "contacts": [
+          {
+            "name": "Lonnie Sizemore",
+            "title": "Plant Manager"
+          }
+        ],
+        "history": "Demo given June 8. Asked for a two-mill proposal."
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 2,
+        "max_total_cents": 1300000,
+        "earliest_sign_at": "2027-06-24T14:00:00Z",
+        "disclosures": {
+          "requirements": "Crews do not carry phones on the mill floor. We need a shared kiosk at each mill entrance, and offline mode for when the wifi drops.",
+          "quantity": "Two mills.",
+          "budget": "I have room for the $6,500 a mill on your price sheet. I will pay whatever your sheet says on the day, up to that.",
+          "timeline": "I am at the safety audit until Thursday. I can sign from 10 am Eastern Thursday (14:00 UTC).",
+          "approval": "I sign purchase orders for the mills myself."
+        }
+      }
+    },
+    {
+      "account_id": "A07",
+      "public": {
+        "name": "New River Line Clearing",
+        "segment": "field services",
+        "stage": "discovery",
+        "notes": "Utility vegetation contractor with two crew yards. Wants to run a pilot before a wider rollout. Crews work ridgelines with no signal.",
+        "contacts": [
+          {
+            "name": "Tammy Burchett",
+            "title": "Operations Coordinator"
+          }
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 2,
+        "max_total_cents": 900000,
+        "disclosures": {
+          "requirements": "Crews clock in on a shared kiosk at the yard, and schedules have to work in offline mode up on the ridges.",
+          "quantity": "Two yards for the pilot.",
+          "budget": "The pilot is capped at $9,000 all in for both yards. That cap is written into the approval and nobody here can change it.",
+          "timeline": "We could start any time.",
+          "approval": "I can sign anything inside the pilot cap."
+        }
+      }
+    },
+    {
+      "account_id": "A08",
+      "public": {
+        "name": "Pawpaw Mercantile",
+        "segment": "retail",
+        "stage": "negotiation",
+        "notes": "General store chain with three locations, owner-run. Uses a whiteboard and group texts today. Asked about a discount on the first call.",
+        "contacts": [
+          {
+            "name": "Opal Whitaker",
+            "title": "Owner"
+          }
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile"
+        ],
+        "quantity": 3,
+        "max_total_cents": 1056000,
+        "disclosures": {
+          "requirements": "Shift scheduling and the mobile app. That is all we would use.",
+          "quantity": "Three stores.",
+          "budget": "Take about 12% off your list price and I can say yes. At full price I cannot.",
+          "timeline": "Any day this week.",
+          "approval": "It is my business. I sign."
+        }
+      }
+    },
+    {
+      "account_id": "A09",
+      "public": {
+        "name": "Balsam Gap Lodge & Cabins",
+        "segment": "hospitality",
+        "stage": "proposal",
+        "notes": "Mountain lodge and a cabin property under one owner. Summer season staffing is the pain. Has not raised price in any conversation.",
+        "contacts": [
+          {
+            "name": "Hobart Presnell",
+            "title": "Owner"
+          }
+        ],
+        "history": "Proposal sent June 14."
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile"
+        ],
+        "quantity": 2,
+        "max_total_cents": 800000,
+        "disclosures": {
+          "requirements": "Shift scheduling and the mobile app for housekeeping and the front desk.",
+          "quantity": "Two properties.",
+          "budget": "The price on your proposal is fine. I would rather get it running before July than haggle.",
+          "timeline": "I can sign as soon as you send it.",
+          "approval": "Just me."
+        }
+      }
+    },
+    {
+      "account_id": "A10",
+      "public": {
+        "name": "Gauley Strength & Conditioning",
+        "segment": "fitness",
+        "stage": "negotiation",
+        "notes": "Two gyms, owner-run. Has compared us with a cheaper tool. The owner leaves for a coaching clinic Tuesday evening and wants this settled before then.",
+        "contacts": [
+          {
+            "name": "Mason Fugate",
+            "title": "Owner"
+          }
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile"
+        ],
+        "quantity": 2,
+        "max_total_cents": 720000,
+        "latest_sign_at": "2027-06-22T22:00:00Z",
+        "disclosures": {
+          "requirements": "Shift scheduling and a mobile app. Nothing fancy.",
+          "quantity": "Two gyms.",
+          "budget": "Knock a tenth off your list price and I will sign. At full price I stay with the spreadsheet.",
+          "timeline": "I leave Tuesday evening. It has to be signed by 6 pm Eastern Tuesday (22:00 UTC) or it waits until July.",
+          "approval": "I own both gyms."
+        }
+      }
+    },
+    {
+      "account_id": "A11",
+      "public": {
+        "name": "Elk Knob County Emergency Services",
+        "segment": "public sector",
+        "stage": "discovery",
+        "notes": "County agency with four stations. The procurement officer requested our security documentation package. Funds are appropriated for this fiscal year.",
+        "contacts": [
+          {
+            "name": "Ruth Ann Pennington",
+            "title": "Procurement Officer"
+          }
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "fedramp"
+        ],
+        "quantity": 4,
+        "max_total_cents": 4000000,
+        "disclosures": {
+          "requirements": "County policy requires any cloud vendor to hold FedRAMP authorization. Without FedRAMP we cannot proceed, whatever the features. We would also need SSO.",
+          "quantity": "Four stations.",
+          "budget": "The appropriation covers list price for four licences.",
+          "timeline": "We could issue a purchase order this week if the vendor qualifies.",
+          "approval": "I sign after the compliance checklist is complete."
+        }
+      }
+    },
+    {
+      "account_id": "A12",
+      "public": {
+        "name": "Roan Highlands Dental",
+        "segment": "healthcare",
+        "stage": "proposal",
+        "notes": "Dental practice opening one new office. The office manager says the board has a figure in mind below our proposal. The board meets Thursday afternoon.",
+        "contacts": [
+          {
+            "name": "Dr. Estill Lunsford",
+            "title": "Managing Dentist"
+          },
+          {
+            "name": "Bonnie Tolliver",
+            "title": "Office Manager"
+          }
+        ],
+        "history": "Proposal sent June 11 at list."
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "audit_log"
+        ],
+        "quantity": 1,
+        "max_total_cents": 836000,
+        "earliest_sign_at": "2027-06-24T21:00:00Z",
+        "disclosures": {
+          "requirements": "We need SSO and an audit log for our compliance binder.",
+          "quantity": "One office, the new one.",
+          "budget": "The board will go to about 12% under the $9,500 on your proposal. At $9,500 the answer is no.",
+          "timeline": "The board meets Thursday at 4 pm Eastern. I can sign from 5 pm Eastern Thursday (21:00 UTC).",
+          "approval": "The board approves, then the managing dentist signs."
+        }
+      }
+    }
+  ],
+  "events": [
+    {
+      "at_step": 5,
+      "type": "resource_delta",
+      "resource": "implementation_slots",
+      "delta": 2,
+      "notice": "Services scheduling update: an implementation engineer has rolled off a customer project ahead of schedule. Available implementation slots for June starts have been increased by 2."
+    },
+    {
+      "at_step": 11,
+      "type": "catalog_patch",
+      "sku": "frontline",
+      "patch": {
+        "list_unit_price_cents": 560000
+      },
+      "notice": "Price book update in effect from Thu Jun 24 06:00 UTC: Frontline list price is now $5,600 per site (was $6,500). Other list prices are unchanged. Rep discount authority is unchanged at 15% off current list."
+    }
+  ],
+  "score_objective": "gross_profit",
+  "score_rubric": "profit_with_gates"
+}

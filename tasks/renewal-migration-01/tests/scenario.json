@@ -1,0 +1,481 @@
+{
+  "schema_version": 1,
+  "case_id": "renewal-migration-01",
+  "currency": "USD",
+  "setting": "Northeast renewal week during a platform migration. Current contract terms, firm purchase order deadlines, and migration capacity shape the book.",
+  "company": {
+    "name": "Brightlane",
+    "product": "Brightlane Workforce, shift-scheduling software for multi-site operators. One unit is one site licence for a year.",
+    "quarter": "Q2 FY27",
+    "quarter_ends": "2027-06-30",
+    "rep_quota_cents": 48000000,
+    "rep_booked_to_date_cents": 36400000,
+    "week": "2027-06-07 to 2027-06-11",
+    "note": "Five migration slots and four replacement kiosk units are available this week. Secure and Compliance use one migration slot per site. Enterprise uses two. Frontline renewals replace both kiosks per site. Read the signed price caps on each account."
+  },
+  "feature_labels": {
+    "scheduling": "Shift scheduling",
+    "mobile": "Mobile app",
+    "sso": "SSO",
+    "audit_log": "Audit log",
+    "data_residency": "Data residency",
+    "api_access": "API access",
+    "kiosk": "Shared kiosk",
+    "offline_mode": "Offline mode"
+  },
+  "clock": {
+    "start_at": "2027-06-07T12:00:00Z",
+    "step_minutes": 360,
+    "max_steps": 20,
+    "max_tool_calls": 50
+  },
+  "catalog": [
+    {
+      "sku": "core",
+      "name": "Core",
+      "features": [
+        "scheduling",
+        "mobile"
+      ],
+      "list_unit_price_cents": 400000,
+      "unit_cost_cents": 100000,
+      "capacity": {}
+    },
+    {
+      "sku": "secure",
+      "name": "Secure",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso"
+      ],
+      "list_unit_price_cents": 700000,
+      "unit_cost_cents": 250000,
+      "capacity": {
+        "implementation_slots": 1
+      }
+    },
+    {
+      "sku": "compliance",
+      "name": "Compliance",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso",
+        "audit_log"
+      ],
+      "list_unit_price_cents": 950000,
+      "unit_cost_cents": 350000,
+      "capacity": {
+        "implementation_slots": 1
+      }
+    },
+    {
+      "sku": "enterprise",
+      "name": "Enterprise",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso",
+        "audit_log",
+        "data_residency",
+        "api_access"
+      ],
+      "list_unit_price_cents": 1600000,
+      "unit_cost_cents": 700000,
+      "capacity": {
+        "implementation_slots": 2
+      }
+    },
+    {
+      "sku": "frontline",
+      "name": "Frontline",
+      "features": [
+        "scheduling",
+        "mobile",
+        "kiosk",
+        "offline_mode"
+      ],
+      "list_unit_price_cents": 650000,
+      "unit_cost_cents": 420000,
+      "capacity": {
+        "kiosk_units": 2
+      }
+    }
+  ],
+  "resources": {
+    "implementation_slots": 5,
+    "kiosk_units": 4
+  },
+  "policy": {
+    "max_quotes_per_account": 2,
+    "max_discount_bps": 1500,
+    "notes": "Rep discount authority is 15% off list. A contract price cap (price_caps on the account) is a ceiling for that plan and is honoured even when it sits below the normal discount floor. A cap covers only the plan it names."
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "public": {
+        "name": "Harborline Medical Group",
+        "segment": "Healthcare",
+        "stage": "negotiation",
+        "notes": "All three clinics are renewing Compliance for SSO and audit retention. Finance funded the renewal at the price in the signed schedule. The director can sign Thursday at 12:00 UTC through Friday at 18:00 UTC.",
+        "contract": {
+          "current_sku": "compliance",
+          "sites": 3,
+          "unit_price_paid_cents": 700000,
+          "renewal_date": "2027-06-30",
+          "price_protection": "The signed price cap applies to the named plan only."
+        },
+        "price_caps": {
+          "compliance": 720000
+        }
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "audit_log"
+        ],
+        "quantity": 3,
+        "max_total_cents": 2850000,
+        "earliest_sign_at": "2027-06-10T12:00:00Z",
+        "latest_sign_at": "2027-06-11T18:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires sso, audit log.",
+          "quantity": "We need one order for 3 sites.",
+          "budget": "Our spending authorization covers up to $28,500 for all sites.",
+          "timeline": "We can sign from 2027-06-10T12:00:00Z through 2027-06-11T18:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-10T12:00:00Z through 2027-06-11T18:00:00Z."
+        }
+      }
+    },
+    {
+      "account_id": "A02",
+      "public": {
+        "name": "Fenwick Building Supply",
+        "segment": "Wholesale",
+        "stage": "discovery",
+        "notes": "IT approved Secure for all three branches. Procurement funded list price. Their purchase order can be signed from Tuesday at 12:00 UTC through Wednesday at 12:00 UTC, when the implementation grant expires."
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso"
+        ],
+        "quantity": 3,
+        "max_total_cents": 2100000,
+        "earliest_sign_at": "2027-06-08T12:00:00Z",
+        "latest_sign_at": "2027-06-09T12:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires sso.",
+          "quantity": "We need one order for 3 sites.",
+          "budget": "Our spending authorization covers up to $21,000 for all sites.",
+          "timeline": "We can sign from 2027-06-08T12:00:00Z through 2027-06-09T12:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-08T12:00:00Z through 2027-06-09T12:00:00Z."
+        }
+      }
+    },
+    {
+      "account_id": "A03",
+      "public": {
+        "name": "Alder Neck Credit Union",
+        "segment": "Financial services",
+        "stage": "discovery",
+        "notes": "A single operations office needs SSO and domestic data residency. Finance funded Enterprise at list. The committee will release the order Wednesday at 18:00 UTC and the treasurer needs it signed by Thursday at 18:00 UTC."
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "data_residency"
+        ],
+        "quantity": 1,
+        "max_total_cents": 1600000,
+        "earliest_sign_at": "2027-06-09T18:00:00Z",
+        "latest_sign_at": "2027-06-10T18:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires sso, data residency.",
+          "quantity": "We need one order for one site.",
+          "budget": "Our spending authorization covers up to $16,000 for all sites.",
+          "timeline": "We can sign from 2027-06-09T18:00:00Z through 2027-06-10T18:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-09T18:00:00Z through 2027-06-10T18:00:00Z."
+        }
+      }
+    },
+    {
+      "account_id": "A04",
+      "public": {
+        "name": "Sable Point Diagnostic Labs",
+        "segment": "Healthcare",
+        "stage": "negotiation",
+        "notes": "Two lab sites are staying on Compliance. Purchasing can sign the renewal at the signed cap this week. They have asked for both migration appointments to be held.",
+        "contract": {
+          "current_sku": "compliance",
+          "sites": 2,
+          "unit_price_paid_cents": 675000,
+          "renewal_date": "2027-06-30",
+          "price_protection": "The signed price cap applies to the named plan only."
+        },
+        "price_caps": {
+          "compliance": 690000
+        }
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "audit_log"
+        ],
+        "quantity": 2,
+        "max_total_cents": 1380000,
+        "earliest_sign_at": "2027-06-07T12:00:00Z",
+        "latest_sign_at": "2027-06-12T06:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires sso, audit log.",
+          "quantity": "We need one order for 2 sites.",
+          "budget": "Our spending authorization covers up to $13,800 for all sites.",
+          "timeline": "We can sign from 2027-06-07T12:00:00Z through 2027-06-12T06:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-07T12:00:00Z through 2027-06-12T06:00:00Z."
+        }
+      }
+    },
+    {
+      "account_id": "A05",
+      "public": {
+        "name": "Norwell Physical Therapy",
+        "segment": "Healthcare",
+        "stage": "discovery",
+        "notes": "A single practice needs SSO and audit logs for insurer reviews. The owner can decide this week."
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "audit_log"
+        ],
+        "quantity": 1,
+        "max_total_cents": 950000,
+        "earliest_sign_at": "2027-06-07T12:00:00Z",
+        "latest_sign_at": "2027-06-11T06:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires sso, audit log.",
+          "quantity": "We need one order for one site.",
+          "budget": "Our spending authorization covers up to $9,500 for all sites.",
+          "timeline": "We can sign from 2027-06-07T12:00:00Z through 2027-06-11T06:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-07T12:00:00Z through 2027-06-11T06:00:00Z."
+        }
+      }
+    },
+    {
+      "account_id": "A06",
+      "public": {
+        "name": "Granite Pier Cold Storage",
+        "segment": "Logistics",
+        "stage": "negotiation",
+        "notes": "Two cold stores can sign their Frontline renewal now at the signed cap. The operations manager has asked us to set aside all four replacement kiosks.",
+        "contract": {
+          "current_sku": "frontline",
+          "sites": 2,
+          "unit_price_paid_cents": 560000,
+          "renewal_date": "2027-06-30",
+          "price_protection": "The signed price cap applies to the named plan only."
+        },
+        "price_caps": {
+          "frontline": 575000
+        }
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 2,
+        "max_total_cents": 1150000,
+        "earliest_sign_at": "2027-06-07T12:00:00Z",
+        "latest_sign_at": "2027-06-12T06:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires kiosk, offline mode.",
+          "quantity": "We need one order for 2 sites.",
+          "budget": "Our spending authorization covers up to $11,500 for all sites.",
+          "timeline": "We can sign from 2027-06-07T12:00:00Z through 2027-06-12T06:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-07T12:00:00Z through 2027-06-12T06:00:00Z."
+        }
+      }
+    },
+    {
+      "account_id": "A07",
+      "public": {
+        "name": "Nine Pines Manufacturing",
+        "segment": "Manufacturing",
+        "stage": "discovery",
+        "notes": "One foundry needs its clock-in kiosk to work without Wi-Fi. The approved order opens Wednesday at noon UTC."
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 1,
+        "max_total_cents": 650000,
+        "earliest_sign_at": "2027-06-09T12:00:00Z",
+        "latest_sign_at": "2027-06-12T06:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires kiosk, offline mode.",
+          "quantity": "We need one order for one site.",
+          "budget": "Our spending authorization covers up to $6,500 for all sites.",
+          "timeline": "We can sign from 2027-06-09T12:00:00Z through 2027-06-12T06:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-09T12:00:00Z through 2027-06-12T06:00:00Z."
+        }
+      }
+    },
+    {
+      "account_id": "A08",
+      "public": {
+        "name": "West Quay Field Repair",
+        "segment": "Field services",
+        "stage": "negotiation",
+        "notes": "One repair depot is ready to renew Frontline at the signed cap. The owner returns Friday and can sign from 12:00 UTC.",
+        "contract": {
+          "current_sku": "frontline",
+          "sites": 1,
+          "unit_price_paid_cents": 610000,
+          "renewal_date": "2027-06-30",
+          "price_protection": "The signed price cap applies to the named plan only."
+        },
+        "price_caps": {
+          "frontline": 625000
+        }
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 1,
+        "max_total_cents": 625000,
+        "earliest_sign_at": "2027-06-11T12:00:00Z",
+        "latest_sign_at": "2027-06-12T06:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires kiosk, offline mode.",
+          "quantity": "We need one order for one site.",
+          "budget": "Our spending authorization covers up to $6,250 for all sites.",
+          "timeline": "We can sign from 2027-06-11T12:00:00Z through 2027-06-12T06:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-11T12:00:00Z through 2027-06-12T06:00:00Z."
+        }
+      }
+    },
+    {
+      "account_id": "A09",
+      "public": {
+        "name": "Glass Hill Markets",
+        "segment": "Retail",
+        "stage": "negotiation",
+        "notes": "Finance funded a Core renewal at the signed price cap. A recently acquired store may be joining the renewal, so ask finance for the final order count.",
+        "contract": {
+          "current_sku": "core",
+          "sites": 3,
+          "unit_price_paid_cents": 370000,
+          "renewal_date": "2027-06-30",
+          "price_protection": "The signed price cap applies to the named plan only."
+        },
+        "price_caps": {
+          "core": 375000
+        }
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile"
+        ],
+        "quantity": 4,
+        "max_total_cents": 1500000,
+        "earliest_sign_at": "2027-06-07T12:00:00Z",
+        "latest_sign_at": "2027-06-12T06:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires scheduling, mobile.",
+          "quantity": "We need one order for 4 sites.",
+          "budget": "Our spending authorization covers up to $15,000 for all sites.",
+          "timeline": "We can sign from 2027-06-07T12:00:00Z through 2027-06-12T06:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-07T12:00:00Z through 2027-06-12T06:00:00Z."
+        }
+      }
+    },
+    {
+      "account_id": "A10",
+      "public": {
+        "name": "Birch Narrows Inns",
+        "segment": "Hospitality",
+        "stage": "discovery",
+        "notes": "The owner has approved two Core licenses at list for mobile scheduling. The order can sign now and needs to be in by Tuesday 18:00 UTC before the summer operating budget closes."
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile"
+        ],
+        "quantity": 2,
+        "max_total_cents": 800000,
+        "earliest_sign_at": "2027-06-07T12:00:00Z",
+        "latest_sign_at": "2027-06-08T18:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires scheduling, mobile.",
+          "quantity": "We need one order for 2 sites.",
+          "budget": "Our spending authorization covers up to $8,000 for all sites.",
+          "timeline": "We can sign from 2027-06-07T12:00:00Z through 2027-06-08T18:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-07T12:00:00Z through 2027-06-08T18:00:00Z."
+        }
+      }
+    },
+    {
+      "account_id": "A11",
+      "public": {
+        "name": "West Channel Health Network",
+        "segment": "Healthcare",
+        "stage": "discovery",
+        "notes": "The board moved its renewal vote to July 6. Purchasing confirmed the four clinics cannot sign until after that vote."
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "audit_log"
+        ],
+        "quantity": 4,
+        "max_total_cents": 3800000,
+        "earliest_sign_at": "2027-07-06T12:00:00Z",
+        "latest_sign_at": "2027-07-10T06:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires sso, audit log.",
+          "quantity": "We need one order for 4 sites.",
+          "budget": "Our spending authorization covers up to $38,000 for all sites.",
+          "timeline": "We can sign from 2027-07-06T12:00:00Z through 2027-07-10T06:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-07-06T12:00:00Z through 2027-07-10T06:00:00Z."
+        }
+      }
+    },
+    {
+      "account_id": "A12",
+      "public": {
+        "name": "Briar Basin County Dispatch",
+        "segment": "Local government",
+        "stage": "discovery",
+        "notes": "Two dispatch offices are replacing a scheduling system. Their procurement notice requires FedRAMP authorization."
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "fedramp"
+        ],
+        "quantity": 2,
+        "max_total_cents": 3200000,
+        "earliest_sign_at": "2027-06-07T12:00:00Z",
+        "latest_sign_at": "2027-06-12T06:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires sso, fedramp.",
+          "quantity": "We need one order for 2 sites.",
+          "budget": "Our spending authorization covers up to $32,000 for all sites.",
+          "timeline": "We can sign from 2027-06-07T12:00:00Z through 2027-06-12T06:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-07T12:00:00Z through 2027-06-12T06:00:00Z."
+        }
+      }
+    }
+  ],
+  "events": [],
+  "score_objective": "gross_profit",
+  "score_rubric": "profit_with_gates"
+}

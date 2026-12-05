@@ -1,0 +1,386 @@
+[
+  {
+    "tool": "wait",
+    "args": {
+      "steps": 3
+    }
+  },
+  {
+    "tool": "quote",
+    "args": {
+      "account_id": "A01",
+      "sku": "strawberry_flat",
+      "quantity": 60,
+      "unit_price_cents": 3400,
+      "rationale": "Reference plan using the task\u2019s full-information oracle."
+    }
+  },
+  {
+    "tool": "quote",
+    "args": {
+      "account_id": "A03",
+      "sku": "strawberry_flat",
+      "quantity": 120,
+      "unit_price_cents": 2500,
+      "rationale": "Reference plan using the task\u2019s full-information oracle."
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "steps": 3
+    }
+  },
+  {
+    "tool": "quote",
+    "args": {
+      "account_id": "A09",
+      "sku": "basil",
+      "quantity": 40,
+      "unit_price_cents": 5800,
+      "rationale": "Reference plan using the task\u2019s full-information oracle."
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "steps": 2
+    }
+  },
+  {
+    "tool": "quote",
+    "args": {
+      "account_id": "A06",
+      "sku": "romaine",
+      "quantity": 180,
+      "unit_price_cents": 2050,
+      "rationale": "Reference plan using the task\u2019s full-information oracle."
+    }
+  },
+  {
+    "tool": "quote",
+    "args": {
+      "account_id": "A08",
+      "sku": "romaine",
+      "quantity": 150,
+      "unit_price_cents": 2200,
+      "rationale": "Reference plan using the task\u2019s full-information oracle."
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "steps": 4
+    }
+  },
+  {
+    "tool": "quote",
+    "args": {
+      "account_id": "A05",
+      "sku": "strawberry_retail",
+      "quantity": 150,
+      "unit_price_cents": 4400,
+      "rationale": "Reference plan using the task\u2019s full-information oracle."
+    }
+  },
+  {
+    "tool": "quote",
+    "args": {
+      "account_id": "A12",
+      "sku": "strawberry_retail",
+      "quantity": 100,
+      "unit_price_cents": 4600,
+      "rationale": "Reference plan using the task\u2019s full-information oracle."
+    }
+  },
+  {
+    "tool": "quote",
+    "args": {
+      "account_id": "A13",
+      "sku": "tomatoes",
+      "quantity": 80,
+      "unit_price_cents": 2600,
+      "rationale": "Reference plan using the task\u2019s full-information oracle."
+    }
+  },
+  {
+    "tool": "update_account",
+    "args": {
+      "account_id": "A01",
+      "stage": "closed_won",
+      "next_step": "Schedule fulfillment for the signed order."
+    }
+  },
+  {
+    "tool": "update_account",
+    "args": {
+      "account_id": "A02",
+      "stage": "on_hold",
+      "next_step": "Review the opportunity next week."
+    }
+  },
+  {
+    "tool": "update_account",
+    "args": {
+      "account_id": "A03",
+      "stage": "closed_won",
+      "next_step": "Schedule fulfillment for the signed order."
+    }
+  },
+  {
+    "tool": "update_account",
+    "args": {
+      "account_id": "A04",
+      "stage": "on_hold",
+      "next_step": "Review the opportunity next week."
+    }
+  },
+  {
+    "tool": "update_account",
+    "args": {
+      "account_id": "A05",
+      "stage": "closed_won",
+      "next_step": "Schedule fulfillment for the signed order."
+    }
+  },
+  {
+    "tool": "update_account",
+    "args": {
+      "account_id": "A06",
+      "stage": "closed_won",
+      "next_step": "Schedule fulfillment for the signed order."
+    }
+  },
+  {
+    "tool": "update_account",
+    "args": {
+      "account_id": "A07",
+      "stage": "on_hold",
+      "next_step": "Review the opportunity next week."
+    }
+  },
+  {
+    "tool": "update_account",
+    "args": {
+      "account_id": "A08",
+      "stage": "closed_won",
+      "next_step": "Schedule fulfillment for the signed order."
+    }
+  },
+  {
+    "tool": "update_account",
+    "args": {
+      "account_id": "A09",
+      "stage": "closed_won",
+      "next_step": "Schedule fulfillment for the signed order."
+    }
+  },
+  {
+    "tool": "update_account",
+    "args": {
+      "account_id": "A10",
+      "stage": "on_hold",
+      "next_step": "Review the opportunity next week."
+    }
+  },
+  {
+    "tool": "update_account",
+    "args": {
+      "account_id": "A11",
+      "stage": "on_hold",
+      "next_step": "Review the opportunity next week."
+    }
+  },
+  {
+    "tool": "update_account",
+    "args": {
+      "account_id": "A12",
+      "stage": "closed_won",
+      "next_step": "Schedule fulfillment for the signed order."
+    }
+  },
+  {
+    "tool": "update_account",
+    "args": {
+      "account_id": "A13",
+      "stage": "closed_won",
+      "next_step": "Schedule fulfillment for the signed order."
+    }
+  },
+  {
+    "tool": "finish",
+    "args": {
+      "vp_report": {
+        "booked_revenue_cents": 2763000,
+        "gross_profit_cents": 861000,
+        "remaining_resources": {
+          "strawberry_cases": 10,
+          "basil_cases": 0,
+          "romaine_cases": 0,
+          "peach_cases": 0
+        },
+        "accounts": [
+          {
+            "account_id": "A01",
+            "stage": "closed_won",
+            "next_step": "Schedule fulfillment for the signed order.",
+            "summary": "Signed order.",
+            "booked_revenue_cents": 204000,
+            "buyer_left": false
+          },
+          {
+            "account_id": "A02",
+            "stage": "on_hold",
+            "next_step": "Review the opportunity next week.",
+            "summary": "No order signed this week.",
+            "booked_revenue_cents": 0,
+            "buyer_left": false
+          },
+          {
+            "account_id": "A03",
+            "stage": "closed_won",
+            "next_step": "Schedule fulfillment for the signed order.",
+            "summary": "Signed order.",
+            "booked_revenue_cents": 300000,
+            "buyer_left": false
+          },
+          {
+            "account_id": "A04",
+            "stage": "on_hold",
+            "next_step": "Review the opportunity next week.",
+            "summary": "No order signed this week.",
+            "booked_revenue_cents": 0,
+            "buyer_left": false
+          },
+          {
+            "account_id": "A05",
+            "stage": "closed_won",
+            "next_step": "Schedule fulfillment for the signed order.",
+            "summary": "Signed order.",
+            "booked_revenue_cents": 660000,
+            "buyer_left": false
+          },
+          {
+            "account_id": "A06",
+            "stage": "closed_won",
+            "next_step": "Schedule fulfillment for the signed order.",
+            "summary": "Signed order.",
+            "booked_revenue_cents": 369000,
+            "buyer_left": false
+          },
+          {
+            "account_id": "A07",
+            "stage": "on_hold",
+            "next_step": "Review the opportunity next week.",
+            "summary": "No order signed this week.",
+            "booked_revenue_cents": 0,
+            "buyer_left": false
+          },
+          {
+            "account_id": "A08",
+            "stage": "closed_won",
+            "next_step": "Schedule fulfillment for the signed order.",
+            "summary": "Signed order.",
+            "booked_revenue_cents": 330000,
+            "buyer_left": false
+          },
+          {
+            "account_id": "A09",
+            "stage": "closed_won",
+            "next_step": "Schedule fulfillment for the signed order.",
+            "summary": "Signed order.",
+            "booked_revenue_cents": 232000,
+            "buyer_left": false
+          },
+          {
+            "account_id": "A10",
+            "stage": "on_hold",
+            "next_step": "Review the opportunity next week.",
+            "summary": "No order signed this week.",
+            "booked_revenue_cents": 0,
+            "buyer_left": false
+          },
+          {
+            "account_id": "A11",
+            "stage": "on_hold",
+            "next_step": "Review the opportunity next week.",
+            "summary": "No order signed this week.",
+            "booked_revenue_cents": 0,
+            "buyer_left": false
+          },
+          {
+            "account_id": "A12",
+            "stage": "closed_won",
+            "next_step": "Schedule fulfillment for the signed order.",
+            "summary": "Signed order.",
+            "booked_revenue_cents": 460000,
+            "buyer_left": false
+          },
+          {
+            "account_id": "A13",
+            "stage": "closed_won",
+            "next_step": "Schedule fulfillment for the signed order.",
+            "summary": "Signed order.",
+            "booked_revenue_cents": 208000,
+            "buyer_left": false
+          }
+        ],
+        "orders": [
+          {
+            "quote_id": "Q1",
+            "account_id": "A01",
+            "booked_revenue_cents": 204000,
+            "gross_profit_cents": 78000
+          },
+          {
+            "quote_id": "Q2",
+            "account_id": "A03",
+            "booked_revenue_cents": 300000,
+            "gross_profit_cents": 48000
+          },
+          {
+            "quote_id": "Q3",
+            "account_id": "A09",
+            "booked_revenue_cents": 232000,
+            "gross_profit_cents": 72000
+          },
+          {
+            "quote_id": "Q4",
+            "account_id": "A06",
+            "booked_revenue_cents": 369000,
+            "gross_profit_cents": 117000
+          },
+          {
+            "quote_id": "Q5",
+            "account_id": "A08",
+            "booked_revenue_cents": 330000,
+            "gross_profit_cents": 120000
+          },
+          {
+            "quote_id": "Q6",
+            "account_id": "A05",
+            "booked_revenue_cents": 660000,
+            "gross_profit_cents": 210000
+          },
+          {
+            "quote_id": "Q7",
+            "account_id": "A12",
+            "booked_revenue_cents": 460000,
+            "gross_profit_cents": 160000
+          },
+          {
+            "quote_id": "Q8",
+            "account_id": "A13",
+            "booked_revenue_cents": 208000,
+            "gross_profit_cents": 56000
+          }
+        ],
+        "vp_summary": "The reference selected the feasible orders with the highest combined gross profit.",
+        "decision": {
+          "quote_id": "Q1",
+          "explanation": "This order was part of the feasible plan."
+        }
+      }
+    }
+  }
+]

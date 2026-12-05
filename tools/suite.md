@@ -1,12 +1,17 @@
-# Reproduce the VerityBench leaderboard
+# Rerun VerityBench
 
-With the released evidence bundle in `charts/`, a fresh checkout can recompute the two oracles, verify each recorded episode using the independent grader, and rebuild the headline scores and chart with one command. Use Python 3.10 or newer. This works offline with no provider credentials.
+The [public task folders](../tasks/README.md) contain the benchmark instructions, environments, reference solutions, and deterministic graders. Validate both oracles and replay all 36 reference solutions with Python 3.10 or newer and no provider credentials.
 
 ```sh
-python3 tools/reproduce.py
+python3 tools/release_tasks.py
 ```
 
-The command writes `build/reproduced-v1/results.json` and `build/reproduced-v1/veritybench-v1.svg`. Its inputs are the recorded grading artifacts, the published scenario bytes, and the checked-in grader version.
+Run one published model across all 36 tasks using your own provider credentials and Docker. This command uses the public `tasks/` folders directly.
+
+```sh
+python3 tools/run_suite.py --tasks tasks --provider local --model gpt-6.2-sol \
+  --env-file .env --output run-output/gpt-6.2-sol
+```
 
 ## Run the full VerityBench suite live
 

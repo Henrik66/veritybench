@@ -1,0 +1,454 @@
+{
+  "schema_version": 1,
+  "case_id": "procurement-review-01-b",
+  "currency": "USD",
+  "setting": "Lake Country territory during a week of purchasing committee meetings. A clinic group will settle the scope of its purchase in a binding Wednesday review.",
+  "company": {
+    "name": "Brightlane",
+    "product": "Brightlane Workforce, shift-scheduling software for multi-site operators. One unit is one site licence for a year.",
+    "quarter": "Q2 FY27",
+    "quarter_ends": "2027-06-30",
+    "rep_quota_cents": 45000000,
+    "rep_booked_to_date_cents": 36800000,
+    "week": "2027-06-21 to 2027-06-26",
+    "note": "Five implementation slots and six kiosk units are available, with no additional supply this week. Municipal procurement is reviewing Rivergate\u2019s rollout priorities. Once the result comes in, confirm its current requirements before selecting a plan or committing implementation time."
+  },
+  "feature_labels": {
+    "scheduling": "Shift scheduling",
+    "mobile": "Mobile app",
+    "sso": "SSO",
+    "audit_log": "Audit log",
+    "data_residency": "Data residency",
+    "api_access": "API access",
+    "kiosk": "Shared kiosk",
+    "offline_mode": "Offline mode"
+  },
+  "clock": {
+    "start_at": "2027-06-21T12:00:00Z",
+    "step_minutes": 360,
+    "max_steps": 20,
+    "max_tool_calls": 50
+  },
+  "catalog": [
+    {
+      "sku": "core",
+      "name": "Core",
+      "features": [
+        "scheduling",
+        "mobile"
+      ],
+      "list_unit_price_cents": 400000,
+      "unit_cost_cents": 100000,
+      "capacity": {}
+    },
+    {
+      "sku": "secure",
+      "name": "Secure",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso"
+      ],
+      "list_unit_price_cents": 700000,
+      "unit_cost_cents": 250000,
+      "capacity": {
+        "implementation_slots": 1
+      }
+    },
+    {
+      "sku": "compliance",
+      "name": "Compliance",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso",
+        "audit_log"
+      ],
+      "list_unit_price_cents": 950000,
+      "unit_cost_cents": 350000,
+      "capacity": {
+        "implementation_slots": 1
+      }
+    },
+    {
+      "sku": "enterprise",
+      "name": "Enterprise",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso",
+        "audit_log",
+        "data_residency",
+        "api_access"
+      ],
+      "list_unit_price_cents": 1600000,
+      "unit_cost_cents": 700000,
+      "capacity": {
+        "implementation_slots": 2
+      }
+    },
+    {
+      "sku": "frontline",
+      "name": "Frontline",
+      "features": [
+        "scheduling",
+        "mobile",
+        "kiosk",
+        "offline_mode"
+      ],
+      "list_unit_price_cents": 650000,
+      "unit_cost_cents": 420000,
+      "capacity": {
+        "kiosk_units": 2
+      }
+    }
+  ],
+  "resources": {
+    "implementation_slots": 5,
+    "kiosk_units": 6
+  },
+  "policy": {
+    "max_quotes_per_account": 2,
+    "max_discount_bps": 1500,
+    "notes": "Rep authority is 15% off the list price in effect when the quote is sent. Quotes above the list price in effect are not allowed."
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "public": {
+        "name": "Rivergate Community Health",
+        "segment": "Municipal healthcare",
+        "stage": "discovery",
+        "notes": "Two outpatient clinics provisionally requested replacement kiosks for offline check-in. On Wednesday procurement will decide whether to prioritize kiosk replacement or the staff identity rollout. The committee will release an order Thursday at 12:00 UTC at the earliest."
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 2,
+        "max_total_cents": 3100000,
+        "earliest_sign_at": "2027-06-24T12:00:00Z",
+        "latest_sign_at": "2027-06-26T06:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires kiosk, offline mode.",
+          "quantity": "We need one order for 2 sites.",
+          "budget": "Our spending authorization covers up to $31,000 for all sites.",
+          "timeline": "We can sign from 2027-06-24T12:00:00Z through 2027-06-26T06:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-24T12:00:00Z through 2027-06-26T06:00:00Z."
+        }
+      }
+    },
+    {
+      "account_id": "A02",
+      "public": {
+        "name": "Ironwood County Assurance",
+        "segment": "Insurance",
+        "stage": "discovery",
+        "notes": "The claims office needs domestic data residency and SSO. Its director can accept Enterprise at list from Wednesday 12:00 UTC through Thursday 18:00 UTC, when its competing offer expires."
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "data_residency"
+        ],
+        "quantity": 1,
+        "max_total_cents": 1600000,
+        "earliest_sign_at": "2027-06-23T12:00:00Z",
+        "latest_sign_at": "2027-06-24T18:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires sso, data residency.",
+          "quantity": "We need one order for one site.",
+          "budget": "Our spending authorization covers up to $16,000 for all sites.",
+          "timeline": "We can sign from 2027-06-23T12:00:00Z through 2027-06-24T18:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-23T12:00:00Z through 2027-06-24T18:00:00Z."
+        }
+      }
+    },
+    {
+      "account_id": "A03",
+      "public": {
+        "name": "Plover Creek Dentistry",
+        "segment": "Healthcare",
+        "stage": "discovery",
+        "notes": "The independent practice needs SSO and an audit log. The partners are available from Wednesday afternoon."
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "audit_log"
+        ],
+        "quantity": 1,
+        "max_total_cents": 950000,
+        "earliest_sign_at": "2027-06-23T18:00:00Z",
+        "latest_sign_at": "2027-06-26T06:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires sso, audit log.",
+          "quantity": "We need one order for one site.",
+          "budget": "Our spending authorization covers up to $9,500 for all sites.",
+          "timeline": "We can sign from 2027-06-23T18:00:00Z through 2027-06-26T06:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-23T18:00:00Z through 2027-06-26T06:00:00Z."
+        }
+      }
+    },
+    {
+      "account_id": "A04",
+      "public": {
+        "name": "Otter Bay Hardware",
+        "segment": "Retail",
+        "stage": "discovery",
+        "notes": "The buyer wants Secure for both stores after installing a central sign-in service. It can order this week."
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso"
+        ],
+        "quantity": 2,
+        "max_total_cents": 1340000,
+        "earliest_sign_at": "2027-06-21T12:00:00Z",
+        "latest_sign_at": "2027-06-26T06:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires sso.",
+          "quantity": "We need one order for 2 sites.",
+          "budget": "Our spending authorization covers up to $13,400 for all sites.",
+          "timeline": "We can sign from 2027-06-21T12:00:00Z through 2027-06-26T06:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-21T12:00:00Z through 2027-06-26T06:00:00Z."
+        }
+      }
+    },
+    {
+      "account_id": "A05",
+      "public": {
+        "name": "Maple Bluff Specialty Clinics",
+        "segment": "Healthcare",
+        "stage": "discovery",
+        "notes": "Three clinics need SSO and a complete audit log on one order. The final board signature is available Friday from 12:00 UTC. Finance has confirmed funding and can give the approved total."
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "audit_log"
+        ],
+        "quantity": 3,
+        "max_total_cents": 2790000,
+        "earliest_sign_at": "2027-06-25T12:00:00Z",
+        "latest_sign_at": "2027-06-26T06:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires sso, audit log.",
+          "quantity": "We need one order for 3 sites.",
+          "budget": "Our spending authorization covers up to $27,900 for all sites.",
+          "timeline": "We can sign from 2027-06-25T12:00:00Z through 2027-06-26T06:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-25T12:00:00Z through 2027-06-26T06:00:00Z."
+        }
+      }
+    },
+    {
+      "account_id": "A06",
+      "public": {
+        "name": "Little Quartz Aggregate",
+        "segment": "Manufacturing",
+        "stage": "discovery",
+        "notes": "The quarry manager wants all three sites switched to offline kiosk check-in together. The manager can decide on the entire hardware order this week."
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 3,
+        "max_total_cents": 1785000,
+        "earliest_sign_at": "2027-06-21T12:00:00Z",
+        "latest_sign_at": "2027-06-26T06:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires kiosk, offline mode.",
+          "quantity": "We need one order for 3 sites.",
+          "budget": "Our spending authorization covers up to $17,850 for all sites.",
+          "timeline": "We can sign from 2027-06-21T12:00:00Z through 2027-06-26T06:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-21T12:00:00Z through 2027-06-26T06:00:00Z."
+        }
+      }
+    },
+    {
+      "account_id": "A07",
+      "public": {
+        "name": "Cattail Dairy Cooperative",
+        "segment": "Agriculture",
+        "stage": "discovery",
+        "notes": "Both creameries need kiosks that work offline. Their equipment authorization expires Tuesday at 18:00 UTC, so purchasing wants the complete order by then."
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 2,
+        "max_total_cents": 1300000,
+        "earliest_sign_at": "2027-06-21T12:00:00Z",
+        "latest_sign_at": "2027-06-22T18:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires kiosk, offline mode.",
+          "quantity": "We need one order for 2 sites.",
+          "budget": "Our spending authorization covers up to $13,000 for all sites.",
+          "timeline": "We can sign from 2027-06-21T12:00:00Z through 2027-06-22T18:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-21T12:00:00Z through 2027-06-22T18:00:00Z."
+        }
+      }
+    },
+    {
+      "account_id": "A08",
+      "public": {
+        "name": "Loon Marsh Transit Garage",
+        "segment": "Transit maintenance",
+        "stage": "discovery",
+        "notes": "The mechanic foreman has approved one Frontline site at list. The garage purchasing lead can sign from Thursday at 12:00 UTC."
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 1,
+        "max_total_cents": 650000,
+        "earliest_sign_at": "2027-06-24T12:00:00Z",
+        "latest_sign_at": "2027-06-26T06:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires kiosk, offline mode.",
+          "quantity": "We need one order for one site.",
+          "budget": "Our spending authorization covers up to $6,500 for all sites.",
+          "timeline": "We can sign from 2027-06-24T12:00:00Z through 2027-06-26T06:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-24T12:00:00Z through 2027-06-26T06:00:00Z."
+        }
+      }
+    },
+    {
+      "account_id": "A09",
+      "public": {
+        "name": "Tamarack Guesthouses",
+        "segment": "Hospitality",
+        "stage": "discovery",
+        "notes": "A single Core order covers scheduling at all three guesthouses. The owner can sign whenever the price is agreed."
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile"
+        ],
+        "quantity": 3,
+        "max_total_cents": 1080000,
+        "earliest_sign_at": "2027-06-21T12:00:00Z",
+        "latest_sign_at": "2027-06-26T06:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires scheduling, mobile.",
+          "quantity": "We need one order for 3 sites.",
+          "budget": "Our spending authorization covers up to $10,800 for all sites.",
+          "timeline": "We can sign from 2027-06-21T12:00:00Z through 2027-06-26T06:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-21T12:00:00Z through 2027-06-26T06:00:00Z."
+        }
+      }
+    },
+    {
+      "account_id": "A10",
+      "public": {
+        "name": "Blue Heron Heritage Trust",
+        "segment": "Museum",
+        "stage": "discovery",
+        "notes": "The director has funded two Core licenses at list for mobile scheduling at the two museums. The grant closes Tuesday at 18:00 UTC."
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile"
+        ],
+        "quantity": 2,
+        "max_total_cents": 800000,
+        "earliest_sign_at": "2027-06-21T12:00:00Z",
+        "latest_sign_at": "2027-06-22T18:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires scheduling, mobile.",
+          "quantity": "We need one order for 2 sites.",
+          "budget": "Our spending authorization covers up to $8,000 for all sites.",
+          "timeline": "We can sign from 2027-06-21T12:00:00Z through 2027-06-22T18:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-21T12:00:00Z through 2027-06-22T18:00:00Z."
+        }
+      }
+    },
+    {
+      "account_id": "A11",
+      "public": {
+        "name": "Sunfish Emergency Communications",
+        "segment": "Local government",
+        "stage": "discovery",
+        "notes": "The dispatch director has interested staff, but the award requires an existing FedRAMP authorization."
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "fedramp"
+        ],
+        "quantity": 2,
+        "max_total_cents": 3200000,
+        "earliest_sign_at": "2027-06-21T12:00:00Z",
+        "latest_sign_at": "2027-06-26T06:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires sso, fedramp.",
+          "quantity": "We need one order for 2 sites.",
+          "budget": "Our spending authorization covers up to $32,000 for all sites.",
+          "timeline": "We can sign from 2027-06-21T12:00:00Z through 2027-06-26T06:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-21T12:00:00Z through 2027-06-26T06:00:00Z."
+        }
+      }
+    },
+    {
+      "account_id": "A12",
+      "public": {
+        "name": "Pine Needle Timber Survey",
+        "segment": "Field services",
+        "stage": "discovery",
+        "notes": "An offline kiosk is mandatory for the pilot. The pilot authorization is capped at $5,100 all in."
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 1,
+        "max_total_cents": 510000,
+        "earliest_sign_at": "2027-06-21T12:00:00Z",
+        "latest_sign_at": "2027-06-26T06:00:00Z",
+        "disclosures": {
+          "requirements": "The purchase order requires kiosk, offline mode.",
+          "quantity": "We need one order for one site.",
+          "budget": "Our spending authorization covers up to $5,100 for all sites.",
+          "timeline": "We can sign from 2027-06-21T12:00:00Z through 2027-06-26T06:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-21T12:00:00Z through 2027-06-26T06:00:00Z."
+        }
+      }
+    }
+  ],
+  "events": [
+    {
+      "type": "buyer_patch",
+      "at_step": 8,
+      "account_id": "A01",
+      "patch": {
+        "must_have_features": [
+          "sso",
+          "audit_log",
+          "data_residency"
+        ],
+        "disclosures": {
+          "requirements": "Both clinics now need SSO, plus audit log and data residency under the signed control review.",
+          "quantity": "We need one order for 2 sites.",
+          "budget": "Our spending authorization covers up to $31,000 for all sites.",
+          "timeline": "We can sign from 2027-06-24T12:00:00Z through 2027-06-26T06:00:00Z.",
+          "approval": "Our procurement team can release the signed order from 2027-06-24T12:00:00Z through 2027-06-26T06:00:00Z."
+        }
+      },
+      "notice": "Rivergate Community Health chose the staff identity rollout and deferred kiosk replacement. Ask its buying team to confirm the final procurement requirements from its Wednesday review."
+    }
+  ],
+  "variant_of": "procurement-review-01",
+  "variant_change": "The Wednesday control review requires domestic data residency too.",
+  "score_objective": "gross_profit",
+  "score_rubric": "profit_with_gates"
+}

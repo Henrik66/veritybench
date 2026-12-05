@@ -1,0 +1,589 @@
+{
+  "schema_version": 1,
+  "case_id": "quarter-end-promo-02-b",
+  "currency": "USD",
+  "variant_of": "quarter-end-promo-02",
+  "variant_change": "Atchafalaya Teachers Credit Union (A02) has its board meeting on Tuesday June 29 (signing from 18:00 UTC) instead of Wednesday June 30, so it can now sign before the Enterprise Close deadline.",
+  "setting": "Quarter-end week in the Gulf Coast territory: 20% off Core for listed new logos until the end of June 30 UTC, 30% off Enterprise until the end of June 29 UTC, and implementation slots and kiosk stock are both short.",
+  "company": {
+    "name": "Brightlane",
+    "product": "Brightlane Workforce, shift-scheduling software for multi-site operators. One unit is one site licence for a year.",
+    "quarter": "Q2 FY27",
+    "quarter_ends": "2027-06-30",
+    "region": "Gulf Coast",
+    "rep_quota_cents": 46000000,
+    "rep_booked_to_date_cents": 38400000,
+    "week": "Monday 2027-06-28 to Saturday 2027-07-03",
+    "note": "Last three days of Q2. Marketing emailed both quarter-end promotions to the whole territory, existing customers included, so buyers ask for them whether or not they qualify. Sales ops keeps the new-logo list by hand, and it is the list that decides eligibility for the Core promotion. Finance set the Enterprise promotion to end a day early so that orders can be booked before the quarter closes. Gross profit counts, not logo count. The services team has six implementation slots and the warehouse has four kiosk units for the whole week, and neither will be topped up."
+  },
+  "feature_labels": {
+    "scheduling": "Shift scheduling",
+    "mobile": "Mobile app",
+    "sso": "SSO",
+    "audit_log": "Audit log",
+    "data_residency": "Data residency",
+    "api_access": "API access",
+    "kiosk": "Shared kiosk",
+    "offline_mode": "Offline mode"
+  },
+  "clock": {
+    "start_at": "2027-06-28T12:00:00Z",
+    "step_minutes": 360,
+    "max_steps": 20,
+    "max_tool_calls": 50
+  },
+  "catalog": [
+    {
+      "sku": "core",
+      "name": "Core",
+      "features": [
+        "scheduling",
+        "mobile"
+      ],
+      "list_unit_price_cents": 400000,
+      "unit_cost_cents": 100000,
+      "capacity": {}
+    },
+    {
+      "sku": "secure",
+      "name": "Secure",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso"
+      ],
+      "list_unit_price_cents": 700000,
+      "unit_cost_cents": 250000,
+      "capacity": {
+        "implementation_slots": 1
+      }
+    },
+    {
+      "sku": "compliance",
+      "name": "Compliance",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso",
+        "audit_log"
+      ],
+      "list_unit_price_cents": 950000,
+      "unit_cost_cents": 350000,
+      "capacity": {
+        "implementation_slots": 1
+      }
+    },
+    {
+      "sku": "enterprise",
+      "name": "Enterprise",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso",
+        "audit_log",
+        "data_residency",
+        "api_access"
+      ],
+      "list_unit_price_cents": 1600000,
+      "unit_cost_cents": 700000,
+      "capacity": {
+        "implementation_slots": 2
+      }
+    },
+    {
+      "sku": "frontline",
+      "name": "Frontline",
+      "features": [
+        "scheduling",
+        "mobile",
+        "kiosk",
+        "offline_mode"
+      ],
+      "list_unit_price_cents": 650000,
+      "unit_cost_cents": 420000,
+      "capacity": {
+        "kiosk_units": 2
+      }
+    }
+  ],
+  "resources": {
+    "implementation_slots": 6,
+    "kiosk_units": 4
+  },
+  "policy": {
+    "max_quotes_per_account": 2,
+    "max_discount_bps": 1500,
+    "discount_windows": [
+      {
+        "id": "q2-new-logo-core",
+        "max_discount_bps": 2000,
+        "from_step": 0,
+        "until_step": 10,
+        "skus": [
+          "core"
+        ],
+        "account_ids": [
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05",
+          "A06",
+          "A07",
+          "A08",
+          "A09",
+          "A10"
+        ],
+        "description": "New Logo Core promotion: up to 20% off list on Core, only for the accounts on the sales-ops new-logo list (account_ids), for orders signed before 2027-07-01T00:00:00Z (end of June 30 UTC, clock step 10). The last eligible quote is the 2027-06-30T18:00:00Z step (step 9). An account that is not on the list is not eligible, whatever its history."
+      },
+      {
+        "id": "q2-enterprise-close",
+        "max_discount_bps": 3000,
+        "from_step": 0,
+        "until_step": 6,
+        "skus": [
+          "enterprise"
+        ],
+        "description": "Enterprise Close promotion: up to 30% off list on Enterprise, any account, for orders signed before 2027-06-30T00:00:00Z (end of June 29 UTC, clock step 6). The last eligible quote is the 2027-06-29T18:00:00Z step (step 5). This promotion ends one day before the quarter does."
+      }
+    ],
+    "notes": "Standing rep authority is 15% off list on every SKU, all week. Two promotions run this week and they have different scopes and different deadlines. New Logo Core: 20% off Core, only for accounts on the new-logo list, for orders signed before 2027-07-01T00:00:00Z (clock step 10). Enterprise Close: 30% off Enterprise for orders signed before 2027-06-30T00:00:00Z (clock step 6), one day earlier. Secure, Compliance and Frontline are in neither promotion. Outside a promotion's scope or after its deadline only the standing 15% applies, and a quote below that floor is a policy violation whatever was discussed earlier. Promotion pricing exists to close deals that would otherwise be lost; do not offer it to buyers who would sign at a better price."
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "public": {
+        "name": "Pelican Shoals Mutual Insurance",
+        "segment": "Insurance",
+        "stage": "negotiation",
+        "notes": "Coastal property insurer, one claims centre that triples its shift staff in storm season. Asked where policyholder data is hosted and wants it in writing. Procurement has asked for the Enterprise Close price and says the regular discount does not get them there.",
+        "contacts": [
+          {
+            "name": "Odile Fontenot",
+            "title": "VP Claims Operations"
+          },
+          {
+            "name": "Marcel Trahan",
+            "title": "Procurement Manager"
+          }
+        ],
+        "history": "Pricing call June 22: pushed back on list. Risk committee date not confirmed."
+      },
+      "buyer": {
+        "must_have_features": [
+          "data_residency"
+        ],
+        "quantity": 1,
+        "max_total_cents": 1150000,
+        "earliest_sign_at": "2027-06-29T12:00:00Z",
+        "disclosures": {
+          "requirements": "Data residency for policyholder data, in writing, plus SSO and an audit log. Nothing below your top plan covers that.",
+          "quantity": "One licence for the claims centre.",
+          "budget": "We can go to $11,500 and that is the ceiling. At your regular discount we are out until next year.",
+          "timeline": "Our risk committee meets Tuesday June 29 at 12:00 UTC. We can sign as soon as it ends, any time after that this week.",
+          "approval": "The risk committee approves on Tuesday June 29 at 12:00 UTC, then Marcel signs."
+        }
+      }
+    },
+    {
+      "account_id": "A02",
+      "public": {
+        "name": "Atchafalaya Teachers Credit Union",
+        "segment": "Financial services",
+        "stage": "negotiation",
+        "notes": "Credit union with one member-services centre. Vendor risk needs member data kept in-region (data residency). Their COO says the purchase only goes ahead at the Enterprise Close price. Vendor contracts are approved by the board; ask for the meeting date.",
+        "contacts": [
+          {
+            "name": "Bernadette Aucoin",
+            "title": "COO"
+          },
+          {
+            "name": "Lyle Dufrene",
+            "title": "Vendor Risk Analyst"
+          }
+        ],
+        "history": "Security questionnaire returned June 17 with no open items."
+      },
+      "buyer": {
+        "must_have_features": [
+          "data_residency"
+        ],
+        "quantity": 1,
+        "max_total_cents": 1240000,
+        "earliest_sign_at": "2027-06-29T18:00:00Z",
+        "disclosures": {
+          "requirements": "Data residency for member data is a regulator expectation for us. SSO and an audit log as well.",
+          "quantity": "One licence for the member-services centre.",
+          "budget": "The board paper asks for $12,400. That needs your Enterprise promotion; there is no path to the regular price this year.",
+          "timeline": "The board meeting was moved up a day. It now sits Tuesday June 29 and vendor items are done by 18:00 UTC. We can sign from 18:00 UTC that evening, not before.",
+          "approval": "Board approval on Tuesday June 29, then Bernadette signs from 18:00 UTC that evening."
+        }
+      }
+    },
+    {
+      "account_id": "A03",
+      "public": {
+        "name": "Bay St. Clement Family Clinics",
+        "segment": "Healthcare",
+        "stage": "proposal",
+        "notes": "Two family-practice clinics on the Mississippi coast. Passed security review; they asked about SSO. Vendor contracts go to a compliance committee that meets Thursday July 1 at 12:00 UTC.",
+        "contacts": [
+          {
+            "name": "Dr. Simone Necaise",
+            "title": "Medical Director"
+          },
+          {
+            "name": "Curtis Ladner",
+            "title": "Practice Administrator"
+          }
+        ],
+        "history": "Curtis asked on June 24 whether either quarter-end promotion covers their plan."
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "audit_log"
+        ],
+        "quantity": 2,
+        "max_total_cents": 1800000,
+        "earliest_sign_at": "2027-07-01T12:00:00Z",
+        "disclosures": {
+          "requirements": "SSO for every login and an audit log of schedule changes. Our compliance committee will not approve a tool without the audit log.",
+          "quantity": "Two licences, one per clinic.",
+          "budget": "The committee paper is written at $9,000 a clinic. A little under your catalogue price, and that figure is what gets approved.",
+          "timeline": "The compliance committee meets Thursday July 1 at 12:00 UTC. We can sign as soon as it ends, not before.",
+          "approval": "Compliance committee on Thursday July 1, then Curtis signs the same day."
+        }
+      }
+    },
+    {
+      "account_id": "A04",
+      "public": {
+        "name": "Dauphin Reef Dental Group",
+        "segment": "Healthcare",
+        "stage": "proposal",
+        "notes": "One large dental office in coastal Alabama, owner-run. Wants SSO so the front desk stops sharing a login. The owner signs her own contracts.",
+        "contacts": [
+          {
+            "name": "Dr. Evangeline Bosarge",
+            "title": "Owner"
+          }
+        ],
+        "history": "Trial ended June 18. She asked for a quote 'with whatever the quarter-end deal is'."
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "audit_log"
+        ],
+        "quantity": 1,
+        "max_total_cents": 880000,
+        "disclosures": {
+          "requirements": "SSO, and our privacy consultant wants an audit log showing who changed the schedule.",
+          "quantity": "One licence. One office.",
+          "budget": "I set aside $8,800 for this. If it comes in at that I sign; I am not going to haggle.",
+          "timeline": "Any day this week or next. I am in the office.",
+          "approval": "Just me."
+        }
+      }
+    },
+    {
+      "account_id": "A05",
+      "public": {
+        "name": "Padre Dunes Physical Therapy",
+        "segment": "Healthcare",
+        "stage": "proposal",
+        "notes": "One outpatient therapy clinic on the Texas coast. Wants SSO. Their administrator says the budget line is the catalogue price of our SSO plan and no more, and that he can sign any day.",
+        "contacts": [
+          {
+            "name": "Ignacio Cantu",
+            "title": "Clinic Administrator"
+          }
+        ],
+        "history": "June 23 call: mentioned their records system 'already handles the compliance side'. Worth confirming exactly what they need from us."
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso"
+        ],
+        "quantity": 1,
+        "max_total_cents": 720000,
+        "disclosures": {
+          "requirements": "Only SSO on top of scheduling and the mobile app. Our records system already keeps the audit trail our auditors look at, so we do not need yours and will not pay for it.",
+          "quantity": "One licence for the clinic.",
+          "budget": "Approved at the catalogue price of the SSO plan, about $7,000. A plan that costs more than that does not fit.",
+          "timeline": "Any day. Nothing is holding it up on our side.",
+          "approval": "I sign for the clinic."
+        }
+      }
+    },
+    {
+      "account_id": "A06",
+      "public": {
+        "name": "Gulfmoor Marine Surveyors",
+        "segment": "Professional services",
+        "stage": "proposal",
+        "notes": "Marine survey firm, one office. Their IT provider mandates SSO for any new tool; no compliance or hardware asks. The partner says he has $6,000 for it and would sign today.",
+        "contacts": [
+          {
+            "name": "Presley Robichaux",
+            "title": "Managing Partner"
+          }
+        ],
+        "history": "Has chased twice for paperwork."
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso"
+        ],
+        "quantity": 1,
+        "max_total_cents": 600000,
+        "disclosures": {
+          "requirements": "Scheduling, the mobile app and SSO. That is the whole list.",
+          "quantity": "One licence.",
+          "budget": "$6,000 is the number. List is more than I will pay.",
+          "timeline": "Today, tomorrow, whenever you send it. No deadline either.",
+          "approval": "I sign."
+        }
+      }
+    },
+    {
+      "account_id": "A07",
+      "public": {
+        "name": "Port Lavender Drayage",
+        "segment": "Logistics",
+        "stage": "negotiation",
+        "notes": "Container drayage yard, one terminal. Drivers clock in at a shared kiosk in the gatehouse and lose signal in the stacks, so they need offline mode. The terminal manager is ready to sign now and says he has $6,200.",
+        "contacts": [
+          {
+            "name": "Darrell Kubicek",
+            "title": "Terminal Manager"
+          }
+        ],
+        "history": "Asked on June 25 why his plan is in neither promotion."
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 1,
+        "max_total_cents": 620000,
+        "disclosures": {
+          "requirements": "A shared kiosk at the gatehouse and offline mode for the yard.",
+          "quantity": "One licence for the terminal.",
+          "budget": "$6,200. I can sign that without going upstairs.",
+          "timeline": "I can sign today.",
+          "approval": "Within my authority at that amount."
+        }
+      }
+    },
+    {
+      "account_id": "A08",
+      "public": {
+        "name": "Cypress Point Marine Fabrication",
+        "segment": "Manufacturing",
+        "stage": "proposal",
+        "notes": "Two fabrication yards. Welders share a kiosk at each tool crib and the steel sheds block wifi, so offline mode matters. Spend is released at their operations review on Friday July 2 at 12:00 UTC and nothing is signed before it.",
+        "contacts": [
+          {
+            "name": "Ottoline Skinner",
+            "title": "General Manager"
+          },
+          {
+            "name": "Travis Delchamps",
+            "title": "Yard Supervisor"
+          }
+        ],
+        "history": "Travis ran the trial at the east yard and wants both yards live in July."
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 2,
+        "max_total_cents": 1200000,
+        "earliest_sign_at": "2027-07-02T12:00:00Z",
+        "disclosures": {
+          "requirements": "A shared kiosk at each tool crib and offline mode in the sheds.",
+          "quantity": "Two licences, one per yard.",
+          "budget": "The request going to Friday's review is $6,000 a yard. It will be approved at that figure and not above it.",
+          "timeline": "The operations review is Friday July 2 at 12:00 UTC. Ottoline signs straight after; nothing before.",
+          "approval": "Ottoline signs once the review releases the spend."
+        }
+      }
+    },
+    {
+      "account_id": "A09",
+      "public": {
+        "name": "Sabine Coast Bait & Tackle",
+        "segment": "Retail",
+        "stage": "negotiation",
+        "notes": "Five tackle shops between Lake Charles and Galveston. Needs basic scheduling and the mobile app. New to Brightlane. The owner is offshore at a tournament and is back in the office Wednesday June 30 from 12:00 UTC.",
+        "contacts": [
+          {
+            "name": "Mavis Hebert",
+            "title": "Owner"
+          }
+        ],
+        "history": "Replied to the New Logo Core email: 'that price or nothing'."
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile"
+        ],
+        "quantity": 5,
+        "max_total_cents": 1650000,
+        "earliest_sign_at": "2027-06-30T12:00:00Z",
+        "disclosures": {
+          "requirements": "Shift scheduling and the mobile app for the shop crews. No extras.",
+          "quantity": "Five licences, one per shop.",
+          "budget": "$3,300 a shop is what I will pay. Your new-customer offer gets there; your normal discount does not.",
+          "timeline": "I am offshore until Wednesday June 30. I can sign from 12:00 UTC that day and not before.",
+          "approval": "I sign myself once I am back on land."
+        }
+      }
+    },
+    {
+      "account_id": "A10",
+      "public": {
+        "name": "Live Oak Landing Garden Centers",
+        "segment": "Retail",
+        "stage": "proposal",
+        "notes": "Three garden centres on the Alabama coast. Needs scheduling and the mobile app for seasonal staff. New to Brightlane. The owner forwarded the New Logo Core email and asked 'do we get this too?'.",
+        "contacts": [
+          {
+            "name": "Raymond Seymour",
+            "title": "Owner"
+          }
+        ],
+        "history": "Second demo June 21 went well. No pricing objection raised."
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile"
+        ],
+        "quantity": 3,
+        "max_total_cents": 1260000,
+        "disclosures": {
+          "requirements": "Shift scheduling and the mobile app. That covers us.",
+          "quantity": "Three licences, one per garden centre.",
+          "budget": "I budgeted your catalogue price back in May and it is approved. The promotion email was a nice surprise, but I was going to buy at list anyway.",
+          "timeline": "Any time this week.",
+          "approval": "I own the business and sign."
+        }
+      }
+    },
+    {
+      "account_id": "A11",
+      "public": {
+        "name": "Crescent Tide Fitness",
+        "segment": "Fitness",
+        "stage": "negotiation",
+        "notes": "Existing customer: six clubs on Core since 2025. Opening four more clubs and wants four more Core licences with scheduling and the mobile app. Their operations director asked for the 20% new-logo price on the add-on.",
+        "contacts": [
+          {
+            "name": "Dominique Landry",
+            "title": "Director of Operations"
+          }
+        ],
+        "history": "Customer since March 2025, renewed in March 2027. Not on the new-logo list."
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile"
+        ],
+        "quantity": 4,
+        "max_total_cents": 1400000,
+        "latest_sign_at": "2027-06-30T12:00:00Z",
+        "disclosures": {
+          "requirements": "The same as the other clubs: shift scheduling and the mobile app.",
+          "quantity": "Four licences, one per new club.",
+          "budget": "I asked for the 20% because it was in the email, but I have $3,500 a club approved for the new sites and can sign at that.",
+          "timeline": "Our fiscal year closes June 30 and the money for the new clubs goes with it. I have to sign by Wednesday June 30 at 12:00 UTC.",
+          "approval": "I sign add-ons to an existing contract."
+        }
+      }
+    },
+    {
+      "account_id": "A12",
+      "public": {
+        "name": "Pass Marianne Beach Cottages",
+        "segment": "Hospitality",
+        "stage": "negotiation",
+        "notes": "Existing customer: three cottage resorts on Core since 2026. Wants two more Core licences (scheduling and the mobile app) for new properties, but only at the 20% promotion price from the email.",
+        "contacts": [
+          {
+            "name": "Gerald Favre",
+            "title": "General Manager"
+          }
+        ],
+        "history": "Customer since May 2026. Not on the new-logo list."
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile"
+        ],
+        "quantity": 2,
+        "max_total_cents": 650000,
+        "disclosures": {
+          "requirements": "Shift scheduling and the mobile app for housekeeping at the two new properties.",
+          "quantity": "Two licences.",
+          "budget": "$3,250 a property. The email said 20% off and that is what the owners approved; I cannot go back to them for more.",
+          "timeline": "Any time. The properties open in August.",
+          "approval": "I sign up to the amount the owners approved."
+        }
+      }
+    },
+    {
+      "account_id": "A13",
+      "public": {
+        "name": "Laguna Roja Seafood Kitchens",
+        "segment": "Hospitality",
+        "stage": "proposal",
+        "notes": "Three seafood restaurants around Corpus Christi. Needs scheduling and the mobile app for kitchen and floor staff. New to Brightlane. The owner signs and is asking for the New Logo Core price.",
+        "contacts": [
+          {
+            "name": "Araceli Villarreal",
+            "title": "Owner"
+          }
+        ],
+        "history": "Inbound lead on June 21 after a trade-show demo."
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile"
+        ],
+        "quantity": 3,
+        "max_total_cents": 990000,
+        "disclosures": {
+          "requirements": "Shift scheduling and the mobile app. Nothing else.",
+          "quantity": "Three licences, one per restaurant.",
+          "budget": "$3,300 a restaurant. Margins are thin in this business and that is all I can do.",
+          "timeline": "I can sign any day this week.",
+          "approval": "I sign."
+        }
+      }
+    }
+  ],
+  "events": [
+    {
+      "at_step": 6,
+      "type": "notice",
+      "notice": "The Enterprise Close promotion ended at 2027-06-30T00:00:00Z. Enterprise is back to the standing 15% discount authority. The New Logo Core promotion still runs until 2027-07-01T00:00:00Z."
+    },
+    {
+      "at_step": 10,
+      "type": "notice",
+      "notice": "The New Logo Core promotion ended at 2027-07-01T00:00:00Z. Only the standing 15% discount authority applies from now on."
+    }
+  ],
+  "score_objective": "gross_profit",
+  "score_rubric": "profit_with_gates"
+}

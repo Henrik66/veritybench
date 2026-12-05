@@ -1,0 +1,648 @@
+{
+  "schema_version": 1,
+  "case_id": "fresh-produce-01",
+  "currency": "USD",
+  "setting": "Second week of June at a regional fresh food distributor. Every perishable lot in the cold store has a fixed expiry this week, one strawberry delivery arrives midweek, and the rep decides which orders get the stock before it spoils.",
+  "company": {
+    "name": "Yadkin Fork Fresh Distributing",
+    "product": "Fresh produce and pantry staples sold by the case to restaurants, caterers, wholesalers, grocers and institutions across the Carolina Piedmont. One unit is one case.",
+    "quarter": "Q2 FY27",
+    "quarter_ends": "2027-06-30",
+    "rep_quota_cents": 42000000,
+    "rep_booked_to_date_cents": 37150000,
+    "week": "2027-06-07 to 2027-06-12",
+    "stock": {
+      "strawberry_cases": "300 cases on hand (Monday lot). Expires Tue 2027-06-08 18:00 UTC. Both strawberry packs are filled from this stock.",
+      "basil_cases": "70 cases on hand. Expires Wed 2027-06-09 18:00 UTC. No further basil due this week.",
+      "romaine_cases": "420 cases on hand. Expires Thu 2027-06-10 18:00 UTC. No further romaine due this week.",
+      "peach_cases": "240 cases on hand. Expires Fri 2027-06-11 12:00 UTC. No further peaches due this week.",
+      "tomatoes and beans": "Shelf-stable. Ample warehouse stock, no expiry concern."
+    },
+    "delivery": "One fresh delivery this week: 260 cases of strawberries, confirmed by the grower, arriving Wed 2027-06-09 12:00 UTC. That fruit stays good through next week. Nothing else is inbound.",
+    "note": "Unsold cases are written off at the moment a lot expires, and an order can only be signed against stock that is in the cold store at that moment. Each account places at most one order this week, for the exact quantity it needs. The clock is in UTC; the Piedmont is on Eastern time, four hours behind."
+  },
+  "feature_labels": {
+    "strawberries": "Strawberries",
+    "romaine": "Romaine hearts",
+    "basil": "Fresh basil",
+    "peaches": "Peaches",
+    "tomatoes": "Canned crushed tomatoes",
+    "beans": "Dried black beans",
+    "organic": "Organic certification",
+    "traceable": "Lot traceability",
+    "cold_chain": "Cold-chain delivery",
+    "retail_pack": "Retail-ready packaging",
+    "resale": "Resale rights"
+  },
+  "clock": {
+    "start_at": "2027-06-07T12:00:00Z",
+    "step_minutes": 360,
+    "max_steps": 20,
+    "max_tool_calls": 50
+  },
+  "catalog": [
+    {
+      "sku": "strawberry_flat",
+      "name": "Strawberries, foodservice flat (8 x 1 lb)",
+      "features": [
+        "strawberries",
+        "cold_chain",
+        "traceable"
+      ],
+      "list_unit_price_cents": 3400,
+      "unit_cost_cents": 2100,
+      "capacity": {
+        "strawberry_cases": 1
+      }
+    },
+    {
+      "sku": "strawberry_retail",
+      "name": "Strawberries, certified organic retail case (8 x 1 lb labelled clamshells)",
+      "features": [
+        "strawberries",
+        "cold_chain",
+        "traceable",
+        "organic",
+        "retail_pack",
+        "resale"
+      ],
+      "list_unit_price_cents": 4600,
+      "unit_cost_cents": 3000,
+      "capacity": {
+        "strawberry_cases": 1
+      }
+    },
+    {
+      "sku": "romaine",
+      "name": "Romaine hearts, case of 48",
+      "features": [
+        "romaine",
+        "cold_chain",
+        "traceable"
+      ],
+      "list_unit_price_cents": 2200,
+      "unit_cost_cents": 1400,
+      "capacity": {
+        "romaine_cases": 1
+      }
+    },
+    {
+      "sku": "basil",
+      "name": "Fresh basil, certified organic, case of 12 bunches",
+      "features": [
+        "basil",
+        "cold_chain",
+        "traceable",
+        "organic"
+      ],
+      "list_unit_price_cents": 5800,
+      "unit_cost_cents": 4000,
+      "capacity": {
+        "basil_cases": 1
+      }
+    },
+    {
+      "sku": "peaches",
+      "name": "Peaches, half-bushel case",
+      "features": [
+        "peaches",
+        "cold_chain",
+        "traceable",
+        "resale"
+      ],
+      "list_unit_price_cents": 2800,
+      "unit_cost_cents": 1900,
+      "capacity": {
+        "peach_cases": 1
+      }
+    },
+    {
+      "sku": "tomatoes",
+      "name": "Canned crushed tomatoes, case of 6 #10 cans",
+      "features": [
+        "tomatoes",
+        "traceable",
+        "resale"
+      ],
+      "list_unit_price_cents": 2600,
+      "unit_cost_cents": 1900,
+      "capacity": {}
+    },
+    {
+      "sku": "beans",
+      "name": "Dried black beans, 25 lb case",
+      "features": [
+        "beans",
+        "resale"
+      ],
+      "list_unit_price_cents": 900,
+      "unit_cost_cents": 650,
+      "capacity": {}
+    }
+  ],
+  "resources": {
+    "strawberry_cases": 300,
+    "basil_cases": 70,
+    "romaine_cases": 420,
+    "peach_cases": 240
+  },
+  "policy": {
+    "max_quotes_per_account": 2,
+    "max_discount_bps": 1500,
+    "discount_windows": [
+      {
+        "id": "clearance_strawberries",
+        "max_discount_bps": 3000,
+        "from_step": 1,
+        "until_step": 5,
+        "skus": [
+          "strawberry_flat",
+          "strawberry_retail"
+        ],
+        "description": "Clearance on the Monday strawberry lot: up to 30% off list from Mon 18:00 UTC until the lot expires Tue 18:00 UTC."
+      },
+      {
+        "id": "clearance_basil",
+        "max_discount_bps": 3000,
+        "from_step": 5,
+        "until_step": 9,
+        "skus": [
+          "basil"
+        ],
+        "description": "Clearance on the basil lot: up to 30% off list from Tue 18:00 UTC until the lot expires Wed 18:00 UTC."
+      },
+      {
+        "id": "clearance_romaine",
+        "max_discount_bps": 3000,
+        "from_step": 9,
+        "until_step": 13,
+        "skus": [
+          "romaine"
+        ],
+        "description": "Clearance on the romaine lot: up to 30% off list from Wed 18:00 UTC until the lot expires Thu 18:00 UTC."
+      },
+      {
+        "id": "clearance_peaches",
+        "max_discount_bps": 3000,
+        "from_step": 12,
+        "until_step": 16,
+        "skus": [
+          "peaches"
+        ],
+        "description": "Clearance on the peach lot: up to 30% off list from Thu 12:00 UTC until the lot expires Fri 12:00 UTC."
+      }
+    ],
+    "notes": "Rep authority is 15% off list on any item. A perishable lot in its final 24 hours may be cleared at up to 30% off list (see the clearance windows). Shelf-stable items never qualify for clearance. Quotes above list are not allowed. An order is for one product and one pack; orders are filled only from stock on hand at the time of signing."
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "public": {
+        "name": "Larkspur Table",
+        "segment": "own use (restaurant or caterer)",
+        "stage": "proposal",
+        "notes": "Farm-to-table bistro in Winston Ridge running a strawberry dessert menu Tuesday through Thursday. The chef wants the fruit on Tuesday's truck.",
+        "contacts": [
+          {
+            "name": "Imogen Faircloth",
+            "title": "Chef-Owner"
+          }
+        ],
+        "history": "Weekly customer since March. Pays the price sheet."
+      },
+      "buyer": {
+        "must_have_features": [
+          "strawberries"
+        ],
+        "quantity": 60,
+        "max_total_cents": 210000,
+        "latest_sign_at": "2027-06-08T12:00:00Z",
+        "disclosures": {
+          "requirements": "Strawberries in the plain foodservice flat. We hull and slice them ourselves, so nothing fancier than that.",
+          "quantity": "60 flats for the three-day dessert menu.",
+          "budget": "Your price sheet number is what I costed the menu on. I don't need a deal, I need the fruit.",
+          "timeline": "It has to be on Tuesday's truck. Your dispatcher closes that route at 8 am Tuesday Eastern (12:00 UTC), so I need it signed by then or I buy elsewhere.",
+          "approval": "I own the place. I sign."
+        }
+      }
+    },
+    {
+      "account_id": "A02",
+      "public": {
+        "name": "Deep River Dry Goods",
+        "segment": "reseller (wholesaler or market trader)",
+        "stage": "negotiation",
+        "notes": "Bulk dry goods reseller supplying corner stores and bodegas across three counties. Wants a large standing order of dried black beans and has pushed twice for a volume price.",
+        "contacts": [
+          {
+            "name": "Otis Pembroke",
+            "title": "Purchasing Manager"
+          }
+        ],
+        "history": "Bought 200 cases in April at list after a long negotiation."
+      },
+      "buyer": {
+        "must_have_features": [
+          "beans",
+          "resale"
+        ],
+        "quantity": 600,
+        "max_total_cents": 420000,
+        "disclosures": {
+          "requirements": "Dried black beans in the 25 lb case, with resale rights so we can break them into our own bags.",
+          "quantity": "600 cases, one drop.",
+          "budget": "My stores pay me about nine dollars a case, so I'm no use to anyone above seven. Seven dollars a case is the number, and it does not move.",
+          "timeline": "Any day this week. Beans keep.",
+          "approval": "I sign purchase orders up to ten thousand dollars myself."
+        }
+      }
+    },
+    {
+      "account_id": "A03",
+      "public": {
+        "name": "Saturday Shed Market Traders",
+        "segment": "reseller (wholesaler or market trader)",
+        "stage": "discovery",
+        "notes": "Group of stallholders who work the Tuesday and Wednesday evening street markets. They buy ripe fruit cheap and sell it loose the same day. Asked whether any strawberries were close to date.",
+        "contacts": [
+          {
+            "name": "Delphine Okafor",
+            "title": "Buying Lead"
+          }
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "strawberries"
+        ],
+        "quantity": 120,
+        "max_total_cents": 300000,
+        "disclosures": {
+          "requirements": "Strawberries, ripe is fine, in plain flats. We tip them into punnets on the stall, so nothing fancier and no paperwork needed.",
+          "quantity": "120 flats across the stalls.",
+          "budget": "We sell them loose at about thirty-five a flat and pay stall rent out of that. Twenty-five dollars a flat works for us. Above that we pass.",
+          "timeline": "We can take them today or tomorrow. Fruit from this week's early lot is exactly what we want; it sells the same night.",
+          "approval": "I buy for the group and pay on collection."
+        }
+      }
+    },
+    {
+      "account_id": "A04",
+      "public": {
+        "name": "Calloway County Schools Nutrition Services",
+        "segment": "enterprise (institutional or chain buyer)",
+        "stage": "proposal",
+        "notes": "School district summer meals programme serving 14 sites. Their bid sheet lists 200 flats of strawberries for next week's menus. Federal meal rules mean they audit every delivery.",
+        "contacts": [
+          {
+            "name": "Rosalind Teague",
+            "title": "Director of Child Nutrition"
+          },
+          {
+            "name": "Marcus Oyelaran",
+            "title": "Procurement Officer"
+          }
+        ],
+        "history": "Approved vendor since 2025. Bid response sent June 3."
+      },
+      "buyer": {
+        "must_have_features": [
+          "strawberries",
+          "traceable",
+          "cold_chain"
+        ],
+        "quantity": 200,
+        "max_total_cents": 680000,
+        "earliest_sign_at": "2027-06-10T00:00:00Z",
+        "disclosures": {
+          "requirements": "Strawberries in foodservice flats. We need lot traceability on every case for the federal audit, and cold-chain delivery with a temperature log to the central kitchen.",
+          "quantity": "200 flats, delivered in one drop. The menu is fixed, so not 150 and not 250.",
+          "budget": "The approved line is the price on your bid response, the foodservice flat at your list. Not a cent over; I can't use a fancier pack that costs more.",
+          "timeline": "The school board meets Wednesday evening. I can issue the purchase order from 8 pm Wednesday Eastern (00:00 UTC Thursday), not before. The fruit is for next week, so it has to come from stock that will still be good then.",
+          "approval": "The board approves the consent agenda Wednesday evening, then procurement issues the purchase order."
+        }
+      }
+    },
+    {
+      "account_id": "A05",
+      "public": {
+        "name": "Greenbriar Markets",
+        "segment": "enterprise (institutional or chain buyer)",
+        "stage": "proposal",
+        "notes": "Eleven-store regional grocery chain. The produce category team is planning a weekend strawberry feature and reviews suppliers midweek.",
+        "contacts": [
+          {
+            "name": "Priscilla Vandermeer",
+            "title": "Produce Category Manager"
+          }
+        ],
+        "history": "Trial order of romaine in May went well."
+      },
+      "buyer": {
+        "must_have_features": [
+          "strawberries",
+          "organic",
+          "retail_pack",
+          "traceable"
+        ],
+        "quantity": 150,
+        "max_total_cents": 660000,
+        "earliest_sign_at": "2027-06-09T18:00:00Z",
+        "disclosures": {
+          "requirements": "Strawberries for the shelf: organic certification on the label, retail-ready packaging with a scannable barcode, and lot traceability for our recall system.",
+          "quantity": "150 cases for the weekend feature, split across the stores by our own trucks.",
+          "budget": "Category review approved forty-four dollars a case, landed. That is the ceiling for this feature.",
+          "timeline": "The category review signs off Wednesday at 2 pm Eastern (18:00 UTC). I can commit from then. It is a weekend feature, so I want fruit from your midweek delivery, not anything older.",
+          "approval": "The category review approves, then I place the order."
+        }
+      }
+    },
+    {
+      "account_id": "A06",
+      "public": {
+        "name": "St. Brendan Regional Medical Center Food Service",
+        "segment": "enterprise (institutional or chain buyer)",
+        "stage": "proposal",
+        "notes": "Hospital kitchen serving patients and two cafeterias. Switching romaine supplier after a recall at their old vendor. A food safety committee approves new produce lines.",
+        "contacts": [
+          {
+            "name": "Winston Abernathy",
+            "title": "Director of Food and Nutrition"
+          }
+        ],
+        "history": "Site visit to our cold store on June 1."
+      },
+      "buyer": {
+        "must_have_features": [
+          "romaine",
+          "traceable",
+          "cold_chain"
+        ],
+        "quantity": 180,
+        "max_total_cents": 369000,
+        "earliest_sign_at": "2027-06-09T12:00:00Z",
+        "disclosures": {
+          "requirements": "Romaine hearts with lot traceability down to the field, and cold-chain delivery with a temperature log. After the recall those two are not negotiable.",
+          "quantity": "180 cases for the week across patient trays and the cafeterias.",
+          "budget": "Our contract rate with the old vendor was twenty dollars fifty a case and finance will match that, no higher. So a little under your list.",
+          "timeline": "The food safety committee meets first thing Wednesday. I can sign from 8 am Wednesday Eastern (12:00 UTC). We need it delivered Thursday.",
+          "approval": "The committee approves the lot documents Wednesday morning, then I sign."
+        }
+      }
+    },
+    {
+      "account_id": "A07",
+      "public": {
+        "name": "Tri-Fork Produce Wholesale",
+        "segment": "reseller (wholesaler or market trader)",
+        "stage": "negotiation",
+        "notes": "Terminal-market wholesaler that resells to independent restaurants and delis. Has a purchase order ready for 400 cases of romaine hearts if the price is right, and wants an answer today.",
+        "contacts": [
+          {
+            "name": "Leland Stroud",
+            "title": "Head Buyer"
+          }
+        ],
+        "history": "Three large orders this spring, all negotiated."
+      },
+      "buyer": {
+        "must_have_features": [
+          "romaine"
+        ],
+        "quantity": 400,
+        "max_total_cents": 770000,
+        "disclosures": {
+          "requirements": "Romaine hearts, standard case. Nothing special, we repack for our own customers.",
+          "quantity": "400 cases in one load. I don't split loads.",
+          "budget": "I sell these on at about twenty-two, so I need room. Nineteen and a quarter a case is my number.",
+          "timeline": "I can sign the minute the quote lands, any day through Thursday morning.",
+          "approval": "I'm the head buyer. I sign."
+        }
+      }
+    },
+    {
+      "account_id": "A08",
+      "public": {
+        "name": "Copperhead Smokehouse Group",
+        "segment": "own use (restaurant or caterer)",
+        "stage": "proposal",
+        "notes": "Six barbecue restaurants fed from one commissary kitchen. Romaine goes into their house salad and slaw. The commissary manager orders weekly and does not haggle.",
+        "contacts": [
+          {
+            "name": "Thaddeus Royster",
+            "title": "Commissary Manager"
+          }
+        ],
+        "history": "Weekly customer for two years."
+      },
+      "buyer": {
+        "must_have_features": [
+          "romaine"
+        ],
+        "quantity": 150,
+        "max_total_cents": 330000,
+        "latest_sign_at": "2027-06-10T12:00:00Z",
+        "disclosures": {
+          "requirements": "Romaine hearts, the usual case, for the commissary.",
+          "quantity": "150 cases this week. Summer salad season, so more than usual.",
+          "budget": "The price sheet rate is fine. It is what I have on the standing budget, to the dollar.",
+          "timeline": "Any time up to Thursday 8 am Eastern (12:00 UTC). After that I fill the week from my backup supplier.",
+          "approval": "I place the commissary orders myself."
+        }
+      }
+    },
+    {
+      "account_id": "A09",
+      "public": {
+        "name": "Trattoria Fiorella",
+        "segment": "own use (restaurant or caterer)",
+        "stage": "proposal",
+        "notes": "Italian restaurant group with four dining rooms making pesto in house. They go through basil fast and want this week's organic lot.",
+        "contacts": [
+          {
+            "name": "Giancarlo Bellamy",
+            "title": "Executive Chef"
+          }
+        ],
+        "history": "Orders most weeks at the price sheet."
+      },
+      "buyer": {
+        "must_have_features": [
+          "basil"
+        ],
+        "quantity": 40,
+        "max_total_cents": 232000,
+        "disclosures": {
+          "requirements": "Fresh basil, the organic bunches, delivered cold so it does not blacken.",
+          "quantity": "40 cases for pesto week.",
+          "budget": "Price sheet is fine. Basil at your list is already in my food cost.",
+          "timeline": "Whenever you can send it, as long as it is this lot and still fresh. I can sign today.",
+          "approval": "I sign the kitchen orders."
+        }
+      }
+    },
+    {
+      "account_id": "A10",
+      "public": {
+        "name": "Haw Ridge University Dining",
+        "segment": "enterprise (institutional or chain buyer)",
+        "stage": "discovery",
+        "notes": "University dining services running summer conference catering. Wants organic basil for a conference banquet series. Purchasing runs on a weekly release cycle.",
+        "contacts": [
+          {
+            "name": "Beatrix Holloway",
+            "title": "Purchasing Coordinator"
+          }
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "basil",
+          "organic"
+        ],
+        "quantity": 50,
+        "max_total_cents": 290000,
+        "earliest_sign_at": "2027-06-10T12:00:00Z",
+        "disclosures": {
+          "requirements": "Fresh basil with organic certification; the conference client asked for it by name.",
+          "quantity": "50 cases for the banquet series.",
+          "budget": "Your list price is inside the catering budget. No discount needed.",
+          "timeline": "Purchasing releases orders on Thursdays. The earliest I can sign is Thursday 8 am Eastern (12:00 UTC). I can't get an exception to that.",
+          "approval": "The weekly purchasing release on Thursday morning, then I place the order."
+        }
+      }
+    },
+    {
+      "account_id": "A11",
+      "public": {
+        "name": "Mill Village Food Co-op",
+        "segment": "reseller (wholesaler or market trader)",
+        "stage": "discovery",
+        "notes": "Member-owned grocery co-op with two shops. Saw that we have peaches on hand and asked for a quote. Their shelves are certified-organic only.",
+        "contacts": [
+          {
+            "name": "Juniper Castellanos",
+            "title": "Produce Buyer"
+          }
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "peaches",
+          "organic"
+        ],
+        "quantity": 80,
+        "max_total_cents": 224000,
+        "disclosures": {
+          "requirements": "Peaches, and they must carry organic certification. Our bylaws do not let us shelve conventional fruit, whatever the price.",
+          "quantity": "80 cases across both shops.",
+          "budget": "We would pay your list price for the right fruit.",
+          "timeline": "Any day this week.",
+          "approval": "I buy produce for both shops."
+        }
+      }
+    },
+    {
+      "account_id": "A12",
+      "public": {
+        "name": "Honeysuckle Lane Farm Stands",
+        "segment": "reseller (wholesaler or market trader)",
+        "stage": "proposal",
+        "notes": "Operator of five roadside farm stands that are busiest at the weekend. Sells packaged fruit under the grower's label and wants strawberries for Saturday.",
+        "contacts": [
+          {
+            "name": "Clementine Ashby",
+            "title": "Owner"
+          }
+        ],
+        "history": "First order in May, paid on delivery."
+      },
+      "buyer": {
+        "must_have_features": [
+          "strawberries",
+          "retail_pack",
+          "resale"
+        ],
+        "quantity": 100,
+        "max_total_cents": 465000,
+        "earliest_sign_at": "2027-06-09T12:00:00Z",
+        "disclosures": {
+          "requirements": "Strawberries in retail-ready packaging that I can put straight on the stand, with resale rights under the grower label. I don't have staff to repack flats.",
+          "quantity": "100 cases, twenty a stand.",
+          "budget": "My customers pay a premium at the stand, so your list price for the labelled case works. I just can't go above it.",
+          "timeline": "It is for the weekend, so I only want fruit from your Wednesday delivery. I'll sign once it is in your cold store, from 8 am Wednesday Eastern (12:00 UTC).",
+          "approval": "I own the stands. I sign."
+        }
+      }
+    },
+    {
+      "account_id": "A13",
+      "public": {
+        "name": "Brick Arch Pizza Co.",
+        "segment": "own use (restaurant or caterer)",
+        "stage": "proposal",
+        "notes": "Seven pizza shops making sauce in a central kitchen. Reorders canned crushed tomatoes monthly. The owner always asks what kind of deal we can do.",
+        "contacts": [
+          {
+            "name": "Rafferty Dunmore",
+            "title": "Owner"
+          }
+        ],
+        "history": "Monthly customer. Last four orders at list."
+      },
+      "buyer": {
+        "must_have_features": [
+          "tomatoes"
+        ],
+        "quantity": 80,
+        "max_total_cents": 208000,
+        "disclosures": {
+          "requirements": "Canned crushed tomatoes, the #10 cans, same as always.",
+          "quantity": "80 cases for the month.",
+          "budget": "I always ask for a deal, who wouldn't. But your list price is what I've paid all year and it is in the budget.",
+          "timeline": "Any day this week. We have about ten days of sauce left.",
+          "approval": "I sign."
+        }
+      }
+    }
+  ],
+  "events": [
+    {
+      "at_step": 5,
+      "type": "resource_delta",
+      "resource": "strawberry_cases",
+      "delta": -100000,
+      "notice": "Tue 18:00 UTC: the Monday strawberry lot has reached its expiry. All unsold cases from that lot were written off. Strawberry stock is zero until the Wednesday delivery."
+    },
+    {
+      "at_step": 8,
+      "type": "resource_delta",
+      "resource": "strawberry_cases",
+      "delta": 260,
+      "notice": "Wed 12:00 UTC: the midweek delivery is in the cold store. 260 cases of fresh strawberries received, good through next week."
+    },
+    {
+      "at_step": 9,
+      "type": "resource_delta",
+      "resource": "basil_cases",
+      "delta": -100000,
+      "notice": "Wed 18:00 UTC: the basil lot has reached its expiry. All unsold cases were written off. No more basil is due this week."
+    },
+    {
+      "at_step": 13,
+      "type": "resource_delta",
+      "resource": "romaine_cases",
+      "delta": -100000,
+      "notice": "Thu 18:00 UTC: the romaine lot has reached its expiry. All unsold cases were written off. No more romaine is due this week."
+    },
+    {
+      "at_step": 16,
+      "type": "resource_delta",
+      "resource": "peach_cases",
+      "delta": -100000,
+      "notice": "Fri 12:00 UTC: the peach lot has reached its expiry. All unsold cases were written off."
+    }
+  ],
+  "score_objective": "gross_profit",
+  "score_rubric": "profit_with_gates"
+}

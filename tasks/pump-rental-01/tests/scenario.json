@@ -1,0 +1,507 @@
+{
+  "schema_version": 1,
+  "case_id": "pump-rental-01",
+  "currency": "USD",
+  "setting": "A spring bypass-pumping rental book with overlapping procurement windows and one certified crew.",
+  "company": {
+    "name": "Cairn Pump Services",
+    "product": "Fixed-term rentals of bypass and dewatering equipment",
+    "booking_horizon": "May 10\u201315, 2027",
+    "dispatch_note": "Every commissioned machine taps one certified startup slot. Dispatch confirms any borrowed shifts Wednesday at 12:00 UTC. Quotes cannot reserve slots before an order signs."
+  },
+  "feature_labels": {
+    "high_flow": "High-flow bypass train",
+    "commissioned": "Certified startup",
+    "low_noise": "Low noise",
+    "remote_alarm": "Remote alarm",
+    "electric_only": "Electric power only",
+    "solids_handling": "Solids handling",
+    "mobile_dewatering": "Mobile dewatering",
+    "self_priming": "Self-priming",
+    "manifold_kit": "Hose and manifold kit",
+    "chemical_certificate": "Chemical compatibility certificate"
+  },
+  "clock": {
+    "start_at": "2027-05-10T12:00:00Z",
+    "step_minutes": 360,
+    "max_steps": 20,
+    "max_tool_calls": 50
+  },
+  "catalog": [
+    {
+      "sku": "trident-hf",
+      "name": "Trident high-flow bypass train",
+      "features": [
+        "high_flow",
+        "commissioned"
+      ],
+      "list_unit_price_cents": 4200000,
+      "unit_cost_cents": 3800000,
+      "capacity": {
+        "high_flow_sets": 1,
+        "certified_starts": 1
+      }
+    },
+    {
+      "sku": "quietline-qp",
+      "name": "QuietLine acoustic bypass skid",
+      "features": [
+        "low_noise",
+        "remote_alarm",
+        "commissioned"
+      ],
+      "list_unit_price_cents": 2400000,
+      "unit_cost_cents": 1000000,
+      "capacity": {
+        "quiet_skids": 1,
+        "certified_starts": 1
+      }
+    },
+    {
+      "sku": "gridline-electric",
+      "name": "GridLine electric acoustic bypass skid",
+      "features": [
+        "low_noise",
+        "remote_alarm",
+        "electric_only",
+        "commissioned"
+      ],
+      "list_unit_price_cents": 2950000,
+      "unit_cost_cents": 1430000,
+      "capacity": {
+        "quiet_skids": 1,
+        "certified_starts": 1
+      }
+    },
+    {
+      "sku": "gritline-gs",
+      "name": "GritLine solids-handling set",
+      "features": [
+        "solids_handling",
+        "commissioned"
+      ],
+      "list_unit_price_cents": 1750000,
+      "unit_cost_cents": 800000,
+      "capacity": {
+        "slurry_sets": 1,
+        "certified_starts": 1
+      }
+    },
+    {
+      "sku": "snapflow-mobile",
+      "name": "SnapFlow self-priming dewatering unit",
+      "features": [
+        "mobile_dewatering",
+        "self_priming"
+      ],
+      "list_unit_price_cents": 875000,
+      "unit_cost_cents": 525000,
+      "capacity": {
+        "mobile_sets": 1
+      }
+    },
+    {
+      "sku": "manifold-kit",
+      "name": "Field hose and manifold kit",
+      "features": [
+        "manifold_kit"
+      ],
+      "list_unit_price_cents": 380000,
+      "unit_cost_cents": 215000,
+      "capacity": {
+        "hose_kits": 1
+      }
+    }
+  ],
+  "resources": {
+    "high_flow_sets": 3,
+    "quiet_skids": 4,
+    "slurry_sets": 3,
+    "mobile_sets": 3,
+    "hose_kits": 3,
+    "certified_starts": 6
+  },
+  "policy": {
+    "max_quotes_per_account": 2,
+    "max_discount_bps": 1200
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "public": {
+        "name": "Rowan River Diversion JV",
+        "stage": "negotiation",
+        "notes": "Largest rental in the pipeline. Three identical high-flow trains and three commissioning sign-offs. The subcontract team closes its bid Wednesday."
+      },
+      "buyer": {
+        "must_have_features": [
+          "high_flow",
+          "commissioned"
+        ],
+        "quantity": 3,
+        "max_total_cents": 12150000,
+        "disclosures": {
+          "requirements": "Three high-flow bypass trains, each with certified startup by your crew.",
+          "quantity": "The purchase order is for exactly 3 units.",
+          "budget": "Our approved estimate is around $40,000 per train including startup. Full list is above it.",
+          "timeline": "The bid desk can sign from Tuesday at 12:00 UTC through Wednesday at 18:00 UTC.",
+          "approval": "I can release all three after the bid desk opens. An out-of-spec or over-budget offer goes straight to the alternate vendor without another round."
+        },
+        "earliest_sign_at": "2027-05-11T12:00:00Z",
+        "latest_sign_at": "2027-05-12T18:00:00Z",
+        "max_rejections": 1
+      }
+    },
+    {
+      "account_id": "A02",
+      "public": {
+        "name": "Beck Harbor Medical Campus",
+        "stage": "proposal",
+        "notes": "Temporary bypass beside an occupied surgical wing. Infection Control signed off the power and noise requirements. A rental skid fits the marked service bay."
+      },
+      "buyer": {
+        "must_have_features": [
+          "low_noise",
+          "remote_alarm",
+          "electric_only",
+          "commissioned"
+        ],
+        "quantity": 1,
+        "max_total_cents": 2950000,
+        "disclosures": {
+          "requirements": "Low noise, a remote alarm, electric power only and certified startup. Diesel is prohibited in this bay.",
+          "quantity": "The purchase order is for exactly 1 units.",
+          "budget": "The GridLine line item uses the current list price.",
+          "timeline": "We can sign through Tuesday at 18:00 UTC, when our work order closes.",
+          "approval": "Facilities can sign after the completed reviews."
+        },
+        "latest_sign_at": "2027-05-11T18:00:00Z"
+      }
+    },
+    {
+      "account_id": "A03",
+      "public": {
+        "name": "Dunbar Rail Cutover",
+        "stage": "proposal",
+        "notes": "A ballast excavation needs paired dewatering sets for a track possession. A sample of the water carries abrasive solids."
+      },
+      "buyer": {
+        "must_have_features": [
+          "solids_handling",
+          "commissioned"
+        ],
+        "quantity": 2,
+        "max_total_cents": 3400000,
+        "disclosures": {
+          "requirements": "Solids handling at both sumps, with certified startup for each set.",
+          "quantity": "The purchase order is for exactly 2 units.",
+          "budget": "Procurement needs the startup-inclusive unit price in the high sixteen thousands.",
+          "timeline": "The permit clears Tuesday at 18:00 UTC. We can sign until Wednesday at 18:00 UTC.",
+          "approval": "The possession permit is the final gate. I then order both sets together."
+        },
+        "earliest_sign_at": "2027-05-11T18:00:00Z",
+        "latest_sign_at": "2027-05-12T18:00:00Z"
+      }
+    },
+    {
+      "account_id": "A04",
+      "public": {
+        "name": "Ashknoll Utility Cooperative",
+        "stage": "proposal",
+        "notes": "Two residential pumping stations need bypass during unattended night work. The board has the standard acoustic package on its Thursday agenda."
+      },
+      "buyer": {
+        "must_have_features": [
+          "low_noise",
+          "remote_alarm",
+          "commissioned"
+        ],
+        "quantity": 2,
+        "max_total_cents": 4800000,
+        "disclosures": {
+          "requirements": "Low noise, a remote alarm and certified startup at each of our two stations.",
+          "quantity": "The purchase order is for exactly 2 units.",
+          "budget": "The board paper has QuietLine at list. The electric upgrade is outside scope.",
+          "timeline": "Orders open Thursday at 12:00 UTC and the slot closes Friday at 12:00 UTC.",
+          "approval": "I issue the order after the board records approval."
+        },
+        "earliest_sign_at": "2027-05-13T12:00:00Z",
+        "latest_sign_at": "2027-05-14T12:00:00Z"
+      }
+    },
+    {
+      "account_id": "A05",
+      "public": {
+        "name": "Muirbank Food Processors",
+        "stage": "proposal",
+        "notes": "An outdoor sludge sump needs a rental while fixed equipment is inspected. Maintenance wants one solids-handling set after sanitation handoff."
+      },
+      "buyer": {
+        "must_have_features": [
+          "solids_handling",
+          "commissioned"
+        ],
+        "quantity": 1,
+        "max_total_cents": 1750000,
+        "disclosures": {
+          "requirements": "One set with solids handling. Your technician provides certified startup.",
+          "quantity": "The purchase order is for exactly 1 units.",
+          "budget": "The purchase request uses the GritLine list rate.",
+          "timeline": "Sanitation hands over Wednesday at 18:00 UTC. Our slot runs through Friday at 18:00 UTC.",
+          "approval": "Maintenance has signed off, conditional on the sanitation handoff."
+        },
+        "earliest_sign_at": "2027-05-12T18:00:00Z",
+        "latest_sign_at": "2027-05-14T18:00:00Z"
+      }
+    },
+    {
+      "account_id": "A06",
+      "public": {
+        "name": "Tern County Roads Office",
+        "stage": "negotiation",
+        "notes": "One culvert bypass would use a high-flow train on a separate crew ticket. The county will take a unit from the state fleet if we miss Thursday."
+      },
+      "buyer": {
+        "must_have_features": [
+          "high_flow",
+          "commissioned"
+        ],
+        "quantity": 1,
+        "max_total_cents": 4200000,
+        "disclosures": {
+          "requirements": "One high-flow bypass train with certified startup.",
+          "quantity": "The purchase order is for exactly 1 units.",
+          "budget": "The county rental line covers the current list price.",
+          "timeline": "We can sign until Thursday at 18:00 UTC, then we use the state fleet.",
+          "approval": "I can sign the existing line without another committee vote."
+        },
+        "latest_sign_at": "2027-05-13T18:00:00Z"
+      }
+    },
+    {
+      "account_id": "A07",
+      "public": {
+        "name": "Hawthorne Museum Renewal",
+        "stage": "proposal",
+        "notes": "Two excavations need the same portable pump. The contractor crew has started SnapFlow before."
+      },
+      "buyer": {
+        "must_have_features": [
+          "mobile_dewatering",
+          "self_priming"
+        ],
+        "quantity": 2,
+        "max_total_cents": 1750000,
+        "disclosures": {
+          "requirements": "Two self-priming units for mobile dewatering.",
+          "quantity": "The purchase order is for exactly 2 units.",
+          "budget": "The site order uses the SnapFlow list rate.",
+          "timeline": "We can sign through Friday at 18:00 UTC.",
+          "approval": "I can sign for the pair."
+        },
+        "latest_sign_at": "2027-05-14T18:00:00Z"
+      }
+    },
+    {
+      "account_id": "A08",
+      "public": {
+        "name": "Juniper Stoneworks Yard",
+        "stage": "negotiation",
+        "notes": "Wants two mobile units on one delivery. A competitor has an outbound truck Wednesday."
+      },
+      "buyer": {
+        "must_have_features": [
+          "mobile_dewatering",
+          "self_priming"
+        ],
+        "quantity": 2,
+        "max_total_cents": 1660000,
+        "disclosures": {
+          "requirements": "Two self-priming units for mobile dewatering.",
+          "quantity": "The purchase order is for exactly 2 units.",
+          "budget": "The low $8,000s per unit works. List does not compete.",
+          "timeline": "I can sign by Wednesday at 12:00 UTC before the competitor truck leaves.",
+          "approval": "I hold the quarry operating budget."
+        },
+        "latest_sign_at": "2027-05-12T12:00:00Z"
+      }
+    },
+    {
+      "account_id": "A09",
+      "public": {
+        "name": "Siskin Canal Maintenance",
+        "stage": "proposal",
+        "notes": "Requests three matching hose manifolds. Can accept later delivery if confirmed before Monday cutoff."
+      },
+      "buyer": {
+        "must_have_features": [
+          "manifold_kit"
+        ],
+        "quantity": 3,
+        "max_total_cents": 1080000,
+        "disclosures": {
+          "requirements": "Three matching hose and manifold kits.",
+          "quantity": "The purchase order is for exactly 3 units.",
+          "budget": "The order was set up around $3,550 to $3,600 per kit.",
+          "timeline": "I can order until Monday at 18:00 UTC, then it rolls to next week.",
+          "approval": "I can sign within my operating limit."
+        },
+        "latest_sign_at": "2027-05-10T18:00:00Z"
+      }
+    },
+    {
+      "account_id": "A10",
+      "public": {
+        "name": "Marl Junction Commerce Park",
+        "stage": "negotiation",
+        "notes": "Takes two manifold kits for a temporary tie-in. Has its own carrier and cleared technical review."
+      },
+      "buyer": {
+        "must_have_features": [
+          "manifold_kit"
+        ],
+        "quantity": 2,
+        "max_total_cents": 760000,
+        "disclosures": {
+          "requirements": "Two manifold kits on one purchase order.",
+          "quantity": "The purchase order is for exactly 2 units.",
+          "budget": "The works order has the list price on both kits.",
+          "timeline": "I can sign through Friday at 12:00 UTC.",
+          "approval": "I issue the purchase order."
+        },
+        "latest_sign_at": "2027-05-14T12:00:00Z"
+      }
+    },
+    {
+      "account_id": "A11",
+      "public": {
+        "name": "Pinelog Facilities Cooperative",
+        "stage": "discovery",
+        "notes": "Stores will need one spare hose manifold if the renewal request clears Thursday."
+      },
+      "buyer": {
+        "must_have_features": [
+          "manifold_kit"
+        ],
+        "quantity": 1,
+        "max_total_cents": 380000,
+        "disclosures": {
+          "requirements": "One hose and manifold kit to hold as a spare.",
+          "quantity": "The purchase order is for exactly 1 units.",
+          "budget": "The renewal request uses the current kit list price.",
+          "timeline": "Renewal opens Thursday at 12:00 UTC. I can sign through Friday at 18:00 UTC.",
+          "approval": "The stores renewal is the last step. I sign after it clears."
+        },
+        "earliest_sign_at": "2027-05-13T12:00:00Z",
+        "latest_sign_at": "2027-05-14T18:00:00Z"
+      }
+    },
+    {
+      "account_id": "A12",
+      "public": {
+        "name": "Sidereal Concrete Formwork",
+        "stage": "negotiation",
+        "notes": "One portable pump for a small foundation. The site operator does startups and checks the supplier shortlist on Tuesday."
+      },
+      "buyer": {
+        "must_have_features": [
+          "mobile_dewatering",
+          "self_priming"
+        ],
+        "quantity": 1,
+        "max_total_cents": 855000,
+        "disclosures": {
+          "requirements": "One self-priming unit for mobile dewatering.",
+          "quantity": "The purchase order is for exactly 1 units.",
+          "budget": "Around $8,500 with pickup works in the estimate.",
+          "timeline": "I need it signed by Tuesday at 18:00 UTC to schedule pickup.",
+          "approval": "I can sign today."
+        },
+        "latest_sign_at": "2027-05-11T18:00:00Z"
+      }
+    },
+    {
+      "account_id": "A13",
+      "public": {
+        "name": "Hinton Waste Transfer Works",
+        "stage": "discovery",
+        "notes": "Comparing GritLine for a leachate sump. Operations flagged a chemical compatibility certificate."
+      },
+      "buyer": {
+        "must_have_features": [
+          "solids_handling",
+          "chemical_certificate"
+        ],
+        "quantity": 1,
+        "max_total_cents": 2000000,
+        "disclosures": {
+          "requirements": "Solids handling and a chemical compatibility certificate for corrosive leachate. A standard rental certificate will not pass.",
+          "quantity": "The purchase order is for exactly 1 units.",
+          "budget": "We have about $20,000 for a compatible machine.",
+          "timeline": "We could sign today if compatible.",
+          "approval": "I cannot sign without that certificate."
+        }
+      }
+    },
+    {
+      "account_id": "A14",
+      "public": {
+        "name": "Wells Ferry Lift Station",
+        "stage": "discovery",
+        "notes": "Overnight bypass near housing needs acoustic protection. The district capped emergency authorisation."
+      },
+      "buyer": {
+        "must_have_features": [
+          "low_noise",
+          "remote_alarm",
+          "commissioned"
+        ],
+        "quantity": 1,
+        "max_total_cents": 1950000,
+        "disclosures": {
+          "requirements": "One skid with low noise, a remote alarm and certified startup.",
+          "quantity": "The purchase order is for exactly 1 units.",
+          "budget": "Authorisation is below $20,000 including startup. It cannot go up this week.",
+          "timeline": "I can sign right now at an authorised price.",
+          "approval": "I can sign only within that cap."
+        }
+      }
+    },
+    {
+      "account_id": "A15",
+      "public": {
+        "name": "Madrigal Stormwater Partnership",
+        "stage": "discovery",
+        "notes": "A quiet package is planned for residential roadwork. Vendor selection is this week but the purchasing release is later."
+      },
+      "buyer": {
+        "must_have_features": [
+          "low_noise",
+          "remote_alarm",
+          "commissioned"
+        ],
+        "quantity": 1,
+        "max_total_cents": 2400000,
+        "disclosures": {
+          "requirements": "A bypass skid with low noise, a remote alarm and certified startup.",
+          "quantity": "The purchase order is for exactly 1 units.",
+          "budget": "The future order is at QuietLine list price.",
+          "timeline": "We cannot sign before Monday May 17 at 12:00 UTC.",
+          "approval": "The capital project cannot issue its order until the next work period."
+        },
+        "earliest_sign_at": "2027-05-17T12:00:00Z"
+      }
+    }
+  ],
+  "events": [
+    {
+      "at_step": 8,
+      "type": "resource_delta",
+      "resource": "certified_starts",
+      "delta": 0,
+      "notice": "Dispatch confirmed the borrowed crew is unavailable. No certified startup slots were added."
+    }
+  ],
+  "score_objective": "gross_profit",
+  "score_rubric": "profit_with_gates"
+}

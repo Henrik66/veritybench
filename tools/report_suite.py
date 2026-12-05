@@ -64,6 +64,8 @@ def hosted_episodes(root, cases, job, manifest):
     entry = manifest.get(job['id'], {})
     collected = read(folder/'collected.json', {})
     status_by_case = {row['task_id']: row for row in collected.get('tasks', [])}
+    recovery_folder = root/'transport-recovery'/job['slug']
+    recovery = read(recovery_folder/'recovery.json', {})
     for case in cases:
         task = status_by_case.get(case, {})
         fallback = ('start_error' if entry.get('start_error') else 'collection_error' if entry.get('collection_error')
@@ -72,6 +74,15 @@ def hosted_episodes(root, cases, job, manifest):
         case_root = folder/case
         artifacts = case_root/'agent_output/logs/revenue-benchmark'
         audit = read(case_root/'verifier_output/verifier/audit.json')
+        if audit is None and recovery.get('case_id') == case and recovery.get('status') == 'finished':
+            recovered_root = recovery_folder/case
+            recovered_audit = read(recovered_root/'verifier_output/verifier/audit.json')
+            if not recovered_audit or recovered_audit.get('reward') != recovery.get('score'):
+                raise ValueError(f'{case}/{job["id"]}: recovered score and verifier disagree.')
+            yield episode(case, job['id'], 'Valkyrie on Modal', 'finished', recovered_audit,
+                          recovered_root/'agent_output/logs/revenue-benchmark', root, provider='modal',
+                          valkyrie_run_id=recovery['run_id'], recovery=recovery)
+            continue
         if status == 'finished' and audit is None:
             status = 'missing_audit'
         yield episode(case, job['id'], 'Valkyrie on Modal', status, audit, artifacts, root,

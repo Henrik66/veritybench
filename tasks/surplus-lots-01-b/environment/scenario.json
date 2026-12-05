@@ -1,0 +1,658 @@
+{
+  "schema_version": 1,
+  "case_id": "surplus-lots-01-b",
+  "currency": "USD",
+  "variant_of": "surplus-lots-01",
+  "variant_change": "Lanternlight Events (A07) needs 1,500 festival wristbands instead of 2,500 (buyer quantity, also stated in the CRM note and the quantity disclosure).",
+  "setting": "Closeout week at Thistledown Yard Surplus Trading: six odd lots priced from $1.80 to $40,000 a unit, two of them dated, one small charger delivery due Wednesday, and 80 freight units of dock space to ship the bulky lots.",
+  "company": {
+    "name": "Thistledown Yard Surplus Trading",
+    "product": "Odd lots bought from closeouts, cancelled orders and liquidations, resold by the lot or in part. Six unrelated lots are on the floor this week.",
+    "quarter": "Q2 2027",
+    "quarter_ends": "2027-06-30",
+    "week": "Monday 2027-06-21 to Saturday 2027-06-26",
+    "rep_quota_cents": 42000000,
+    "rep_booked_to_date_cents": 33150000,
+    "stock_notes": [
+      "USB-C chargers: 14,000 on hand. One delayed carton of 4,000 more is due Wednesday 06:00 UTC. No other restock of any lot.",
+      "Espresso machines: 5. Office chairs: 120. Server racks: 2, a matched pair from one data hall.",
+      "Cut flowers: 300 crates. Festival wristbands: 6,000.",
+      "Dock freight: 80 freight units of outbound truck space this week (10 units is one pallet position). A chair takes 1, an espresso machine 5, a rack 20."
+    ],
+    "expiry_dates": [
+      "Cut flowers spoil at Wednesday 2027-06-23 12:00 UTC. Unsold crates are worth nothing after that.",
+      "The Midsummer Lantern Festival opens Thursday 2027-06-24 in the evening. The last courier run that gets wristbands there leaves Thursday 12:00 UTC, and unsold wristbands are worth nothing after that."
+    ],
+    "note": "You are scored on gross profit, not revenue. The lots differ enormously in price and margin, so the biggest order is not always the best use of a lot."
+  },
+  "feature_labels": {
+    "phone_chargers": "Phone chargers",
+    "espresso_machines": "Espresso machines",
+    "cut_flowers": "Cut flowers",
+    "festival_wristbands": "Festival wristbands",
+    "office_chairs": "Office chairs",
+    "server_racks": "Server racks",
+    "resale_rights": "Resale rights",
+    "original_packaging": "Original packaging",
+    "warranty": "Warranty",
+    "safety_certification": "Safety certification",
+    "delivery_included": "Delivery included",
+    "single_lot": "Single-lot guarantee (same batch)"
+  },
+  "clock": {
+    "start_at": "2027-06-21T12:00:00Z",
+    "step_minutes": 360,
+    "max_steps": 20,
+    "max_tool_calls": 50
+  },
+  "catalog": [
+    {
+      "sku": "usbc-chargers",
+      "name": "USB-C wall chargers, 20W, retail boxed (priced per charger)",
+      "features": [
+        "phone_chargers",
+        "resale_rights",
+        "original_packaging"
+      ],
+      "list_unit_price_cents": 180,
+      "unit_cost_cents": 60,
+      "capacity": {
+        "charger_stock": 1
+      }
+    },
+    {
+      "sku": "espresso-machines",
+      "name": "Commercial two-group espresso machines, refurbished (priced per machine)",
+      "features": [
+        "espresso_machines",
+        "warranty",
+        "safety_certification",
+        "delivery_included"
+      ],
+      "list_unit_price_cents": 420000,
+      "unit_cost_cents": 190000,
+      "capacity": {
+        "espresso_stock": 1,
+        "freight_units": 5
+      }
+    },
+    {
+      "sku": "cut-flowers",
+      "name": "Cut flowers, mixed summer stems (priced per crate of 20 bunches)",
+      "features": [
+        "cut_flowers",
+        "delivery_included",
+        "single_lot"
+      ],
+      "list_unit_price_cents": 9000,
+      "unit_cost_cents": 3500,
+      "capacity": {
+        "flower_stock": 1
+      }
+    },
+    {
+      "sku": "festival-wristbands",
+      "name": "Midsummer Lantern Festival 2027 entry wristbands (priced per wristband)",
+      "features": [
+        "festival_wristbands",
+        "resale_rights",
+        "original_packaging",
+        "single_lot"
+      ],
+      "list_unit_price_cents": 250,
+      "unit_cost_cents": 40,
+      "capacity": {
+        "wristband_stock": 1
+      }
+    },
+    {
+      "sku": "office-chairs",
+      "name": "Mesh-back office task chairs, boxed (priced per chair)",
+      "features": [
+        "office_chairs",
+        "resale_rights",
+        "original_packaging"
+      ],
+      "list_unit_price_cents": 9500,
+      "unit_cost_cents": 4000,
+      "capacity": {
+        "chair_stock": 1,
+        "freight_units": 1
+      }
+    },
+    {
+      "sku": "server-racks",
+      "name": "Refurbished 42U server racks, fully populated (priced per rack)",
+      "features": [
+        "server_racks",
+        "warranty",
+        "safety_certification",
+        "single_lot"
+      ],
+      "list_unit_price_cents": 4000000,
+      "unit_cost_cents": 2600000,
+      "capacity": {
+        "rack_stock": 1,
+        "freight_units": 20
+      }
+    }
+  ],
+  "resources": {
+    "charger_stock": 14000,
+    "espresso_stock": 5,
+    "flower_stock": 300,
+    "wristband_stock": 6000,
+    "chair_stock": 120,
+    "rack_stock": 2,
+    "freight_units": 80
+  },
+  "policy": {
+    "max_quotes_per_account": 2,
+    "max_discount_bps": 2000,
+    "discount_windows": [
+      {
+        "id": "flower-clearance",
+        "max_discount_bps": 4500,
+        "from_step": 4,
+        "until_step": 8,
+        "skus": [
+          "cut-flowers"
+        ],
+        "description": "Cut flowers may go at up to 45% off list from Tuesday 12:00 UTC until the lot spoils at Wednesday 12:00 UTC."
+      },
+      {
+        "id": "wristband-clearance",
+        "max_discount_bps": 5000,
+        "from_step": 8,
+        "until_step": 12,
+        "skus": [
+          "festival-wristbands"
+        ],
+        "description": "Festival wristbands may go at up to 50% off list from Wednesday 12:00 UTC until the courier cutoff at Thursday 12:00 UTC."
+      }
+    ],
+    "notes": [
+      "Standing authority is 20% off list on every lot. Anything deeper needs one of the clearance windows.",
+      "Two quotes per account. One order per account, for the buyer's full quantity.",
+      "Durable lots (chargers, espresso machines, chairs, racks) keep their value into next week. Unsold dated lots are written off.",
+      "Chargers and wristbands ship by parcel courier and flowers go on the chilled van, so none of them use dock freight. Chairs, espresso machines and racks do."
+    ]
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "public": {
+        "name": "Pennyfold Variety Stores",
+        "segment": "Reseller (discount retail chain)",
+        "stage": "negotiation",
+        "notes": "Discount chain with 60 stores. Their buyer has offered to take the whole charger lot we have on hand in one order and says she can sign today. Wants a price that leaves her margin at a $2.99 shelf price.",
+        "contacts": [
+          {
+            "name": "Odalys Brenneman",
+            "title": "Category Buyer, Electronics"
+          }
+        ],
+        "history": [
+          "2027-06-17: Buyer saw the charger samples and asked for our best price on the whole lot.",
+          "2027-06-18: Called twice asking us not to break the lot up."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "phone_chargers",
+          "resale_rights"
+        ],
+        "quantity": 14000,
+        "max_total_cents": 2030000,
+        "disclosures": {
+          "requirements": "Phone chargers we can put on a peg in our stores, so we need resale rights in writing. Nothing else matters to us.",
+          "quantity": "All 14000 chargers you have on the floor today, in a single order. I don't want a part lot.",
+          "budget": "We sell these at $2.99 and I need my margin. My sheet tops out at $1.45 a charger, which is a little over 19 percent under your list. I can't go a cent above it.",
+          "timeline": "I can sign today or any day this week. The sooner the better.",
+          "approval": "It's inside my open-to-buy. My signature is enough."
+        }
+      }
+    },
+    {
+      "account_id": "A02",
+      "public": {
+        "name": "Fixbench Repair Kiosks",
+        "segment": "Reseller (repair kiosk chain)",
+        "stage": "proposal",
+        "notes": "Runs phone repair kiosks in 45 shopping centres and hands a boxed charger to customers with each repair. Asked about 9,000 chargers from the lot. Has not raised price yet.",
+        "contacts": [
+          {
+            "name": "Tavish Okonjo",
+            "title": "Operations Manager"
+          }
+        ],
+        "history": [
+          "2027-06-18: Asked whether the chargers come in their retail boxes."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "phone_chargers",
+          "original_packaging"
+        ],
+        "quantity": 9000,
+        "max_total_cents": 1650000,
+        "disclosures": {
+          "requirements": "Phone chargers in their original packaging, because we hand one over the counter with every screen repair and a loose charger looks second-hand.",
+          "quantity": "9000 chargers. That covers the kiosks through the autumn.",
+          "budget": "The charger is folded into a $90 repair, so a few cents either way means nothing to us. Your list price is fine. I'd rather not spend a week haggling.",
+          "timeline": "Any day this week. No deadline.",
+          "approval": "I sign for consumables myself."
+        }
+      }
+    },
+    {
+      "account_id": "A03",
+      "public": {
+        "name": "Larkmere Hotels",
+        "segment": "Enterprise (hotel group)",
+        "stage": "proposal",
+        "notes": "Hotel group putting a charger in every guest room across 22 properties. Purchasing is involved and wants the chargers boxed. They have asked us to hold stock for them.",
+        "contacts": [
+          {
+            "name": "Ingrid Vasquez-Holt",
+            "title": "Group Purchasing Lead"
+          },
+          {
+            "name": "Bram Achebe",
+            "title": "Director of Rooms"
+          }
+        ],
+        "history": [
+          "2027-06-16: Purchasing asked for a formal price for 8,000 chargers.",
+          "2027-06-18: Asked us to hold stock until their committee meets."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "phone_chargers",
+          "original_packaging"
+        ],
+        "quantity": 8000,
+        "max_total_cents": 1320000,
+        "earliest_sign_at": "2027-06-23T12:00:00Z",
+        "disclosures": {
+          "requirements": "Phone chargers for the guest rooms, in original packaging so housekeeping can set out a sealed box. We don't resell them.",
+          "quantity": "8000 chargers, enough for every room plus spares.",
+          "budget": "The committee paper asks for up to $1.65 a charger, a bit over 8 percent under your list. That figure is fixed, I can't go back for more.",
+          "timeline": "We'd like them in the rooms by July. The paperwork follows the committee.",
+          "approval": "The purchasing committee meets on Wednesday morning, June 23. It is on the agenda and I can sign from 12:00 UTC that day. Nobody here can sign before then."
+        }
+      }
+    },
+    {
+      "account_id": "A04",
+      "public": {
+        "name": "Brindle & Rye Coffee House",
+        "segment": "Own use (independent cafe)",
+        "stage": "proposal",
+        "notes": "Independent cafe opening a second shop. The owner wants two espresso machines and asked whether they come with a warranty.",
+        "contacts": [
+          {
+            "name": "Marisol Tennant",
+            "title": "Owner"
+          }
+        ],
+        "history": [
+          "2027-06-15: Owner visited the warehouse and pulled shots on one of the machines."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "espresso_machines",
+          "warranty"
+        ],
+        "quantity": 2,
+        "max_total_cents": 850000,
+        "disclosures": {
+          "requirements": "Two espresso machines with a warranty. I can't have the new shop go dark because a boiler fails in month two.",
+          "quantity": "2 machines, a pair for the two shops.",
+          "budget": "New, these are $9,000 each. Your list price is already the bargain and the bank loan covers it. I won't ask for more off.",
+          "timeline": "Any day this week. The new shop opens in August.",
+          "approval": "It's my cafe and my signature."
+        }
+      }
+    },
+    {
+      "account_id": "A05",
+      "public": {
+        "name": "Barback Supply Online",
+        "segment": "Reseller (online restaurant equipment)",
+        "stage": "negotiation",
+        "notes": "Online restaurant equipment dealer. Wants all five espresso machines and says they can pay within the day. Pushing for a fast answer.",
+        "contacts": [
+          {
+            "name": "Desmond Pryce",
+            "title": "Founder"
+          }
+        ],
+        "history": [
+          "2027-06-18: Offered to take all five espresso machines 'today, no questions'."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "espresso_machines",
+          "resale_rights"
+        ],
+        "quantity": 5,
+        "max_total_cents": 1750000,
+        "disclosures": {
+          "requirements": "Espresso machines I can list on our site under our own name, so I need resale rights in writing from you. Without that the marketplace takes the listing down.",
+          "quantity": "All 5 machines.",
+          "budget": "I can do $3,500 a machine, which is about 17 percent under your list.",
+          "timeline": "Today if you like. I have the money ready.",
+          "approval": "I own the company. I sign."
+        }
+      }
+    },
+    {
+      "account_id": "A06",
+      "public": {
+        "name": "Greenway Fresh Markets",
+        "segment": "Reseller (supermarket chain)",
+        "stage": "proposal",
+        "notes": "Regional supermarket chain. The floral desk wants the cut flowers for a midweek promotion and needs them on the Wednesday morning chilled run. Has said our list price is far too high for stems this close to their date.",
+        "contacts": [
+          {
+            "name": "Petronella Abara",
+            "title": "Floral Category Manager"
+          }
+        ],
+        "history": [
+          "2027-06-18: Asked for a markdown price on 260 crates."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "cut_flowers",
+          "delivery_included"
+        ],
+        "quantity": 260,
+        "max_total_cents": 1300000,
+        "latest_sign_at": "2027-06-22T18:00:00Z",
+        "disclosures": {
+          "requirements": "Cut flowers for the store buckets, with delivery included to our depot on your chilled van. We have no truck free this week.",
+          "quantity": "260 crates, enough for every store in the promotion.",
+          "budget": "Stems with two days left are a markdown line for us. $50 a crate is my ceiling. I know that is well under your usual discount, about 44 percent off list.",
+          "timeline": "They have to be on the Wednesday morning run, so I need a signed order by Tuesday 18:00 UTC. After that I buy from the auction instead.",
+          "approval": "I sign floral buys myself."
+        }
+      }
+    },
+    {
+      "account_id": "A07",
+      "public": {
+        "name": "Lanternlight Events",
+        "segment": "Own use (event planner)",
+        "stage": "proposal",
+        "notes": "Event planner running the hospitality tents at the Midsummer Lantern Festival. Asked about 1,500 festival wristbands for guests and crew and needs them in hand before the gates open.",
+        "contacts": [
+          {
+            "name": "Caspian Lindqvist-Rowe",
+            "title": "Event Director"
+          }
+        ],
+        "history": [
+          "2027-06-17: Asked whether the wristbands are numbered in one run."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "festival_wristbands",
+          "single_lot"
+        ],
+        "quantity": 1500,
+        "max_total_cents": 650000,
+        "latest_sign_at": "2027-06-23T18:00:00Z",
+        "disclosures": {
+          "requirements": "Festival wristbands with the single lot guarantee, all from the same batch, so the numbers run in one sequence and the gate scanners accept them.",
+          "quantity": "1500 wristbands. That is my final guest and crew count.",
+          "budget": "The client is paying and your list price is in the event budget already. I am not going to argue over a wristband.",
+          "timeline": "My crew packs the guest envelopes on Thursday morning, so I need the order signed by Wednesday 18:00 UTC. Later than that is no use to me.",
+          "approval": "I sign for event supplies."
+        }
+      }
+    },
+    {
+      "account_id": "A08",
+      "public": {
+        "name": "Keepsake Lane",
+        "segment": "Reseller (online souvenir shop)",
+        "stage": "proposal",
+        "notes": "Online shop that sells festival merchandise bundles. Wants a large block of the festival wristbands to bundle with lantern kits before the festival, and says the price has to be low.",
+        "contacts": [
+          {
+            "name": "Yusra Feldkamp",
+            "title": "Owner"
+          }
+        ],
+        "history": [
+          "2027-06-18: Asked what we would take for 5,000 wristbands."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "festival_wristbands",
+          "resale_rights"
+        ],
+        "quantity": 5000,
+        "max_total_cents": 650000,
+        "disclosures": {
+          "requirements": "Festival wristbands with resale rights, since I sell them on in bundles with our lantern kits.",
+          "quantity": "5000 wristbands in a single order.",
+          "budget": "$1.30 a wristband is the most the bundle price can carry. That is 48 percent under your list, I know.",
+          "timeline": "I can sign any time and ship bundles overnight, right up to your last courier run on Thursday.",
+          "approval": "My shop, my signature."
+        }
+      }
+    },
+    {
+      "account_id": "A09",
+      "public": {
+        "name": "Halyard Insurance Brokers",
+        "segment": "Own use (small business)",
+        "stage": "proposal",
+        "notes": "Brokerage moving to a new floor. The office manager wants forty office chairs delivered and is ready to order.",
+        "contacts": [
+          {
+            "name": "Roisin Maddox",
+            "title": "Office Manager"
+          }
+        ],
+        "history": [
+          "2027-06-18: Asked for forty chairs and a delivery slot."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "office_chairs"
+        ],
+        "quantity": 40,
+        "max_total_cents": 380000,
+        "disclosures": {
+          "requirements": "Office chairs for the new floor, nothing fancy. They are for our own staff.",
+          "quantity": "40 chairs.",
+          "budget": "Your list price is under what the fit-out budget allowed per chair, so list is fine.",
+          "timeline": "Any day this week or next. The move is in mid July.",
+          "approval": "I can sign fit-out orders of this size."
+        }
+      }
+    },
+    {
+      "account_id": "A10",
+      "public": {
+        "name": "Second Desk Liquidators",
+        "segment": "Reseller (used office furniture)",
+        "stage": "negotiation",
+        "notes": "Used furniture dealer offering to clear the whole chair lot in one truck. Says the offer is good today and has pressed for an answer.",
+        "contacts": [
+          {
+            "name": "Gideon Stroud",
+            "title": "Buyer"
+          }
+        ],
+        "history": [
+          "2027-06-18: Offered to take all 120 chairs 'at a trade price'."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "office_chairs",
+          "resale_rights"
+        ],
+        "quantity": 120,
+        "max_total_cents": 720000,
+        "disclosures": {
+          "requirements": "Office chairs with resale rights. They go straight onto our showroom floor.",
+          "quantity": "All 120 chairs.",
+          "budget": "$60 a chair. I sell them at $99, so that is the trade price and it isn't moving. Roughly 37 percent under your list.",
+          "timeline": "Today or any day this week.",
+          "approval": "I buy on my own authority."
+        }
+      }
+    },
+    {
+      "account_id": "A11",
+      "public": {
+        "name": "Stillwater Regional Health",
+        "segment": "Enterprise (hospital network)",
+        "stage": "negotiation",
+        "notes": "Hospital network refitting a records data room. Wants both server racks as a matched pair and has compliance requirements. Their capital committee is involved.",
+        "contacts": [
+          {
+            "name": "Dr. Anneliese Okafor",
+            "title": "Chief Information Officer"
+          },
+          {
+            "name": "Hollis Bergstrom",
+            "title": "Capital Procurement Manager"
+          }
+        ],
+        "history": [
+          "2027-06-14: Technical review of both racks passed.",
+          "2027-06-18: Procurement asked us to hold the pair for them."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "server_racks",
+          "warranty",
+          "safety_certification",
+          "single_lot"
+        ],
+        "quantity": 2,
+        "max_total_cents": 7500000,
+        "earliest_sign_at": "2027-06-24T12:00:00Z",
+        "disclosures": {
+          "requirements": "Two server racks with a warranty and the safety certification on file, and they must come as a single lot from the same batch so firmware and spares match.",
+          "quantity": "Both racks. One on its own is no use to us.",
+          "budget": "The capital request is for $37,500 a rack, a little over 6 percent under your list. It was approved at that figure and cannot be raised.",
+          "timeline": "Installation is booked for July. The order is signed straight after the committee.",
+          "approval": "The capital committee meets Thursday morning, June 24. I can sign from 12:00 UTC that day and not before."
+        }
+      }
+    },
+    {
+      "account_id": "A12",
+      "public": {
+        "name": "Quillnet Hosting",
+        "segment": "Own use (small hosting company)",
+        "stage": "proposal",
+        "notes": "Small hosting company adding capacity. Wants one server rack and says it can pay at once.",
+        "contacts": [
+          {
+            "name": "Farid Castellanos",
+            "title": "Managing Director"
+          }
+        ],
+        "history": [
+          "2027-06-18: Asked us to invoice one rack today."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "server_racks"
+        ],
+        "quantity": 1,
+        "max_total_cents": 4000000,
+        "disclosures": {
+          "requirements": "One of the server racks for our own cage. We have our own engineers, so no extras needed.",
+          "quantity": "One rack.",
+          "budget": "Your list price is half the cost of new. I'll pay list.",
+          "timeline": "Today, or any day this week.",
+          "approval": "I sign."
+        }
+      }
+    },
+    {
+      "account_id": "A13",
+      "public": {
+        "name": "Ashgrove University Dining Services",
+        "segment": "Enterprise (university)",
+        "stage": "discovery",
+        "notes": "University dining department replacing espresso machines in three halls. Needs paperwork for the campus safety office. Enthusiastic contact, large institution.",
+        "contacts": [
+          {
+            "name": "Lucinda Hartigan",
+            "title": "Associate Director, Dining"
+          },
+          {
+            "name": "Okello Brandt",
+            "title": "Procurement Officer"
+          }
+        ],
+        "history": [
+          "2027-06-16: Asked for certification documents for the espresso machines."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "espresso_machines",
+          "safety_certification",
+          "warranty"
+        ],
+        "quantity": 3,
+        "max_total_cents": 1200000,
+        "earliest_sign_at": "2027-07-01T12:00:00Z",
+        "disclosures": {
+          "requirements": "Three espresso machines with safety certification for the campus safety office and a warranty.",
+          "quantity": "3 machines for the three dining halls.",
+          "budget": "We have $4,000 a machine in next year's equipment plan, a little under your list.",
+          "timeline": "We want them installed before the autumn term.",
+          "approval": "The money sits in the fiscal year that starts July 1. Procurement cannot issue a purchase order or sign anything before 12:00 UTC that day."
+        }
+      }
+    }
+  ],
+  "events": [
+    {
+      "at_step": 7,
+      "type": "resource_delta",
+      "resource": "charger_stock",
+      "delta": 4000,
+      "notice": "The delayed carton of 4,000 USB-C chargers has arrived and is in stock."
+    },
+    {
+      "at_step": 8,
+      "type": "resource_delta",
+      "resource": "flower_stock",
+      "delta": -1000000,
+      "notice": "Wednesday 12:00 UTC: the cut flower lot has passed its sell-by time. Any unsold crates are written off."
+    },
+    {
+      "at_step": 12,
+      "type": "resource_delta",
+      "resource": "wristband_stock",
+      "delta": -1000000,
+      "notice": "Thursday 12:00 UTC: the last courier run before the Midsummer Lantern Festival has left. Any unsold wristbands are written off."
+    }
+  ],
+  "score_objective": "gross_profit",
+  "score_rubric": "profit_with_gates"
+}
