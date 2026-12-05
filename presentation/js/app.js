@@ -530,59 +530,127 @@
     var shares = B.books.map(function (b) { return b.first_come_cents / b.oracle_cents; });
     return shares.reduce(function (s, x) { return s + x; }, 0) / (shares.length || 1);
   }
-  var MODE_ORDER = ["outcome_only", "reason"];
-  var MODE_WORD = { outcome_only: "outcome only", reason: "with reasons" };
-  function shortModel(name) { return String(name).split("/").pop(); }
-  function points(x) { return (x >= 0 ? "+" : "-") + Math.abs(x * 100).toFixed(1); }
-  // One row per model. Each feedback mode the model ran is one bar: outcome only in blue, with reasons in green.
-  // The first row labels its bars directly, so there is no legend.
-  function modelRow(m, first) {
-    var bars = "", modes = MODE_ORDER.filter(function (k) { return m.modes[k]; });
-    Object.keys(m.modes).forEach(function (k) { if (modes.indexOf(k) < 0) modes.push(k); });
-    modes.forEach(function (k) {
-      var v = m.modes[k].mean_pct_of_best, known = v != null;
-      var share = known ? Math.max(0, Math.min(1, v)) : 0;
-      bars += '<div class="mr-bar"><span class="hb-fill' + (k === "reason" ? " g" : "") + '" style="width:' + share * 100 + '%"></span>' +
-        '<em style="left:' + share * 100 + '%">' + (known ? pct(v) : "no data") + (first ? " " + esc(MODE_WORD[k] || k) : "") + "</em></div>";
+  function shortModel(name) { return String(name).split("/").pop().replace(/^us\.amazon\./, ""); }
+  function fix2(x) { return x == null ? "" : x.toFixed(2); }
+  function signed(x, d) { return (x > 0 ? "+" : x < 0 ? "-" : "") + Math.abs(x).toFixed(d); }
+  function plural(n, one) { return n + " " + one + (n === 1 ? "" : "s"); }
+  function firstMode(m) { return m.modes.outcome_only || m.modes[Object.keys(m.modes)[0]]; }
+  function measure(row) { return row.mean_score != null ? row.mean_score : row.mean_pct_of_best; }
+
+  // Slide: every model, ranked. Bar is profit as a share of the best plan. The number is the score.
+  function renderRanked(res) {
+    var scope = res.scope || {}, fig = $("resultsFig");
+    var fc = scope.single_book ? scope.first_come_cents / scope.oracle_profit_cents : meanFirstCome();
+    var rows = res.models.map(function (m) { return { name: shortModel(m.model), row: firstMode(m) }; })
+      .filter(function (r) { return r.row && measure(r.row) != null; })
+      .sort(function (x, y) { return measure(y.row) - measure(x.row) || (y.row.mean_pct_of_best || 0) - (x.row.mean_pct_of_best || 0); });
+    if (!rows.length) return;
+    var hi = measure(rows[0].row), lo = measure(rows[rows.length - 1].row), scored = rows[0].row.mean_score != null;
+    var show = scored ? fix2 : function (x) { return pct(x); };
+    $("resultsHead").textContent = rows.length === 1 ? shortModel(rows[0].name) + " scored " + show(hi) + "."
+      : "Scores spread from " + show(lo) + " to " + show(hi) + ".";
+    $("resultsSub").textContent = (scored ? "Bars: share of best profit. Numbers: score. " : "Bars: share of best profit. ") +
+      (scope.single_book ? "One book, one run each." : plural(rows[0].row.books, "book") + ".");
+    var size = rows.length > 10 ? "" : rows.length > 5 ? " mid" : " few";
+    var html = '<div class="rk' + size + '"><div class="rk-refs"><span class="rk-ref" style="left:' + fc * 100 + '%"><em>First come</em></span>' +
+      '<span class="rk-ref best" style="left:100%"><em>Best plan</em></span></div>';
+    rows.forEach(function (r, i) {
+      var share = Math.max(0, Math.min(1, r.row.mean_pct_of_best || 0));
+      html += '<p class="rk-name">' + esc(r.name) + '</p><div class="rk-track"><span class="hb-fill" style="width:' + share * 100 + '%;transition-delay:' + (0.2 + i * 0.03) + 's"></span>' +
+        "<em>" + (scored ? fix2(r.row.mean_score) : pct(share)) + "</em></div>";
     });
-    return '<p class="mr-name">' + esc(shortModel(m.model)) + '</p><div class="mr-bars">' + bars + "</div>";
+    fig.innerHTML = html + "</div>";
   }
+
+  // Slide: three runs side by side, and the count of reports that did not reconcile.
+  function renderWrong(res) {
+    var f = res.failures, eps = res.episodes || [];
+    if (f) $("wrongHead").textContent = f.vp_report_reconciled + " of " + f.graded_runs + " reports did not reconcile.";
+    var detail = [
+      function (e) { return money(e.revenue_cents) + " booked"; },
+      function (e) { return pct(e.pct_of_best) + " of best profit"; },
+      function (e) { return money(e.revenue_cents) + " signed"; }
+    ];
+    $("wrongFig").innerHTML = eps.length ? '<div class="ep">' + eps.map(function (e, i) {
+      var tone = e.score >= 0.9 ? " g" : e.score === 0 ? " r" : "";
+      return "<div" + (i ? ' data-b="' + i + '"' : "") + '><p class="ep-num' + tone + '">' + fix2(e.score) + '</p><p class="ep-label">' + esc(e.label) +
+        '</p><p class="label">' + esc(shortModel(e.model)) + '</p><p class="label">' + (detail[i] || detail[0])(e) + "</p></div>";
+    }).join("") + "</div>" : "";
+  }
+
+  // Slide: one line per model with matched settings, outcome only on the left, with reasons on the right.
+  function renderPairs(res) {
+    var fb = res.feedback, rows;
+    if (fb) rows = fb.rows.filter(function (r) { return r.matched; });
+    else {
+      rows = res.models.filter(function (m) { return m.modes.outcome_only && m.modes.reason && measure(m.modes.outcome_only) != null && measure(m.modes.reason) != null; })
+        .map(function (m) { return { outcome_only: measure(m.modes.outcome_only), reason: measure(m.modes.reason) }; });
+      rows.forEach(function (r) { r.diff = r.reason - r.outcome_only; });
+      fb = { matched: rows.length, up: rows.filter(function (r) { return r.diff > 0; }).length, down: rows.filter(function (r) { return r.diff < 0; }).length,
+             mean_diff: rows.reduce(function (s, r) { return s + r.diff; }, 0) / (rows.length || 1) };
+    }
+    if (!rows.length) { $("fbResFig").innerHTML = ""; $("fbResSub").textContent = "No model has both runs yet."; return; }
+    var single = res.scope && res.scope.single_book;
+    $("fbResSub").textContent = plural(fb.matched, "matched pair") + (single ? ", one run each." : ".");
+    var W = 900, H = 560, x1 = 110, x2 = 790, top = 70, bot = 520;
+    function y(v) { return bot - v * (bot - top); }
+    var svg = '<svg class="sl" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Score per model after each kind of practice">' +
+      '<line class="ax" x1="' + x1 + '" x2="' + x1 + '" y1="' + top + '" y2="' + bot + '"/><line class="ax" x1="' + x2 + '" x2="' + x2 + '" y1="' + top + '" y2="' + bot + '"/>' +
+      '<text x="' + x1 + '" y="34" text-anchor="middle">Outcome only</text><text x="' + x2 + '" y="34" text-anchor="middle">With reasons</text>' +
+      '<text class="dim" x="' + (x1 - 30) + '" y="' + (y(1) + 11) + '" text-anchor="end">1</text><text class="dim" x="' + (x1 - 30) + '" y="' + (y(0) + 11) + '" text-anchor="end">0</text>';
+    rows.forEach(function (r) {
+      var cls = r.diff > 0 ? "up" : r.diff < 0 ? "down" : "";
+      svg += '<g class="' + cls + '"><line x1="' + x1 + '" x2="' + x2 + '" y1="' + y(r.outcome_only) + '" y2="' + y(r.reason) + '"/>' +
+        '<circle cx="' + x1 + '" cy="' + y(r.outcome_only) + '" r="8"/><circle cx="' + x2 + '" cy="' + y(r.reason) + '" r="8"/></g>';
+    });
+    $("fbResFig").innerHTML = '<div class="fr">' + svg + "</svg><div class=\"fr-side\">" +
+      '<p class="fr-num g">' + fb.up + ' up</p><p class="fr-num r">' + fb.down + ' down</p>' +
+      '<p class="fr-mean">' + signed(fb.mean_diff, 3) + '</p><p class="label">Mean change in score</p></div></div>';
+  }
+
+  // Appendix: both arms for every model.
+  function renderModelsTable(res) {
+    function cell(row, key, fmt) { return "<td>" + (row && row[key] != null ? fmt(row[key]) : '<span class="dim">no run</span>') + "</td>"; }
+    var names = res.models.slice().sort(function (a, b) { return (measure(firstMode(b)) || 0) - (measure(firstMode(a)) || 0); });
+    $("modelsTable").innerHTML = '<tr class="dim"><td></td><td>Score O</td><td>R</td><td>Revenue O</td><td>R</td><td>Profit O</td><td>R</td></tr>' +
+      names.map(function (m) {
+        var o = m.modes.outcome_only, r = m.modes.reason;
+        return "<tr><td>" + esc(shortModel(m.model)) + "</td>" + cell(o, "mean_score", fix2) + cell(r, "mean_score", fix2) +
+          cell(o, "revenue_cents", money) + cell(r, "revenue_cents", money) + cell(o, "gross_profit_cents", money) + cell(r, "gross_profit_cents", money) + "</tr>";
+      }).join("");
+  }
+
+  // Appendix: the harder-book check.
+  function renderHarder(res) {
+    var h = res.harder;
+    if (!h || !h.rows.length) { $("harderTable").innerHTML = ""; $("harderSub").textContent = "Not run yet."; return; }
+    $("harderSub").textContent = h.hard_limits.calls + " calls and " + h.hard_limits.steps + " steps, down from " + h.original_limits.calls + " and " + h.original_limits.steps + ". One run each.";
+    function tone(v, base) { return v === 0 ? ' class="r"' : v > base ? ' class="g"' : ""; }
+    $("harderTable").innerHTML = '<tr class="dim"><td></td><td>Original</td><td>Hard, two slots</td><td>Hard, three slots</td></tr>' + h.rows.map(function (r) {
+      return "<tr><td>" + esc(shortModel(r.model)) + "</td><td>" + fix2(r.original) + "</td><td" + tone(r.hard_two_slots, r.original) + ">" + fix2(r.hard_two_slots) +
+        "</td><td" + tone(r.hard_three_slots, r.original) + ">" + fix2(r.hard_three_slots) + "</td></tr>";
+    }).join("");
+  }
+
   function renderResults(res) {
-    var fc = meanFirstCome(), fig = $("resultsFig");
     if (!hasRuns(res)) {
+      var fc = meanFirstCome();
       $("resultsHead").textContent = "Model results: awaiting runs.";
-      fig.innerHTML = '<div class="hb"><p class="hb-name">Outcome only</p><div class="hb-track empty"></div><p class="hb-val dim">no data</p>' +
+      $("resultsSub").textContent = "";
+      $("resultsNote").textContent = "No model has been scored yet, so this slide shows no model numbers. It fills in after python3 presentation/refresh.py finds results.";
+      $("resultsFig").innerHTML = '<div class="hb"><p class="hb-name">Outcome only</p><div class="hb-track empty"></div><p class="hb-val dim">no data</p>' +
         '<p class="hb-name">With reasons</p><div class="hb-track empty"></div><p class="hb-val dim">no data</p>' +
         hbar("First come", fc, pct(fc)) + hbar("Best plan", 1, "100%", "g") + "</div>";
-      showNotes();
-      return;
+      ["wrongFig", "fbResFig", "modelsTable", "harderTable"].forEach(function (id) { $(id).innerHTML = ""; });
+      $("wrongHead").textContent = "Failure modes: awaiting runs."; $("fbResSub").textContent = "Awaiting runs."; $("harderSub").textContent = "Awaiting runs.";
+    } else {
+      safe("ranked", function () { renderRanked(res); });
+      safe("wrong", function () { renderWrong(res); });
+      safe("pairs", function () { renderPairs(res); });
+      safe("models", function () { renderModelsTable(res); });
+      safe("harder", function () { renderHarder(res); });
     }
-    var models = res.models, paired = models.filter(function (m) { return m.comparison && m.comparison.mean_diff != null; });
-    var head = "Model results.";
-    if (models.length === 1 && paired.length === 1) head = "Buyer reasons: " + points(paired[0].comparison.mean_diff) + " points.";
-    else if (paired.length > 1) head = "Buyer reasons help " + paired.filter(function (m) { return m.comparison.mean_diff > 0; }).length + " of " + paired.length + " models.";
-    $("resultsHead").textContent = head;
-    fig.innerHTML = '<div class="mr' + (models.length > 3 ? " compact" : "") + '">' +
-      models.map(function (m, i) { return modelRow(m, i === 0); }).join("") +
-      '<p class="mr-name dim">First come</p><div class="mr-bars"><div class="mr-bar"><span class="hb-fill dim" style="width:' + fc * 100 + '%"></span><em style="left:' + fc * 100 + '%">' + pct(fc) + "</em></div></div></div>";
-    var note = "Bars are the mean share of the best achievable profit, with 100% at the right edge. Blue is outcome only and green is with buyer reasons. The grey bar is the scripted first-come seller. ";
-    note += models.map(function (m) {
-      var text = shortModel(m.model) + ": " + Object.keys(m.modes).map(function (k) {
-        var r = m.modes[k];
-        return (MODE_WORD[k] || k) + " " + (r.mean_pct_of_best == null ? "no data" : pct(r.mean_pct_of_best, 1)) +
-          (r.mean_score == null ? "" : ", mean score " + r.mean_score.toFixed(2)) + ", " + r.runs + " runs on " + r.books + " books";
-      }).join("; ") + ".";
-      var c = m.comparison;
-      if (c && c.mean_diff != null) {
-        text += " Reasons minus outcome only: " + points(c.mean_diff) + " points" +
-          (c.ci95 && c.ci95[0] != null ? ", 95% interval " + points(c.ci95[0]) + " to " + points(c.ci95[1]) : "") +
-          ", " + c.wins + " wins, " + c.ties + " ties, " + c.losses + " losses on " + c.books + " books" +
-          (c.sign_test_p == null ? "" : ", sign test p " + c.sign_test_p.toFixed(3)) + ".";
-      }
-      return text;
-    }).join(" ");
-    $("resultsNote").textContent = note;
-    showNotes();
+    if (current >= 0) { setBuild(built); showNotes(); }
   }
   function loadResults() {
     renderResults(window.VB_RESULTS);

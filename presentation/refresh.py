@@ -13,6 +13,8 @@ What it reads:
     submission/results/results.json  model results written by submission/results.py, if present
     run-output/                      downloaded runs, regraded with submission/results.py into a
                                      temporary folder when no results.json exists yet
+    presentation/data/source/        a findings export (findings-*.md), used through ingest_findings.py
+                                     when the repo holds no run folders and no results.json
 
 What it writes: only files in presentation/data/. It never writes model numbers that did not come
 from the results builder. With no results it keeps the "awaiting runs" state.
@@ -33,6 +35,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import build_data  # noqa: E402
+import ingest_findings  # noqa: E402
 
 DATA = build_data.DATA
 FILES = ["baselines.json", "replay.json", "story.json", "data.js", "results.json", "results.js"]
@@ -97,10 +100,10 @@ def results_line(results):
         return "awaiting runs"
     parts = []
     for model in results["models"]:
-        modes = ", ".join("%s %s" % (mode, "n/a" if row["mean_pct_of_best"] is None else "%.1f%%" % (100 * row["mean_pct_of_best"]))
+        modes = ", ".join("%s %s" % (mode, "n/a" if row.get("mean_score") is None else "%.2f" % row["mean_score"])
                           for mode, row in sorted(model["modes"].items()))
         parts.append("%s (%s)" % (model["model"], modes))
-    return "%d model(s) from %s: %s" % (len(parts), results.get("source"), "; ".join(parts))
+    return "%d model(s) from %s, scores: %s" % (len(parts), results.get("source"), "; ".join(parts))
 
 
 def find_results(explicit):
@@ -161,6 +164,9 @@ def main():
         path, note = find_results(args.results)
         if path:
             build_data.sync_results(source=path)
+        elif ingest_findings.newest_findings():
+            ingest_findings.ingest()
+            note = "no run folders in the repo, so read from " + os.path.relpath(ingest_findings.newest_findings(), ROOT)
         elif not build_data.has_runs(load("results.json")):
             build_data.sync_results(awaiting=True)
 

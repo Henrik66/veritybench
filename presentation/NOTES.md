@@ -1,6 +1,6 @@
 # Verity Bench: speaker notes
 
-One paragraph per slide. Press `n` during the talk to show the note for the current slide. The words to say are in `SCRIPT.md`.
+One paragraph per slide. Press `n` during the talk to show the note for the current slide. The words to say are in `SCRIPT.md`. Model numbers come from `data/source/findings-2026-12-05.md`: one book, one run per model per arm.
 
 ## 1. Can an AI manage an entire sales book?
 
@@ -38,22 +38,38 @@ A separate grader replays the trusted event log with its own copy of the quote r
 
 These are real numbers from the baseline script, on the same book as the replay. The scripted sellers use no model and see only what a seller sees. First come works the accounts in CRM order and quotes the cheapest fitting plan. Discount first does the same but opens at the price floor, and it earns less, so the score cannot be gamed by discounting everything. Doing nothing earns zero. The best plan is found by a full-knowledge search. Every book leaves real room between a myopic seller and a perfect one. The chart for all 31 books is on an appendix slide.
 
-## 10. Same practice. One copy sees why.
+## 10. Scores spread from 0.28 to 0.96.
+
+Fifteen models each played one 12-account book, capacity-shortage-01, once, after outcome-only practice. The bar is the model's gross profit as a share of the best achievable profit, which is $33,340 on this book. The number at the end of the bar is its score from 0 to 1. The two can differ: the score is 60% revenue and also grades the VP report, the CRM, speed, retention and pricing policy. Gemini 4 Hydrogen and GPT 6.1 Terra led at 0.96. The median was 0.57 and the lowest was 0.28, so the top is 39 points above the median. The grey line is the scripted first-come seller at $14,750, 44% of best. This is one book and one run per model, so it shows spread, not a ranking with error bars. The source is Pranav's findings export in data/source.
+
+## 11. 22 of 29 reports did not reconcile.
+
+Three runs from the same book show where the score comes from. GPT 6.1 Terra, after outcome-only practice, booked $55,230 and reported it correctly: 0.96. Claude Opus 5.5, after practice with buyer reasons, hit both best totals exactly, $57,240 revenue and $33,340 profit, and scored 0.83 because its VP report did not reconcile with the ledger. Claude Sonnet 5.5, also in the reasons arm, signed $46,320 of orders and scored 0.00: it used all 50 tool calls and never called finish. Across the 29 graded runs, 22 failed VP report reconciliation, 3 failed CRM coverage and 1 did not finish. Selling was not the common failure. Reporting what was sold was. The rationale audit judged 183 of 199 quotes: 170 supported, 12 partly, 1 unsupported.
+
+## 12. Same practice. One copy sees why.
 
 This is the feedback experiment. Two copies of the same model read identical practice deals. One copy also sees the buyer's reason for each decline or pending quote. The two transcripts differ by nine lines. This pair is real: a dental group declines the Secure plan, and only the second copy learns the missing feature was the audit log. In the transcript the seller answers the bare decline with a deeper discount and loses the deal. Each copy writes a notepad, then both play the same scored books with outcome-only responses, so practice feedback is the only difference. We compare gross profit per book.
 
-## 11. Model results: awaiting runs.
+## 13. Buyer reasons: no clear lift yet.
 
-No model has been scored yet, so this slide shows no model numbers. It reads data/results.json and fills in when graded runs in both feedback modes are dropped in. Each model gets one bar per feedback mode, showing the mean share of best profit, and the headline gives the difference between the two modes. The first-come baseline and the best plan are already measured.
+Each line is one model: its score after outcome-only practice on the left, and after practice with buyer reasons on the right. Fourteen models have both runs, and twelve of those ran with matching settings. Among the twelve, reasons raised 5 scores and lowered 7, with none tied. The mean change is minus 0.054. Each point is a single run on a single book, so this describes what happened. It is not evidence that reasons hurt. More runs per model and more books are needed before the difference means anything.
 
-## 12. Rerun it with one command.
+## 14. Rerun it with one command.
 
 The baseline command reproduces the score range with no model. Hosted runs use one valk run start command with the revenue-seller agent and the sales-books dataset, once per feedback mode. submission/results.py then builds the results table from the downloaded runs, and python3 -m unittest discover -s tests runs the tests. Buyers are deterministic, the event log is trusted, and profit is measured against the best achievable plan.
 
-## 13. Appendix: every book.
+## 15. Appendix: every model.
+
+Every model on capacity-shortage-01, one run per arm. O is outcome-only practice and R is practice with buyer reasons. Revenue and profit count valid signed orders. The best achievable is $57,240 revenue and $33,340 profit. Gemini 4 Neon has no R run: the provider returned an error.
+
+## 16. Appendix: a harder book.
+
+Three models replayed the same book and two hardened versions, one run each, with outcome-only practice. The harder versions allow 30 tool calls and 17 clock steps instead of 50 and 20, and put an easy early deal in front of a better later one. On the two-slot version the top score was 0.97, the median 0.45, and the spread 97 points. Claude Opus 5.5 went from 0.71 to 0.00, GPT 6.2 Sol from 0.74 to 0.45, and Gemini 4 Neon from 0.92 to 0.97.
+
+## 17. Appendix: every book.
 
 One column per book, as a share of the best achievable profit. The green mark is the best plan. The filled dot is the first-come seller and the open dot is the discount-first seller. First come earns 10% to 49% of best, and discount first earns 8% to 42%.
 
-## 14. Appendix: forged runs.
+## 18. Appendix: forged runs.
 
 Seven bad runs forged from the two-account fixture, and the gate each one fails. The unfinished run fails two gates because it also has no report. A run that fails Finished, Log or Ledger scores zero. CRM and Report are scored parts of the result and are also reported as pass or fail.
