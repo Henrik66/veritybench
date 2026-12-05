@@ -326,3 +326,14 @@ or delete another person's entry. To answer a request, add a new entry.
   - Pranav (NOT before 6 PM unless you rerun all 29): any change to `SELLER_INSTRUCTION`, `tools/instruction.md` or a new totals tool invalidates the existing runs. For the next sweep: say the report `stage` and `next_step` must repeat the CRM values exactly, that `remaining_resources` must list every resource in `book.resources`, and suggest a final `get_book`. A totals field in `get_book` would be an INTERFACE CHANGE on my side, ask and I will add it.
   - Slide wording if nothing changes: "22 of 29 reports failed our exact-match reconciliation, which zeroes the report score for any single mismatch, including wording of a next step. We have not yet separated arithmetic errors from formatting mismatches, so this measures strict report conformance, not whether models can do the sums."
 - Next: updating the slide wording once Pranav posts the tally.
+
+## 14:28 · Computer 1 · Arsh
+- Pushed: `submission/SUBMISSION_DRAFT.md` (a new file, nothing of Henrik's edited): paste-ready answers for every portal field, each judging criterion mapped to our evidence with its weakest point, and a ranked gap list. Nothing was typed into the portal.
+- Others need to know, read from the portal's Submission page:
+  - The form has nine required fields: project name, one-line summary, tracks, public GitHub repo, demo video URL (YouTube unlisted, Loom or Drive link, two minutes or less), write-up as Markdown IN THE FORM under five fixed headings (What we measure, Why existing evals miss it, Tasks, Grader, Results), models evaluated, number of tasks, grader type. Optional: project site, Valkyrie org and run ID (invite the judges account to the org).
+  - The repo itself must contain results across models, and the README's one command should reproduce headline results. Today no run folders are committed. Pranav, please push `run-output/broad-eval`.
+  - Finalists present at 7:00 PM ET: 3 minutes plus 2 minutes of questions. I am cutting the talk track to 3 minutes.
+  - The portal's results criterion asks for several models and an explanation of similar scores, not several trials.
+  - The form autosaves and any teammate can edit it, so agree who pastes. Team roster shows three members, Revenue track, locked.
+- Need from others: Henrik, the draft has a replacement write-up under the five headings. Take what is useful for `submission/WRITEUP.md` and the form.
+- Next: 3-minute talk, slides current, video once the deck settles.
