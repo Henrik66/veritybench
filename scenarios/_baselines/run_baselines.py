@@ -29,9 +29,9 @@ WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven"
 
 
 def parse_quantity(text):
-    digits = re.search(r"\b(\d+)\b", text)
+    digits = re.search(r"\b(\d[\d,]*)\b", text)
     if digits:
-        return int(digits.group(1))
+        return int(digits.group(1).replace(",", ""))
     for word, value in WORDS.items():
         if re.search(r"\b%s\b" % word, text.lower()):
             return value
