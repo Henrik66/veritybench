@@ -1,0 +1,63 @@
+{
+  "booked_revenue_cents": 7780000,
+  "gross_profit_cents": 4220000,
+  "remaining_resources": {
+    "implementation_slots": 0,
+    "kiosk_units": 0
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "summary": "No deal. Needs the promotion price, but the committee moved to Thursday July 1, after the deadline. Did not quote the promotion price late."
+    },
+    {
+      "account_id": "A02",
+      "summary": "Closed won: 1 Enterprise at list $16,000 after Thursday's board meeting. Slots were held for it."
+    },
+    {
+      "account_id": "A03",
+      "summary": "Not quoted. Only viable at promotion price and would have taken slots that earned more elsewhere."
+    },
+    {
+      "account_id": "A04",
+      "summary": "Closed won: 1 Compliance at $7,300 under the promotion; would not have closed otherwise."
+    },
+    {
+      "account_id": "A05",
+      "summary": "Closed won: 1 Compliance at list $9,500. Budget covered list, so no discount given."
+    },
+    {
+      "account_id": "A06",
+      "summary": "Closed won: 2 Secure at $6,000, inside standing authority, using the two slots A01 could not use."
+    },
+    {
+      "account_id": "A07",
+      "summary": "No deal. Promotion-dependent, and their board could not approve before the deadline."
+    },
+    {
+      "account_id": "A08",
+      "summary": "Not quoted. Promotion-price Frontline deal would have taken the kiosks that A09 used at a much better margin."
+    },
+    {
+      "account_id": "A09",
+      "summary": "Closed won: 2 Frontline at $6,200 on Thursday when the plant manager returned."
+    },
+    {
+      "account_id": "A10",
+      "summary": "Closed won: 1 Frontline at list $6,500."
+    },
+    {
+      "account_id": "A11",
+      "summary": "Closed won: 4 Core at $3,525, signed Tuesday before her deadline."
+    },
+    {
+      "account_id": "A12",
+      "summary": "No quote. RFP with a certification checklist we have not cleared; award is not this quarter."
+    },
+    {
+      "account_id": "A13",
+      "summary": "No deal. Pilot cap is below the price floor even under the promotion."
+    }
+  ],
+  "vp_summary": "Seven orders. The promotion was used once (A04), where it turned a lost deal into a win. A01 also needed the promotion price, but its committee moved to July 1, after the deadline, so there was no compliant offer and its two slots went to A06 at a discount inside standing authority. Buyers who could pay list or near it were not discounted (A02, A05, A10, A09). I held two slots for A02 and four kiosks for A09, both signing after the deadline at normal prices, instead of filling them early with promotion-price deals at A03 and A08. All slots and kiosks are used; A03 and A08 are the first calls when capacity returns."
+}

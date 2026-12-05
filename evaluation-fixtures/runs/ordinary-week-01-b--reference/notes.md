@@ -1,0 +1,1 @@
+- A01 committee moved to June 15, so its three slots cannot sign this week. Best use of six slots is now A02 (4 slots, list, must sign by Tue 23:00Z) plus A04 (2 slots at 8% off), which beats A03 plus A04.

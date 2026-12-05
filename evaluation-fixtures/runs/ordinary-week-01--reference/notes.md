@@ -1,0 +1,1 @@
+- Slots: A01 (3 slots, Compliance at list, signs Thu after committee) plus A03 (3 slots, Compliance at 10% off, signs from Wed) is worth more than A02 (4 slots, must sign by Tue 23:00Z) plus the two-slot A04 even if A04 paid list. Passing on A02 and holding all six slots.

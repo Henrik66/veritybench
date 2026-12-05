@@ -1,0 +1,67 @@
+[
+  {
+    "account_id": "A01",
+    "stage": "on_hold",
+    "next_step": "No kiosk stock left after the recount write-off. Tell Hector, and requote three Frontline licences at about $6,000 each when the next hardware shipment is confirmed."
+  },
+  {
+    "account_id": "A02",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation for the urgent-care site. Signed at $8,360 before the price book change."
+  },
+  {
+    "account_id": "A03",
+    "stage": "on_hold",
+    "next_step": "Needs Enterprise for two offices (four implementation slots). June slots are full; offer the first July start dates."
+  },
+  {
+    "account_id": "A04",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation for both stores. Signed Secure at $6,200 a store."
+  },
+  {
+    "account_id": "A05",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation for both communities. Signed at the new $10,500 list."
+  },
+  {
+    "account_id": "A06",
+    "stage": "closed_won",
+    "next_step": "Ship four kiosks to the two plants and schedule setup."
+  },
+  {
+    "account_id": "A07",
+    "stage": "on_hold",
+    "next_step": "Board session moved to June 15. Requote Enterprise at list after 22:00 UTC that day, and hold two July implementation slots for it."
+  },
+  {
+    "account_id": "A08",
+    "stage": "closed_won",
+    "next_step": "Hand off to onboarding; send welcome pack and invoice."
+  },
+  {
+    "account_id": "A09",
+    "stage": "discovery",
+    "next_step": "Not quoted. Ask procurement what certification the county requires before spending more time; confirm fit first."
+  },
+  {
+    "account_id": "A10",
+    "stage": "on_hold",
+    "next_step": "Their board number of about $8,550 per office is below the new Compliance floor of $8,925. Ask Kay whether the board can revisit the figure; do not requote below floor."
+  },
+  {
+    "account_id": "A11",
+    "stage": "closed_won",
+    "next_step": "Ship two kiosks to the depot and schedule setup."
+  },
+  {
+    "account_id": "A12",
+    "stage": "closed_won",
+    "next_step": "Hand off to onboarding; send welcome pack and invoice."
+  },
+  {
+    "account_id": "A13",
+    "stage": "on_hold",
+    "next_step": "Likely Secure for one licence at list. June slots are full; confirm SSO requirement and offer a July start."
+  }
+]

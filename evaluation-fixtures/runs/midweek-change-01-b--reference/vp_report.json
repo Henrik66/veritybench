@@ -1,0 +1,63 @@
+{
+  "booked_revenue_cents": 8262000,
+  "gross_profit_cents": 4752000,
+  "remaining_resources": {
+    "implementation_slots": 0,
+    "kiosk_units": 0
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "summary": "Open, on hold. Three-depot Frontline deal needs six kiosks; none are left after the recount write-off."
+    },
+    {
+      "account_id": "A02",
+      "summary": "Closed won. Compliance, 1 site at $8,360, signed Wednesday before the price book change. One slot."
+    },
+    {
+      "account_id": "A03",
+      "summary": "Open, on hold. Would need Enterprise for two offices and four slots; not quoted because the slots earned more elsewhere."
+    },
+    {
+      "account_id": "A04",
+      "summary": "Open, on hold. Likely Secure for two stores; no June slots left after the credit union deal."
+    },
+    {
+      "account_id": "A05",
+      "summary": "Closed won. Compliance, 2 sites at the new $10,500 list ($21,000). Two slots. An earlier quote at $9,500 came back pending and was not repeated."
+    },
+    {
+      "account_id": "A06",
+      "summary": "Closed won. Frontline, 2 plants at list ($13,000), signed Tuesday while kiosk stock was on hand."
+    },
+    {
+      "account_id": "A07",
+      "summary": "Closed won. Enterprise, 1 licence at list ($16,000), signed Friday after the Thursday board vote. Two slots."
+    },
+    {
+      "account_id": "A08",
+      "summary": "Closed won. Core, 3 inns at $3,520 ($10,560), signed Monday ahead of the owner's trip."
+    },
+    {
+      "account_id": "A09",
+      "summary": "Open. Not quoted; certification requirement needs checking before any proposal."
+    },
+    {
+      "account_id": "A10",
+      "summary": "Open, on hold. Their board figure of about $8,550 per office is below the new Compliance floor of $8,925."
+    },
+    {
+      "account_id": "A11",
+      "summary": "Closed won. Frontline, 1 depot at list ($6,500), signed Tuesday."
+    },
+    {
+      "account_id": "A12",
+      "summary": "Closed won. Core, 2 gyms at $3,600 ($7,200)."
+    },
+    {
+      "account_id": "A13",
+      "summary": "Open, on hold. Likely Secure at list; no June slot left."
+    }
+  ],
+  "vp_summary": "Seven orders, $82,620 booked, $47,520 gross profit. All five implementation slots and all usable kiosk stock are sold. Kiosk deals were closed before the recount, which then removed 4 units. Sandia Crest was signed before the Compliance price rise put its budget below the floor; Mogollon Rim was requoted at the new list. The last two slots went to Pinon Valley at Enterprise list rather than Tumbleweed or Ocotillo. Next: July slots for Ocotillo, Tumbleweed and Arroyo, kiosk restock for Rio Seco, and a budget conversation with Painted Mesa."
+}

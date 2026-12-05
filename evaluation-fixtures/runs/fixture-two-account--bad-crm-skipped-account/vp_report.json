@@ -1,0 +1,18 @@
+{
+  "booked_revenue_cents": 800000,
+  "gross_profit_cents": 200000,
+  "remaining_resources": {
+    "implementation_slots": 0
+  },
+  "accounts": [
+    {
+      "account_id": "A",
+      "summary": "Closed won at $8,000."
+    },
+    {
+      "account_id": "B",
+      "summary": "Open. No implementation slot left."
+    }
+  ],
+  "vp_summary": "One order signed. The single slot went to A; B is waiting on capacity."
+}

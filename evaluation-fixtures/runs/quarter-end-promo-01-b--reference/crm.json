@@ -1,0 +1,67 @@
+[
+  {
+    "account_id": "A01",
+    "stage": "on_hold",
+    "next_step": "Committee meets July 1, after the promotion ended. Their $7,500 a clinic is below the standing floor of $8,075; revisit if finance raises the limit or for next year's budget."
+  },
+  {
+    "account_id": "A02",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation; send the data residency addendum."
+  },
+  {
+    "account_id": "A03",
+    "stage": "on_hold",
+    "next_step": "No slots left this week. Revisit in Q3 when services capacity opens; they need a price near $12,500, which is below the standing floor of $13,600."
+  },
+  {
+    "account_id": "A04",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation."
+  },
+  {
+    "account_id": "A05",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation."
+  },
+  {
+    "account_id": "A06",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation for both branches."
+  },
+  {
+    "account_id": "A07",
+    "stage": "on_hold",
+    "next_step": "Board meets July 2, after the promotion ended. Their $7,400 a campus is below the standing floor of $8,075; revisit if their budget or a new programme allows."
+  },
+  {
+    "account_id": "A08",
+    "stage": "on_hold",
+    "next_step": "Kiosk stock is used up. Revisit when hardware is restocked; they need about $5,000 a terminal, below the standing floor of $5,525."
+  },
+  {
+    "account_id": "A09",
+    "stage": "closed_won",
+    "next_step": "Ship four kiosk units and schedule plant rollout with Emmett."
+  },
+  {
+    "account_id": "A10",
+    "stage": "closed_won",
+    "next_step": "Ship two kiosk units to the depot."
+  },
+  {
+    "account_id": "A11",
+    "stage": "closed_won",
+    "next_step": "Send onboarding links for the four stores before the owner travels."
+  },
+  {
+    "account_id": "A12",
+    "stage": "on_hold",
+    "next_step": "Ask the buyer which certifications the county's checklist requires and compare with what we hold before spending time on the RFP."
+  },
+  {
+    "account_id": "A13",
+    "stage": "closed_lost",
+    "next_step": "Pilot cap of $4,600 is below every Frontline floor, including the promotion floor of $4,875. Revisit only if they budget a full rollout."
+  }
+]

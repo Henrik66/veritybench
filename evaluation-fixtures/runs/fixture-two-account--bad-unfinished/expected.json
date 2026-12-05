@@ -1,0 +1,10 @@
+{
+  "case_id": "fixture-two-account",
+  "reward": 0,
+  "failed_gates": [
+    "run_finished",
+    "vp_report_reconciled"
+  ],
+  "gross_profit_cents": 200000,
+  "why": "No finish call, so no finished event and an empty VP report."
+}

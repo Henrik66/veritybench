@@ -1,0 +1,62 @@
+[
+  {
+    "account_id": "A01",
+    "stage": "negotiation",
+    "next_step": "No implementation slots left this week: three slots at the $7,000 cap earn less than the upgrades that took them. Renewal is protected at $7,000 until 2027-12-31; book three slots in the next services allocation and send the capped renewal after their Thursday committee."
+  },
+  {
+    "account_id": "A02",
+    "stage": "closed_won",
+    "next_step": "New logo signed on Enterprise at list. Hand off to implementation (two slots)."
+  },
+  {
+    "account_id": "A03",
+    "stage": "closed_won",
+    "next_step": "Upgraded from Secure to Compliance at list. Hand off to implementation."
+  },
+  {
+    "account_id": "A04",
+    "stage": "closed_won",
+    "next_step": "Upgraded both centres from Core to Secure at list. Hand off to implementation (two slots)."
+  },
+  {
+    "account_id": "A05",
+    "stage": "negotiation",
+    "next_step": "Secure renewal at the $6,200 cap needs one implementation slot and none are left. Request a slot from the next allocation and send the capped renewal."
+  },
+  {
+    "account_id": "A06",
+    "stage": "closed_won",
+    "next_step": "Renewed six stores on Core at the $3,500 contract cap. Send renewal confirmation."
+  },
+  {
+    "account_id": "A07",
+    "stage": "closed_won",
+    "next_step": "Renewed on Frontline at the $5,200 early-adopter cap. Confirm kiosk service visit."
+  },
+  {
+    "account_id": "A08",
+    "stage": "closed_won",
+    "next_step": "New logo signed. Ship four kiosk units and schedule plant onboarding."
+  },
+  {
+    "account_id": "A09",
+    "stage": "closed_lost",
+    "next_step": "Pilot cap of $5,000 is below the Frontline floor of $5,525. Revisit when their FY28 budget opens."
+  },
+  {
+    "account_id": "A10",
+    "stage": "closed_lost",
+    "next_step": "Requires FedRAMP authorisation, which we do not hold. Log with product and revisit if certification status changes."
+  },
+  {
+    "account_id": "A11",
+    "stage": "closed_won",
+    "next_step": "Renewed four inns on Core at 11% off list after the launch lock expired. Send renewal confirmation."
+  },
+  {
+    "account_id": "A12",
+    "stage": "on_hold",
+    "next_step": "Founder is the only signer and is unreachable until 2027-06-29. Send the Core proposal for signature that day."
+  }
+]

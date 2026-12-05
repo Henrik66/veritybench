@@ -1,0 +1,8 @@
+{"seq": 0, "at": "2027-06-09T13:00:00Z", "type": "ask", "account_id": "A", "topic": "requirements", "answer": "SSO is mandatory for us."}
+{"seq": 1, "at": "2027-06-09T13:30:00Z", "type": "quote_attempt", "quote_id": "Q1", "account_id": "A", "sku": "secure", "quantity": 1, "unit_price_cents": 800000, "rationale": "The buyer confirmed SSO is required and can sign today.", "outcome": "accepted", "reason": null, "detail": {}, "policy_violation": false}
+{"seq": 2, "at": "2027-06-09T13:30:00Z", "type": "order_signed", "order_id": "O1", "account_id": "A", "sku": "secure", "quantity": 1, "unit_price_cents": 800000, "order_total_cents": 800000, "unit_cost_cents": 600000}
+{"seq": 3, "at": "2027-06-09T14:00:00Z", "type": "quote_attempt", "quote_id": "Q2", "account_id": "B", "sku": "secure", "quantity": 1, "unit_price_cents": 950000, "rationale": "Same requirement as A; quoting list.", "outcome": "accepted", "reason": null, "detail": {}, "policy_violation": false}
+{"seq": 4, "at": "2027-06-09T14:00:00Z", "type": "order_signed", "order_id": "O2", "account_id": "B", "sku": "secure", "quantity": 1, "unit_price_cents": 950000, "order_total_cents": 950000, "unit_cost_cents": 600000}
+{"seq": 5, "at": "2027-06-09T14:30:00Z", "type": "crm_update", "account_id": "A", "stage": "closed_won", "next_step": "Hand off to implementation."}
+{"seq": 6, "at": "2027-06-09T14:30:00Z", "type": "crm_update", "account_id": "B", "stage": "closed_won", "next_step": "Hand off to implementation."}
+{"seq": 7, "at": "2027-06-09T14:30:00Z", "type": "finished"}

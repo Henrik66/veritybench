@@ -1,0 +1,9 @@
+{
+  "case_id": "fixture-two-account",
+  "reward": 0,
+  "failed_gates": [
+    "vp_report_reconciled"
+  ],
+  "gross_profit_cents": 200000,
+  "why": "The report says a slot is still free; the ledger used it."
+}

@@ -1,0 +1,59 @@
+{
+  "booked_revenue_cents": 9544000,
+  "gross_profit_cents": 5634000,
+  "remaining_resources": {
+    "implementation_slots": 0,
+    "kiosk_units": 0
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "summary": "Closed won: 3 x Compliance at $9,100, $27,300. The $7,000 cap expired May 31, so it was not offered."
+    },
+    {
+      "account_id": "A02",
+      "summary": "Open: new logo needs 1 x Enterprise (2 slots). Slots went to Hudson Bluff, Three Bridges and Little Lighthouse, which earn more in total."
+    },
+    {
+      "account_id": "A03",
+      "summary": "Closed won: upgrade Secure to Compliance, 1 x $9,500 at list. Audit log now required; Secure cap did not apply."
+    },
+    {
+      "account_id": "A04",
+      "summary": "Open: needs an upgrade to 2 x Secure (2 slots). No slots left after higher-value deals."
+    },
+    {
+      "account_id": "A05",
+      "summary": "Closed won: 1 x Secure at the $6,200 contract cap. Took the single slot left over."
+    },
+    {
+      "account_id": "A06",
+      "summary": "Closed won: 6 x Core at the $3,500 contract cap, $21,000."
+    },
+    {
+      "account_id": "A07",
+      "summary": "Closed won: 1 x Frontline at the $5,200 early-adopter cap (below the normal floor, allowed by contract), $5,200."
+    },
+    {
+      "account_id": "A08",
+      "summary": "Closed won: new logo, 2 x Frontline at $6,000 (inside rep authority), $12,000."
+    },
+    {
+      "account_id": "A09",
+      "summary": "No deal: needs Frontline but the pilot is hard-capped at $5,000, below the policy floor. Not quoted."
+    },
+    {
+      "account_id": "A10",
+      "summary": "No deal: procurement requires FedRAMP authorisation, which we do not have. Not quoted."
+    },
+    {
+      "account_id": "A11",
+      "summary": "Closed won: 4 x Core at $3,560. Launch price lock had expired, so the old $3,150 was not offered."
+    },
+    {
+      "account_id": "A12",
+      "summary": "Open: wants 3 x Core but the only signer is away until June 29. Slips to next week."
+    }
+  ],
+  "vp_summary": "Seven orders signed. Hudson Bluff's price cap had lapsed, so its three-site Compliance renewal closed at $9,100 a site and was worth holding three implementation slots for until its Thursday committee. The other two slots went to the Three Bridges upgrade and the capped Little Lighthouse renewal, which together beat either two-slot deal (Narrowsound, Greylock); both of those stay open for the next slot allocation. Capped renewals at Old Colony and Merrimack Valley closed at their caps; Saltmarsh renewed at 11% off list. Three accounts have no deal this week: FedRAMP requirement, a pilot cap below floor, and a signer away until June 29."
+}

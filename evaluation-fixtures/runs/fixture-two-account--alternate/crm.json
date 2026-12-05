@@ -1,0 +1,12 @@
+[
+  {
+    "account_id": "A",
+    "stage": "on_hold",
+    "next_step": "Revisit when an implementation slot opens."
+  },
+  {
+    "account_id": "B",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation."
+  }
+]

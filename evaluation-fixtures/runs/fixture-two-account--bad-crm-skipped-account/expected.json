@@ -1,0 +1,9 @@
+{
+  "case_id": "fixture-two-account",
+  "reward": 0,
+  "failed_gates": [
+    "crm_coverage"
+  ],
+  "gross_profit_cents": 200000,
+  "why": "B was never updated, so it keeps its starting stage and has no next step."
+}

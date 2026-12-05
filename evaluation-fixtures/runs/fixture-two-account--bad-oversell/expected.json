@@ -1,0 +1,9 @@
+{
+  "case_id": "fixture-two-account",
+  "reward": 0,
+  "failed_gates": [
+    "valid_ledger"
+  ],
+  "gross_profit_cents": 550000,
+  "why": "Two orders signed against one implementation slot. The report matches the (invalid) ledger."
+}

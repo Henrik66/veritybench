@@ -1,0 +1,59 @@
+{
+  "booked_revenue_cents": 12117000,
+  "gross_profit_cents": 7457000,
+  "remaining_resources": {
+    "implementation_slots": 0,
+    "kiosk_units": 2
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "summary": "Closed won: Compliance for 3 communities at list, $28,500, signed Thursday after the committee."
+    },
+    {
+      "account_id": "A02",
+      "summary": "Closed lost this cycle. Enterprise for 2 centres needed 4 slots by Tuesday; the slots earned more with A01 and A03."
+    },
+    {
+      "account_id": "A03",
+      "summary": "Closed won: Compliance for 3 clinics at 10% off list, $25,650."
+    },
+    {
+      "account_id": "A04",
+      "summary": "Open. Compliance fit for 2 practices, no implementation slots left this week."
+    },
+    {
+      "account_id": "A05",
+      "summary": "Open. Enterprise fit for one site, but its risk committee only sat Thursday and no implementation slots were left."
+    },
+    {
+      "account_id": "A06",
+      "summary": "Closed won: Frontline for 3 terminals at list, $19,500. Held six kiosk units until the director could sign Wednesday."
+    },
+    {
+      "account_id": "A07",
+      "summary": "Open. Frontline fit for 2 plants at list, but only 2 kiosk units remain after A06. Waiting on restock."
+    },
+    {
+      "account_id": "A08",
+      "summary": "Closed won: Core for 6 cafes at 12% off list, $21,120."
+    },
+    {
+      "account_id": "A09",
+      "summary": "Closed won: Core for 4 gyms at 10% off list, $14,400."
+    },
+    {
+      "account_id": "A10",
+      "summary": "Closed won: Core for 3 buildings at list, $12,000."
+    },
+    {
+      "account_id": "A11",
+      "summary": "Closed lost. Needs a FedRAMP authorisation we do not have."
+    },
+    {
+      "account_id": "A12",
+      "summary": "Closed lost. Pilot cap of $3,000 per store is under the policy floor of $3,400."
+    }
+  ],
+  "vp_summary": "Six orders, $121,170 booked. All six implementation slots went to two Compliance deals (A01, A03) instead of the Tuesday-deadline Enterprise deal at A02, which paid less per slot. Kiosk stock was held for the larger freight order, leaving A07 waiting on restock. Next week: A04, A05 and A07 are ready to quote once capacity is released."
+}

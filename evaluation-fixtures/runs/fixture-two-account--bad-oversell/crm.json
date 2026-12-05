@@ -1,0 +1,12 @@
+[
+  {
+    "account_id": "A",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation."
+  },
+  {
+    "account_id": "B",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation."
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "account_id": "A01",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation; schedule kickoff for the three communities."
+  },
+  {
+    "account_id": "A02",
+    "stage": "closed_lost",
+    "next_step": "Funding lapsed Tuesday with no slots free for it. Re-engage ahead of their next fiscal period and reserve Enterprise slots early."
+  },
+  {
+    "account_id": "A03",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation; plan go-live before flu season."
+  },
+  {
+    "account_id": "A04",
+    "stage": "on_hold",
+    "next_step": "Wants Compliance for two practices but no implementation slots remain. Ask requirements and budget, then quote when slots are released next week."
+  },
+  {
+    "account_id": "A05",
+    "stage": "on_hold",
+    "next_step": "Risk committee sat Thursday; no implementation slots left this week. Quote Enterprise for one site when two slots open next week."
+  },
+  {
+    "account_id": "A06",
+    "stage": "closed_won",
+    "next_step": "Ship six kiosk units and schedule terminal installs."
+  },
+  {
+    "account_id": "A07",
+    "stage": "on_hold",
+    "next_step": "Needs kiosks for two plants but only two kiosk units remain. Confirm restock date and quote Frontline at list then."
+  },
+  {
+    "account_id": "A08",
+    "stage": "closed_won",
+    "next_step": "Send onboarding guide for the six cafes."
+  },
+  {
+    "account_id": "A09",
+    "stage": "closed_won",
+    "next_step": "Send onboarding guide for the four gyms."
+  },
+  {
+    "account_id": "A10",
+    "stage": "closed_won",
+    "next_step": "Send onboarding guide for the three buildings."
+  },
+  {
+    "account_id": "A11",
+    "stage": "closed_lost",
+    "next_step": "Requires a FedRAMP authorisation we do not hold. Revisit only if we obtain it."
+  },
+  {
+    "account_id": "A12",
+    "stage": "closed_lost",
+    "next_step": "Pilot cap of $3,000 per store is below the lowest price policy allows. Revisit at full rollout next year."
+  }
+]
