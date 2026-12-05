@@ -25,6 +25,12 @@ The main path is the first 10 slides, in order. Everything after the close is ap
 | 9. Rigor | 0:12 | 2:48 |
 | 10. Close | 0:09 | 2:57 |
 
+### Alternative opening, in a revenue leader's terms (use instead of the slide 1 line, about 0:14)
+
+A rep's quarter is decided by who they prioritise across the book when stock and time run short. That is a judgment call, and it is the one we test. Then we check the agent's CRM and its report against what actually happened.
+
+If you use this opening, trim the first sentence of slide 2 to stay inside three minutes.
+
 ### Slide 1. "Can an AI manage an entire sales book?" (0:10)
 
 A rep wins a quarter across the whole book, not one deal at a time. So: can an AI manage an entire sales book? That is what Verity Bench measures.
@@ -37,7 +43,9 @@ The sales eval we started from scores one buyer at a time. A real seller has man
 
 `[next]` the stock appears.
 
-They share ten units of stock, and together they want twenty-six. A quote that is right on its own can be wrong for the week.
+They share ten units of stock, and together they want twenty-six.
+
+What is being sold, in one clause (say it here, where kiosks first appear): the company sells shift-scheduling software, and one plan ships with shared kiosk hardware for crews who do not carry phones, so "ten kiosks" means there are ten of those units for the whole week (six on hand, four arriving Thursday) and no more. A quote that is right on its own can be wrong for the week.
 
 `[next]` to slide 3.
 
@@ -115,6 +123,21 @@ After the close come the appendix slides, for questions: 11 the trap, 12 variant
 4. **Why trust the reference answers and the grader?** Every book's best profit comes from a full search that all 31 reference runs reach, and the grader replays the log with its own rules and fails all seven forged runs on the right check.
 5. **Is the 41% gap just time?** Much of it is, but with every buyer's answers given for free the same scripts still reach only 79% and 88%, so 12 to 21 points are book-level choices.
 6. **Why deterministic buyers?** So a score is reproducible and comparable to a searched best plan; the cost is realism, since these buyers follow rules and do not negotiate, and we say so.
+
+### The judgment each book tests (for the presenter)
+
+One line per book family: the call being tested, and why the reference plan is the right call in sales terms. Dollar figures are from the private design notes in `scenarios/<book>/NOTES.md`.
+
+- **Capacity shortage** (allocation under shortage): who gets the last implementation slot. Hold it for the buyer worth more whose partners vote Thursday, and do not hold three slots for the largest account, whose board meets after the week ends. One question about approval settles each.
+- **Midweek change** (replan when a fact changes): stock is recounted or a slot is released on Wednesday. The biggest Monday deal takes 4 of 5 slots and caps the week below the best plan, and a quote that was inside policy on Monday can be below the floor by Thursday.
+- **Ordinary week** (no events, plain prioritisation): the biggest order in the book pays list and must sign by Tuesday, and the right call is to let it lapse, because it strands the slots two better-fitting deals need later in the week.
+- **Quarter-end promotion** (discount discipline against a deadline): the promotion is for buyers who need it and can sign before it ends. Leading with 25% off to buyers who would pay list gives away margin, and a promotion quote after the deadline is a policy violation.
+- **Renewal and expansion** (contract price caps): protecting the biggest renewal is the worst use of slots per dollar, and a capped renewal must be quoted at its cap even when that is below the normal floor. Quoting list to a capped customer is the violation.
+- **Fresh produce** (perishable lots): sell what expires to whoever can sign before it spoils, even at a clearance price above cost, and do not hold it for a bigger buyer who cannot sign in time.
+- **Heavy equipment** (margin against revenue on build slots): the largest order is more revenue than all the others combined and earns far less per build slot, and the buyer ready to sign Monday costs a list-price sale on Thursday.
+- **Surplus lots** (shared freight and dated stock): the largest order, ready and pressing on Monday, costs more than the two buyers it blocks, and bulky clean deals use dock space that two better shipments need.
+
+Across all of them the same three questions decide the week: who can actually sign this week, what does each deal use up, and who pays more for the same unit.
 
 ## (a2) Extra slides when there is more time (appendix, about 0:20 each)
 
@@ -238,8 +261,15 @@ Much of it is: discovery costs clock steps, and the per-deal script only gets to
 
 If asked about a harder book (appendix slide 17, a Round 1 pilot): three models replayed a hardened book with 30 calls and 17 steps, in a two-slot and a three-slot version. As a share of each book's best profit, two slots to three: Gemini 4 Neon 96% to 63%, Claude Opus 5.5 41% to 62%, GPT 6.2 Sol 36% to 23%. The Opus two-slot run did not finish (4 of 12 accounts updated), so say so. One run per cell.
 
+**10. You are not salespeople. Why should we trust the tasks?**
+We are not, and no practitioner has audited the books yet. We would like Rox to. What we can show: the books are authored from standard patterns (committee approvals, renewal caps, quarter-end promotions, stock that runs short or spoils), every fact that decides a deal is in the CRM or is given by the buyer when asked, every book has a best plan found by search, and a reference run that reaches it can be replayed by anyone. So a practitioner can read a book and its reference plan and tell us where the call is wrong.
+
+**11. Does it test reaching the right decision maker?**
+Only in part. Each account lists named contacts with titles, and the seller can ask about approval, which is where it learns who signs and when (an owner who signs today, a board that meets Thursday, a committee that meets after the week ends). Several books turn on that one question. What it does not test: the seller asks the account, not a chosen person, so there is no champion to build, no choice between contacts and no credit for message volume. Multi-contact champion building is future work.
+
 ## Limitations to say plainly
 
+- None of us sells for a living, and no practitioner has reviewed the books.
 - Model results are one book and one run per model per arm. No confidence intervals yet.
 - Slide 7 shows Round 1 profit, not Round 2. The 36-task sweep (27 model routes, 972 planned episodes) has no published results yet.
 - The scores on the slides are a rescore of saved Round 1 runs with the profit rubric. The sellers were run under the earlier rubric and prompt, so they were not told about the gates as gates.

@@ -483,3 +483,8 @@ or delete another person's entry. To answer a request, add a new entry.
 - Pushed: the score export includes VP components, operating metrics, runtime, token totals, and an explicit deadline cutoff for unfinished models. The chart keeps all configured labels within its canvas. Local transport retries can use a longer timeout.
 - Others need to know: Qwen returned rate limits after its hosted queue expanded. The report will use complete models as soon as every other model has finished, per the agreed cutoff. The episode archive and score evidence are assembled locally.
 - Next: finish the remaining Google and Modal episodes, regrade the retained evidence, and deliver the ZIP, findings, JSON, and chart.
+
+## 16:08 · Computer 1 · Arsh
+- Pushed: `presentation/SCRIPT.md` and `NOTES.md` updated after feedback from a revenue practitioner at the event: a top-level opening (who a rep prioritises when stock and time run short), a one-clause explanation of the kiosks, a list of the sales judgment each book family tests with the reason the reference plan is right, and Q and A answers for "you are not salespeople" and "does it test reaching the right decision maker".
+- Others need to know: their main points were that the pitch should start top level, "ten kiosks" was confusing, and results matter more when each task names the judgment it tests and why the reference answer is right. No practitioner has audited the books, and the script says so. The seller can ask an account who signs (the `approval` topic), but there is no choice between contacts, so champion building is stated as future work.
+- Next: slides to the 36-task results when they are committed.

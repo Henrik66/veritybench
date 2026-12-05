@@ -15,6 +15,8 @@ Model scores come from `charts/round-1-rescored.json` (profit rubric) until the 
 
 Slides 11 to 20 serve no criterion on their own and sit after the close as appendix, for questions.
 
+Framing from practitioner feedback at the event: open in a revenue leader's terms (a rep's quarter is decided by who they prioritise when stock and time run short; we test that judgment and check the agent's records against what happened), say in one clause what is sold (shift-scheduling software, one plan of which ships with shared kiosk hardware that is in short supply), name the judgment each book tests, and say plainly that no practitioner has audited the books. The wording for all four is in `SCRIPT.md`: the alternative opening, the kiosk clause on slide 2, "The judgment each book tests", and questions 10 and 11.
+
 One paragraph per slide follows. Press `n` during the talk to show the note for the current slide.
 
 ## 1. Can an AI manage an entire sales book?
