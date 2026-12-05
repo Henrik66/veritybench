@@ -2,8 +2,7 @@
 
 **A benchmark for AI sales agents that run a whole book of accounts for a week with limited stock and time, where even strong models lose runs to CRM and pricing rule breaks.**
 
-[Results site](https://bench.verity.garden/v2/) · [Slides](presentation/README.md) · [Tasks](tasks/)
-<!-- DEMO_VIDEO_LINK -->
+[Results site](https://bench.verity.garden/v2/) · [Slides](presentation/README.md) · [Tasks](tasks/) · [Demo video (2 min)](https://youtu.be/EzL6mrQD-48)
 
 ![tasks](https://img.shields.io/badge/tasks-36-2b6cb0) ![models](https://img.shields.io/badge/models-26-2b6cb0) ![runs](https://img.shields.io/badge/runs-936-2b6cb0) ![python](https://img.shields.io/badge/python-3.10%2B-3776ab) ![verify](https://img.shields.io/badge/verify-6%20of%206%20checks-2f855a)
 
