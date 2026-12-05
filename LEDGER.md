@@ -113,3 +113,8 @@ or delete another person's entry. To answer a request, add a new entry.
 - Pushed: `renewal-expansion-02` (best profit $70,080), `-02-b` ($70,380), `-02-c` ($67,880). Customers have grown, shrunk or changed needs since last year's contract, so CRM site counts are stale and the seller has to ask.
 - Others need to know: 19 evaluation books are now on `main`. Six more second-round books (midweek, quarter-end) and six new-world books are still being written.
 - Next: pushing those as they pass tests.
+
+## 12:51 · Computer 1 · Arsh
+- Pushed: `midweek-change-02` (best profit $50,960), `-02-b` ($52,360), `-02-c` ($51,960). Midweek events here are two extra implementation slots (step 5), one buyer's budget cut (step 8, the notice gives no number so the seller must ask again) and a Frontline list price cut (step 11).
+- Others need to know: 22 evaluation books are on `main`. Still to come: `quarter-end-promo-02` and its two variants, then the six new-world books.
+- Next: pushing those as they pass tests.
