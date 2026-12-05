@@ -344,14 +344,73 @@ def suite_results(path=None):
         return None
     models = [{"model": m["model"], "mean_score": m["mean_score"], "ci95": m.get("paired_bootstrap_95_ci"),
                "scored": m["scored"], "planned": m["planned"], "gates_passed": m.get("gates_passed"),
-               "profit_share": m.get("gross_profit_oracle_share")}
+               "profit_share": m.get("gross_profit_oracle_share"), "failed_gates": m.get("failed_gates") or {}}
               for m in raw["models"] if m.get("complete") and m.get("mean_score") is not None]
     if not models:
         return None
     models.sort(key=lambda m: (-m["mean_score"], m["model"]))
+    stats = raw.get("statistics") or {}
+    gates = {}
+    for m in raw["models"]:
+        for name, count in (m.get("failed_gates") or {}).items():
+            gates[name] = gates.get(name, 0) + count
     return {"source": found, "dataset": raw.get("dataset"), "tasks": len(raw["cases"]),
             "rollouts_per_case": raw.get("rollouts_per_case"), "models": models,
-            "models_planned": len(raw["models"]), "models_complete": len(models)}
+            "models_planned": len(raw["models"]), "models_complete": len(models),
+            "planned_episodes": stats.get("planned_episodes"), "scored_episodes": stats.get("scored_episodes"),
+            "failed_gates": dict(sorted(gates.items())), "baselines": suite_baselines(raw.get("scripted_baselines"))}
+
+
+def suite_baselines(raw):
+    """Scripted baselines from the suite export as [{name, mean_score}], copied as written. Unknown shapes give []."""
+    rows = []
+    items = raw.items() if isinstance(raw, dict) else enumerate(raw) if isinstance(raw, list) else []
+    for key, entry in items:
+        if isinstance(entry, (int, float)) and not isinstance(entry, bool):
+            entry = {"mean_score": entry}
+        if not isinstance(entry, dict):
+            continue
+        score = entry.get("mean_score", entry.get("score"))
+        name = entry.get("name") or entry.get("id") or entry.get("model") or (key if isinstance(key, str) else None)
+        if name and isinstance(score, (int, float)) and 0 <= score <= 1:
+            rows.append({"name": str(name), "mean_score": score, "profit_share": entry.get("gross_profit_oracle_share")})
+    return rows
+
+
+def report_fields(rows, case_id):
+    """How many Round 1 reports lost credit in each part of the partial report check, counted from the rescore."""
+    rows = [r for r in rows if r.get("case_id") == case_id and r.get("vp_components")]
+    missing = [r for r in rows if not any(r["vp_components"].values())]
+    sent = [r for r in rows if r not in missing]
+    return {"runs": len(rows), "no_report": len(missing), "reports": len(sent),
+            "totals_off": sum(1 for r in sent if r["vp_components"]["totals"] < 1),
+            "accounts_off": sum(1 for r in sent if r["vp_components"]["accounts"] < 1),
+            "full_totals": sum(1 for r in sent if r["vp_components"]["totals"] == 1)}
+
+
+def site_status(results):
+    """Mark harder-book runs that did not finish, from the newest saved copy of the results page data."""
+    folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "source")
+    names = sorted(n for n in os.listdir(folder) if n.startswith("site-figures-") and n.endswith(".json"))
+    if not names or not results.get("harder"):
+        return
+    data = json.load(open(os.path.join(folder, names[-1]), encoding="utf-8")).get("data", {})
+    seen = {r["model"]: r for r in (data.get("paired-variants") or {}).get("rows", [])}
+    for row in results["harder"]["rows"]:
+        site = seen.get(row["model"].split("/")[-1])
+        for key, field in (("two", "hard_two_slots"), ("three", "hard_three_slots")):
+            cell = (site or {}).get(key) or {}
+            if cell.get("score") == row[field] and cell.get("pct_of_best") is not None:
+                row[field + "_share"] = cell["pct_of_best"]
+            if cell.get("status") and cell["status"] != "finished" and cell.get("score") == row[field]:
+                row[field + "_status"] = cell["status"]
+                row[field + "_crm_updated"] = cell.get("crm_updated")
+    by_model = {m["model"]: m for m in results["models"]}
+    for row in results["harder"]["rows"]:
+        base = (by_model.get(row["model"], {}).get("modes") or {}).get("outcome_only") or {}
+        if base.get("gross_profit_cents") is not None:
+            row["original_share"] = round(base["gross_profit_cents"] / results["scope"]["oracle_profit_cents"], 4)
+    results["harder"]["status_source"] = "data/source/" + names[-1]
 
 
 def ingest(path=None, quiet=False, suite=None):
@@ -377,6 +436,8 @@ def ingest(path=None, quiet=False, suite=None):
     if rescored:
         results = apply_rescore(results, json.loads(rescored))
         label += " + " + RESCORED
+        results["report"] = report_fields(json.loads(rescored), results["scope"]["case_id"])
+    site_status(results)
     full = suite_results(suite)
     if full:
         results["suite"] = full

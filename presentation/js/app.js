@@ -618,11 +618,46 @@
   // Slide: every model, ranked. Bar is profit as a share of the best plan. The number is the score.
   // Slide: one bar per model. The bar and its number are the same score, so longer always means higher.
   function renderRanked(res) {
+    var suite = res.suite;
+    if (!(suite && suite.models.length) && res.scope && res.scope.oracle_profit_cents) return renderProfit(res);
+    return renderScores(res);
+  }
+
+  // Slide: Round 1 gross profit as a share of the best plan, mean of the runs each model has,
+  // with the first-come script as one more row on the same scale.
+  function renderProfit(res) {
+    var scope = res.scope, fig = $("resultsFig");
+    var rows = res.models.map(function (m) {
+      var v = Object.keys(m.modes).map(function (k) { return m.modes[k].mean_pct_of_best; }).filter(function (x) { return x != null; });
+      return { model: m.model, runs: v.length, share: v.reduce(function (a, b) { return a + b; }, 0) / (v.length || 1) };
+    }).filter(function (r) { return r.runs; });
+    if (!rows.length) return;
+    var base = scope.first_come_cents != null ? scope.first_come_cents / scope.oracle_profit_cents : null;
+    var below = base == null ? 0 : rows.filter(function (r) { return r.share < base; }).length;
+    if (base != null) rows.push({ script: "First-come script", share: base });
+    rows.sort(function (x, y) { return y.share - x.share; });
+    function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+    function one(x) { return (Math.round(x * 1000 + 1e-6) / 10).toFixed(1) + "%"; }
+    var n = rows.length - (base != null ? 1 : 0), runs = rows[0].runs;
+    $("resultsHead").innerHTML = below ? cap(word(below)) + " of " + n + " lose to <em>a simple script</em>."
+      : "Profit spreads from " + one(rows[rows.length - 1].share) + " to <em>" + one(rows[0].share) + "</em>.";
+    $("resultsSub").textContent = "Gross profit as a share of the best plan. Round 1, one book, mean of " + word(runs).toLowerCase() + " runs.";
+    var html = '<div class="rk' + (rows.length > 15 ? " dense" : "") + '">';
+    rows.forEach(function (r, i) {
+      var v = Math.max(0, Math.min(1, r.share));
+      html += '<p class="rk-name' + (r.script ? " script" : "") + '">' + (r.script ? esc(r.script) : modelLabel(r.model)) + '</p><div class="rk-track"><span class="hb-fill' + (r.script ? " script" : "") + '"' + barData(one(r.share), 100) +
+        ' style="width:' + v * 100 + '%;transition-delay:' + (0.1 + i * 0.02) + 's"></span><em style="left:' + v * 100 + '%"' + (r.script ? ' class="script"' : "") + ">" + one(r.share) + "</em></div>";
+    });
+    fig.innerHTML = html + "</div>";
+  }
+
+  function renderScores(res) {
     var scope = res.scope || {}, fig = $("resultsFig"), head = res.headline || {}, suite = res.suite;
     var rows;
     if (suite && suite.models.length) {
       // The full-suite sweep, when it exists, replaces the single-book round on this slide.
       rows = suite.models.map(function (m) { return { name: shortModel(m.model), model: m.model, row: { mean_score: m.mean_score, books: suite.tasks, failed_gates: [] } }; });
+      (suite.baselines || []).forEach(function (b) { rows.push({ name: b.name, script: b.name + " (script)", row: { mean_score: b.mean_score, books: suite.tasks, failed_gates: [] } }); });
       scope = { suite: true, tasks: suite.tasks };
     } else {
       rows = res.models.map(function (m) { return { name: shortModel(m.model), model: m.model, row: firstMode(m) }; });
@@ -638,7 +673,7 @@
     $("resultsHead").innerHTML = rows.length === 1 ? esc(shortModel(rows[0].name)) + " scored <em>" + show(hi) + "</em>."
       : top > 1 && zeros > 1 ? cap(word(top)) + " tie at <em>" + show(hi) + "</em>. " + cap(word(zeros)) + " score zero."
       : "Scores spread from " + show(lo) + " to <em>" + show(hi) + "</em>.";
-    $("resultsSub").textContent = scope.suite ? "Mean score across " + scope.tasks + " tasks. One run per task." : ((scope.rescored ? "Round 1 runs, rescored on profit. " : scored ? "Score, 0 to 1. " : "Share of best profit. ") +
+    $("resultsSub").textContent = scope.suite ? "Mean score across " + scope.tasks + " tasks, one run each. " + suite.models_complete + " of " + suite.models_planned + " models complete." : ((scope.rescored ? "Round 1 runs, rescored on profit. " : scored ? "Score, 0 to 1. " : "Share of best profit. ") +
       (scope.single_book ? "One book, one run each." : plural(rows[0].row.books, "book") + "."));
     if (rows.length > 15) rows = rows.slice(0, 15);
     var size = rows.length > 10 ? "" : rows.length > 5 ? " mid" : " few";
@@ -646,7 +681,7 @@
     rows.forEach(function (r, i) {
       var v = Math.max(0, Math.min(1, measure(r.row) || 0)), failed = r.row.failed_gates || [];
       var why = v === 0 && failed.length ? " <i>failed the " + esc(GATE_PHRASE[failed[0]] || failed[0]) + " gate</i>" : "";
-      html += '<p class="rk-name">' + modelLabel(r.model) + '</p><div class="rk-track"><span class="hb-fill"' + barData(show(measure(r.row)), scored ? 1 : 100) + ' style="width:' + v * 100 + '%;transition-delay:' + (0.1 + i * 0.02) + 's"></span>' +
+      html += '<p class="rk-name' + (r.script ? " script" : "") + '">' + (r.script ? esc(r.script) : modelLabel(r.model)) + '</p><div class="rk-track"><span class="hb-fill' + (r.script ? " script" : "") + '"' + barData(show(measure(r.row)), scored ? 1 : 100) + ' style="width:' + v * 100 + '%;transition-delay:' + (0.1 + i * 0.02) + 's"></span>' +
         '<em style="left:' + v * 100 + '%"' + (v === 0 ? ' class="zero"' : "") + ">" + show(measure(r.row)) + why + "</em></div>";
     });
     fig.innerHTML = html + "</div>";
@@ -655,7 +690,7 @@
   // Slide: three runs side by side, and the count of reports that did not reconcile.
   function renderWrong(res) {
     var g = res.gates, f = res.failures, eps = res.episodes || [];
-    $("wrongSub").textContent = g ? (res.suite ? "Round 1, one book: " : "") + g.runs_failed + " of " + g.graded_runs + " runs failed a gate and scored zero."
+    $("wrongSub").textContent = g ? "Round 1, both arms, rescored on profit: " + g.runs_failed + " of " + g.graded_runs + " runs failed a gate and scored zero."
       : f ? f.vp_report_reconciled + " of " + f.graded_runs + " reports failed an exact-match check." : "";
     $("wrongFig").innerHTML = eps.length ? '<div class="ep">' + eps.map(function (e, i) {
       var tone = e.score >= 0.9 ? " g" : e.score === 0 ? " r" : "";
@@ -715,11 +750,16 @@
   function renderHarder(res) {
     var h = res.harder;
     if (!h || !h.rows.length) { $("harderTable").innerHTML = ""; $("harderSub").textContent = "Not run yet."; return; }
-    $("harderSub").textContent = (h.rubric ? "Earlier revenue-scored round. " : "") + h.hard_limits.calls + " calls and " + h.hard_limits.steps + " steps, down from " + h.original_limits.calls + " and " + h.original_limits.steps + ". One run each.";
+    var shares = h.rows.every(function (r) { return r.original_share != null && r.hard_two_slots_share != null && r.hard_three_slots_share != null; });
+    $("harderSub").textContent = (shares ? "Profit as a share of each book's best. " : h.rubric ? "Earlier revenue-scored round. " : "") + h.hard_limits.calls + " calls and " + h.hard_limits.steps + " steps, down from " + h.original_limits.calls + " and " + h.original_limits.steps + ". One run each.";
     function tone(v, base) { return v === 0 ? ' class="r"' : v > base ? ' class="g"' : ""; }
+    function cell(r, key) {
+      var flag = r[key + "_status"] ? ' <span class="dim">did not finish</span>' : "";
+      if (shares) return "<td>" + pct(r[key + "_share"]) + flag + "</td>";
+      return "<td" + tone(r[key], r.original) + ">" + fix2(r[key]) + flag + "</td>";
+    }
     $("harderTable").innerHTML = '<tr class="dim"><td></td><td>Original</td><td>Hard, two slots</td><td>Hard, three slots</td></tr>' + h.rows.map(function (r) {
-      return "<tr><td>" + modelLabel(r.model) + "</td><td>" + fix2(r.original) + "</td><td" + tone(r.hard_two_slots, r.original) + ">" + fix2(r.hard_two_slots) +
-        "</td><td" + tone(r.hard_three_slots, r.original) + ">" + fix2(r.hard_three_slots) + "</td></tr>";
+      return "<tr><td>" + modelLabel(r.model) + "</td><td>" + (shares ? pct(r.original_share) : fix2(r.original)) + "</td>" + cell(r, "hard_two_slots") + cell(r, "hard_three_slots") + "</tr>";
     }).join("");
   }
 

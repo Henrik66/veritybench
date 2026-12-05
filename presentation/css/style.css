@@ -196,6 +196,7 @@ h1 em.r, h2 em.r { color: var(--red); }
 .tbl.mid td { padding: 0 72px 26px 0; text-align: right; }
 .tbl.mid td:first-child { text-align: left; }
 .tbl span.dim { color: var(--grey); }
+.tbl.big span.dim { font-weight: 400; font-size: 0.7em; }
 .hb-fill.dim { background: var(--grey); }
 .mr { display: grid; grid-template-columns: 520px 1fr; column-gap: 40px; row-gap: 44px; align-items: center; padding-right: 380px; }
 .mr-name { font-size: 40px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -227,6 +228,11 @@ h1 em.r, h2 em.r { color: var(--red); }
 .rk-track em { position: absolute; top: 0; line-height: 43px; margin-left: 24px; font-style: normal; font-size: 32px; font-weight: 600; white-space: nowrap; }
 .rk-track em.zero { margin-left: 0; }
 .rk-track em i { font-style: normal; font-weight: 400; color: var(--grey); margin-left: 20px; }
+.rk.dense .rk-name, .rk.dense .rk-track em { line-height: 40px; }
+.rk.dense .rk-track { height: 40px; }
+.rk.dense .rk-track .hb-fill { top: 8px; bottom: 8px; }
+.rk-name.script, .rk-track em.script { color: var(--grey); }
+.rk-track .hb-fill.script { background: var(--grey); }
 .rk.mid .rk-name, .rk.mid .rk-track em { font-size: 40px; line-height: 56px; }
 .rk.mid .rk-track { height: 56px; }
 .rk.few .rk-name, .rk.few .rk-track em { font-size: 44px; line-height: 84px; }

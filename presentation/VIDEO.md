@@ -4,7 +4,7 @@ Target length 1:50. Hard cap 2:00 (portal rule). Host as YouTube unlisted, Loom,
 
 Every number below was checked against the repo and the running deck on December 5 at 3:15 PM. The deck has 20 slides. The first 10 are the main path and the video follows them in order. Where a file disagreed with another file or with what the team has been saying, this plan follows the deck and its data. The disagreements are listed in section 8. Read that section before recording.
 
-If the full 36-task sweep results land before recording, slide 7 changes by itself (new headline, new bars, subtitle "Mean score across 36 tasks. One run per task."). Shot 7's numbers must then be re-read from slide 7, and the voiceover line to update is paragraph 7 of the voiceover block in section 3, the one that starts "Fifteen models played one book". Update the same numbers in the shot 7 row of the shot table, caption 7 in the SRT block, and the `results` caption in section 5. Shot 8 stays a Round 1 result, and slide 8 will label itself "Round 1, one book".
+If the full 36-task sweep results land before recording, slide 7 changes by itself (new headline, new bars, subtitle starting "Mean score across 36 tasks, one run each."). Shot 7's numbers must then be re-read from slide 7, and the voiceover line to update is paragraph 7 of the voiceover block in section 3, the one that starts "Fifteen models played one book". Update the same numbers in the shot 7 row of the shot table, caption 7 in the SRT block, and the `results` caption in section 5. Shot 8 stays a Round 1 result, and slide 8 will label itself "Round 1, one book".
 
 ## 1. Concept
 
@@ -22,7 +22,7 @@ Voiceover is at or under 150 words a minute in every shot. Word counts treat a h
 | 4 | 0:18 | 0:40 | 22 | Slide 4, `replay`, six-step version, stepped by hand with `.` (keys in section 4). Profit counter and stock bars on the right. Ends on "step 6 of 6", $41,380. | This is a reference run, replayed. The seller asks first. A buyer has a Tuesday deadline, so it closes that deal. The biggest kiosk buyer will sign, and the seller holds off. On Friday it signs the buyer it saved stock for. Forty-one thousand dollars of profit, the best this book allows. | Reference run, replayed. $41,380 profit: the best this book allows. | 53 |
 | 5 | 0:40 | 0:55 | 15 | Slide 5, `range`, "Same win rate. Very different quarter." Deal by deal column (100% and 100%). Build 1 on "Across" (whole book bars: 41% and 100%). | Deal by deal, a careful script matches our reference runs: both win every deal they quote. Across thirty-one books it earns forty-one percent of the best profit. Much of that gap is time. | Same win rate: 100% of quoted deals. Book profit: 41% against 100%. Scripts, not models. 31 books. | 35 |
 | 6 | 0:55 | 1:07 | 12 | Slide 6, `grader`, "What it says, checked against what happened." Six gate words light up in about 2.4 seconds. Build 1 on "We forged" (weights: Profit 75, VP report 15, Speed 10). | The grader trusts nothing the seller says. It checks the CRM and the VP report against the event log. We forged seven bad runs. It caught all seven. | 7 of 7 forged runs caught. Score: profit 75, VP report 15, speed 10, behind six gates. | 28 |
-| 7 | 1:07 | 1:24 | 17 | Slide 7, `results`, "Three tie at 0.94. Three score zero." Bars animate in. No build. | Fifteen models played one book, one run each, rescored on profit. Three tie at point nine four. Three score zero on a failed gate. Two earned the same profit and scored point eight seven and point eight five. The difference is speed. | 15 models, one book, one run each. Runs made under the earlier prompt, rescored on profit. Same $29,330 profit: 0.87 and 0.85. | 42 |
+| 7 | 1:07 | 1:24 | 17 | Slide 7, `results`, "Seven of 15 lose to a simple script." Bars animate in, the script is the grey row. No build. | Fifteen models played one book, two runs each. The bar is profit as a share of the best plan. Three reach ninety-two percent. Seven earn less than a script that serves buyers first come, first served. | 15 models, one book, two runs each. Profit as a share of the best plan. 7 of 15 below a first-come script (44.2%). | 42 |
 | 8 | 1:24 | 1:35 | 11 | Slide 8, `wrong`, "Selling well is not finishing well." Build 1 at once (0.00, "$46,320 signed, 8 of 12 in CRM"). Build 2 on "Across" (0.00, "A buyer walked away"). | One run signed forty-six thousand dollars and scored zero: it updated only eight of twelve accounts in the CRM. Across thirty runs, six failed a gate. | $46,320 signed, 8 of 12 accounts in the CRM, score 0.00. 6 of 30 Round 1 runs failed a gate. | 27 |
 | 9 | 1:35 | 1:40 | 5 | Slide 9, `rigor`, "Every book has a known best answer." (36, 18, 77%). No build. | Thirty-six tasks in eighteen pairs. Each has a searched best plan. | 36 tasks in 18 pairs. Rationale judge agrees with 20 of 26 hand labels. | 12 |
 | 10 | 1:40 | 1:46 | 6 | Terminal. `make verify` typed and Return pressed, cut to the output ending "PASS: 6 of 6 steps passed". | One command checks all of it: no key, no network, about twenty-five seconds. | make verify: 6 of 6 steps. No key, no network. About 25 s, wait cut. | 14 |
@@ -43,7 +43,7 @@ Where each claim comes from:
 | "Much of that gap is time" | `GAP_REPORT.md`: with discovery free the same script reaches 79% |
 | CRM and VP report checked against the event log, 7 of 7 forged runs | Slide 6 subtitle, `story.json` grader block, `make verify` output (Grader fixtures) |
 | Profit 75, VP report 15, speed 10, six gates | `story.json` grader weights and score gates, `charts/round-1-rescored.md` |
-| 15 models, one book, one run; three at 0.94, three at 0.00 on a gate | `presentation/data/results.json`, `charts/round-1-rescored.md`, outcome-only arm |
+| 15 models, one book, two runs each; mean profit 92.5% for three models; 7 of 15 below the first-come script at 44.2% | `presentation/data/results.json`, `charts/findings.md`, mean of both arms |
 | $29,330 profit, scores 0.87 and 0.85, speed | `charts/round-1-rescored.json`: claude-fable-5-2 and gemini-4-neon, outcome-only arm. Both have full report credit. Speed is 0.63 against 0.44 |
 | $46,320 signed, 8 of 12 accounts, 0.00; 6 of 30 runs failed a gate | `results.json` episodes and gates: claude-sonnet-5-5, reasons arm, CRM gate. 30 runs is 15 models in two practice arms |
 | 36 tasks in 18 pairs, 20 of 26 hand labels | `story.json` suite and judge blocks, slide 9, `NOTES.md` |
@@ -66,7 +66,7 @@ Deal by deal, a careful script matches our reference runs: both win every deal t
 
 The grader trusts nothing the seller says. It checks the CRM and the VP report against the event log. We forged seven bad runs. It caught all seven.
 
-Fifteen models played one book, one run each, rescored on profit. Three tie at point nine four. Three score zero on a failed gate. Two earned the same profit and scored point eight seven and point eight five. The difference is speed.
+Fifteen models played one book, two runs each. The bar is profit as a share of the best plan. Three reach ninety-two percent. Seven earn less than a script that serves buyers first come, first served.
 
 One run signed forty-six thousand dollars and scored zero: it updated only eight of twelve accounts in the CRM. Across thirty runs, six failed a gate.
 
@@ -87,7 +87,7 @@ If the take runs past 1:50, or a 90-second version is wanted, drop paragraphs in
 
 Record clip A in full either way and remove the dropped slides in the edit.
 
-Never drop these: "one book, one run each", "rescored on profit", "a careful script" (so nobody hears it as a model), "both win every deal they quote" (it is a win rate, not the same deals), and "Much of that gap is time". They are what keeps the claims honest. Caption 7 must keep "Runs made under the earlier prompt".
+Never drop these: "one book, two runs each", "profit as a share of the best plan", "a careful script" (so nobody hears it as a model), "both win every deal they quote" (it is a win rate, not the same deals), and "Much of that gap is time". They are what keeps the claims honest. Caption 7 must keep "one book".
 
 ## 4. Recording plan
 
@@ -218,7 +218,7 @@ Same win rate: 100% of quoted deals. Book profit: 41% against 100%. Scripts, not
 
 7
 00:01:07,000 --> 00:01:24,000
-15 models, one book, one run each. Runs made under the earlier prompt, rescored on profit. Same $29,330 profit: 0.87 and 0.85.
+15 models, one book, two runs each. Profit as a share of the best plan. 7 of 15 below a first-come script (44.2%).
 
 8
 00:01:24,000 --> 00:01:35,000
@@ -242,7 +242,7 @@ github.com/Henrik66/veritybench and bench.verity.garden
 - Length under 2:00 in ffprobe or QuickTime's inspector (Cmd+I).
 - Every slide change lands within a second of its cue word.
 - The replay ends on "step 6 of 6" with $41,380 and "All checks pass."
-- Slide 7 reads "Three tie at 0.94. Three score zero." and its subtitle reads "Round 1 runs, rescored on profit. One book, one run each." If it reads anything else, the sweep landed: see the note at the top.
+- Slide 7 reads "Seven of 15 lose to a simple script." and its subtitle reads "Gross profit as a share of the best plan. Round 1, one book, mean of two runs." If it reads anything else, the sweep landed: see the note at the top.
 - The terminal shot shows the PASS line long enough to read.
 - No notification, email, file path or key is visible in any frame. The title slide shows the three first names on purpose.
 - Sound is clear on laptop speakers, not only in headphones.
@@ -275,7 +275,7 @@ Method:
    - replay: "A reference run, replayed in our simulator." then "It closes the deal with a Tuesday deadline." (at 4.7 s), "The biggest kiosk buyer will sign. The seller holds off." (at 8.1 s), "On Friday it signs the buyer it saved stock for." (at 14.9 s), "$41,380 profit: the best this book allows." (at 18.3 s)
    - range: "Deal by deal: a script and the reference runs both win 100% of the deals they quote." then "Across 31 books the script earns 41% of best profit. Much of that gap is time. Scripts, not models."
    - grader: "The grader checks the CRM and the VP report against the event log." then "7 of 7 forged runs caught. Score: profit 75, VP report 15, speed 10, behind six gates."
-   - results: "15 models, one book, one run each. Runs made under the earlier prompt, rescored on profit." then after 8 s "Three tie at 0.94. Three score zero on a failed gate. Same $29,330 profit: 0.87 and 0.85. The difference is speed."
+   - results: "15 models, one book, two runs each. Profit as a share of the best plan." then after 8 s "Three reach 92.5%. Seven earn less than a first-come script at 44.2%."
    - wrong: "Selling well is not finishing well." then "$46,320 signed, 8 of 12 accounts in the CRM: score 0.00." then "6 of 30 Round 1 runs failed a gate."
    - rigor: "36 tasks in 18 pairs, each with a searched best plan. Judge agrees with 20 of 26 hand labels."
    - terminal: "make verify: 6 of 6 steps, no key, no network, about 25 seconds. (captured output)"
@@ -324,7 +324,7 @@ Must be true before recording:
 - [ ] Slide order is still `title`, `gap`, `world`, `replay`, `range`, `grader`, `results`, `wrong`, `rigor`, `close`, and the tab title on the last of these reads "10 / 20". Title to close is 14 presses of Right. If either changed, redo the key table in section 4.
 - [ ] Opened with `?talk=3`: the tab title ends "(3 min)" and the replay says "of 6", not "of 9".
 - [ ] Replay primed (setup step 4): slide 4 opens on "A real reference run." and waits.
-- [ ] Numbers final: slide 5 shows 100%, 100%, 41% and 100%. Slide 6 subtitle ends "7 of 7 forged runs caught." Slide 7 reads "Three tie at 0.94. Three score zero." Slide 8 subtitle reads "6 of 30 runs failed a gate and scored zero." Slide 9 shows 36, 18 and 77%. The replay ends at $41,380.
+- [ ] Numbers final: slide 5 shows 100%, 100%, 41% and 100%. Slide 6 subtitle ends "7 of 7 forged runs caught." Slide 7 reads "Seven of 15 lose to a simple script." Slide 8 subtitle reads "Round 1, both arms, rescored on profit: 6 of 30 runs failed a gate and scored zero." Slide 9 shows 36, 18 and 77%. The replay ends at $41,380.
 - [ ] Slide 10 shows `make verify` and the two links, so the close matches the terminal shot.
 - [ ] Slide 1 shows the team names (Arsh, Pranav, Henrik) and bench.verity.garden.
 - [ ] `make verify` passes 6 of 6 on the machine being recorded.
@@ -342,7 +342,7 @@ Must be true before recording:
 
 ## 8. Numbers and wording that disagree with the files
 
-The facts used in this plan all matched the deck and its data: 20 slides, the ten-slide main path, 41% against 100% on 31 books, 7 of 7 forged runs, weights 75, 15 and 10, three at 0.94 and three at zero, 0.87 and 0.85 at $29,330, 6 of 30 runs on a gate, $46,320 with 8 of 12 accounts, 36 tasks in 18 pairs, 20 of 26 labels. These are the places where files disagree with each other or with the deck:
+The facts used in this plan all matched the deck and its data: 20 slides, the ten-slide main path, 41% against 100% on 31 books, 7 of 7 forged runs, weights 75, 15 and 10, slide 7 mean profit (92.5% for three models, 7 of 15 below the 44.2% script; updated after the plan was written), 6 of 30 runs on a gate, $46,320 with 8 of 12 accounts, 36 tasks in 18 pairs, 20 of 26 labels. These are the places where files disagree with each other or with the deck:
 
 1. `presentation/SCRIPT.md` says title to close is 13 key presses. The deck needs 14 (counted in the browser today): slide 8 has two builds.
 2. `presentation/SCRIPT.md` part (b) is an older 114-second video table in a different order (slide 5 before the replay, then `#trap` and `#variants`). This file replaces it. It also says the replay runs about 35 seconds by itself, which is the nine-step version. With `?talk=3` the six steps finish 18.4 seconds after the slide opens.
@@ -350,7 +350,7 @@ The facts used in this plan all matched the deck and its data: 20 slides, the te
 4. `presentation/SCRIPT.md` still calls the scripted-seller slide "Slide 9" in its limitations and check list, and calls the harder-book appendix "slide 16". They are slides 5 and 17 now. Section comments in `presentation/js/app.js` also carry old slide numbers. None of this affects the deck.
 5. The replay plays by itself only on the first visit to slide 4 after a page load. On a later visit `p` starts it. The plan primes the replay and steps it with `.` only.
 6. The replay and the "twelve accounts, ten kiosks" slides are book capacity-shortage-02 (best profit $41,380). The model results are book capacity-shortage-01 (best profit $33,340). The script never says the models played the book in the replay. Do not add a line that links them.
-7. Slide 7 shows the outcome-only arm, 15 runs. Slide 8's "6 of 30" counts both practice arms, and the $46,320 run is from the reasons arm. On slide 7 the same model's zero is a different run that failed the pricing policy gate. Do not say the $46,320 run is one of the bars on slide 7.
+7. Slide 7 now shows mean profit over both arms, 30 runs (it showed outcome-only scores when this was written). Slide 8's "6 of 30" counts both practice arms, and the $46,320 run is from the reasons arm. On slide 7 the same model's zero is a different run that failed the pricing policy gate. Do not say the $46,320 run is one of the bars on slide 7.
 8. `make verify` takes about 25 seconds (`README.md`, `Makefile`). `submission/SUBMISSION_DRAFT.md` still says about 10 seconds in two places. It prints nothing until it finishes, and its last line also carries the time ("PASS: 6 of 6 steps passed in 24.9s" or similar), which the README sample leaves out.
 9. `submission/SUBMISSION_DRAFT.md` one-line summary still says "15 models scored 0.28 to 0.96, and 22 of 29 runs sent their VP a report that did not match what they sold". Those are revenue-scored numbers under the old exact-match report check, and the deck now counts 22 of 30 for that check. This video uses none of them. The form text needs the same care.
 10. "41%" is 40.8%, and the price figures on slide 5 are 98.9% for the script and 99.1% for the reference runs. Both round as stated.

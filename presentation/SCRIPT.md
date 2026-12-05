@@ -1,6 +1,6 @@
 # Verity Bench: presentation script
 
-Parts: (a) the strict three-minute live talk with a five-question crib, (a2) extra slides for a longer slot, (b) the two-minute demo video, (c) a 30-second pitch, (d) the full question crib.
+Parts: (a) the strict three-minute live talk with a six-question crib, (a2) extra slides for a longer slot, (b) the two-minute demo video, (c) a 30-second pitch, (d) the full question crib.
 
 Every number here comes from the repo. Model scores are the Round 1 runs rescored with the current profit rubric (`charts/round-1-rescored.json`): 75% gross profit, 15% VP report with partial credit, 10% speed, and zero if a gate fails. Numbers from the earlier revenue-weighted score (`charts/findings.md`) are always called "revenue-scored" here, and should be on stage too. Model results are from one book (capacity-shortage-01, 12 accounts), 15 models, two practice arms, one run per model per arm, 30 runs. Say "on one book" whenever you quote a model number. `[CHECK]` marks something to confirm before going on stage. The list is at the end.
 
@@ -10,7 +10,7 @@ Spoken lengths assume about 150 words a minute. The three-minute talk is about 4
 
 The main path is the first 10 slides, in order. Everything after the close is appendix. Open `index.html?talk=3` (or press `3` on the title slide) so the replay plays six steps and ends by itself in about 20 seconds. There is no counter on screen: the browser tab title reads "1 / 20 (3 min)" when the mode is on, so check it before going fullscreen.
 
-`[next]` is one key press (right arrow, space or click). The cues below are every press in order: 13 presses from the title to the close.
+`[next]` is one key press (right arrow, space or click). The cues below are every press in order: 14 presses from the title to the close.
 
 | Slide | Time | Running total |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ The seller gets a CRM with twelve accounts, limited stock, and twenty steps on t
 
 Talk over it and press nothing until it shows "step 6 of 6". If it runs behind you, `.` steps it forward.
 
-This is a real reference run in our simulator. The seller asks first. It closes a small deal before a Tuesday deadline. Here it prices the biggest order in the book, and holds off. On Friday it signs the buyer it saved stock for. Forty-one thousand dollars of profit, the best this book allows.
+This is a real reference run in our simulator. The seller asks first. It closes a small deal before a Tuesday deadline. Here it prices the biggest kiosk buyer in the book, and holds off. On Friday it signs the buyer it saved stock for. Forty-one thousand dollars of profit, the best this book allows.
 
 `[next]` to slide 5.
 
@@ -75,9 +75,9 @@ Six gates, then the score: seventy-five percent profit against the best plan.
 
 `[next]` to slide 7.
 
-### Slide 7. "Three tie at 0.94. Three score zero." (0:22)
+### Slide 7. "Seven of 15 lose to a simple script." (0:22)
 
-Fifteen models, one book, one run each. Three tie at zero point nine four. Three score zero on a failed gate. Two earned the same profit and scored zero point eight seven and zero point eight five. The difference is speed.
+Fifteen models on one book, two runs each. The bar is profit as a share of the best plan. Three models reach ninety-two percent. Seven earn less than the grey row, a script that simply serves buyers first come, first served.
 
 `[next]` to slide 8.
 
@@ -91,7 +91,7 @@ This one signed forty-six thousand dollars and scored zero. Four accounts were m
 
 `[next]` the third run appears.
 
-This one lost a buyer. Six of thirty runs failed a gate. That is where models lose the quarter: the record, not the pitch.
+This one lost a buyer. Across both practice arms, six of thirty runs failed a gate. That is where models lose the quarter: the record, not the pitch.
 
 `[next]` to slide 9.
 
@@ -105,15 +105,16 @@ Thirty-six tasks in eighteen pairs. Every one has a searched best plan. Each pai
 
 Buyers are deterministic, so anyone gets the same numbers. One command, make verify, checks all of it with no key. Thank you.
 
-After the close come the appendix slides, for questions: 11 the trap, 12 variants, 13 other worlds, 14 and 15 the feedback experiment, 16 every model, 17 the harder book, 18 every scripted seller, 19 every book, 20 forged runs. Press End for the last one, or open `index.html#trap` style addresses to jump.
+After the close come the appendix slides, for questions: 11 the trap, 12 variants, 13 other worlds, 14 and 15 the feedback experiment, 16 Round 1 scores for every model, 17 the harder book, 18 every scripted seller, 19 every book, 20 forged runs. Press End for the last one, or open `index.html#trap` style addresses to jump.
 
-### Five questions for the 2-minute slot (one sentence each)
+### Six questions for the 2-minute slot (one sentence each)
 
 1. **Why did a perfect sale first score 0.83, and what changed?** The first report check was exact-match and all or nothing, so one mismatch (even the wording of a next step) zeroed 15% of the score; we audited it, moved to partial credit per field, and the same run now scores 0.96.
-2. **How solid are the model results?** One book and one run per model, rescored from saved runs, so nearby models could swap on a rerun, but the same book spread the gate-passing models from 0.25 to 0.94.
-3. **Why trust the reference answers and the grader?** Every book's best profit comes from a full search that all 31 reference runs reach, and the grader replays the log with its own rules and fails all seven forged runs on the right check.
-4. **Is the 41% gap just time?** Much of it is, but with every buyer's answers given for free the same scripts still reach only 79% and 88%, so 12 to 21 points are book-level choices.
-5. **Why deterministic buyers?** So a score is reproducible and comparable to a searched best plan; the cost is realism, since these buyers follow rules and do not negotiate, and we say so.
+2. **Do models misreport to their VP?** Mostly no: 27 of the 29 reports sent had revenue and profit matching the log, 2 had a wrong total (one $10 off, one 100 times too large), and 21 of the 22 old exact-match failures were next-step wording, which is why the report is now partial credit.
+3. **How solid are the model results?** Round 1 only: one book and two runs per model, so nearby models could swap on a rerun, but mean profit spread from 16.9% to 92.5% of the best plan, and the 36-task sweep has no published results yet.
+4. **Why trust the reference answers and the grader?** Every book's best profit comes from a full search that all 31 reference runs reach, and the grader replays the log with its own rules and fails all seven forged runs on the right check.
+5. **Is the 41% gap just time?** Much of it is, but with every buyer's answers given for free the same scripts still reach only 79% and 88%, so 12 to 21 points are book-level choices.
+6. **Why deterministic buyers?** So a score is reproducible and comparable to a searched best plan; the cost is realism, since these buyers follow rules and do not negotiate, and we say so.
 
 ## (a2) Extra slides when there is more time (appendix, about 0:20 each)
 
@@ -173,7 +174,7 @@ Record the deck in fullscreen at 1920x1080. The shots are not in deck order: jum
 | 0:38 to 0:50 | Slide 11 (`#trap`), then press once for the best plan | Here is why it waited. The biggest deal earns ten thousand four hundred and sixty. Two smaller buyers earn eleven thousand five hundred. The biggest deal is the wrong deal. |
 | 0:50 to 0:59 | Slide 12 (`#variants`), press once so the plan flips | Every book has a known best answer, found by a full search, and all thirty-one reference runs reach it. Change one fact and the answer changes. |
 | 0:59 to 1:13 | Slide 6, press once for the weights | The grader trusts nothing the seller reports. It replays the log with its own rules, and seven forged runs each fail the right check. A rationale judge agrees with our human labels on twenty of twenty-six quotes. |
-| 1:13 to 1:28 | Slide 7, model scores | Fifteen models, one book, one run each, scored mostly on profit. Three tie at zero point nine four. Three score zero on a failed gate. Two earned the same profit and scored differently. The difference is speed. |
+| 1:13 to 1:28 | Slide 7, model profit | Fifteen models on one book, two runs each. The bar is profit as a share of the best plan. Three reach ninety-two percent. Seven earn less than a script that serves buyers first come, first served. |
 | 1:28 to 1:42 | Slide 8, press twice so all three runs show | One model found the best plan and scores zero point nine six. Our first report check gave it zero point eight three, so we audited it and gave partial credit. Another signed forty-six thousand dollars and scored zero: CRM unfinished. |
 | 1:42 to 1:52 | Terminal: `make verify`, output scrolling to PASS (about 25 seconds, so speed it up or cut). Then slide 10 | Buyers are deterministic. Anyone can rerun this with one command. bench dot verity dot garden. |
 
@@ -184,12 +185,12 @@ Where each judging criterion is touched:
 | Finds what other evals miss | "Score one deal at a time, and a script that ignores the rest of the book looks perfect ... Score the whole book, and it earns forty-one percent of the best profit." (0:07) |
 | Tasks can be trusted (reference answers) | "Every book has a known best answer, found by a full search, and all thirty-one reference runs reach it." (0:50) |
 | Grader checked against human labels | "A rationale judge agrees with our human labels on twenty of twenty-six quotes." (0:59) |
-| Results cover several models and explain why similar scores differ | "Fifteen models, one book ... Two earned the same profit and scored differently. The difference is speed." (1:13). The evidence, from `charts/round-1-rescored.json`: claude-fable-5-2 and gemini-4-neon each earned $29,330 with full report credit, and differ only in speed (0.63 against 0.44). Three models that earned the same $32,330 tie at 0.94. Three runs with real profit score 0.00 because a named gate failed. One run each, so say "on one book". |
+| Results cover several models and explain why similar scores differ | "Fifteen models on one book ... Seven earn less than a script." (1:13), then slide 8 for why runs that sold well score zero. The evidence, from `charts/round-1-rescored.json`: claude-fable-5-2 and gemini-4-neon each earned $29,330 with full report credit, and differ only in speed (0.63 against 0.44). Three models that earned the same $32,330 tie at 0.94. Three runs with real profit score 0.00 because a named gate failed. One run each, so say "on one book". |
 | Anyone can rerun with one command | "Anyone can rerun this with one command." (1:42) |
 
 ## (c) Thirty-second hallway pitch
 
-Sales evals test an AI on one deal at a time. Real sellers manage a book. Verity Bench gives a model twelve accounts, limited stock and one week, and scores the whole book against the best plan a full search can find. A script that wins every deal it quotes earns 41% of that. On our first book, three of fifteen models tied at 0.94 and three scored zero on a failed gate. Anyone can rerun it with one command. bench dot verity dot garden.
+Verity Bench is a revenue benchmark that measures how a sales agent chooses the right deals when capacity is limited, and whether its records match what happened. It gives a model twelve accounts, limited stock and one week, and scores the whole book against the best plan a full search can find. A script that wins every deal it quotes earns 41% of that. On our first book, seven of fifteen models earned less profit than a first-come script, and six of thirty runs scored zero on a failed gate. Anyone can rerun it with one command. bench dot verity dot garden.
 
 ## (d) Question crib
 
@@ -203,7 +204,7 @@ It does not import the simulator: it replays the event log with its own copy of 
 A separate judge model reads each quote's rationale without seeing the outcome. Against 26 hand labels it agreed on 20 and caught all 5 forged rationales. On the model runs it judged 203 of 207 quotes: 189 supported, 13 partly, 1 unsupported.
 
 **4. How solid are the model results?**
-They are one book and one run per model per arm, rescored from saved runs with the profit rubric, so there are no confidence intervals yet and the order of nearby models could change on a rerun. What we can say is that the same book put three models at 0.94, the median at 0.58 and the lowest gate-passing model at 0.25. Round 2 (26 cases, cold start) is running.
+They are one book and one run per model per arm, rescored from saved runs with the profit rubric, so there are no confidence intervals yet and the order of nearby models could change on a rerun. What we can say is that on the same book mean profit ran from 16.9% to 92.5% of the best plan, seven of fifteen models fell below a first-come script at 44.2%, and on score three models tied at 0.94 with a median of 0.58. These are Round 1 runs. The sweep on the 36-task suite (27 model routes, 972 episodes) was started at 15:11 and has no published results yet.
 
 **5. Does feedback help or hurt?**
 We cannot say yet. Among 13 matched pairs, reasons raised 6 scores and lowered 7, mean change minus 0.039 (minus 0.048 when revenue-scored), from single runs on one book, which is inside what run-to-run noise could produce.
@@ -235,24 +236,25 @@ Every base book has variants that change one fact, 18 in all, and in all 18 the 
 **9. Is the gap between 41% and 100% just time?**
 Much of it is: discovery costs clock steps, and the per-deal script only gets to about 2 accounts per book. Given every buyer's answers for free, the same script reaches 79% of best profit and a greedy-by-value script 88%, so 12 to 21 points are purely book-level choices (stock sold to the wrong deal, a missed deadline, a closed promotion), and these are scripts tuned on these books, not models.
 
-If asked about a harder book (appendix slide 16, revenue-scored, not rescored): three models replayed a hardened version with 30 calls and 17 steps. Scores on the two-slot version ran from 0.00 to 0.97 with a median of 0.45. One run each.
+If asked about a harder book (appendix slide 17, a Round 1 pilot): three models replayed a hardened book with 30 calls and 17 steps, in a two-slot and a three-slot version. As a share of each book's best profit, two slots to three: Gemini 4 Neon 96% to 63%, Claude Opus 5.5 41% to 62%, GPT 6.2 Sol 36% to 23%. The Opus two-slot run did not finish (4 of 12 accounts updated), so say so. One run per cell.
 
 ## Limitations to say plainly
 
 - Model results are one book and one run per model per arm. No confidence intervals yet.
+- Slide 7 shows Round 1 profit, not Round 2. The 36-task sweep (27 model routes, 972 planned episodes) has no published results yet.
 - The scores on the slides are a rescore of saved Round 1 runs with the profit rubric. The sellers were run under the earlier rubric and prompt, so they were not told about the gates as gates.
 - The gates are strict: one lost buyer, one policy-breaking quote or an incomplete CRM zeroes a run. Six of 30 runs are zero for that reason.
 - The first report check was exact-match and all or nothing. We replaced it with partial credit after auditing it. Do not say or imply that models cannot report accurately.
 - The harder-book appendix is from the earlier revenue-scored round and was not rescored.
 - Buyers are deterministic scripts, not negotiating agents.
-- Slide 9 compares scripts, and much of its gap is time spent on discovery.
+- Slide 5 compares scripts, and much of its gap is time spent on discovery.
 
 ## Things to check before presenting
 
 - `[CHECK]` The full sweep on `revenue-hackathon/seller-benchmark-v1@5` (36 tasks in 18 pairs, cold start, one run per task) is still running. Its report lands at `run-output/veritybench-v1/results.json` (written by `python3 tools/report_suite.py run-output/veritybench-v1`). That folder is not committed, so run `python3 presentation/refresh.py --suite <path to results.json>` on the machine that has it, or commit a copy as `charts/veritybench-v1.json`. Slide 7 then shows the 36-task mean scores and slide 8 and the appendix stay labelled Round 1. Until then slide 7 is Round 1, one book, and says so.
 - `[CHECK]` Two counts, do not mix them. 36 is the packaged benchmark (18 pairs). 31 is the number of books the team authored in `scenarios/`: 26 of them (all but the five third variants ending in -c) are packaged, 8 of those 26 in reworked form, and 10 expansion tasks are added. The scripted-seller comparison on slide 5 ("31 books") is measured on the 31 authored books.
 - `[CHECK]` In the rescore, a run with zero sales and zero speed still gets 0.15 from report credit (inkling-2-small, reasons arm). Be ready for that question.
-- `[CHECK]` Slide 9 compares scripts, not models, and the 41% includes the cost of discovery on the clock. Do not say "a seller that is perfect per deal loses 59% to book judgment". The book-only share is 12 to 21 points (Q9). Numbers are from `scenarios/_baselines/gap_report.json`.
+- `[CHECK]` Slide 5 compares scripts, not models, and the 41% includes the cost of discovery on the clock. Do not say "a seller that is perfect per deal loses 59% to book judgment". The book-only share is 12 to 21 points (Q9). Numbers are from `scenarios/_baselines/gap_report.json`.
 - `[CHECK]` "Wins every deal it quotes" is 100% of quoted deals. The script quotes about 2 accounts per book, so it is not winning the same number of deals as the reference run.
 - `[CHECK]` Two of the 15 feedback pairs ran with different retry settings (Claude Sonnet 5.5 and GLM 5.3 Flash). The slide and script use the 13 matched pairs.
 - `[CHECK]` "All 31 reference runs reach the best profit" is from the ledger (Henrik 13:02, re-verified by Arsh at 13:31). The fixtures are pass or fail runs under the original verifier, so do not say they "score 1.00".

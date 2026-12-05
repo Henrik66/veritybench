@@ -1152,19 +1152,30 @@
     "model": "gemini-4-neon",
     "original": 0.92,
     "hard_two_slots": 0.97,
-    "hard_three_slots": 0.81
+    "hard_three_slots": 0.81,
+    "hard_two_slots_share": 0.9636,
+    "hard_three_slots_share": 0.6261,
+    "original_share": 0.8797
    },
    {
     "model": "claude-opus-5-5",
     "original": 0.71,
     "hard_two_slots": 0.0,
-    "hard_three_slots": 0.64
+    "hard_three_slots": 0.64,
+    "hard_two_slots_share": 0.4057,
+    "hard_two_slots_status": "incomplete",
+    "hard_two_slots_crm_updated": 4,
+    "hard_three_slots_share": 0.6188,
+    "original_share": 0.7699
    },
    {
     "model": "gpt-6.2-sol",
     "original": 0.74,
     "hard_two_slots": 0.45,
-    "hard_three_slots": 0.41
+    "hard_three_slots": 0.41,
+    "hard_two_slots_share": 0.361,
+    "hard_three_slots_share": 0.2283,
+    "original_share": 0.5396
    }
   ],
   "original_limits": {
@@ -1180,7 +1191,8 @@
    "median": 0.45,
    "spread_points": 97
   },
-  "rubric": "earlier revenue-scored round"
+  "rubric": "earlier revenue-scored round",
+  "status_source": "data/source/site-figures-2026-12-05.json"
  },
  "problems": {
   "ungraded_runs": 0,
@@ -1314,5 +1326,13 @@
   "legacy_exact_report_failed": 22,
   "legacy_graded_runs": 30
  },
- "rescore_notes": []
+ "rescore_notes": [],
+ "report": {
+  "runs": 30,
+  "no_report": 1,
+  "reports": 29,
+  "totals_off": 5,
+  "accounts_off": 2,
+  "full_totals": 24
+ }
 }

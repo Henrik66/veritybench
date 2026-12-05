@@ -74,7 +74,7 @@ python3 submission/results.py run-output/outcome_only run-output/reason --out su
 python3 presentation/refresh.py
 ```
 
-The results slides then fill themselves: slide 7 ranks every model (the bar is the score printed at its end, 1.00 is the full width), slide 8 shows three featured runs and the count of runs that failed a gate, slide 15 draws one line per matched model pair, and appendix slides 16 and 17 hold the full per-model table and the harder-book check. Slides 8 and 17 need fields only the rescore and findings files have. Over HTTP the page reads `data/results.json` on every load. From the file system it reads `data/results.js`.
+The results slides then fill themselves: slide 7 ranks every model by Round 1 gross profit as a share of the best plan, mean of its runs, with the first-come script as a grey row (the bar is the percentage printed at its end, 100% is the full width; when full-suite results exist it switches to mean score), slide 8 shows three featured runs and the count of runs that failed a gate, slide 15 draws one line per matched model pair, and appendix slides 16 and 17 hold the full per-model table and the harder-book check. Slides 8 and 17 need fields only the rescore and findings files have. Over HTTP the page reads `data/results.json` on every load. From the file system it reads `data/results.js`.
 
 `build_data.py` is the library behind `refresh.py` and still runs on its own (`--results PATH`, `--results-only`, `--awaiting`).
 
