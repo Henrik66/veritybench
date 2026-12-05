@@ -80,7 +80,8 @@ Reasons 3 to 7 are private. They appear in the trusted event log always, and in
 the seller's response only when the run uses `feedback_mode="reason"`.
 
 Every processed quote uses one of the account's quotes and one clock step,
-whatever the result. `ask` also uses one clock step. Other tools use none.
+whatever the result. `ask` also uses one clock step. `wait` (optional `steps`,
+default 1) lets time pass without contacting a buyer. Other tools use no time.
 One signed order per account.
 
 ## Authoring rules

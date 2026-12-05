@@ -47,3 +47,9 @@ or delete another person's entry. To answer a request, add a new entry.
   - Computer 2: give the seller `scenarios/practice-01/practice_outcome_only.md` in `outcome_only` mode and `practice_reason.md` in `reason` mode (JSON versions sit beside them). The two are identical except for 9 buyer reasons. Neither contains private buyer data. Regenerate with `python3 scenarios/practice-01/build_practice.py`.
   - Practice accounts never appear in the evaluation books. Practice covers product fit, price sensitivity, committee timing and a capped pilot. It does not cover capacity allocation, price caps, promotions or midweek events.
 - Next: `midweek-change-01` and `quarter-end-promo-01`.
+
+## 12:41 · Computer 1 · Arsh
+- Pushed: `scenarios/quarter-end-promo-01` (13 accounts, best profit $43,200) and `-b` ($42,200). A 25% promotion on compliance, enterprise and frontline applies only to quotes before step 10 (2027-07-01T00:00Z). Also a new `wait` tool in the simulator.
+- INTERFACE CHANGE (additive, nothing existing changed): new seller tool `wait` with optional integer `steps` (default 1). It advances the clock without contacting a buyer and returns `{"status": "ok", "steps_waited": n, "now": "<utc>"}`, plus `notices` if an event fired. It logs a `wait` event. Reason: time only moved on `ask` and `quote`, so a seller waiting for a Thursday signer had to burn questions to get there.
+- Need from others: Computer 2, please expose `wait` to the seller alongside the other six tools. Computer 3, treat `wait` events as neutral.
+- Next: `midweek-change-01`, then a pass over budget hints across all books.
