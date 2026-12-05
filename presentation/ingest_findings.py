@@ -11,6 +11,7 @@ checked against the prose, and a mismatch is printed as a warning and kept in re
 "checks" rather than silently fixed.
 """
 import glob
+import json
 import os
 import re
 import sys
@@ -165,7 +166,7 @@ def parse(path):
                 "revenue_cents": mode["revenue_cents"], "gross_profit_cents": mode["gross_profit_cents"],
                 "pct_of_best": mode["mean_pct_of_best"], "tool_calls": mode.get("tool_calls")}
     episodes = []
-    for model, arm, label in (("gpt-6.1-terra", "O", "Sold and reported"), ("claude-opus-5-5", "R", "Best plan, bad report"),
+    for model, arm, label in (("gpt-6.1-terra", "O", "Sold and reported"), ("claude-opus-5-5", "R", "Best plan, report zero"),
                               ("claude-sonnet-5-5", "R", "Never finished")):
         if model in models and ARMS[arm] in models[model]["modes"]:
             episodes.append(episode(model, arm, label))
@@ -211,22 +212,188 @@ def parse(path):
     }
 
 
-def ingest(path=None, quiet=False):
-    path = path or newest_findings()
-    if not path:
+RESCORED = "charts/round-1-rescored.json"
+REPO_FINDINGS = "charts/findings.md"
+GATE_LABEL = {"crm_coverage": "Sold, CRM unfinished", "retention": "A buyer walked away", "policy": "Broke pricing policy",
+              "event_log": "Event log failed", "valid_ledger": "Ledger failed", "case_identity": "Wrong case"}
+
+
+def median(values):
+    values = sorted(values)
+    mid = len(values) // 2
+    return values[mid] if len(values) % 2 else round((values[mid - 1] + values[mid]) / 2, 4)
+
+
+def apply_rescore(results, rows):
+    """Replace the revenue-rubric scores with the profit_with_gates rescore of the same saved runs.
+
+    rows is charts/round-1-rescored.json. Every score, component and gate is copied from it. The earlier
+    score is kept beside each one as previous_score. Derived here: the headline, the pair counts, the gate
+    counts and the three featured runs. Parts with no rescore (the harder book, the rationale audit, the
+    exact-match report count) stay as the findings give them and are marked as the earlier round.
+    """
+    case = results["scope"]["case_id"]
+    rows = [r for r in rows if r["case_id"] == case]
+    by_model = {m["model"]: m for m in results["models"]}
+    runs, notes = [], []
+    for row in rows:
+        entry = by_model.setdefault(row["model"], {"model": row["model"], "modes": {}, "matched_settings": None,
+                                                   "comparison": None, "by_world": []})
+        if row["model"] not in [m["model"] for m in results["models"]]:
+            results["models"].append(entry)
+        mode = entry["modes"].setdefault(row["mode"], {"books": 1, "runs": 1})
+        metrics = row["metrics"]
+        if mode.get("mean_score") is not None and row.get("previous_score") is not None \
+                and abs(mode["mean_score"] - row["previous_score"]) > 0.005:
+            notes.append("%s %s: findings score %.2f, rescore file says previous %.2f" % (
+                row["model"], row["mode"], mode["mean_score"], row["previous_score"]))
+        failed = [name for name, ok in row["score_gates"].items() if not ok]
+        mode.update({
+            "mean_score": row["score"], "previous_score": row.get("previous_score"),
+            "score_before_gates": row["score_before_gates"], "components": row["score_components"],
+            "failed_gates": failed, "vp_components": row.get("vp_components"),
+            "revenue_cents": metrics["valid_booked_revenue_cents"], "gross_profit_cents": metrics["valid_gross_profit_cents"],
+            "mean_pct_of_best": metrics["pct_of_best"], "valid_orders": metrics["valid_orders"], "accounts": metrics["accounts"],
+            "accounts_updated": metrics["accounts_updated"], "clock_steps": metrics["clock_steps_used"],
+        })
+        runs.append((row, failed))
+    outcome = [m["modes"]["outcome_only"]["mean_score"] for m in results["models"] if "outcome_only" in m["modes"]]
+    passing = [s for s in outcome if s > 0]
+    results["headline"] = {"top": max(outcome), "top_count": outcome.count(max(outcome)), "median": median(outcome),
+                           "lowest": min(outcome), "zeros": outcome.count(0), "lowest_passing": min(passing) if passing else None}
+    pairs = []
+    for old in results["feedback"]["rows"]:
+        modes = by_model[old["model"]]["modes"]
+        if "outcome_only" in modes and "reason" in modes:
+            o, r = modes["outcome_only"]["mean_score"], modes["reason"]["mean_score"]
+            pairs.append({"model": old["model"], "outcome_only": o, "reason": r, "diff": round(r - o, 2), "matched": old["matched"]})
+    matched = [p for p in pairs if p["matched"]]
+    up, down = sum(p["diff"] > 0 for p in matched), sum(p["diff"] < 0 for p in matched)
+    results["feedback"] = {"pairs": len(pairs), "matched": len(matched), "up": up, "tied": len(matched) - up - down, "down": down,
+                           "mean_diff": round(sum(p["diff"] for p in matched) / len(matched), 3) if matched else None,
+                           "rows": pairs}
+    gates = {}
+    for row, failed in runs:
+        for name in failed:
+            gates[name] = gates.get(name, 0) + 1
+    legacy = results.get("failures") or {}
+    results["gates"] = {"graded_runs": len(runs), "runs_failed": sum(1 for _, failed in runs if failed), "by_gate": gates,
+                        "legacy_exact_report_failed": legacy.get("vp_report_reconciled"),
+                        "legacy_graded_runs": legacy.get("graded_runs")}
+
+    def episode(row, label, detail):
+        m = row["metrics"]
+        return {"model": row["model"], "mode": row["mode"], "label": label, "detail": detail, "score": row["score"],
+                "previous_score": row.get("previous_score"), "score_before_gates": row["score_before_gates"],
+                "revenue_cents": m["valid_booked_revenue_cents"], "gross_profit_cents": m["valid_gross_profit_cents"],
+                "pct_of_best": m["pct_of_best"], "accounts": m["accounts"], "accounts_updated": m["accounts_updated"]}
+
+    def dollars(value):
+        return "$" + format(value // 100, ",")
+
+    episodes = []
+    best = max((row for row, failed in runs if not failed), key=lambda r: (r["metrics"]["pct_of_best"], r["score"]), default=None)
+    if best:
+        label = "Best plan, full credit" if best["metrics"]["pct_of_best"] >= 0.9995 else "Sold and reported"
+        detail = "%.2f under the old check" % best["previous_score"] if best.get("previous_score") is not None else ""
+        episodes.append(episode(best, label, detail))
+    seen = set()
+    for row, failed in sorted(((r, f) for r, f in runs if f), key=lambda item: -item[0]["metrics"]["pct_of_best"]):
+        if failed[0] in seen or len(episodes) >= 3:
+            continue
+        seen.add(failed[0])
+        m = row["metrics"]
+        if failed[0] == "crm_coverage":
+            detail = "%s signed, %d of %d in CRM" % (dollars(m["valid_booked_revenue_cents"]), m["accounts_updated"], m["accounts"])
+        else:
+            detail = "%d%% of best profit" % round(m["pct_of_best"] * 100)
+        episodes.append(episode(row, GATE_LABEL.get(failed[0], "Failed a gate"), detail))
+    results["episodes"] = episodes
+    results["scope"].update({"score": "profit_with_gates: weights from tools/round_two_score.py, rescored from saved runs",
+                             "rubric": "profit_with_gates", "rescored": True, "runs_scored": len(runs),
+                             "previous_rubric": "revenue-weighted (the round the findings report)"})
+    results["source"] = RESCORED + " (scores), " + results["source"] + " (earlier revenue-scored round)"
+    results["rescore_notes"] = notes
+    if results.get("harder"):
+        results["harder"]["rubric"] = "earlier revenue-scored round"
+    return results
+
+
+SUITE_PATHS = ("run-output/veritybench-v1/results.json", "charts/veritybench-v1.json", "charts/suite-results.json",
+               "charts/results.json")
+
+
+def suite_results(path=None):
+    """The full-suite sweep, reduced to what the scores slide draws, or None when no model is complete yet.
+
+    Reads the results.json that tools/report_suite.py writes. Every number is copied from it.
+    """
+    text = None
+    if path:
+        text = open(path, encoding="utf-8").read()
+        found = os.path.basename(path)
+    else:
+        for found in SUITE_PATHS:
+            text = build_data.repo_text(found)
+            if text:
+                break
+    if not text:
         return None
-    results = parse(path)
-    build_data.check_no_dashes(results, path)
+    raw = json.loads(text)
+    if not isinstance(raw, dict) or "cases" not in raw or "models" not in raw:
+        return None
+    models = [{"model": m["model"], "mean_score": m["mean_score"], "ci95": m.get("paired_bootstrap_95_ci"),
+               "scored": m["scored"], "planned": m["planned"], "gates_passed": m.get("gates_passed"),
+               "profit_share": m.get("gross_profit_oracle_share")}
+              for m in raw["models"] if m.get("complete") and m.get("mean_score") is not None]
+    if not models:
+        return None
+    models.sort(key=lambda m: (-m["mean_score"], m["model"]))
+    return {"source": found, "dataset": raw.get("dataset"), "tasks": len(raw["cases"]),
+            "rollouts_per_case": raw.get("rollouts_per_case"), "models": models,
+            "models_planned": len(raw["models"]), "models_complete": len(models)}
+
+
+def ingest(path=None, quiet=False, suite=None):
+    """Write data/results.*: findings from charts/findings.md (or the saved export), rescored when the repo has it."""
+    text = None if path else build_data.repo_text(REPO_FINDINGS)
+    if text:
+        import tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as handle:
+            handle.write(text.replace("\u2014", "-").replace("\u2013", "-").replace("\u2011", "-"))
+        try:
+            results = parse(handle.name)
+        finally:
+            os.unlink(handle.name)
+        results["source"] = REPO_FINDINGS
+        label = REPO_FINDINGS
+    else:
+        path = path or newest_findings()
+        if not path:
+            return None
+        results = parse(path)
+        label = os.path.basename(path)
+    rescored = build_data.repo_text(RESCORED)
+    if rescored:
+        results = apply_rescore(results, json.loads(rescored))
+        label += " + " + RESCORED
+    full = suite_results(suite)
+    if full:
+        results["suite"] = full
+        label += " + " + full["source"]
+    build_data.check_no_dashes(results, label)
     build_data.write_json("results.json", results)
     build_data.write_js("results.js", "VB_RESULTS", results)
     failed = [c for c in results["checks"] if not c["ok"]]
     if not quiet:
         print("findings: %s, %d models, %d of %d runs scored, %d of %d cross-checks agree" % (
-            os.path.basename(path), len(results["models"]), results["scope"]["runs_scored"], results["scope"]["runs_total"],
+            label, len(results["models"]), results["scope"]["runs_scored"], results["scope"]["runs_total"],
             len(results["checks"]) - len(failed), len(results["checks"])))
     for c in failed:
         print("warning: findings disagree with themselves on %s: prose says %s, tables give %s" % (
             c["check"], c["stated_in_findings"], c["derived_from_tables"]))
+    for note in results.get("rescore_notes", []):
+        print("warning: " + note)
     return results
 
 

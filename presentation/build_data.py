@@ -451,13 +451,110 @@ def build_gap():
             "sellers": sellers, "missed_by_reason": missed}
 
 
+def build_logos():
+    """Maker marks for model labels: which img/logos/<maker>.svg files exist, written as a script.
+
+    The page shows each file as an image, so a mark keeps the colours of its source file.
+    A maker with no file gets a neutral letter tile in js/app.js.
+    """
+    import hashlib
+    logos = {}
+    for path in sorted(glob.glob(os.path.join(HERE, "img", "logos", "*.svg"))):
+        name = os.path.basename(path)
+        digest = hashlib.sha256(open(path, "rb").read()).hexdigest()[:8]
+        logos[os.path.splitext(name)[0]] = "img/logos/" + name + "?v=" + digest
+    write_js("logos.js", "VB_LOGOS", logos)
+    return logos
+
+
+def stamp_assets():
+    """Add ?v=<content hash> to the local script and stylesheet tags in index.html.
+
+    A browser that cached an old data file then fetches the new one. The hash only
+    changes when the file does, so a second run changes nothing.
+    """
+    import hashlib
+    page = os.path.join(HERE, "index.html")
+    text = open(page).read()
+
+    def stamp(match):
+        path = os.path.join(HERE, match.group(2))
+        if not os.path.exists(path):
+            return match.group(0)
+        digest = hashlib.sha256(open(path, "rb").read()).hexdigest()[:8]
+        return match.group(1) + match.group(2) + "?v=" + digest + '"'
+
+    new = re.sub(r'((?:src|href)=")((?:data|js|css)/[^"?]+)(?:\?v=[0-9a-f]+)?"', stamp, text)
+    if new != text:
+        open(page, "w").write(new)
+
+
+def repo_text(relpath):
+    """Text of a repo file: the working tree copy, or origin/main's when this checkout is behind.
+
+    The fallback runs `git show`, which reads and changes nothing. Returns None when neither has it.
+    """
+    path = os.path.join(ROOT, relpath)
+    if os.path.isfile(path):
+        return open(path, encoding="utf-8").read()
+    import subprocess
+    try:
+        done = subprocess.run(["git", "-C", ROOT, "show", "origin/main:" + relpath], capture_output=True, text=True, timeout=20)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return done.stdout if done.returncode == 0 and done.stdout else None
+
+
 def score_weights():
-    """The schema-v2 score weights, read from the SCORES literal in grader/grade.py (not imported)."""
-    path = os.path.join(ROOT, "grader", "grade.py")
+    """The score weights (not imported): WEIGHTS in tools/round_two_score.py, the profit_with_gates rubric.
+
+    Falls back to the earlier schema-v2 SCORES literal in grader/grade.py.
+    """
+    for relpath, name in (("tools/round_two_score.py", "WEIGHTS"), ("grader/grade.py", "SCORES")):
+        text = repo_text(relpath)
+        match = re.search(r"^%s\s*=\s*(\{.*?\})" % name, text or "", re.S | re.M)
+        if match:
+            return ast.literal_eval(match.group(1))
+    return {}
+
+
+def score_gates():
+    """Names of the score gates, read from the first row of charts/round-1-rescored.json."""
+    text = repo_text("charts/round-1-rescored.json")
+    rows = json.loads(text) if text else []
+    return list(rows[0].get("score_gates", {})) if rows else []
+
+
+def judge_agreement():
+    """Rationale judge against hand labels, from evaluation-fixtures/judge_agreement.json."""
+    path = os.path.join(ROOT, "evaluation-fixtures", "judge_agreement.json")
     if not os.path.isfile(path):
-        return {}
-    match = re.search(r"^SCORES\s*=\s*(\{.*?\})", open(path).read(), re.S | re.M)
-    return ast.literal_eval(match.group(1)) if match else {}
+        return None
+    data = read_json(path)
+    return {"labels": data["labels"], "agreed": round(data["exact_agreement"] * data["judged"]),
+            "agreement": data["exact_agreement"], "forged_caught": data.get("forged_caught"),
+            "forged_judged": data.get("forged_judged"), "judge_model": data.get("judge_model")}
+
+
+def build_suite(baselines):
+    """How the packaged benchmark relates to the authored books (not imported, read from the repo).
+
+    tools/suite.md states the dataset, task and pair counts. tools/build_benchmark_tasks.py packages every
+    authored book except those ending in -c, reworks some of them, and adds the expansion cases.
+    """
+    text = repo_text("tools/suite.md") or ""
+    match = re.search(r"`([^`]+@\d+)`\.\s+It contains (\d+) cold-start tasks in (\d+) pairs", text)
+    extra = re.search(r"including the (\w+) expansion tasks", text)
+    if not match:
+        return None
+    words = {"ten": 10, "five": 5, "six": 6, "eight": 8, "twelve": 12}
+    authored = [b["case_id"] for b in baselines["books"]]
+    kept = [c for c in authored if not c.endswith("-c")]
+    return {"source": "tools/suite.md, tools/build_benchmark_tasks.py", "dataset": match.group(1),
+            "tasks": int(match.group(2)), "pairs": int(match.group(3)),
+            "expansion_tasks": words.get(extra.group(1)) if extra else None,
+            "authored_books": len(authored), "authored_books_packaged": len(kept),
+            "results_path": "run-output/veritybench-v1/results.json"}
 
 
 def build_grader():
@@ -475,7 +572,10 @@ def build_grader():
         "source": "evaluation-fixtures/runs/*/expected.json, grader/grade.py",
         "gates": ["run_finished", "event_log", "valid_ledger", "crm_coverage", "vp_report_reconciled"],
         "integrity_gates": ["run_finished", "event_log", "valid_ledger"],
+        "score_gates": score_gates(),
+        "rubric": "profit_with_gates" if "gross_profit" in score_weights() else "schema-v2",
         "weights": score_weights(),
+        "judge": judge_agreement(),
         "forged": [r for r in runs if r["forged"]],
         "good_runs": len(good),
         "good_runs_at_best": sum(1 for r in good if r["reward"] == 1
@@ -495,8 +595,8 @@ def build_counts(baselines):
         "evaluation_books": len(books),
         "worlds": len(by_world),
         "other_worlds": len(by_world) - 1,
-        "first_come_share_mean": sum(shares("first_come_cents")) / len(books),
-        "discount_first_share_mean": sum(shares("discount_first_cents")) / len(books),
+        "first_come_share_mean": round(sum(shares("first_come_cents")) / len(books), 4),
+        "discount_first_share_mean": round(sum(shares("discount_first_cents")) / len(books), 4),
         "by_world": by_world,
         "by_setting": by_setting,
         "variant_books": sum(1 for b in books if b["variant_of"]),
@@ -622,11 +722,13 @@ def main(argv=None):
             "practice": build_practice(),
             "grader": build_grader(),
             "gap": build_gap(),
+            "suite": build_suite(baselines),
         }
         for name, value in (("baselines", baselines), ("replay", replay), ("story", story)):
             check_no_dashes(value, name)
             write_json(name + ".json", value)
         write_js("data.js", "VB_DATA", {"baselines": baselines, "replay": replay, "story": story})
+        build_logos()
         print("books: %d  replay steps: %d  final profit: $%s" % (
             len(baselines["books"]), len(replay["steps"]), format(replay["final"]["gross_profit_cents"] // 100, ",")))
 

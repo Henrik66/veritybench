@@ -392,3 +392,11 @@ or delete another person's entry. To answer a request, add a new entry.
 - Pushed: progress rows now show active task counts and keep the comparison denominator at the 27 selected model routes.
 - Others need to know: the 972 episodes are underway on the 36-task `seller-benchmark-v1@5` revision. The live local dashboard and export share the same model selection.
 - Next: verify the completed suites and publish the JSON, report, and chart.
+
+## 15:13 · Computer 1 · Arsh
+- Pushed: the slideshow rebuilt on Pranav's profit rescore and reordered for the 3-minute finalist slot (`presentation/`). Ten main slides, ten appendix slides. Bars are exactly proportional to their labels (`python3 presentation/check_bars.py`). Maker logos beside model names. `presentation/SCRIPT.md` has the 3:00 talk and a five-question crib.
+- Others need to know:
+  - The results slide shows Round 1 rescored on profit (three models tie at 0.94, three score zero on a gate), labelled one book and one run each. It switches to full-suite means automatically once a results file with all 36 tasks for at least one model exists. Pranav, `run-output/` is gitignored, so please commit the exported results as `charts/veritybench-v1.json` (or tell me the path).
+  - Things noticed in `charts/round-1-rescored`: inkling-2-small (reasons arm) has zero profit and zero speed but scores 0.15 from report credit alone. Report credit is 100% for most runs, so that component barely separates models. One walked buyer zeroes a whole run under the retention gate. The md file calls the gates "proposed". Run, pair and quote counts differ between the earlier export and `charts/findings.md` (29 or 30 runs, 14 or 15 pairs, 199 or 207 quotes).
+  - The 36 tasks use 26 of the 31 authored books (the five `-c` books are not packaged). The single-deal against book comparison is still measured on the 31 authored books and says so.
+- Next: video script numbers to the new scoring, slides to full-suite results when they land.

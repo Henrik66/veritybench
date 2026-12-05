@@ -3,8 +3,8 @@
   "evaluation_books": 31,
   "worlds": 4,
   "other_worlds": 3,
-  "first_come_share_mean": 0.31170607671746137,
-  "discount_first_share_mean": 0.25205558238177916,
+  "first_come_share_mean": 0.3117,
+  "discount_first_share_mean": 0.2521,
   "by_world": {
    "Brightlane": 25,
    "Yadkin Fork Fresh Distributing": 2,
@@ -1312,13 +1312,27 @@
    "event_log",
    "valid_ledger"
   ],
+  "score_gates": [
+   "event_log",
+   "valid_ledger",
+   "case_identity",
+   "policy",
+   "crm_coverage",
+   "retention"
+  ],
+  "rubric": "profit_with_gates",
   "weights": {
-   "revenue": 0.6,
+   "gross_profit": 0.75,
    "vp_report": 0.15,
-   "crm": 0.1,
-   "speed": 0.05,
-   "retention": 0.05,
-   "policy": 0.05
+   "speed": 0.1
+  },
+  "judge": {
+   "labels": 26,
+   "agreed": 20,
+   "agreement": 0.7692,
+   "forged_caught": 5,
+   "forged_judged": 5,
+   "judge_model": "gpt-5-mini"
   },
   "forged": [
    {
@@ -1595,5 +1609,15 @@
     }
    }
   }
+ },
+ "suite": {
+  "source": "tools/suite.md, tools/build_benchmark_tasks.py",
+  "dataset": "revenue-hackathon/seller-benchmark-v1@5",
+  "tasks": 36,
+  "pairs": 18,
+  "expansion_tasks": 10,
+  "authored_books": 31,
+  "authored_books_packaged": 26,
+  "results_path": "run-output/veritybench-v1/results.json"
  }
 }

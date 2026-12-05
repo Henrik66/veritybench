@@ -10,6 +10,7 @@ What it reads:
     agent/simulator/                 replays the reference trace and solves for the best plan
     evaluation-fixtures/runs/        grader fixtures (reference and forged runs)
     grader/grade.py                  the score weights
+    presentation/img/logos/*.svg     maker marks, listed in data/logos.js
     scenarios/_baselines/gap_report.json   single-deal view against book view (slide 9 and its appendix)
     submission/results/results.json  model results written by submission/results.py, if present
     run-output/                      downloaded runs, regraded with submission/results.py into a
@@ -39,7 +40,7 @@ import build_data  # noqa: E402
 import ingest_findings  # noqa: E402
 
 DATA = build_data.DATA
-FILES = ["baselines.json", "replay.json", "story.json", "data.js", "results.json", "results.js"]
+FILES = ["baselines.json", "replay.json", "story.json", "data.js", "logos.js", "results.json", "results.js"]
 
 
 def digest(name):
@@ -165,6 +166,7 @@ def stale_numbers(counts):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--results", metavar="PATH", help="a results.json, or the folder submission/results.py wrote")
+    parser.add_argument("--suite", metavar="PATH", help="a results.json written by tools/report_suite.py (found by itself when it is in the repo)")
     parser.add_argument("--awaiting", action="store_true", help="reset the results slide to the awaiting state")
     args = parser.parse_args()
 
@@ -176,8 +178,14 @@ def main():
         build_data.sync_results(awaiting=True)
         note = "reset on request"
     else:
-        path, note = find_results(args.results)
-        if path:
+        rescored = None if args.results else build_data.repo_text(ingest_findings.RESCORED)
+        path, note = (None, "") if rescored else find_results(args.results)
+        if rescored:
+            done = ingest_findings.ingest(suite=args.suite)
+            note = "scores from " + ingest_findings.RESCORED + ", earlier round from " + ingest_findings.REPO_FINDINGS
+            if done and done.get("suite"):
+                note = "full suite from " + done["suite"]["source"] + " on the scores slide; Round 1 kept: " + note
+        elif path:
             build_data.sync_results(source=path)
         elif ingest_findings.newest_findings():
             ingest_findings.ingest()
@@ -185,6 +193,7 @@ def main():
         elif not build_data.has_runs(load("results.json")):
             build_data.sync_results(awaiting=True)
 
+    build_data.stamp_assets()                                    # ?v=<hash> on index.html script and css tags
     after = facts()
     changed_files = [name for name in FILES if digest(name) != before_hash[name]]
     print()
