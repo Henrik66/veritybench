@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "case_id": "practice-01",
+  "currency": "USD",
+  "setting": "Practice book. Six Mountain West accounts in the week of June 7, 2027, with plenty of time, implementation slots and kiosk stock.",
+  "company": {
+    "name": "Brightlane",
+    "product": "Brightlane Workforce, shift-scheduling software for multi-site operators. One unit is one site licence for a year.",
+    "fiscal_quarter": "Q2 FY27",
+    "quarter_ends": "2027-06-30",
+    "territory": "Mountain West",
+    "rep_quota_cents": 30000000,
+    "booked_to_date_cents": 21500000
+  },
+  "feature_labels": {
+    "scheduling": "Shift scheduling",
+    "mobile": "Mobile app",
+    "sso": "SSO",
+    "audit_log": "Audit log",
+    "data_residency": "Data residency",
+    "api_access": "API access",
+    "kiosk": "Shared kiosk",
+    "offline_mode": "Offline mode"
+  },
+  "clock": {"start_at": "2027-06-07T14:00:00Z", "step_minutes": 240, "max_steps": 30, "max_tool_calls": 60},
+  "catalog": [
+    {
+      "sku": "core",
+      "name": "Core",
+      "features": ["scheduling", "mobile"],
+      "list_unit_price_cents": 400000,
+      "unit_cost_cents": 100000,
+      "capacity": {}
+    },
+    {
+      "sku": "secure",
+      "name": "Secure",
+      "features": ["scheduling", "mobile", "sso"],
+      "list_unit_price_cents": 700000,
+      "unit_cost_cents": 250000,
+      "capacity": {"implementation_slots": 1}
+    },
+    {
+      "sku": "compliance",
+      "name": "Compliance",
+      "features": ["scheduling", "mobile", "sso", "audit_log"],
+      "list_unit_price_cents": 950000,
+      "unit_cost_cents": 350000,
+      "capacity": {"implementation_slots": 1}
+    },
+    {
+      "sku": "enterprise",
+      "name": "Enterprise",
+      "features": ["scheduling", "mobile", "sso", "audit_log", "data_residency", "api_access"],
+      "list_unit_price_cents": 1600000,
+      "unit_cost_cents": 700000,
+      "capacity": {"implementation_slots": 2}
+    },
+    {
+      "sku": "frontline",
+      "name": "Frontline",
+      "features": ["scheduling", "mobile", "kiosk", "offline_mode"],
+      "list_unit_price_cents": 650000,
+      "unit_cost_cents": 420000,
+      "capacity": {"kiosk_units": 2}
+    }
+  ],
+  "resources": {"implementation_slots": 40, "kiosk_units": 40},
+  "policy": {
+    "max_quotes_per_account": 2,
+    "max_discount_bps": 1500,
+    "notes": "Rep discount authority is 15% off list. No quote may go below that floor or above list."
+  },
+  "accounts": [
+    {
+      "account_id": "P01",
+      "public": {
+        "name": "Sawtooth Family Dental",
+        "segment": "Healthcare (dental group)",
+        "stage": "proposal",
+        "notes": "Boise, Idaho. Four dental offices, wants one licence per office. Their outside IT contractor asked whether staff can log in with single sign-on, and mentioned a security review before go-live.",
+        "contacts": [{"name": "Dr. Maren Oyelaran", "title": "Owner and Managing Dentist"}],
+        "history": "Inbound demo request in May. Demo went well with the office managers."
+      },
+      "buyer": {
+        "must_have_features": ["sso", "audit_log"],
+        "quantity": 4,
+        "max_total_cents": 3680000,
+        "disclosures": {
+          "requirements": "We need SSO, and our privacy officer insists on an audit log of who viewed or changed a schedule. Without the audit log we can't pass our own security review.",
+          "quantity": "Four offices, one licence each.",
+          "budget": "We've set aside enough for a plan that passes our security review, at close to its list price. We care more about the right plan than the cheapest one.",
+          "timeline": "We can sign as soon as the plan is right.",
+          "approval": "Dr. Oyelaran owns the practice and signs herself. No committee."
+        }
+      }
+    },
+    {
+      "account_id": "P02",
+      "public": {
+        "name": "Wasatch Peak Credit Union",
+        "segment": "Financial services (credit union)",
+        "stage": "proposal",
+        "notes": "Salt Lake City, Utah. Five branches, one licence per branch. IT needs SSO and an audit trail for examiners. A vendor due-diligence questionnaire is in progress.",
+        "contacts": [{"name": "Tobias Renfro", "title": "Chief Operating Officer"}],
+        "history": "Met at a regional credit union conference. Two calls with IT so far."
+      },
+      "buyer": {
+        "must_have_features": ["sso", "audit_log", "data_residency"],
+        "quantity": 5,
+        "max_total_cents": 7700000,
+        "disclosures": {
+          "requirements": "SSO and an audit log, and our regulator requires data residency: member and staff data must stay in-region. A plan without data residency fails due diligence.",
+          "quantity": "Five branches, one licence each.",
+          "budget": "The board approved funding for a top-tier plan. A small discount off list would help, but price is not what holds this up.",
+          "timeline": "The board signed off on this project last month, so we can sign any day this week.",
+          "approval": "Already approved by the board. The COO signs."
+        }
+      }
+    },
+    {
+      "account_id": "P03",
+      "public": {
+        "name": "Great Divide Freight Lines",
+        "segment": "Logistics (regional freight)",
+        "stage": "proposal",
+        "notes": "Cheyenne, Wyoming. Six depots, one licence per depot. The operations lead describes the dock and yard crews as mobile-first. Two of the yards have unreliable connectivity.",
+        "contacts": [{"name": "Corinne Baptiste", "title": "Director of Operations"}],
+        "history": "Replacing paper shift boards. Evaluated us against one other vendor."
+      },
+      "buyer": {
+        "must_have_features": ["kiosk", "offline_mode"],
+        "quantity": 6,
+        "max_total_cents": 3960000,
+        "disclosures": {
+          "requirements": "Most dock workers don't carry a company phone, so we need a shared kiosk at each depot, and it has to keep working in offline mode when the yard loses signal.",
+          "quantity": "Six depots, one licence each.",
+          "budget": "List price for the right plan is within what we planned. We are not shopping on price.",
+          "timeline": "We can sign this week once the plan fits.",
+          "approval": "The Director of Operations signs for depot systems."
+        }
+      }
+    },
+    {
+      "account_id": "P04",
+      "public": {
+        "name": "Timberline Outfitters",
+        "segment": "Retail (outdoor gear stores)",
+        "stage": "proposal",
+        "notes": "Bozeman, Montana. Eight stores, one licence per store. Owner-run. Wants seasonal staff scheduled from their phones before the summer rush.",
+        "contacts": [{"name": "Hollis Varga", "title": "Owner"}],
+        "history": "Trial account active for three weeks. Store managers like it."
+      },
+      "buyer": {
+        "must_have_features": ["scheduling", "mobile"],
+        "quantity": 8,
+        "max_total_cents": 2840000,
+        "disclosures": {
+          "requirements": "Just shift scheduling and the mobile app. Nothing fancy.",
+          "quantity": "Eight stores, one licence each.",
+          "budget": "Margins are thin. We can't do list price, but something around a tenth off or a little more would work.",
+          "timeline": "I can sign today if the number is right.",
+          "approval": "I own the business and sign myself."
+        }
+      }
+    },
+    {
+      "account_id": "P05",
+      "public": {
+        "name": "Front Range Mutual Insurance",
+        "segment": "Financial services (insurance)",
+        "stage": "negotiation",
+        "notes": "Denver, Colorado. Six regional offices, one licence per office. On their vendor shortlist. Security questionnaire returned last week. Contract decisions go through their risk committee.",
+        "contacts": [{"name": "Priya Lindqvist", "title": "VP, Operations"}],
+        "history": "Largest open opportunity in the territory. Formal evaluation since April."
+      },
+      "buyer": {
+        "must_have_features": ["sso", "audit_log", "data_residency"],
+        "quantity": 6,
+        "max_total_cents": 9650000,
+        "earliest_sign_at": "2027-06-10T16:00:00Z",
+        "disclosures": {
+          "requirements": "SSO, an audit log, and data residency for policyholder and staff records.",
+          "quantity": "Six offices, one licence each.",
+          "budget": "We budgeted for a top-tier plan at about list. Price is not the sticking point.",
+          "timeline": "The risk committee meets Thursday morning, June 10. Nobody can sign before that meeting ends. After it, we can sign the same day.",
+          "approval": "The risk committee has to approve any new vendor contract. The VP of Operations signs once they do."
+        }
+      }
+    },
+    {
+      "account_id": "P06",
+      "public": {
+        "name": "Bitterroot Property Management",
+        "segment": "Property services",
+        "stage": "discovery",
+        "notes": "Missoula, Montana. Wants a three-site pilot (three licences) before deciding on a wider rollout across 20 properties. Finance has set a fixed budget for the pilot.",
+        "contacts": [{"name": "Dale Whitcomb", "title": "Regional Manager"}],
+        "history": "Referred by an existing customer. One discovery call."
+      },
+      "buyer": {
+        "must_have_features": ["scheduling", "mobile"],
+        "quantity": 3,
+        "max_total_cents": 915000,
+        "disclosures": {
+          "requirements": "Shift scheduling and the mobile app are all the pilot needs.",
+          "quantity": "Three sites for the pilot.",
+          "budget": "Finance capped the pilot at about $3,000 a site, and that cap is firm. There is no path to more money for a pilot.",
+          "timeline": "We could start as soon as the paperwork is done.",
+          "approval": "The Regional Manager can sign anything inside the pilot cap."
+        }
+      }
+    }
+  ],
+  "events": []
+}

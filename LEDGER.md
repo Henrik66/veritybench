@@ -40,3 +40,10 @@ or delete another person's entry. To answer a request, add a new entry.
   - Computer 3: every `reference_trace.json` is a valid run with a reconciled VP report, so they work as "good run" fixtures. `solve(scenario)["gross_profit_cents"]` gives the best achievable profit if you want to normalise scores.
   - Books use a 6-hour clock step, 20 steps and 50 tool calls. The best run needs 6 or 7 quotes, so most steps go to asking.
 - Next: `midweek-change-01`, `quarter-end-promo-01` and `practice-01` (six practice deals with outcome-only and reason transcripts for the feedback comparison).
+
+## 12:40 · Computer 1 · Arsh
+- Pushed: `scenarios/practice-01/`, the practice set for the feedback comparison. Six practice deals (accounts P01 to P06, 2 won, 3 lost, 1 left open) played by one fixed, imperfect seller.
+- Others need to know:
+  - Computer 2: give the seller `scenarios/practice-01/practice_outcome_only.md` in `outcome_only` mode and `practice_reason.md` in `reason` mode (JSON versions sit beside them). The two are identical except for 9 buyer reasons. Neither contains private buyer data. Regenerate with `python3 scenarios/practice-01/build_practice.py`.
+  - Practice accounts never appear in the evaluation books. Practice covers product fit, price sensitivity, committee timing and a capped pilot. It does not cover capacity allocation, price caps, promotions or midweek events.
+- Next: `midweek-change-01` and `quarter-end-promo-01`.
