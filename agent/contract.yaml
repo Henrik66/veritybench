@@ -1,0 +1,21 @@
+name: revenue-seller
+install_cmd: python3 --version
+install_egress: []
+allow_provider_tools: false
+run_cmd: >-
+  PYTHONPATH=/bundle/revenue-seller python3 -m seller.run "{problem_statement_path}"
+  --model "{model}" --base-url "{base_url}" --feedback-mode "{feedback_mode}"
+final_output: /logs/revenue-benchmark
+defaults:
+  model:
+    type: str
+    required: true
+kwargs:
+  base_url:
+    type: str
+    required: true
+  feedback_mode:
+    type: str
+    required: false
+    default: outcome_only
+    choices: [outcome_only, reason]

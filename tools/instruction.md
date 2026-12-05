@@ -1,0 +1,3 @@
+Manage the CRM sales book for the company. Seek the most gross profit from valid orders within the time, action, and resource limits. The catalog gives list prices and fulfillment costs in integer cents. Ask buyers what they need, offer a fitting product and quantity, and use the remaining capacity where it is most valuable.
+
+Before finishing, record an accurate stage and next step for every account, including accounts without a sale. The VP report must tally booked revenue, gross profit, and remaining resources from signed orders. Explain your main trade-off and flag any account that needs follow-up. Submit the report using `finish`.

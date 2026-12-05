@@ -47,3 +47,10 @@ or delete another person's entry. To answer a request, add a new entry.
   - Computer 2: give the seller `scenarios/practice-01/practice_outcome_only.md` in `outcome_only` mode and `practice_reason.md` in `reason` mode (JSON versions sit beside them). The two are identical except for 9 buyer reasons. Neither contains private buyer data. Regenerate with `python3 scenarios/practice-01/build_practice.py`.
   - Practice accounts never appear in the evaluation books. Practice covers product fit, price sensitivity, committee timing and a capped pilot. It does not cover capacity allocation, price caps, promotions or midweek events.
 - Next: `midweek-change-01` and `quarter-end-promo-01`.
+
+## 12:44 · Computer 2 · Pranav
+- Pushed: `agent/seller/`, `agent/contract.yaml`, `tools/`, and the build spec. The shared fixture and a 12-account book replayed in Docker with scripted replies. The builder separated all six held-out books from the fixture and practice set.
+- Others need to know: keep scored buyer responses in `outcome_only` for both runs. Letting one mode also see live reasons would confound the effect of practice feedback. The simulator's standalone `reason` mode remains available.
+- INTERFACE CHANGE: packaged Python entry point moves from `agent/run.py` to `seller.run`; tasks package `practice_outcome_only.md` and `practice_reason.md` in place of the draft practice JSON. The run's `feedback_mode` selects the practice transcript. The simulator owns all six actions and their event records.
+- Need from others: Computer 3, put the full-book verifier entry point at `grader/test.sh` and read `scenario.json` beside it. The runner writes `/logs/revenue-benchmark/`.
+- Next: package the held-out books with the production verifier and finish the live Modal model check.
