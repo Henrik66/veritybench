@@ -10,6 +10,7 @@ What it reads:
     agent/simulator/                 replays the reference trace and solves for the best plan
     evaluation-fixtures/runs/        grader fixtures (reference and forged runs)
     grader/grade.py                  the score weights
+    scenarios/_baselines/gap_report.json   single-deal view against book view (slide 9 and its appendix)
     submission/results/results.json  model results written by submission/results.py, if present
     run-output/                      downloaded runs, regraded with submission/results.py into a
                                      temporary folder when no results.json exists yet
@@ -80,10 +81,24 @@ def facts():
                                                        (story.get("grader") or {}).get("good_runs")),
         "forged runs": len((story.get("grader") or {}).get("forged", [])),
         "score weights": (story.get("grader") or {}).get("weights"),
+        "deal view against book view": gap_line(story.get("gap")),
         "books in baselines.json": len(baselines.get("books", [])),
         "model results": results_line(results),
     }
     return out
+
+
+def gap_line(gap):
+    if not gap:
+        return "no scenarios/_baselines/gap_report.json"
+    rows = {s["key"]: s for s in gap["sellers"]}
+    parts = []
+    for key in ("per_deal_expert", "reference_trace", "per_deal_expert_briefed", "greedy_by_value_briefed"):
+        row = rows.get(key)
+        if row:
+            parts.append("%s wins %.0f%% of quoted deals, %.1f%% price capture, %.0f%% of best profit" % (
+                row["label"], 100 * row["deal_win_rate"], 100 * row["price_capture"], 100 * row["share_of_best_profit"]))
+    return "%d books; %s" % (gap["books"], "; ".join(parts))
 
 
 def share_range(counts, key):

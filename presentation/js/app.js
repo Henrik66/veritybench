@@ -486,15 +486,32 @@
     var at = b ? ' data-b="' + b + '"' : "";
     return '<p class="hb-name"' + at + ">" + label + '</p><div class="hb-track"' + at + '><span class="hb-fill ' + (cls || "") + '" style="width:' + Math.max(0, Math.min(1, share)) * 100 + '%"></span></div><p class="hb-val ' + (cls || "") + '"' + at + ">" + value + "</p>";
   }
+  // Slide 9: what a deal-by-deal eval sees (left) against the book score (right), from the gap report.
   function buildRange() {
+    var gap = S.gap, rows = {};
+    if (gap) gap.sellers.forEach(function (s) { rows[s.key] = s; });
+    var script = rows.per_deal_expert, ref = rows.reference_trace;
+    if (!script || !ref) { buildRangeFallback(); return; }
+    function row(s, cls) {
+      return '<div class="sb-name"><p>' + esc(s.label) + '</p><p class="label">' + pct(s.price_capture, 1) + " of the buyer's maximum</p></div>" +
+        '<p class="sb-num">' + pct(s.deal_win_rate) + "</p>" +
+        '<div class="sb-bar" data-b="1"><div class="sb-track"><span class="hb-fill ' + cls + '" style="width:' + s.share_of_best_profit * 100 + '%"></span></div><p class="sb-num ' + cls + '">' + pct(s.share_of_best_profit) + "</p></div>";
+    }
+    $("rangeFig").innerHTML = '<div class="sb"><p></p><div><p class="sb-head">Deal by deal</p><p class="label">deals won</p></div>' +
+      '<div data-b="1"><p class="sb-head">Whole book</p><p class="label">share of best profit</p></div>' + row(script, "r") + row(ref, "g") + "</div>";
+    $("sellersTable").innerHTML = '<tr class="dim"><td></td><td>Deals won</td><td>Price</td><td>Best profit</td></tr>' + gap.sellers.map(function (s) {
+      return "<tr><td>" + esc(s.label) + (s.diagnostic ? ' <span class="dim">(diagnostic)</span>' : "") + "</td><td>" +
+        (s.deal_win_rate == null ? '<span class="dim">n/a</span>' : pct(s.deal_win_rate)) + "</td><td>" +
+        (s.price_capture == null ? '<span class="dim">n/a</span>' : pct(s.price_capture, 1)) + "</td><td>" + pct(s.share_of_best_profit) + "</td></tr>";
+    }).join("");
+  }
+  // Without a gap report: the scripted baselines on the replay book.
+  function buildRangeFallback() {
     if (!B.books.length || !S.trap) return;
     var row = B.books.filter(function (b) { return b.case_id === S.trap.case_id; })[0];
     if (!row) return;
     var best = row.oracle_cents;
-    $("rangeHead").textContent = pct(row.first_come_cents / best);
-    var c = S.counts;
-    $("rangeLo").textContent = pct(Math.min(c.first_come_share_min, c.discount_first_share_min));
-    $("rangeHi").textContent = pct(Math.max(c.first_come_share_max, c.discount_first_share_max));
+    $("rangeTitle").textContent = "A scripted seller earns " + pct(row.first_come_cents / best) + ".";
     $("rangeFig").innerHTML = '<div class="hb">' +
       hbar("Do nothing", 0, money(row.do_nothing_cents)) +
       hbar("Discount first", row.discount_first_cents / best, money(row.discount_first_cents)) +

@@ -415,6 +415,42 @@ def build_practice():
     }
 
 
+GAP_LABELS = [
+    ("do_nothing", "Do nothing", False), ("first_come", "First come", False), ("discount_first", "Discount first", False),
+    ("per_deal_expert", "Per-deal script", False), ("greedy_by_value", "Greedy by value", False),
+    ("per_deal_expert_briefed", "Per-deal script, answers free", True),
+    ("greedy_by_value_briefed", "Greedy by value, answers free", True),
+    ("reference_trace", "Reference run", False),
+]
+
+
+def build_gap():
+    """Single-deal view against book view, copied from scenarios/_baselines/gap_report.json (means over the scored books)."""
+    path = os.path.join(SCENARIOS, "_baselines", "gap_report.json")
+    if not os.path.isfile(path):
+        return None
+    report = read_json(path)
+    sellers = []
+    for key, label, diagnostic in GAP_LABELS:
+        row = (report.get("headline") or {}).get(key)
+        if row is None:
+            continue
+        books = row.get("books") or 0
+        sellers.append({
+            "key": key, "label": label, "diagnostic": diagnostic, "books": books,
+            "deal_win_rate": row.get("deal_win_rate"), "price_capture": row.get("price_capture"),
+            "share_of_best_profit": row["pct_of_best_profit"] / 100,
+            "share_of_best_revenue": row["pct_of_best_revenue"] / 100,
+            "accounts_quoted_per_book": (row.get("accounts_quoted") or 0) / books if books else None,
+            "policy_violations": row.get("policy_violations"),
+        })
+    missed = {seller: {reason: {"deals": cell["deals"], "share_of_best_profit": cell["mean_pct_of_book_oracle_profit"] / 100}
+                       for reason, cell in reasons.items()}
+              for seller, reasons in (report.get("missed_by_reason") or {}).items()}
+    return {"source": "scenarios/_baselines/gap_report.json", "books": len(report.get("books") or []),
+            "sellers": sellers, "missed_by_reason": missed}
+
+
 def score_weights():
     """The schema-v2 score weights, read from the SCORES literal in grader/grade.py (not imported)."""
     path = os.path.join(ROOT, "grader", "grade.py")
@@ -585,6 +621,7 @@ def main(argv=None):
             "worlds": build_worlds(baselines),
             "practice": build_practice(),
             "grader": build_grader(),
+            "gap": build_gap(),
         }
         for name, value in (("baselines", baselines), ("replay", replay), ("story", story)):
             check_no_dashes(value, name)

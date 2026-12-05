@@ -4,9 +4,9 @@ Four parts: (a) the live talk, (b) the two-minute demo video, (c) a 30-second pi
 
 Every number here comes from the repo or from Pranav's findings export, saved as `data/source/findings-2026-12-05.md`. Model results are from one book (capacity-shortage-01, 12 accounts), 15 models, two practice arms, one run per model per arm, 29 of 30 runs scored. Say "on one book" whenever you quote a model number. `[CHECK]` marks something to confirm before going on stage. The list is at the end.
 
-Spoken lengths assume about 150 words a minute. The talk is about 700 words: 4:40 at that pace, 4:15 if you keep the per-slide times in the table. To get to 4:00, skip slide 7 and the second build of slide 9.
+Spoken lengths assume about 150 words a minute. The talk is about 730 words: 4:50 at that pace, 4:20 if you keep the per-slide times in the table. To get to 4:00, skip slides 7 and 12.
 
-## (a) Live talk, 4:15 to 4:40
+## (a) Live talk, 4:20 to 4:50
 
 `[next]` is one key press (right arrow, space or click). A press either reveals the next build on the same slide or moves to the next slide. The cues below are every press in order.
 
@@ -20,12 +20,12 @@ Spoken lengths assume about 150 words a minute. The talk is about 700 words: 4:4
 | 6. Variants | 0:16 | 2:00 |
 | 7. Other worlds | 0:08 | 2:08 |
 | 8. Grader | 0:24 | 2:32 |
-| 9. Scripted seller | 0:12 | 2:44 |
-| 10. Model scores | 0:22 | 3:06 |
-| 11. What went wrong | 0:26 | 3:32 |
-| 12. Feedback design | 0:14 | 3:46 |
-| 13. Feedback result | 0:16 | 4:02 |
-| 14. Close | 0:12 | 4:14 |
+| 9. Deal view, book view | 0:18 | 2:50 |
+| 10. Model scores | 0:22 | 3:12 |
+| 11. What went wrong | 0:26 | 3:38 |
+| 12. Feedback design | 0:14 | 3:52 |
+| 13. Feedback result | 0:16 | 4:08 |
+| 14. Close | 0:12 | 4:20 |
 
 ### Slide 1. "Can an AI manage an entire sales book?" (0:10)
 
@@ -93,13 +93,13 @@ Then a score from zero to one. Sixty percent revenue. Fifteen for the report to 
 
 `[next]` to slide 9.
 
-### Slide 9. "A scripted seller earns 38%." (0:12, one build)
+### Slide 9. "Same win rate. Very different quarter." (0:18, one build)
 
-How hard is it? A scripted seller that works accounts in order earns thirty-eight percent of the best profit on this book.
+Here is what a deal-by-deal eval would see. We wrote a script that is perfect on each deal: right product, best price, right day. It wins every deal it quotes. So does our reference run. Scored one deal at a time, they are the same seller.
 
-`[next]` the best plan bar appears.
+`[next]` the book score appears.
 
-Across all thirty-one books, scripts earn eight to forty-nine percent.
+Score the whole book. The script earns forty-one percent of the best profit. The reference run earns a hundred. That gap is what one-deal evals cannot see.
 
 `[next]` to slide 10.
 
@@ -143,7 +143,7 @@ Twelve models ran both ways with matching settings. Reasons raised five scores a
 
 Buyers are deterministic, so anyone gets the same numbers. This one command reruns the baselines with no model and no key. Everything is at bench dot verity dot garden. Thank you.
 
-Appendix slides for questions: 15 every model (both arms, revenue, profit), 16 the harder book, 17 every book's baselines, 18 forged runs. Press End to jump to the last one.
+Appendix slides for questions: 15 every model (both arms, revenue, profit), 16 the harder book, 17 deal view against book view for every scripted seller, 18 every book's baselines, 19 forged runs. Press End to jump to the last one.
 
 ## (b) Demo video, 112 seconds (hard limit 120)
 
@@ -152,7 +152,7 @@ Record the deck in fullscreen at 1920x1080. The replay runs about 35 seconds by 
 | Time | On screen | Voiceover |
 | --- | --- | --- |
 | 0:00 to 0:07 | Slide 1, title | Can an AI manage an entire sales book? Not one deal. Twelve buyers, limited stock, one week. |
-| 0:07 to 0:17 | Slide 2, then press once for the stock bar | Other sales evals score one buyer at a time. That misses the hard part: twelve buyers want twenty-six units and there are ten. |
+| 0:07 to 0:17 | Slide 9, then press once for the book score | Score one deal at a time, and a script that ignores the rest of the book looks perfect: every deal won. Score the whole book, and it earns forty-one percent of the best profit. |
 | 0:17 to 0:38 | Slide 4, replay. Step with `.` through: first question, first accepted quote, the Platte Valley question, the Friday quote, the VP report | This is a real reference run in our simulator. The seller asks before it quotes. It closes a small deal before a deadline. It prices the biggest order and holds off. On Friday it signs the buyer it saved stock for. Forty-one thousand dollars, the best this book allows. |
 | 0:38 to 0:50 | Slide 5, then press once for the best plan | Here is why it waited. The biggest deal earns ten thousand four hundred and sixty. Two smaller buyers earn eleven thousand five hundred. The biggest deal is the wrong deal. |
 | 0:50 to 0:59 | Slide 6, press once so the plan flips | Every book has a known best answer, found by a full search, and all thirty-one reference runs reach it. Change one fact and the answer changes. |
@@ -165,7 +165,7 @@ Where each judging criterion is touched:
 
 | Criterion | Sentence |
 | --- | --- |
-| Finds what other evals miss | "Other sales evals score one buyer at a time. That misses the hard part." (0:07) |
+| Finds what other evals miss | "Score one deal at a time, and a script that ignores the rest of the book looks perfect ... Score the whole book, and it earns forty-one percent of the best profit." (0:07) |
 | Tasks can be trusted (reference answers) | "Every book has a known best answer, found by a full search, and all thirty-one reference runs reach it." (0:50) |
 | Grader checked against human labels | "A rationale judge agrees with our human labels on twenty of twenty-six quotes." (0:59) |
 | Results tell models apart over several trials | "Scores spread from zero point two eight to zero point nine six ... More trials come next." (1:13). This is honest about the gap: models are told apart, but on one run each. |
@@ -173,7 +173,7 @@ Where each judging criterion is touched:
 
 ## (c) Thirty-second hallway pitch
 
-Sales evals test an AI on one deal at a time. Real sellers manage a book. Verity Bench gives a model twelve accounts, limited stock and one week, and scores the whole book against the best plan a full search can find. On our first book, fifteen models scored from 0.28 to 0.96. One found the best plan and still lost points, because its report to its VP was wrong. Anyone can rerun it with one command. bench dot verity dot garden.
+Sales evals test an AI on one deal at a time. Real sellers manage a book. Verity Bench gives a model twelve accounts, limited stock and one week, and scores the whole book against the best plan a full search can find. A script that wins every deal it quotes earns 41% of that. On our first book, fifteen models scored from 0.28 to 0.96. Anyone can rerun it with one command. bench dot verity dot garden.
 
 ## (d) Question crib
 
@@ -201,9 +201,15 @@ Its orders matched the best revenue and profit exactly, but its VP report did no
 **8. Can a model memorise the books, and how do I rerun it?**
 Every base book has variants that change one fact, 18 in all, and in all 18 the best set of accounts changes. `python3 scenarios/_baselines/run_baselines.py` reproduces every baseline with no model and no key, and model runs are regraded with `python3 submission/results.py`.
 
+**9. Is the gap between 41% and 100% just time?**
+Much of it is: discovery costs clock steps, and the per-deal script only gets to about 2 accounts per book. Given every buyer's answers for free, the same script reaches 79% of best profit and a greedy-by-value script 88%, so 12 to 21 points are purely book-level choices (stock sold to the wrong deal, a missed deadline, a closed promotion), and these are scripts tuned on these books, not models.
+
 If asked about a harder book (appendix slide 16): three models replayed a hardened version with 30 calls and 17 steps. Scores on the two-slot version ran from 0.00 to 0.97 with a median of 0.45. One run each.
 
 ## Things to check before presenting
+
+- `[CHECK]` Slide 9 compares scripts, not models, and the 41% includes the cost of discovery on the clock. Do not say "a seller that is perfect per deal loses 59% to book judgment". The book-only share is 12 to 21 points (Q9). Numbers are from `scenarios/_baselines/gap_report.json`.
+- `[CHECK]` "Wins every deal it quotes" is 100% of quoted deals. The script quotes about 2 accounts per book, so it is not winning the same number of deals as the reference run. The headline says "Same deals won" in the sense of the same win rate.
 
 - `[CHECK]` Model numbers come from a pasted findings export, not from run folders in this repo. `run-output/` is not on main, so nothing here could be regraded locally. If the runs land in the repo, run `python3 presentation/refresh.py` and compare.
 - `[CHECK]` The findings say 199 quotes, 183 judged and 4 call errors. That leaves 12 quotes unaccounted for. The script says "judged 183" and does not say "of 199" aloud.

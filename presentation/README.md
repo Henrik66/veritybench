@@ -1,6 +1,6 @@
 # Verity Bench presentation
 
-A static, offline slideshow the team presents from. Eighteen slides (fourteen plus four appendix slides) on a fixed 1920x1080 stage that scales to the window. No build step, no framework, no network requests.
+A static, offline slideshow the team presents from. Nineteen slides (fourteen plus five appendix slides) on a fixed 1920x1080 stage that scales to the window. No build step, no framework, no network requests.
 
 ## Open it
 
@@ -44,6 +44,7 @@ What it reads:
 - `agent/simulator/`: replays the reference trace and solves for the best plan in the trap and variant slides.
 - `evaluation-fixtures/runs/*/expected.json`: reference and forged runs for the grader slides.
 - `grader/grade.py`: the score weights on slide 8 (the `SCORES` table).
+- `scenarios/_baselines/gap_report.json`: the deal view against book view on slide 9 and its appendix table (win rate, price capture and share of best profit per scripted seller). Without that file slide 9 falls back to the scripted baselines on the replay book.
 - Model results, the first of these that exists: the path given with `--results`, then `submission/results/results.json` (written by `submission/results.py`), then downloaded runs under `run-output/`, which it regrades with `submission/results.py` into a temporary folder outside the repo, then the newest findings export in `presentation/data/source/findings-*.md`, read by `ingest_findings.py`.
 
 What it writes, all in `presentation/data/`:

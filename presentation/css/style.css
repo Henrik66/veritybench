@@ -181,6 +181,20 @@ h1, h2 { text-wrap: balance; font-size: 112px; font-weight: 700; line-height: 1.
 .hb-val.g { color: var(--green); }
 .hb-val.dim { color: var(--grey); font-weight: 400; }
 #range .fig { margin-top: 56px; }
+.hb-fill.r { background: var(--red); }
+.sb { display: grid; grid-template-columns: 500px 400px 1fr; column-gap: 48px; row-gap: 56px; align-items: center; }
+.sb-head { font-size: 48px; font-weight: 600; margin-bottom: 6px; }
+.sb-name p:first-child { font-size: 48px; font-weight: 600; margin-bottom: 8px; }
+.sb-num { font-size: 124px; font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
+.sb-num.g { color: var(--green); }
+.sb-bar { display: grid; grid-template-columns: 1fr 330px; column-gap: 32px; align-items: center; }
+.sb-track { position: relative; height: 96px; }
+.sb-bar .sb-num { text-align: right; }
+.slide.active .sb-bar:not(.shown) .hb-fill { transform: scaleX(0); }
+.tbl.mid { font-size: 40px; }
+.tbl.mid td { padding: 0 72px 26px 0; text-align: right; }
+.tbl.mid td:first-child { text-align: left; }
+.tbl span.dim { color: var(--grey); }
 .hb-fill.dim { background: var(--grey); }
 .mr { display: grid; grid-template-columns: 520px 1fr; column-gap: 40px; row-gap: 44px; align-items: center; padding-right: 380px; }
 .mr-name { font-size: 40px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -1403,5 +1403,197 @@
   "good_runs": 33,
   "good_runs_at_best": 32,
   "good_runs_reward_1": 33
+ },
+ "gap": {
+  "source": "scenarios/_baselines/gap_report.json",
+  "books": 31,
+  "sellers": [
+   {
+    "key": "do_nothing",
+    "label": "Do nothing",
+    "diagnostic": false,
+    "books": 31,
+    "deal_win_rate": null,
+    "price_capture": null,
+    "share_of_best_profit": 0.0,
+    "share_of_best_revenue": 0.0,
+    "accounts_quoted_per_book": 0.0,
+    "policy_violations": 0
+   },
+   {
+    "key": "first_come",
+    "label": "First come",
+    "diagnostic": false,
+    "books": 31,
+    "deal_win_rate": 0.40645161290322573,
+    "price_capture": 0.9705547336485281,
+    "share_of_best_profit": 0.3117060767174614,
+    "share_of_best_revenue": 0.32621628673450526,
+    "accounts_quoted_per_book": 5.419354838709677,
+    "policy_violations": 0
+   },
+   {
+    "key": "discount_first",
+    "label": "Discount first",
+    "diagnostic": false,
+    "books": 31,
+    "deal_win_rate": 0.4086021505376343,
+    "price_capture": 0.8712206877307865,
+    "share_of_best_profit": 0.25205558238177916,
+    "share_of_best_revenue": 0.2999754337102931,
+    "accounts_quoted_per_book": 6.0,
+    "policy_violations": 0
+   },
+   {
+    "key": "per_deal_expert",
+    "label": "Per-deal script",
+    "diagnostic": false,
+    "books": 31,
+    "deal_win_rate": 1.0,
+    "price_capture": 0.9888897294198526,
+    "share_of_best_profit": 0.40810473483342036,
+    "share_of_best_revenue": 0.4155349053248423,
+    "accounts_quoted_per_book": 2.064516129032258,
+    "policy_violations": 0
+   },
+   {
+    "key": "greedy_by_value",
+    "label": "Greedy by value",
+    "diagnostic": false,
+    "books": 31,
+    "deal_win_rate": 0.9702380952380952,
+    "price_capture": 0.9917375550647609,
+    "share_of_best_profit": 0.38195098535332433,
+    "share_of_best_revenue": 0.36397999875680176,
+    "accounts_quoted_per_book": 1.903225806451613,
+    "policy_violations": 0
+   },
+   {
+    "key": "per_deal_expert_briefed",
+    "label": "Per-deal script, answers free",
+    "diagnostic": true,
+    "books": 31,
+    "deal_win_rate": 1.0,
+    "price_capture": 0.9868087899913373,
+    "share_of_best_profit": 0.7897627983820663,
+    "share_of_best_revenue": 0.8139147115169901,
+    "accounts_quoted_per_book": 5.290322580645161,
+    "policy_violations": 0
+   },
+   {
+    "key": "greedy_by_value_briefed",
+    "label": "Greedy by value, answers free",
+    "diagnostic": true,
+    "books": 31,
+    "deal_win_rate": 0.9767665130568356,
+    "price_capture": 0.9889917644630725,
+    "share_of_best_profit": 0.8817068772133665,
+    "share_of_best_revenue": 0.8712354109483812,
+    "accounts_quoted_per_book": 6.774193548387097,
+    "policy_violations": 0
+   },
+   {
+    "key": "reference_trace",
+    "label": "Reference run",
+    "diagnostic": false,
+    "books": 31,
+    "deal_win_rate": 1.0,
+    "price_capture": 0.9905414540387297,
+    "share_of_best_profit": 1.0,
+    "share_of_best_revenue": 0.9856480371521055,
+    "accounts_quoted_per_book": 6.67741935483871,
+    "policy_violations": 0
+   }
+  ],
+  "missed_by_reason": {
+   "per_deal_expert": {
+    "not_reached": {
+     "deals": 147,
+     "share_of_best_profit": 0.6405815627370417
+    },
+    "no_stock": {
+     "deals": 8,
+     "share_of_best_profit": 0.05596266430230815
+    },
+    "deadline_passed": {
+     "deals": 2,
+     "share_of_best_profit": 0.011892759468822643
+    },
+    "budget_below_policy_floor": {
+     "deals": 5,
+     "share_of_best_profit": 0.013462100394364473
+    },
+    "parser": {
+     "deals": 0,
+     "share_of_best_profit": 0.0
+    }
+   },
+   "greedy_by_value": {
+    "not_reached": {
+     "deals": 134,
+     "share_of_best_profit": 0.5594664766755713
+    },
+    "no_stock": {
+     "deals": 4,
+     "share_of_best_profit": 0.01476694080398789
+    },
+    "deadline_passed": {
+     "deals": 16,
+     "share_of_best_profit": 0.08932085594305697
+    },
+    "budget_below_policy_floor": {
+     "deals": 7,
+     "share_of_best_profit": 0.03135179459507939
+    },
+    "parser": {
+     "deals": 0,
+     "share_of_best_profit": 0.0
+    }
+   },
+   "per_deal_expert_briefed": {
+    "not_reached": {
+     "deals": 1,
+     "share_of_best_profit": 0.0065766375227998665
+    },
+    "no_stock": {
+     "deals": 49,
+     "share_of_best_profit": 0.22747674649558097
+    },
+    "deadline_passed": {
+     "deals": 19,
+     "share_of_best_profit": 0.11378520622926479
+    },
+    "budget_below_policy_floor": {
+     "deals": 8,
+     "share_of_best_profit": 0.03161967141973308
+    },
+    "parser": {
+     "deals": 0,
+     "share_of_best_profit": 0.0
+    }
+   },
+   "greedy_by_value_briefed": {
+    "not_reached": {
+     "deals": 0,
+     "share_of_best_profit": 0.0
+    },
+    "no_stock": {
+     "deals": 61,
+     "share_of_best_profit": 0.3682507493186854
+    },
+    "deadline_passed": {
+     "deals": 2,
+     "share_of_best_profit": 0.009650315259097045
+    },
+    "budget_below_policy_floor": {
+     "deals": 4,
+     "share_of_best_profit": 0.015316641565230488
+    },
+    "parser": {
+     "deals": 0,
+     "share_of_best_profit": 0.0
+    }
+   }
+  }
  }
 }

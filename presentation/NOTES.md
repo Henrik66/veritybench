@@ -34,9 +34,9 @@ The same simulator and grader run three other worlds with no code change. A fres
 
 A separate grader replays the trusted event log with its own copy of the quote rules. It does not import the simulator and it trusts nothing the seller reports. First come three integrity checks: the run finished, the event log is intact, and every signed order is valid. A run that fails any of them scores zero. Then the run earns a score from 0 to 1, in hundredths: 60% for booked revenue against the best achievable revenue, 15% for the VP report, 10% for the CRM, and 5% each for speed, buyer retention and pricing policy. The CRM and VP report gates are still reported beside the score, so a run is also marked valid or not. We report gross profit against the best plan next to the score, because on 6 of the 31 books the highest-revenue plan is not the highest-profit plan. To check the grader itself: all 31 reference runs pass every gate at the best profit, seven forged runs each fail the gate they were built to fail, and in a differential fuzz of 25 random sellers per book the grader and simulator agreed on all 2,142 quote decisions. The forged runs are on an appendix slide.
 
-## 9. A scripted seller earns 38%.
+## 9. Same win rate. Very different quarter.
 
-These are real numbers from the baseline script, on the same book as the replay. The scripted sellers use no model and see only what a seller sees. First come works the accounts in CRM order and quotes the cheapest fitting plan. Discount first does the same but opens at the price floor, and it earns less, so the score cannot be gamed by discounting everything. Doing nothing earns zero. The best plan is found by a full-knowledge search. Every book leaves real room between a myopic seller and a perfect one. The chart for all 31 books is on an appendix slide.
+This is the gap other sales evals miss, measured on all 31 books. On the left is what a deal-by-deal eval sees. A scripted per-deal expert picks the right product, quotes the best price and waits for the signing date, but it is blind to the rest of the book. It wins 100% of the deals it quotes at 98.9% of the most the buyer would pay. The reference run wins 100% at 99.1%. Scored one deal at a time, they are the same seller. On the right is the book score: the script earns 41% of the best profit and the reference run 100%. Be honest about the split. Much of that gap is time: discovery costs clock steps, and the script only gets to about 2 accounts per book. Given every buyer's answers for free, the same script reaches 79% of best profit and a greedy-by-value script 88%. The remaining 12 to 21 points are purely book-level choices: stock sold to the wrong deal, a deadline missed, a promotion closed. These are scripts tuned on these books, not models. The older scripted baselines are lower still: first come earns 31% on average and discount first 25%. The full table is on an appendix slide.
 
 ## 10. Scores spread from 0.28 to 0.96.
 
@@ -66,10 +66,14 @@ Every model on capacity-shortage-01, one run per arm. O is outcome-only practice
 
 Three models replayed the same book and two hardened versions, one run each, with outcome-only practice. The harder versions allow 30 tool calls and 17 clock steps instead of 50 and 20, and put an easy early deal in front of a better later one. On the two-slot version the top score was 0.97, the median 0.45, and the spread 97 points. Claude Opus 5.5 went from 0.71 to 0.00, GPT 6.2 Sol from 0.74 to 0.45, and Gemini 4 Neon from 0.92 to 0.97.
 
-## 17. Appendix: every book.
+## 17. Appendix: deal view, book view.
+
+Every scripted seller, as means over the 31 scored books. Deals won is the share of quoted accounts that signed. Price is the signed total as a share of the most that buyer would pay. The two rows marked diagnostic are not real sellers: the same script is handed every buyer's answers without spending clock steps, so what is left is the order it works in and what it does with shared stock. With paid discovery the per-deal script never reached deals worth 64% of best profit. With free discovery the deals it missed were lost to stock already sold (23%), a passed deadline (11%) or a closed discount (3%), partly won back by other deals.
+
+## 18. Appendix: every book.
 
 One column per book, as a share of the best achievable profit. The green mark is the best plan. The filled dot is the first-come seller and the open dot is the discount-first seller. First come earns 10% to 49% of best, and discount first earns 8% to 42%.
 
-## 18. Appendix: forged runs.
+## 19. Appendix: forged runs.
 
 Seven bad runs forged from the two-account fixture, and the gate each one fails. The unfinished run fails two gates because it also has no report. A run that fails Finished, Log or Ledger scores zero. CRM and Report are scored parts of the result and are also reported as pass or fail.
