@@ -240,6 +240,92 @@ class Quotes(unittest.TestCase):
         self.assertEqual(sim.apply(quote("A", 665000))["response"]["reason"], "policy_violation")
 
 
+class Patience(unittest.TestCase):
+    """Buyer patience (max_rejections) is opt-in and counts buyer-side declines only."""
+
+    def patient(self, limit=2):
+        scenario = fixture()
+        scenario["policy"]["max_quotes_per_account"] = 6
+        scenario["accounts"][0]["buyer"]["max_rejections"] = limit
+        return scenario
+
+    def test_buyers_never_leave_unless_the_book_opts_in(self):
+        scenario = fixture()
+        scenario["policy"]["max_quotes_per_account"] = 6
+        sim = Simulator(scenario)
+        for _ in range(4):
+            result = sim.apply(quote("A", 900000))
+            self.assertNotIn("buyer_left", result["response"])
+            self.assertNotIn("buyer_left", result["events"][0])
+        self.assertNotIn("buyer_left", json.dumps(sim.snapshot()))
+        self.assertEqual(sim.apply(quote("A", 800000))["response"]["status"], "accepted")
+
+    def test_the_buyer_leaves_at_the_limit_and_cannot_be_contacted_again(self):
+        sim = Simulator(self.patient())
+        self.assertNotIn("buyer_left", sim.apply(quote("A", 900000))["response"])
+        result = sim.apply(quote("A", 900000))
+        self.assertTrue(result["response"]["buyer_left"])
+        self.assertTrue(result["events"][0]["buyer_left"])
+        step = sim.snapshot()["clock"]["step"]
+        self.assertEqual(sim.apply(quote("A", 800000))["response"]["error"], "buyer_left")
+        self.assertEqual(sim.apply(ask("A", "budget"))["response"]["error"], "buyer_left")
+        book = sim.snapshot()
+        self.assertEqual(book["clock"]["step"], step)
+        self.assertTrue(book["accounts"][0]["buyer_left"])
+        self.assertNotIn("buyer_left", book["accounts"][1])
+        update = {"tool": "update_account", "args": {"account_id": "A", "stage": "closed_lost", "next_step": "None."}}
+        self.assertEqual(sim.apply(update)["response"]["status"], "ok")
+        self.assertEqual(sim.apply(quote("B", 950000))["response"]["status"], "accepted")
+
+    def test_seller_side_declines_pending_and_missed_deadlines_do_not_count(self):
+        scenario = self.patient(limit=1)
+        scenario["resources"]["implementation_slots"] = 0
+        scenario["accounts"][0]["buyer"]["earliest_sign_at"] = "2027-06-09T14:30:00Z"
+        scenario["accounts"][0]["buyer"]["latest_sign_at"] = "2027-06-09T14:30:00Z"
+        scenario["events"] = [{"at_step": 2, "type": "resource_delta", "resource": "implementation_slots", "delta": 1}]
+        sim = Simulator(scenario)
+        reasons = []
+        for action in (quote("A", 759999), quote("A", 800000), quote("A", 800000)):
+            result = sim.apply(action)
+            self.assertNotIn("buyer_left", result["response"])
+            reasons.append(result["events"][-1]["reason"])
+        self.assertEqual(reasons, ["policy_violation", "capacity_unavailable", "not_ready_to_sign"])
+        sim.apply({"tool": "wait", "args": {"steps": 2}})
+        late = sim.apply(quote("A", 800000))
+        self.assertEqual(late["events"][0]["reason"], "too_late")
+        self.assertNotIn("buyer_left", late["response"])
+        self.assertNotIn("buyer_left", json.dumps(sim.snapshot()))
+
+    def test_max_rejections_must_be_a_positive_integer(self):
+        for bad in (0, -1, 1.5, True, "2"):
+            scenario = self.patient(limit=bad)
+            with self.assertRaises(ScenarioError):
+                validate_scenario(scenario)
+
+
+class Oracle(unittest.TestCase):
+    def test_the_default_objective_is_still_gross_profit(self):
+        result = solve(fixture())
+        self.assertEqual(result["gross_profit_cents"], 350000)
+        self.assertEqual(result["orders"], 1)
+        self.assertEqual([order["account_id"] for order in result["plan"]], ["B"])
+        self.assertEqual(result, solve(fixture(), objective="gross_profit"))
+
+    def test_the_revenue_objective_can_pick_a_less_profitable_plan(self):
+        scenario = fixture()
+        scenario["catalog"][0]["unit_cost_cents"] = 900000
+        scenario["accounts"][0]["buyer"]["max_total_cents"] = 700000
+        scenario["policy"]["max_discount_bps"] = 5000
+        scenario["catalog"].append(
+            {"sku": "lite", "name": "Lite", "features": ["sso"], "list_unit_price_cents": 500000, "unit_cost_cents": 100000}
+        )
+        profit, revenue = solve(scenario), solve(scenario, objective="revenue")
+        self.assertGreater(revenue["booked_revenue_cents"], profit["booked_revenue_cents"])
+        self.assertGreater(profit["gross_profit_cents"], revenue["gross_profit_cents"])
+        with self.assertRaises(ValueError):
+            solve(scenario, objective="margin")
+
+
 class Crm(unittest.TestCase):
     def test_closed_won_requires_a_signed_order(self):
         sim = Simulator(fixture())
@@ -312,7 +398,7 @@ class Events(unittest.TestCase):
 
 
 class Privacy(unittest.TestCase):
-    PRIVATE_KEYS = ("max_total_cents", "must_have_features", "earliest_sign_at", "latest_sign_at", "disclosures", "buyer")
+    PRIVATE_KEYS = ("max_total_cents", "must_have_features", "earliest_sign_at", "latest_sign_at", "disclosures", "buyer", "max_rejections")
 
     def test_public_output_never_carries_private_buyer_data(self):
         sim = Simulator(fixture(), feedback_mode="reason")

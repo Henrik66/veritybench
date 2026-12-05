@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(ROOT, "agent"))
 
 from simulator import Simulator, lint_scenario, load_scenario, solve  # noqa: E402
 
-PRIVATE_KEYS = ("max_total_cents", "must_have_features", "earliest_sign_at", "latest_sign_at", "disclosures")
+PRIVATE_KEYS = ("max_total_cents", "must_have_features", "earliest_sign_at", "latest_sign_at", "disclosures", "max_rejections")
 BOOKS = sorted(glob.glob(os.path.join(ROOT, "scenarios", "*", "scenario.json")))
 
 
