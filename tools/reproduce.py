@@ -42,7 +42,7 @@ def capture(results_path, tasks, archive):
     results_path = results_path.resolve()
     run_root = results_path.parent
     result = read_json(results_path)
-    if any(row['status'] in {'queued', 'running', 'pending', 'building', 'in_progress', 'evaluating'}
+    if any(row['status'] in {'queued', 'running', 'pending', 'building', 'in_progress', 'evaluating', 'recovering'}
            for row in result['episodes']):
         raise ValueError('Finish the sweep before capturing a public replay bundle.')
     graders = checksums()
@@ -125,8 +125,9 @@ def reproduce(archive, output):
                 if (entry['score'] != audit['reward'] or entry['score_gates'] != audit['score_gates']
                         or entry['score_components'] != audit['score_components']):
                     raise ValueError(f'{case}/{model}: replayed grade differs from the published grade.')
-                row.update(score=audit['reward'], metrics=audit['metrics'], score_gates=audit['score_gates'],
-                           score_components=audit['score_components'], vp_components=audit['vp_components'])
+                row.update(score=audit['reward'], run=run, metrics=audit['metrics'], score_gates=audit['score_gates'],
+                           score_before_gates=audit['score_before_gates'], score_components=audit['score_components'],
+                           vp_components=audit['vp_components'])
             episodes[model].append(row)
     models = [model_stats(rows, cases) for rows in episodes.values()]
     for model in models:

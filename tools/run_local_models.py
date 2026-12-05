@@ -135,11 +135,12 @@ class InferenceError(RuntimeError):
 
 
 class LocalModel:
-    def __init__(self, candidate, settings, budget, max_tokens):
+    def __init__(self, candidate, settings, budget, max_tokens, request_timeout):
         self.provider, self.name = candidate['provider'], candidate['id']
         self.key = settings[KEY_NAMES[self.provider]]
         self.region = settings.get('AWS_REGION', 'us-east-1')
         self.budget, self.max_tokens = budget, max_tokens
+        self.request_timeout = request_timeout
         self.claude_effort = candidate.get('claude_effort', 'low' if self.name in ADAPTIVE_CLAUDE else None)
         self.input_price, self.output_price = (Decimal(str(candidate[name])) for name in ('input_price', 'output_price'))
         self.cost = Decimal(0)
@@ -174,7 +175,7 @@ class LocalModel:
             started = monotonic()
             try:
                 with SLOTS[self.provider]:
-                    with urlopen(request, timeout=90) as response:
+                    with urlopen(request, timeout=self.request_timeout) as response:
                         payload = json.load(response)
             except HTTPError as error:
                 text = error.read(2048).decode('utf-8', 'replace').replace(self.key, '[redacted]')
@@ -210,7 +211,7 @@ class LocalModel:
         self.usage['requests_detail'].append({'status': status, 'elapsed_seconds': round(monotonic() - started, 3), **detail})
 
 
-def run_one(job, settings, task, output, max_tokens):
+def run_one(job, settings, task, output, max_tokens, request_timeout):
     scenario_path = task / 'environment/scenario.json'
     scenario = json.loads(scenario_path.read_text())
     mode = job['mode']
@@ -226,7 +227,7 @@ def run_one(job, settings, task, output, max_tokens):
     for route in job['routes']:
         destination = folder / route['provider']
         try:
-            model = LocalModel(route, settings, remaining, max_tokens)
+            model = LocalModel(route, settings, remaining, max_tokens, request_timeout)
         except (ValueError, KeyError) as error:
             attempts.append({'route': route, 'error': str(error), 'tokens': {}, 'charged_estimate_usd': 0.0})
             continue
@@ -258,6 +259,7 @@ def run_one(job, settings, task, output, max_tokens):
         run = None
     row = {'provider': job['routes'][0]['provider'], 'model': model_id, 'case_id': scenario['case_id'],
            'mode': mode, 'practice_used': practice_used, 'attempts': attempts, 'reserved_usd': float(job['budget']),
+           'request_timeout_seconds': request_timeout,
            'estimated_cost_usd': sum(a['charged_estimate_usd'] for a in attempts)}
     if run is not None:
         row.update(status='finished' if run['finished'] else 'incomplete', score=audit['reward'],
@@ -295,13 +297,14 @@ def main():
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--budget', required=True, type=Decimal)
     parser.add_argument('--max-output-tokens', type=int, default=1536)
+    parser.add_argument('--request-timeout', type=int, default=90)
     parser.add_argument('--workers', type=int, default=12)
     parser.add_argument('--provider-concurrency', type=int, default=3)
     parser.add_argument('--selection', type=Path, help='Run only the assigned case and model pairs in this JSON file.')
     parser.add_argument('--retry-errors', action='store_true', help='Preserve prior artifacts and rerun failed episodes.')
     args = parser.parse_args()
-    if min(args.workers, args.provider_concurrency, args.max_output_tokens) < 1:
-        parser.error('Worker counts and output token limits must be positive.')
+    if min(args.workers, args.provider_concurrency, args.max_output_tokens, args.request_timeout) < 1:
+        parser.error('Worker counts, output token limits, and request timeouts must be positive.')
     SLOTS.update({name: BoundedSemaphore(args.provider_concurrency) for name in KEY_NAMES})
     settings = read_settings(args.env_file)
     jobs = json.loads(args.manifest.read_text())
@@ -345,7 +348,7 @@ def main():
         for workers, items in provider_pools(pending, args.workers):
             pool = stack.enter_context(ThreadPoolExecutor(max_workers=workers))
             for task, output, job, episode in items:
-                future = pool.submit(run_one, job, settings, task, output, args.max_output_tokens)
+                future = pool.submit(run_one, job, settings, task, output, args.max_output_tokens, args.request_timeout)
                 futures[future] = task, job, episode
         for future in as_completed(futures):
             task, job, episode = futures[future]

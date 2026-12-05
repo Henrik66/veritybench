@@ -20,6 +20,16 @@ NAMES = {
     'claude-fable-5-2': 'Claude Fable 5.2', 'claude-haiku-5-5': 'Claude Haiku 5.5',
     'gemini-4-neon': 'Gemini 4 Neon', 'gemini-4-carbon': 'Gemini 4 Carbon',
     'gemini-4-hydrogen': 'Gemini 4 Hydrogen', 'us.amazon.ergo-1.0': 'Amazon Ergo 1.0',
+    'Qwen/Qwen3.8-2.4T-A95B': 'Qwen 3.8 A95B',
+    'Qwen/Qwen3.8-Max-VL-Thinking': 'Qwen 3.8 Max VL Thinking',
+    'deepseek-ai/DeepSeek-V4.1-Flash': 'DeepSeek V4.1 Flash',
+    'deepseek-ai/DeepSeek-V4.1-Flash-1017': 'DeepSeek Flash 1017',
+    'deepseek-ai/DeepSeek-V4.1-Flash-1017-EU': 'DeepSeek Flash 1017 EU',
+    'deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast': 'DeepSeek Flash 1017 Fast',
+    'meta-models/Muse-Spark-Open-816B-A42B': 'Muse Spark Open',
+    'nvidia/GLM-5.3-Flash-NVFP4': 'GLM 5.3 Flash NVFP4',
+    'thinkingmachines/Inkling-NVFP4': 'Inkling NVFP4',
+    'thinkingmachines/inkling-2-small': 'Inkling 2 Small',
     'swe-2-medium': 'SWE-2 Medium',
 }
 
@@ -57,7 +67,7 @@ def render(data):
          f"{100*stats['spread']:.1f}-point spread",
          x=48, y=153, font_size=16, font_weight=650)
 
-    left, right, top, bottom = 77, width-50, 215, 460
+    left, right, top, bottom = 140, width-50, 215, 460
     span = (right-left) / len(rows)
     bar_width = min(64, span*.72)
     node(group,'text','Score out of 100',x=left,y=194,font_size=14,font_weight=650,fill='#53626a')
@@ -77,7 +87,7 @@ def render(data):
         radius = min(6, bottom-y)
         name = NAMES.get(row['model'], row['model'].split('/')[-1])
         bar = node(group, 'g')
-        node(bar, 'title', f'{name} · {points:.1f}/100')
+        node(bar, 'title', f"{row['model']} · {points:.1f}/100")
         if points:
             edge = x - bar_width/2
             end = x + bar_width/2

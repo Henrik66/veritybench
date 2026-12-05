@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 from random import Random
 from statistics import mean, median, stdev
@@ -31,7 +32,7 @@ def episode(case, model, source, status, audit, artifacts, root, **extra):
     if audit and 'error' in audit:
         row.update(status='verifier_error', error=redact(audit['error']))
     elif audit:
-        if (run.get('case_id') != case or run.get('practice_used') is not False
+        if (run.get('case_id') != case or run.get('seller_model') != model or run.get('practice_used') is not False
                 or run.get('score_rubric') != 'profit_with_gates' or run.get('feedback_mode') != 'outcome_only'
                 or audit.get('case_id') != case or audit.get('score_objective') != 'gross_profit'
                 or not isinstance(audit.get('reward'), (int, float)) or not 0 <= audit['reward'] <= 1):
@@ -58,6 +59,7 @@ def local_episodes(root, cases, job):
         attempts = [{**attempt, 'error': redact(attempt.get('error'))} for attempt in summary.get('attempts', [])]
         yield episode(case, job['id'], 'Docker', status, audit, artifacts, root, provider=actual,
                       estimated_cost_usd=summary.get('estimated_cost_usd'), attempts=attempts,
+                      request_timeout_seconds=summary.get('request_timeout_seconds', 90),
                       **({'error': redact(summary['error'])} if summary.get('error') else {}))
 
 
@@ -122,29 +124,44 @@ def model_stats(rows, cases):
     valid = [r for r in measured if all(r['score_gates'].values())]
     profit = sum(r['metrics']['valid_gross_profit_cents'] for r in measured)
     oracle = sum(cases[r['case_id']]['oracle']['gross_profit_cents'] for r in measured)
+    usage = [r['usage'] for r in rows if r.get('usage')]
+    wall_times = [r['run']['wall_seconds'] for r in measured]
     return {
         'model': rows[0]['model'], 'source': rows[0]['source'], 'planned': len(cases), 'scored': len(values),
         'complete': complete, 'status_counts': dict(Counter(r['status'] for r in rows)),
         'mean_score': round(score, 4) if complete else None,
         'observed_mean_score': round(score, 4) if score is not None else None,
+        'mean_score_before_gates': average([r['score_before_gates'] for r in measured]),
         'scenario_std_dev': round(stdev(values), 4) if len(values) > 1 else None,
+        'median_case_score': median(values) if values else None,
         'paired_bootstrap_95_ci': interval, 'pair_deltas': deltas, 'gates_passed': len(valid),
         'gross_profit_cents': profit, 'oracle_profit_cents': oracle,
         'gross_profit_oracle_share': round(profit/oracle, 4) if oracle else None,
+        'mean_case_oracle_share': average([r['score_components']['gross_profit'] for r in measured]),
         'mean_case_profit_cents': average([r['metrics']['valid_gross_profit_cents'] for r in measured]),
         'booked_revenue_cents': sum(r['metrics']['valid_booked_revenue_cents'] for r in measured),
         'mean_vp': average([r['score_components']['vp_report'] for r in measured]),
+        'mean_vp_components': {key: average([r['vp_components'][key] for r in measured])
+                               for key in ('totals', 'accounts', 'orders', 'decision')},
         'mean_speed': average([r['score_components']['speed'] for r in measured]),
         'crm_coverage': average([r['metrics']['accounts_with_correct_crm']/r['metrics']['accounts'] for r in measured]),
         'signed_orders': sum(r['metrics']['valid_orders'] for r in measured),
         'buyers_left': sum(r['metrics']['buyers_left'] for r in measured),
+        'quote_attempts': sum(r['metrics']['quote_attempts'] for r in measured),
+        'declined_quotes': sum(r['metrics']['declined_quotes'] for r in measured),
+        'mean_tool_calls': average([r['run']['tool_calls'] for r in measured]),
+        'median_agent_wall_seconds': median(wall_times) if wall_times else None,
+        'agent_wall_seconds': round(sum(wall_times), 2),
+        'usage': {'episodes_with_usage': len(usage),
+                  **{key: sum(row.get(key) or 0 for row in usage) for key in
+                     ('requests', 'successful_requests', 'input_tokens', 'cached_input_tokens', 'output_tokens')}},
         'failed_gates': dict(Counter(name for r in measured for name, passed in r['score_gates'].items() if not passed)),
         'estimated_uncached_usd': round(sum((r.get('estimated_cost_usd') or r.get('usage', {}).get('estimated_token_cost_usd') or 0)
                                            for r in rows), 4),
     }
 
 
-def report(root):
+def report(root, omit_incomplete=()):
     suite = read_json(root/'suite.json')
     config, cases = suite['config'], suite['cases']
     manifest = read(root/'hosted-runs.json', {})
@@ -159,20 +176,29 @@ def report(root):
         selections.append([{'model': job['id'], 'source': 'Devin session', 'case_id': case,
                             'status': entry.get('status', 'unavailable'), 'score': None,
                             'error': redact(entry.get('error'))} for case in cases])
+    omitted = []
+    scheduled = sum(len(rows) for rows in selections)
     for rows in selections:
+        stats = model_stats(rows, cases)
+        if not stats['complete'] and stats['model'] in omit_incomplete:
+            omitted.append({key: stats[key] for key in ('model', 'planned', 'scored', 'status_counts')})
+            continue
         episodes.extend(rows)
-        models.append(model_stats(rows, cases))
+        models.append(stats)
     ranks = sorted((m for m in models if m['complete']), key=lambda model: (-model['mean_score'], model['model']))
     score = [m['mean_score'] for m in ranks]
     spread = round(max(score)-min(score), 4) if score else None
     payload = {'dataset': config['dataset'], 'dataset_digest': config['dataset_digest'],
+               'collected_at_utc': datetime.now(timezone.utc).isoformat(),
                'source_revision': suite['source_revision'], 'agent_release': config['agent_release'],
                'agent_sha256': config['agent_sha256'], 'practice_used': False, 'rollouts_per_case': 1,
                'scripted_baselines': read(root/'scripted-baselines.json'),
                'google_shard': read(root/'google-shard.json'),
                'local_speed_up': read(root/'local-speed-up.json'),
                'cases': cases, 'models': models, 'episodes': episodes,
+               'omitted_incomplete_models': omitted,
                'statistics': {'complete_models': len(ranks), 'planned_episodes': len(episodes),
+                              'scheduled_episodes': scheduled,
                               'scored_episodes': sum(m['scored'] for m in models), 'best_mean_score': max(score, default=None),
                               'median_mean_score': median(score) if score else None,
                               'spread': spread, 'status_counts': dict(Counter(r['status'] for r in episodes))}}
@@ -197,8 +223,10 @@ def report(root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--omit-incomplete', action='append', default=[], metavar='MODEL',
+                        help='Omit this model when it has not completed every case.')
     args = parser.parse_args()
-    result = report(args.output)
+    result = report(args.output, args.omit_incomplete)
     print(f'{result["statistics"]["scored_episodes"]} scored episodes in {args.output / "results.json"}.')
 
 

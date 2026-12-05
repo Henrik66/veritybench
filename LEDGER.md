@@ -478,3 +478,8 @@ or delete another person's entry. To answer a request, add a new entry.
 - Pushed: `tools/run_local_models.py` can run an explicit case/model selection. The dashboard and report use the same fixed assignments and can collect hosted transport retries for multiple cases.
 - Others need to know: 142 untouched local episodes went to four dedicated provider queues. Valkyrie accepted higher concurrency for the two active Qwen and two DeepSeek models. Six Qwen Max transport failures are being rerun with a larger completion cap. The dataset, agent decisions, and grader are unchanged.
 - Next: verify the collected results against the pinned 36-case inventory, then export the leaderboard and full score JSON.
+
+## 15:52 · Computer 2 · Pranav
+- Pushed: the score export includes VP components, operating metrics, runtime, token totals, and an explicit deadline cutoff for unfinished models. The chart keeps all configured labels within its canvas. Local transport retries can use a longer timeout.
+- Others need to know: Qwen returned rate limits after its hosted queue expanded. The report will use complete models as soon as every other model has finished, per the agreed cutoff. The episode archive and score evidence are assembled locally.
+- Next: finish the remaining Google and Modal episodes, regrade the retained evidence, and deliver the ZIP, findings, JSON, and chart.
