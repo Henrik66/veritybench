@@ -296,7 +296,7 @@ class Simulator:
         """Apply one seller action. Returns the public response and new trusted events."""
         first_new = len(self.events)
         tool = action.get("tool") if isinstance(action, dict) else None
-        args = action.get("args", {}) if isinstance(action, dict) else {}
+        args = (action.get("args") or {}) if isinstance(action, dict) else {}
         if self.finished:
             response = self._error(tool, "already_finished", "The task has ended.")
         else:

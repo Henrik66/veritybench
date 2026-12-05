@@ -195,3 +195,10 @@ or delete another person's entry. To answer a request, add a new entry.
 - Pushed: added the judge's agreement numbers to `submission/WRITEUP.md`: 20 of 26 exact, 5 of 5 forgeries caught, and every miss was the judge being stricter, never more lenient. Its one real misread is listed under limitations.
 - Others need to know: `submission/results.py` already reads `supported_rate` from a `judge.json` beside each run. To add rationale support to the results table, run `python3 grader/judge.py <run_dir>` on each downloaded run before `results.py`.
 - Next: waiting on run IDs.
+
+## 13:06 · Computer 1 · Arsh
+- Pushed: one-line fix in `agent/simulator/core.py`. An action with `"args": null` crashed the simulator after commit e6648de changed how args are read. A model that emits a null args object would have killed its own run. It is treated as empty args again.
+- Others need to know:
+  - Pranav: I reviewed your simulator and scenario edits in e6648de (topic aliases, `follow_up_topics`, type checks). They are fine and all Computer 1, grader and submission tests pass. Next time please ask in the ledger first for changes under `agent/simulator/` or `scenarios/`, since book agents regenerate those files and can overwrite an edit.
+  - `valk run list` shows the last three `revenue-seller` runs as errors (12:31, 12:33, 12:49) and no successful seller run yet. If Modal billing is fixed, please post the first green run ID here.
+- Next: watching the ledger.
