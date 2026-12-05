@@ -42,7 +42,7 @@ def read_settings(path):
     return settings
 
 
-def prepare(provider, model, region, messages, max_tokens):
+def prepare(provider, model, region, messages, max_tokens, *, claude_effort=None):
     instructions = '\n\n'.join(m['content'] for m in messages if m['role'] == 'system')
     turns = []
     for message in (m for m in messages if m['role'] != 'system'):
@@ -62,8 +62,8 @@ def prepare(provider, model, region, messages, max_tokens):
         body = {
             'model': model, 'system': instructions, 'messages': turns, 'max_tokens': max_tokens,
         }
-        if model in ADAPTIVE_CLAUDE:
-            body['output_config'] = {'effort': 'low'}
+        if claude_effort:
+            body['output_config'] = {'effort': claude_effort}
         return 'https://api.anthropic.com/v1/messages', body
     if provider == 'google':
         url = 'https://generativelanguage.googleapis.com/v1beta/models/' + quote(model, safe='') + ':generateContent'
@@ -124,6 +124,7 @@ class LocalModel:
         self.key = settings[KEY_NAMES[self.provider]]
         self.region = settings.get('AWS_REGION', 'us-east-1')
         self.budget, self.max_tokens = budget, max_tokens
+        self.claude_effort = candidate.get('claude_effort', 'low' if self.name in ADAPTIVE_CLAUDE else None)
         self.input_price, self.output_price = (Decimal(str(candidate[name])) for name in ('input_price', 'output_price'))
         self.cost = Decimal(0)
         self.usage = {'requests': 0, 'successful_requests': 0, 'input_tokens': 0, 'output_tokens': 0,
@@ -134,9 +135,9 @@ class LocalModel:
 
     def __call__(self, messages):
         is_practice = messages[0]['content'] == PRACTICE_INSTRUCTION
-        needs_reasoning_room = self.name in ERGO_PROFILES or (is_practice and self.name in ADAPTIVE_CLAUDE)
+        needs_reasoning_room = self.name in ERGO_PROFILES or (is_practice and self.claude_effort)
         max_tokens = max(self.max_tokens, 8192) if needs_reasoning_room else self.max_tokens
-        url, body = prepare(self.provider, self.name, self.region, messages, max_tokens)
+        url, body = prepare(self.provider, self.name, self.region, messages, max_tokens, claude_effort=self.claude_effort)
         data = json.dumps(body, ensure_ascii=False).encode()
         # Treat each UTF-8 byte as a token when reserving the next request.
         # Gemini's thinking can be billed separately from visible generation.
@@ -225,7 +226,8 @@ def run_one(job, settings, task, output, max_tokens):
             break
         if run is None:
             continue
-        audit = grade(scenario_path, destination)
+        case_oracle = task / 'tests' / 'oracle.json'
+        audit = grade(scenario_path, destination, oracle_path=case_oracle if case_oracle.is_file() else None)
         write_outputs(audit, destination / 'verifier')
         break
     else:

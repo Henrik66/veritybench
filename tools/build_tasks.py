@@ -42,6 +42,8 @@ def package_tasks(sources, grader, output, practice=None):
         raise ValueError(f'{practice} needs both practice transcripts.')
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
         raise ValueError(f'{output} already contains files. Choose an empty output directory.')
+    oracle_registry = grader / 'oracles.json'
+    oracles = json.loads(oracle_registry.read_text(encoding='utf-8')) if oracle_registry.is_file() else {}
 
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix='.seller-tasks-', dir=output.parent) as temporary:
@@ -70,6 +72,8 @@ def package_tasks(sources, grader, output, practice=None):
             tests = task / 'tests'
             shutil.copytree(grader, tests, ignore=shutil.ignore_patterns('.git', '.env*', '__pycache__', '*.pyc'))
             shutil.copyfile(source, tests / 'scenario.json')
+            if case_id in oracles:
+                (tests / 'oracle.json').write_text(json.dumps(oracles[case_id], indent=2) + '\n', encoding='utf-8')
             test = tests / 'test.sh'
             test.chmod(test.stat().st_mode | 0o100)
         staged.replace(output)
@@ -80,16 +84,22 @@ def main():
     parser = argparse.ArgumentParser(description='Package VerityBench scenarios as Valkyrie tasks.')
     parser.add_argument('--scenarios', type=Path)
     parser.add_argument('--grader', type=Path)
-    parser.add_argument('--practice', type=Path, help='Directory containing the two practice transcripts.')
+    parser.add_argument('--practice', type=Path, help='Opt into the feedback experiment with two practice transcripts.')
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--smoke', action='store_true', help='Use the two-account smoke fixture and its verifier.')
     args = parser.parse_args()
     scenarios = SCENARIOS / 'fixture-two-account' if args.smoke else SCENARIOS
     grader = ROOT / 'grader'
-    practice = None if args.smoke else SCENARIOS / 'practice-01'
     try:
-        count = package_tasks(args.scenarios or scenarios, args.grader or grader,
-                              args.output, args.practice or practice)
+        if not (args.smoke or args.scenarios or args.grader or args.practice):
+            if __package__:
+                from .build_benchmark_tasks import package_benchmark
+            else:
+                from build_benchmark_tasks import package_benchmark
+
+            count = package_benchmark(args.output)
+        else:
+            count = package_tasks(args.scenarios or scenarios, args.grader or grader, args.output, args.practice)
     except (OSError, ValueError) as error:
         parser.exit(1, f'{error}\n')
     print(f'Packaged {count} task(s) in {args.output}.')

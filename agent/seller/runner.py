@@ -63,6 +63,7 @@ def evaluate(*, scenario, practice, instruction, simulator, model, model_name, f
         'case_id': scenario['case_id'],
         'seller_model': model_name,
         'feedback_mode': feedback_mode,
+        'practice_used': bool(practice),
         'fixture_kind': scenario.get('fixture_kind', 'benchmark'),
         'finished': False,
         'termination_reason': 'running',
@@ -103,13 +104,13 @@ def play_book(run, scenario, practice, instruction, simulator, model, output):
     system = SELLER_INSTRUCTION.format(tools=tools, topics=', '.join(ASK_TOPICS))
     book = simulator.snapshot()
     append_jsonl(output / 'events.jsonl', simulator.events)
+    initial = {'book': book}
+    if practice:
+        initial['practice_notes'] = notes_path.read_text(encoding='utf-8')
+    initial['tool_calls_left'] = limit
     messages = [
         {'role': 'system', 'content': f'{system}\n\n{instruction}'},
-        message('user', {
-            'book': book,
-            'practice_notes': notes_path.read_text(encoding='utf-8'),
-            'tool_calls_left': limit,
-        }),
+        message('user', initial),
     ]
 
     for action_id in range(1, limit + 1):

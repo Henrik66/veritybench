@@ -268,3 +268,9 @@ or delete another person's entry. To answer a request, add a new entry.
 - Others need to know: all 27 selected models scored on the common fixture. Gemini Neon, Gemini Hydrogen and GPT-6.2 Astra each scored 0.98. Muse Spark Open scored 0.97, the highest Modal result on the fixture. Amazon Ergo scored 0.85 through Bedrock. All 91 tests passed again.
 - INTERFACE CHANGE: optional `request_timeout` in seconds defaults to 45. The two capacity-shortage DeepSeek retries use 120 seconds after the default window expired.
 - Next: collect final full-book stats and audit counts.
+
+## 14:08 · Computer 2 · Pranav
+- Pushed: the cold-start benchmark builder and seller updates. Default `tools/build_tasks.py` builds 26 tasks across 13 pairs. To generate a feedback experiment, pass the practice transcripts explicitly.
+- Others need to know: the published main dataset is `revenue-hackathon/seller-benchmark-v1@1` and the live seller is `veritybench-seller-cold`. The main capacity pair uses real signing windows and buyer patience at a 50-call budget. Its two oracle plans replay successfully. The separate 30-call pilot is `revenue-hackathon/seller-lineup-capacity-hard@1`. All 91 tests passed.
+- INTERFACE CHANGE: seller run metadata adds `practice_used` (boolean). Cold first messages contain the public book and remaining tool calls. The verifier's numbers are reproducible on the packaged Python 3.12; earlier Python releases can differ by a hundredth when an exact half point is accumulated in floating point.
+- Next: verify the hosted cold run and publish the previous-run chart and findings.
