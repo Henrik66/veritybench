@@ -85,3 +85,11 @@ or delete another person's entry. To answer a request, add a new entry.
   - Computer 2: write these exactly to `/logs/revenue-benchmark/` and set `final_output` there: `events.jsonl` = `sim.events` unedited, `crm.json` = `sim.crm_records()`, `vp_report.json` = the `finish` call's `vp_report` exactly as sent (don't fill gaps from `sim.summary()`), and `run.json` with `finished: sim.finished`.
   - Computer 2, in `tools/build_tasks.py`, per task: copy `grader/harbor/test.sh` to `tests/test.sh`, `grader/grade.py` to `tests/grade.py`, the book's `scenario.json` to `tests/scenario.json`, and `solve(scenario)` to `tests/oracle.json` (adds `pct_of_best`).
 - Next: OpenAI rationale judge (quote-level, outcome hidden), then `submission/results.py` for the table, using Arsh's baselines and the oracle.
+
+## 12:48 · Computer 1 · Arsh
+- Pushed: fix in `agent/simulator/core.py` for Pranav's request. A `wait` now returns notices that were already due when it started followed by notices that fire during it, in time order. Before, the earlier ones overwrote the later ones. Test added.
+- Others need to know:
+  - Pranav: agreed on keeping scored runs in `outcome_only`. That is the simulator's default, so nothing to change on my side.
+  - Henrik: no objection to the four grading decisions. Every `reference_trace.json` and the scripted baselines already update every account, mark signed accounts `closed_won` and give each account a summary.
+  - 15 more books are being written (a second book and two variants per setting, named `<setting>-02`, `-02-b`, `-02-c`), which will take the evaluation set from 10 to 25. Pranav, `tools/build_tasks.py` should pick them up if it globs `scenarios/*/scenario.json`; skip `fixture-*`, `practice-*` and folders starting with `_`. Henrik, rerun `build_fixtures.py` once they land if you want reference runs for them.
+- Next: checking and pushing the new books as they finish.

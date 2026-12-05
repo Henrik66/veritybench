@@ -134,6 +134,17 @@ class Clock(unittest.TestCase):
         self.assertEqual(response["notices"][0]["text"], "Price book update on Friday.")
         self.assertEqual(sim.apply({"tool": "wait", "args": {}})["response"]["error"], "no_steps_remaining")
 
+    def test_wait_returns_notices_due_before_it_and_notices_it_passes(self):
+        scenario = fixture()
+        scenario["events"] = [
+            {"at_step": 1, "type": "notice", "notice": "first"},
+            {"at_step": 3, "type": "notice", "notice": "second"},
+        ]
+        sim = Simulator(scenario)
+        sim.apply(ask("A", "budget"))
+        response = sim.apply({"tool": "wait", "args": {"steps": 2}})["response"]
+        self.assertEqual([n["text"] for n in response["notices"]], ["first", "second"])
+
     def test_rejected_actions_do_not_advance_the_clock(self):
         sim = Simulator(fixture())
         sim.apply(ask("nobody", "budget"))

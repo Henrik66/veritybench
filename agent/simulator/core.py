@@ -297,7 +297,8 @@ class Simulator:
             else:
                 response = handler(args)
             if notices:
-                response["notices"] = notices
+                # Notices due before the action come first, then any the action itself released.
+                response["notices"] = notices + response.get("notices", [])
         return {"response": response, "events": copy.deepcopy(self.events[first_new:])}
 
     def _error(self, tool, code, message):
