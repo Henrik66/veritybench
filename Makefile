@@ -7,7 +7,7 @@ MAX_OUTPUT_TOKENS ?= 1536
 .PHONY: help verify test baselines tasks run results slides
 
 help:
-	@echo "make verify     run every offline check and print PASS or FAIL (about 10 seconds)"
+	@echo "make verify     run every offline check and print PASS or FAIL (about 25 seconds)"
 	@echo "make test       unit test suites only"
 	@echo "make baselines  scripted sellers against the best plan, per book"
 	@echo "make tasks      package the benchmark tasks in $(TASKS)"

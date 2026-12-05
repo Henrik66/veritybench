@@ -10,15 +10,15 @@ Landing page: https://bench.verity.garden · Write-up: [submission/WRITEUP.md](s
 make verify        # or: python3 verify.py
 ```
 
-Needs Python 3.10 or newer and nothing else: no packages, no API key, no network. It takes about 10 seconds and exits nonzero on any failure. Current output, with the timing column removed:
+Needs Python 3.10 or newer and nothing else: no packages, no API key, no network. It takes about 25 seconds and exits nonzero on any failure. Current output, with the timing column removed:
 
 ```
-Unit tests          PASS  91 tests in 4 suites (46 + 25 + 9 + 11)
+Unit tests          PASS  94 tests in 4 suites (49 + 25 + 9 + 11)
 Books               PASS  31 scored books valid with no lint warnings, 4 seller companies, 12 or 13 accounts each, plus 2 fixture and practice books
 Oracles             PASS  grader/oracles.json matches solve() for profit and for revenue on 33 books; the two best plans earn different profit on 6 scored books
 Reference traces    PASS  31 of 31 scored reference traces replay to the best profit; fixture traces earn $2,000 and $3,500 (best)
 Grader fixtures     PASS  40 fixture runs regraded: 33 honest runs pass every check, 7 forged runs each fail their intended check
-Scripted baselines  PASS  31 books, mean share of best profit: do_nothing 0.0%, first_come 31.2%, discount_first 25.2%
+Scripted baselines  PASS  31 books, mean share of best profit: do_nothing 0.0%, first_come 31.2%, discount_first 25.2%, per_deal_expert 40.8%, greedy_by_value 38.2%, per_deal_expert_briefed 79.0%, greedy_by_value_briefed 88.2%
 
 PASS: 6 of 6 steps passed
 ```
@@ -30,7 +30,8 @@ Every number in this README comes from that output. `make help` lists the other 
 | Path | Contents |
 | --- | --- |
 | `scenarios/` | The books, one folder each: `scenario.json`, a `reference_trace.json` that reaches the best profit, author notes. 31 scored books (25 in the Brightlane software world, 2 each in produce, heavy equipment and surplus lots), a two-account fixture and a practice set. Format and quote rules: [scenarios/README.md](scenarios/README.md). |
-| `scenarios/_baselines/` | Scripted sellers that use no model (`make baselines`). |
+| `scenarios/_baselines/` | Scripted sellers that use no model (`make baselines`), and the single-deal against whole-book comparison in `GAP_REPORT.md`. |
+| `scenarios/_generators/` | The scripts that write the generated books. |
 | `agent/simulator/` | The deterministic simulator and the oracle (`solve`), standard library only. |
 | `agent/seller/`, `agent/contract.yaml` | The model-driven seller and its hosted run contract. |
 | `grader/` | The grader, the stored oracles and the rationale judge. [grader/README.md](grader/README.md). |
@@ -39,6 +40,9 @@ Every number in this README comes from that output. `make help` lists the other 
 | `presentation/` | Static slideshow and its data builder. |
 | `tools/` | Task packaging and the local multi-provider model runner. |
 | `tests/` | Simulator and book tests. |
+| `verify.py`, `Makefile` | The one-command check and the other entry points (`make help`). |
+| `revenue-benchmark-build-spec.md` | The build spec the team worked from. |
+| `AGENTS.md` | Working rules for the team and its coding agents. |
 | `LEDGER.md` | The team's append-only build log. |
 
 ## How a run is scored
@@ -66,7 +70,7 @@ Runs with schema 1, which includes every committed fixture run, keep the earlier
 
 ## Run a model
 
-No model results are committed yet. When they exist they will be in `submission/results/` (`results.md`, `results.json`, `runs.csv`) and on the results slide.
+No run folders or regraded results table are committed yet. When they exist they will be in `submission/results/` (`results.md`, `results.json`, `runs.csv`). The first model scores (15 models on one book, one run per model and feedback mode) are on the results slides, taken from the team's findings export in `presentation/data/source/`. They cannot be regraded from this repo until the run folders are pushed.
 
 Local runs call provider APIs directly from `tools/run_local_models.py`, then grade each run with the same grader:
 
@@ -112,7 +116,7 @@ make slides                    # serves presentation/ on a free local port and p
 - Buyers are deterministic and rule-based. They answer questions and accept or decline quotes; they do not negotiate.
 - The score is 60% revenue, measured against a revenue oracle. On 6 of the 31 scored books the revenue-best plan earns less profit than the profit-best plan, so a profit-maximizing seller cannot reach full score there. The largest case is `heavy-equipment-01`. Read `pct_of_best` beside the score.
 - The committed fixture runs are schema 1, so `make verify` regrades them on the validity checks and binary reward. The weighted score is covered by the grader's unit tests, not by a committed model run.
-- No model results are committed yet, so nothing here says how any model performs. The number of trials per condition and the variance between trials are not yet reported.
+- No run folders are committed, so the model scores on the slides cannot be regraded from a clone. They cover one book with one run per model and feedback mode, so the variance between trials is not reported.
 - The practice transcripts teach only the Brightlane world, so the six books in other worlds test transfer and should be reported separately.
 - Buyer patience (a buyer leaving after repeated declines) is switched on for one account in each of 4 books only.
 - The rationale judge was checked against 26 hand labels and agreed on 20. It is stricter than the labels, and one disagreement is a real misread of remaining capacity.
