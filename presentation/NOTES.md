@@ -1,0 +1,59 @@
+# Verity Bench: speaker notes
+
+One paragraph per slide. Press `n` during the talk to show the note for the current slide.
+
+## 1. Can an AI manage an entire sales book?
+
+Verity Bench is our entry in the Revenue track of the Frontier AI Evals Hackathon. A seller model gets a CRM book of 12 or 13 customer accounts, a product catalog with costs, a discount policy, limited stock and a one-week clock. It can ask buyers questions, send quotes, wait, update the CRM and finish with a report to its VP. Buyers are deterministic simulations with private needs, budgets and signing dates. The score is total gross profit, compared with the best profit a full-knowledge search can find. There are 31 books across four sales worlds.
+
+## 2. One deal is easy. A book is not.
+
+The sales eval we started from scores a single buyer decision in isolation. We make no claim about every sales eval, but that is the gap we set out to fill. In a book, deals compete for the same stock, so a quote that is right on its own can be wrong for the week. In this book twelve buyers draw on ten kiosk units, and the buyers who could sign want twenty-six. The seller also has to keep the CRM current and report to its VP, and both are checked.
+
+## 3. Twelve accounts. Ten kiosks. One week.
+
+This is what the seller is handed on Monday at noon. Twelve accounts in the CRM, each with a stage and notes. Each buyer's needs, budget and signing date are private, and the seller learns them only by asking. Six kiosk units are on hand and four more arrive on Thursday. Services can start four implementations. The clock has 20 steps of six hours, and asking, quoting and waiting each cost one step. Policy allows a 15% discount, two quotes per account and 50 tool calls. The catalog has five plans from $4,000 to $16,000 a site, each with a cost and a claim on shared stock.
+
+## 4. Run replay
+
+This is a real reference run, replayed through the simulator. The buyer replies and the outcomes are the simulator's own. We show nine of its 33 actions. The seller first asks Missouri Breaks, which looks unreliable in the CRM, and learns it will sign on Friday at list price. It closes Smoky Hill before its Tuesday deadline with four of the six kiosk units. It prices the big Platte Valley order and holds off. It closes a clinic on the Secure plan, a lodge group on Core, and the three-clinic health system on Thursday after its committee meets. On Friday it signs Missouri Breaks with the stock it held. It then updates every account and reports to the VP. Final gross profit is $41,380, which is the best achievable, and the grader gives reward 1.
+
+## 5. The biggest deal is the wrong one.
+
+Same book as the replay. Ten kiosk units exist this week. Platte Valley wants eight of them, has given a verbal yes, and is the largest profit in the kiosk pool. A seller that takes the biggest deal first fills the rest with one small order and books $10,460 on kiosks. The best plan holds the stock for two smaller buyers: Smoky Hill, which must sign by Tuesday, and Missouri Breaks, which signs on Friday at list. That books $11,500, which is $1,040 more. The same shape appears on implementation slots, where an Enterprise deal on Wednesday would block a three-clinic deal worth twice as much on Thursday.
+
+## 6. Change one fact. The plan flips.
+
+Every book has paired variants that copy it and change one material fact. Here the only change is that the warehouse starts with ten kiosk units instead of six. With four more units, Platte Valley and Missouri Breaks fit together exactly, so the best plan now signs Platte Valley and drops Smoky Hill. A seller that memorised the answer to the last book loses here. Across the set, all 18 variant books change which accounts the best plan signs.
+
+## 7. Same rules, three more businesses.
+
+The same simulator and grader run three other worlds with no code change. A fresh produce distributor sells cases from $9 to $58, and each perishable lot has its own expiry. A machine tool maker sells $420 tooling kits up to a $1.4 million weld cell, limited by build slots and one install crew. A surplus trader sells odd lots from $1.80 chargers to $40,000 server racks, and two of the lots lose all value midweek. Buyers are resellers, own-use buyers and enterprise buyers. Each world has a base book and one paired variant.
+
+## 8. Five gates. All must pass.
+
+A separate grader replays the trusted event log with its own copy of the quote rules. It does not import the simulator and it trusts nothing the seller reports. Reward is 1 only if five gates pass: the run finished, the event log is intact, every signed order is valid, every account in the CRM was updated, and the VP report reconciles with the rebuilt ledger. Seven forged runs each fail the gate they were built to fail. In a differential fuzz of 25 random sellers per book, the grader and simulator agreed on every quote: 69 accepted, 2,043 declined and 30 pending. The forged runs are on an appendix slide.
+
+## 9. A scripted seller earns 38%.
+
+These are real numbers from the baseline script, on the same book as the replay. The scripted sellers use no model and see only what a seller sees. First come works the accounts in CRM order and quotes the cheapest fitting plan. Discount first does the same but opens at the price floor, and it earns less, so the score cannot be gamed by discounting everything. Doing nothing earns zero. The best plan is found by a full-knowledge search. Every book leaves real room between a myopic seller and a perfect one. The chart for all 31 books is on an appendix slide.
+
+## 10. Same practice. One copy sees why.
+
+This is the feedback experiment. Two copies of the same model read identical practice deals. One copy also sees the buyer's reason for each decline or pending quote. The two transcripts differ by nine lines. This pair is real: a dental group declines the Secure plan, and only the second copy learns the missing feature was the audit log. In the transcript the seller answers the bare decline with a deeper discount and loses the deal. Each copy writes a notepad, then both play the same scored books with outcome-only responses, so practice feedback is the only difference. We compare gross profit per book.
+
+## 11. Model results: awaiting runs.
+
+No model has been scored yet, so this slide shows no model numbers. It reads data/results.json and fills in when graded runs in both feedback modes are dropped in. The table will show the mean share of best profit for each condition, and the difference between the two. The first-come baseline and the best plan are already measured.
+
+## 12. Rerun it with one command.
+
+The baseline command reproduces the score range with no model. Hosted runs use one valk run start command with the revenue-seller agent and the sales-books dataset, once per feedback mode. submission/results.py then builds the results table from the downloaded runs, and python3 -m unittest discover -s tests runs the tests. Buyers are deterministic, the event log is trusted, and profit is measured against the best achievable plan.
+
+## 13. Appendix: every book.
+
+One column per book, as a share of the best achievable profit. The green mark is the best plan. The filled dot is the first-come seller and the open dot is the discount-first seller. First come earns 10% to 49% of best, and discount first earns 8% to 42%.
+
+## 14. Appendix: forged runs.
+
+Seven bad runs forged from the two-account fixture, and the gate each one fails. The unfinished run fails two gates because it also has no report. All honest fixture runs score 1.

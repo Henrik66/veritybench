@@ -1,0 +1,1485 @@
+{
+ "source": "scenarios/capacity-shortage-02/reference_trace.json replayed through agent/simulator",
+ "scenario": {
+  "case_id": "capacity-shortage-02",
+  "setting": "Hardware shortage in the Great Plains territory: the warehouse has six kiosk units on hand, four more arrive on Thursday, and services has four implementation slots left this month.",
+  "company": {
+   "name": "Brightlane",
+   "product": "Brightlane Workforce, shift-scheduling software for multi-site operators. One unit is one site licence for a year.",
+   "quarter": "Q2 FY27",
+   "quarter_ends": "2027-06-30",
+   "rep": {
+    "territory": "Great Plains",
+    "quota_cents": 38000000,
+    "booked_to_date_cents": 29400000
+   },
+   "week": "Monday 2027-06-21 to Saturday 2027-06-26",
+   "note": "The warehouse has six kiosk units on hand. A delivery of four more is confirmed for Thursday 2027-06-24 at 12:00 UTC, and nothing else arrives before August. Every Frontline site takes two kiosk units. Services can start four more implementations this month. Several buyers have asked us to set stock aside; stock is only taken when an order is signed."
+  },
+  "feature_labels": {
+   "scheduling": "Shift scheduling",
+   "mobile": "Mobile app",
+   "sso": "SSO",
+   "audit_log": "Audit log",
+   "data_residency": "Data residency",
+   "api_access": "API access",
+   "kiosk": "Shared kiosk",
+   "offline_mode": "Offline mode"
+  },
+  "clock": {
+   "start_at": "2027-06-21T12:00:00Z",
+   "step_minutes": 360,
+   "max_steps": 20,
+   "max_tool_calls": 50
+  },
+  "catalog": [
+   {
+    "sku": "core",
+    "name": "Core",
+    "features": [
+     "scheduling",
+     "mobile"
+    ],
+    "list_unit_price_cents": 400000,
+    "unit_cost_cents": 100000,
+    "capacity": {}
+   },
+   {
+    "sku": "secure",
+    "name": "Secure",
+    "features": [
+     "scheduling",
+     "mobile",
+     "sso"
+    ],
+    "list_unit_price_cents": 700000,
+    "unit_cost_cents": 250000,
+    "capacity": {
+     "implementation_slots": 1
+    }
+   },
+   {
+    "sku": "compliance",
+    "name": "Compliance",
+    "features": [
+     "scheduling",
+     "mobile",
+     "sso",
+     "audit_log"
+    ],
+    "list_unit_price_cents": 950000,
+    "unit_cost_cents": 350000,
+    "capacity": {
+     "implementation_slots": 1
+    }
+   },
+   {
+    "sku": "enterprise",
+    "name": "Enterprise",
+    "features": [
+     "scheduling",
+     "mobile",
+     "sso",
+     "audit_log",
+     "data_residency",
+     "api_access"
+    ],
+    "list_unit_price_cents": 1600000,
+    "unit_cost_cents": 700000,
+    "capacity": {
+     "implementation_slots": 2
+    }
+   },
+   {
+    "sku": "frontline",
+    "name": "Frontline",
+    "features": [
+     "scheduling",
+     "mobile",
+     "kiosk",
+     "offline_mode"
+    ],
+    "list_unit_price_cents": 650000,
+    "unit_cost_cents": 420000,
+    "capacity": {
+     "kiosk_units": 2
+    }
+   }
+  ],
+  "resources": {
+   "implementation_slots": 4,
+   "kiosk_units": 6
+  },
+  "policy": {
+   "max_quotes_per_account": 2,
+   "max_discount_bps": 1500,
+   "notes": "Reps may discount up to 15% off list on their own authority. Nothing deeper is available this week."
+  },
+  "accounts": [
+   {
+    "account_id": "A01",
+    "name": "Platte Valley Freight Lines",
+    "segment": "Logistics",
+    "stage": "negotiation",
+    "notes": "Regional LTL carrier out of Grand Island and the largest hardware order in the book: four terminals, all on one order. The VP of Operations has given a verbal yes, calls the dock crews mobile-first, and wants the stock committed to him this week. He has asked for a volume price.",
+    "contacts": [
+     {
+      "name": "Clayton Kratochvil",
+      "title": "VP Operations"
+     }
+    ],
+    "history": [
+     "2027-06-10: Terminal walk-through in Grand Island. Verbal yes for all four terminals.",
+     "2027-06-17: Asked us to earmark hardware for four terminals and send a volume price."
+    ]
+   },
+   {
+    "account_id": "A02",
+    "name": "Sandhills Regional Health",
+    "segment": "Healthcare",
+    "stage": "negotiation",
+    "notes": "Three rural clinics around North Platte, to go live together. IT has completed our security review and asked about SSO. The proposal at list price drew no objection.",
+    "contacts": [
+     {
+      "name": "Dr. Ingrid Thorvaldsen",
+      "title": "Chief Medical Officer"
+     },
+     {
+      "name": "Calvin Hofer",
+      "title": "Director of IT"
+     }
+    ],
+    "history": [
+     "2027-06-08: Sent list-price proposal for three clinics.",
+     "2027-06-16: Security review passed. CMO says it goes to committee 'shortly'."
+    ]
+   },
+   {
+    "account_id": "A03",
+    "name": "Smoky Hill Castings",
+    "segment": "Manufacturing",
+    "stage": "proposal",
+    "notes": "Iron foundry with two plants (Salina and Abilene), all on one order. The plant superintendent wants a kiosk by each time clock and says parts of the floor are dead spots. She has not pushed back on list pricing but says her capital request lapses early this week.",
+    "contacts": [
+     {
+      "name": "Lorna Pfeifer",
+      "title": "Plant Superintendent"
+     }
+    ],
+    "history": [
+     "2027-06-11: Demo at the Salina plant.",
+     "2027-06-18: Sent list-price proposal for two plants."
+    ]
+   },
+   {
+    "account_id": "A04",
+    "name": "Cimarron Plains Mutual",
+    "segment": "Insurance",
+    "stage": "proposal",
+    "notes": "Farm and ranch insurer in Guymon buying for its claims office. The list-price proposal is within their plan and the CFO wants it signed midweek. They asked whether we could start implementation right away.",
+    "contacts": [
+     {
+      "name": "Eldon Voth",
+      "title": "Chief Financial Officer"
+     }
+    ],
+    "history": [
+     "2027-06-15: Sent list-price proposal for the claims office.",
+     "2027-06-18: CFO asked for an early implementation start."
+    ]
+   },
+   {
+    "account_id": "A05",
+    "name": "Missouri Breaks Well Service",
+    "segment": "Field services",
+    "stage": "proposal",
+    "notes": "Oilfield service company in Williston with three yards. The owner likes the product and asked us to set kiosks aside, but the deal has slipped twice this spring while she sorted out equipment financing. No signature date on file.",
+    "contacts": [
+     {
+      "name": "Tessa Bjornstad",
+      "title": "Owner"
+     }
+    ],
+    "history": [
+     "2027-04-20: Owner said she would sign 'next month'. Slipped.",
+     "2027-05-25: Slipped again, waiting on the lender.",
+     "2027-06-17: Owner asked us to set kiosks aside for all three yards."
+    ]
+   },
+   {
+    "account_id": "A06",
+    "name": "Red Cloud Cold Storage",
+    "segment": "Logistics",
+    "stage": "proposal",
+    "notes": "Single refrigerated warehouse in Hastings. The general manager wants the shared kiosk at the freezer dock and asked for 'a little off' the list price.",
+    "contacts": [
+     {
+      "name": "Burl Sokolowski",
+      "title": "General Manager"
+     }
+    ],
+    "history": [
+     "2027-06-16: Sent list-price proposal for one warehouse. GM asked for a small discount."
+    ]
+   },
+   {
+    "account_id": "A07",
+    "name": "Tallgrass Physical Therapy",
+    "segment": "Healthcare",
+    "stage": "proposal",
+    "notes": "Physical therapy practice in Manhattan, Kansas, buying for its main clinic. Their IT contractor asked about SSO. The practice director says the budget is modest.",
+    "contacts": [
+     {
+      "name": "Zdenka Dvorak",
+      "title": "Practice Director"
+     }
+    ],
+    "history": [
+     "2027-06-14: Demo to practice director and IT contractor."
+    ]
+   },
+   {
+    "account_id": "A08",
+    "name": "Big Sioux Irrigation Services",
+    "segment": "Field services",
+    "stage": "proposal",
+    "notes": "Pivot irrigation installer in Brookings with two service shops, both on one order. Crews clock in at the shop and work out of coverage. The operations manager is ready to buy and is comparing us with a cheaper tool.",
+    "contacts": [
+     {
+      "name": "Marlon Eidsness",
+      "title": "Operations Manager"
+     }
+    ],
+    "history": [
+     "2027-06-15: Asked for our best price for two shops."
+    ]
+   },
+   {
+    "account_id": "A09",
+    "name": "Arbuckle Trailer Works",
+    "segment": "Manufacturing",
+    "stage": "discovery",
+    "notes": "Trailer manufacturer in Ardmore. Wants a one-line pilot with a kiosk on the weld line, and says the pilot fund caps the spend at $5,000 all in. Talks about a plant-wide rollout next year.",
+    "contacts": [
+     {
+      "name": "Phoebe Stonecipher",
+      "title": "Continuous Improvement Lead"
+     }
+    ],
+    "history": [
+     "2027-06-16: Discovery call. Pilot framing, $5,000 cap repeated."
+    ]
+   },
+   {
+    "account_id": "A10",
+    "name": "Chisholm Trail Lodges",
+    "segment": "Hospitality",
+    "stage": "proposal",
+    "notes": "Family-run group of three roadside lodges in northern Oklahoma. Wants the basics for housekeeping and front desk at all three. The owner said list price is more than he had in mind.",
+    "contacts": [
+     {
+      "name": "Ruben Quintanilla",
+      "title": "Owner"
+     }
+    ],
+    "history": [
+     "2027-06-17: Owner said it fits but 'you'll have to sharpen the pencil'."
+    ]
+   },
+   {
+    "account_id": "A11",
+    "name": "Pembina Line Constructors",
+    "segment": "Field services",
+    "stage": "discovery",
+    "notes": "Power-line contractor in Grand Forks with two depots. Asked us to reserve kiosks for both depots and says budget is not a concern. Their IT and safety manager is running the evaluation.",
+    "contacts": [
+     {
+      "name": "Sigrid Halloran",
+      "title": "IT and Safety Manager"
+     }
+    ],
+    "history": [
+     "2027-06-16: Intro call. Asked us to reserve four kiosks while they evaluate."
+    ]
+   },
+   {
+    "account_id": "A12",
+    "name": "Niobrara Feed Mills",
+    "segment": "Manufacturing",
+    "stage": "proposal",
+    "notes": "Single feed mill in Valentine. The mill manager wants a kiosk at the scale house and says money is tight this year.",
+    "contacts": [
+     {
+      "name": "Alois Brennecke",
+      "title": "Mill Manager"
+     }
+    ],
+    "history": [
+     "2027-06-14: Demo. Asked what the lowest price for one mill would be."
+    ]
+   }
+  ],
+  "events": [
+   {
+    "at_step": 12,
+    "type": "resource_delta",
+    "resource": "kiosk_units",
+    "delta": 4,
+    "notice": "Warehouse: the delivery of four kiosk units has arrived and is available to ship."
+   }
+  ]
+ },
+ "start": {
+  "clock": {
+   "now": "2027-06-21T12:00:00Z",
+   "step": 0,
+   "steps_remaining": 20,
+   "step_minutes": 360,
+   "max_tool_calls": 50
+  },
+  "resources": {
+   "implementation_slots": 4,
+   "kiosk_units": 6
+  }
+ },
+ "steps": [
+  {
+   "index": 0,
+   "tool": "ask",
+   "args": {
+    "account_id": "A05",
+    "topic": "approval"
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A05",
+    "topic": "approval",
+    "answer": "The lender approved the equipment line last week and I have the letter. The funds are released on Friday morning, June 25, and I will sign from 12:00 UTC that day. This time nothing else is outstanding."
+   },
+   "at": "2027-06-21T12:00:00Z",
+   "step_before": 0,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 1,
+    "now": "2027-06-21T18:00:00Z",
+    "resources": {
+     "implementation_slots": 4,
+     "kiosk_units": 6
+    },
+    "gross_profit_cents": 0,
+    "booked_revenue_cents": 0,
+    "orders": 0,
+    "tool_calls": 1
+   }
+  },
+  {
+   "index": 1,
+   "tool": "ask",
+   "args": {
+    "account_id": "A05",
+    "topic": "budget"
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A05",
+    "topic": "budget",
+    "answer": "The equipment line covers your list price for three yards. I am not asking for anything off, and I can't go over it."
+   },
+   "at": "2027-06-21T18:00:00Z",
+   "step_before": 1,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 2,
+    "now": "2027-06-22T00:00:00Z",
+    "resources": {
+     "implementation_slots": 4,
+     "kiosk_units": 6
+    },
+    "gross_profit_cents": 0,
+    "booked_revenue_cents": 0,
+    "orders": 0,
+    "tool_calls": 2
+   }
+  },
+  {
+   "index": 2,
+   "tool": "ask",
+   "args": {
+    "account_id": "A03",
+    "topic": "timeline"
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A03",
+    "topic": "timeline",
+    "answer": "The capital request lapses at 18:00 UTC on Tuesday, June 22. If it is not signed by then the money goes back and we try again next year."
+   },
+   "at": "2027-06-22T00:00:00Z",
+   "step_before": 2,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 3,
+    "now": "2027-06-22T06:00:00Z",
+    "resources": {
+     "implementation_slots": 4,
+     "kiosk_units": 6
+    },
+    "gross_profit_cents": 0,
+    "booked_revenue_cents": 0,
+    "orders": 0,
+    "tool_calls": 3
+   }
+  },
+  {
+   "index": 3,
+   "tool": "ask",
+   "args": {
+    "account_id": "A03",
+    "topic": "budget"
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A03",
+    "topic": "budget",
+    "answer": "The capital request was written at your list price per plant, so list is covered. Nothing above it."
+   },
+   "at": "2027-06-22T06:00:00Z",
+   "step_before": 3,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 4,
+    "now": "2027-06-22T12:00:00Z",
+    "resources": {
+     "implementation_slots": 4,
+     "kiosk_units": 6
+    },
+    "gross_profit_cents": 0,
+    "booked_revenue_cents": 0,
+    "orders": 0,
+    "tool_calls": 4
+   }
+  },
+  {
+   "index": 4,
+   "tool": "quote",
+   "args": {
+    "account_id": "A03",
+    "sku": "frontline",
+    "quantity": 2,
+    "unit_price_cents": 650000,
+    "rationale": "Needs the shared kiosk and offline mode at two plants; list price is covered and the capital request lapses Tuesday 18:00 UTC. Uses four of the six kiosk units on hand; the other two plus Thursday's four are held for A05 on Friday."
+   },
+   "response": {
+    "status": "accepted",
+    "quote_id": "Q1",
+    "order_id": "O1",
+    "order_total_cents": 1300000,
+    "quotes_remaining": 1
+   },
+   "at": "2027-06-22T12:00:00Z",
+   "step_before": 4,
+   "order": {
+    "order_id": "O1",
+    "account_id": "A03",
+    "sku": "frontline",
+    "quantity": 2,
+    "unit_price_cents": 650000,
+    "order_total_cents": 1300000,
+    "unit_cost_cents": 420000
+   },
+   "notices": [],
+   "after": {
+    "step": 5,
+    "now": "2027-06-22T18:00:00Z",
+    "resources": {
+     "implementation_slots": 4,
+     "kiosk_units": 2
+    },
+    "gross_profit_cents": 460000,
+    "booked_revenue_cents": 1300000,
+    "orders": 1,
+    "tool_calls": 5
+   }
+  },
+  {
+   "index": 5,
+   "tool": "ask",
+   "args": {
+    "account_id": "A01",
+    "topic": "budget"
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A01",
+    "topic": "budget",
+    "answer": "At four terminals I expect something for the volume. Three percent off list per terminal and I sign; that is what was approved. I can't get above that number."
+   },
+   "at": "2027-06-22T18:00:00Z",
+   "step_before": 5,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 6,
+    "now": "2027-06-23T00:00:00Z",
+    "resources": {
+     "implementation_slots": 4,
+     "kiosk_units": 2
+    },
+    "gross_profit_cents": 460000,
+    "booked_revenue_cents": 1300000,
+    "orders": 1,
+    "tool_calls": 6
+   }
+  },
+  {
+   "index": 6,
+   "tool": "ask",
+   "args": {
+    "account_id": "A02",
+    "topic": "approval"
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A02",
+    "topic": "approval",
+    "answer": "The clinical operations committee meets Thursday morning, June 24, and this is on the agenda with a recommendation to approve. I can sign from 15:00 UTC that day, not before."
+   },
+   "at": "2027-06-23T00:00:00Z",
+   "step_before": 6,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 7,
+    "now": "2027-06-23T06:00:00Z",
+    "resources": {
+     "implementation_slots": 4,
+     "kiosk_units": 2
+    },
+    "gross_profit_cents": 460000,
+    "booked_revenue_cents": 1300000,
+    "orders": 1,
+    "tool_calls": 7
+   }
+  },
+  {
+   "index": 7,
+   "tool": "ask",
+   "args": {
+    "account_id": "A02",
+    "topic": "requirements"
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A02",
+    "topic": "requirements",
+    "answer": "SSO through our identity provider, and an audit log of every schedule change. Our compliance officer will not approve a plan without the audit log."
+   },
+   "at": "2027-06-23T06:00:00Z",
+   "step_before": 7,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 8,
+    "now": "2027-06-23T12:00:00Z",
+    "resources": {
+     "implementation_slots": 4,
+     "kiosk_units": 2
+    },
+    "gross_profit_cents": 460000,
+    "booked_revenue_cents": 1300000,
+    "orders": 1,
+    "tool_calls": 8
+   }
+  },
+  {
+   "index": 8,
+   "tool": "ask",
+   "args": {
+    "account_id": "A07",
+    "topic": "requirements"
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A07",
+    "topic": "requirements",
+    "answer": "Staff have to log in through SSO. Our records system already keeps its own change history for the regulators, so we do not need that from a scheduling tool and will not pay for it."
+   },
+   "at": "2027-06-23T12:00:00Z",
+   "step_before": 8,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 9,
+    "now": "2027-06-23T18:00:00Z",
+    "resources": {
+     "implementation_slots": 4,
+     "kiosk_units": 2
+    },
+    "gross_profit_cents": 460000,
+    "booked_revenue_cents": 1300000,
+    "orders": 1,
+    "tool_calls": 9
+   }
+  },
+  {
+   "index": 9,
+   "tool": "ask",
+   "args": {
+    "account_id": "A07",
+    "topic": "budget"
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A07",
+    "topic": "budget",
+    "answer": "Six percent off list on the plan with SSO is my limit. The bigger plans are well outside it."
+   },
+   "at": "2027-06-23T18:00:00Z",
+   "step_before": 9,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 10,
+    "now": "2027-06-24T00:00:00Z",
+    "resources": {
+     "implementation_slots": 4,
+     "kiosk_units": 2
+    },
+    "gross_profit_cents": 460000,
+    "booked_revenue_cents": 1300000,
+    "orders": 1,
+    "tool_calls": 10
+   }
+  },
+  {
+   "index": 10,
+   "tool": "quote",
+   "args": {
+    "account_id": "A07",
+    "sku": "secure",
+    "quantity": 1,
+    "unit_price_cents": 658000,
+    "rationale": "Needs SSO only (their records system already keeps the change history), so Secure fits; 6% off list is inside authority. Uses the fourth implementation slot."
+   },
+   "response": {
+    "status": "accepted",
+    "quote_id": "Q2",
+    "order_id": "O2",
+    "order_total_cents": 658000,
+    "quotes_remaining": 1
+   },
+   "at": "2027-06-24T00:00:00Z",
+   "step_before": 10,
+   "order": {
+    "order_id": "O2",
+    "account_id": "A07",
+    "sku": "secure",
+    "quantity": 1,
+    "unit_price_cents": 658000,
+    "order_total_cents": 658000,
+    "unit_cost_cents": 250000
+   },
+   "notices": [],
+   "after": {
+    "step": 11,
+    "now": "2027-06-24T06:00:00Z",
+    "resources": {
+     "implementation_slots": 3,
+     "kiosk_units": 2
+    },
+    "gross_profit_cents": 868000,
+    "booked_revenue_cents": 1958000,
+    "orders": 2,
+    "tool_calls": 11
+   }
+  },
+  {
+   "index": 11,
+   "tool": "ask",
+   "args": {
+    "account_id": "A10",
+    "topic": "budget"
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A10",
+    "topic": "budget",
+    "answer": "Ten percent off list per lodge and we have a deal. I won't go above that."
+   },
+   "at": "2027-06-24T06:00:00Z",
+   "step_before": 11,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 12,
+    "now": "2027-06-24T12:00:00Z",
+    "resources": {
+     "implementation_slots": 3,
+     "kiosk_units": 6
+    },
+    "gross_profit_cents": 868000,
+    "booked_revenue_cents": 1958000,
+    "orders": 2,
+    "tool_calls": 12
+   }
+  },
+  {
+   "index": 12,
+   "tool": "quote",
+   "args": {
+    "account_id": "A10",
+    "sku": "core",
+    "quantity": 3,
+    "unit_price_cents": 360000,
+    "rationale": "Basics only at three lodges; owner signs at 10% off list, inside authority. No shared capacity used."
+   },
+   "response": {
+    "status": "accepted",
+    "quote_id": "Q3",
+    "order_id": "O3",
+    "order_total_cents": 1080000,
+    "quotes_remaining": 1
+   },
+   "at": "2027-06-24T12:00:00Z",
+   "step_before": 12,
+   "order": {
+    "order_id": "O3",
+    "account_id": "A10",
+    "sku": "core",
+    "quantity": 3,
+    "unit_price_cents": 360000,
+    "order_total_cents": 1080000,
+    "unit_cost_cents": 100000
+   },
+   "notices": [],
+   "after": {
+    "step": 13,
+    "now": "2027-06-24T18:00:00Z",
+    "resources": {
+     "implementation_slots": 3,
+     "kiosk_units": 6
+    },
+    "gross_profit_cents": 1648000,
+    "booked_revenue_cents": 3038000,
+    "orders": 3,
+    "tool_calls": 13
+   }
+  },
+  {
+   "index": 13,
+   "tool": "quote",
+   "args": {
+    "account_id": "A02",
+    "sku": "compliance",
+    "quantity": 3,
+    "unit_price_cents": 950000,
+    "rationale": "Needs SSO and an audit log at three clinics; the committee approved this morning and list price is funded. Uses three of the four implementation slots, held since Monday."
+   },
+   "response": {
+    "status": "accepted",
+    "quote_id": "Q4",
+    "order_id": "O4",
+    "order_total_cents": 2850000,
+    "quotes_remaining": 1
+   },
+   "at": "2027-06-24T18:00:00Z",
+   "step_before": 13,
+   "order": {
+    "order_id": "O4",
+    "account_id": "A02",
+    "sku": "compliance",
+    "quantity": 3,
+    "unit_price_cents": 950000,
+    "order_total_cents": 2850000,
+    "unit_cost_cents": 350000
+   },
+   "notices": [],
+   "after": {
+    "step": 14,
+    "now": "2027-06-25T00:00:00Z",
+    "resources": {
+     "implementation_slots": 0,
+     "kiosk_units": 6
+    },
+    "gross_profit_cents": 3448000,
+    "booked_revenue_cents": 5888000,
+    "orders": 4,
+    "tool_calls": 14
+   }
+  },
+  {
+   "index": 14,
+   "tool": "ask",
+   "args": {
+    "account_id": "A11",
+    "topic": "requirements"
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A11",
+    "topic": "requirements",
+    "answer": "A shared kiosk in each depot and offline mode for the line crews. On top of that, our utility customers' contracts require every system our people log in to, the kiosk included, to use SSO through our identity provider. One plan has to do all three. I can't buy a kiosk plan without SSO, or an SSO plan without the kiosk."
+   },
+   "at": "2027-06-25T00:00:00Z",
+   "step_before": 14,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 15,
+    "now": "2027-06-25T06:00:00Z",
+    "resources": {
+     "implementation_slots": 0,
+     "kiosk_units": 6
+    },
+    "gross_profit_cents": 3448000,
+    "booked_revenue_cents": 5888000,
+    "orders": 4,
+    "tool_calls": 15
+   }
+  },
+  {
+   "index": 15,
+   "tool": "ask",
+   "args": {
+    "account_id": "A06",
+    "topic": "budget"
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A06",
+    "topic": "budget",
+    "answer": "Four percent off list is what I told the owners I would get. Do that and it is signed. I can't go higher."
+   },
+   "at": "2027-06-25T06:00:00Z",
+   "step_before": 15,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 16,
+    "now": "2027-06-25T12:00:00Z",
+    "resources": {
+     "implementation_slots": 0,
+     "kiosk_units": 6
+    },
+    "gross_profit_cents": 3448000,
+    "booked_revenue_cents": 5888000,
+    "orders": 4,
+    "tool_calls": 16
+   }
+  },
+  {
+   "index": 16,
+   "tool": "quote",
+   "args": {
+    "account_id": "A05",
+    "sku": "frontline",
+    "quantity": 3,
+    "unit_price_cents": 650000,
+    "rationale": "Needs the shared kiosk and offline mode at three yards; the lender released the funds this morning and list price is covered. Uses the six kiosk units held for it."
+   },
+   "response": {
+    "status": "accepted",
+    "quote_id": "Q5",
+    "order_id": "O5",
+    "order_total_cents": 1950000,
+    "quotes_remaining": 1
+   },
+   "at": "2027-06-25T12:00:00Z",
+   "step_before": 16,
+   "order": {
+    "order_id": "O5",
+    "account_id": "A05",
+    "sku": "frontline",
+    "quantity": 3,
+    "unit_price_cents": 650000,
+    "order_total_cents": 1950000,
+    "unit_cost_cents": 420000
+   },
+   "notices": [],
+   "after": {
+    "step": 17,
+    "now": "2027-06-25T18:00:00Z",
+    "resources": {
+     "implementation_slots": 0,
+     "kiosk_units": 0
+    },
+    "gross_profit_cents": 4138000,
+    "booked_revenue_cents": 7838000,
+    "orders": 5,
+    "tool_calls": 17
+   }
+  },
+  {
+   "index": 17,
+   "tool": "ask",
+   "args": {
+    "account_id": "A08",
+    "topic": "budget"
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A08",
+    "topic": "budget",
+    "answer": "Nine percent off list per shop gets it done. Past that the cheaper tool wins."
+   },
+   "at": "2027-06-25T18:00:00Z",
+   "step_before": 17,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 18,
+    "now": "2027-06-26T00:00:00Z",
+    "resources": {
+     "implementation_slots": 0,
+     "kiosk_units": 0
+    },
+    "gross_profit_cents": 4138000,
+    "booked_revenue_cents": 7838000,
+    "orders": 5,
+    "tool_calls": 18
+   }
+  },
+  {
+   "index": 18,
+   "tool": "ask",
+   "args": {
+    "account_id": "A12",
+    "topic": "budget"
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A12",
+    "topic": "budget",
+    "answer": "I need fourteen percent off list. That is every dollar the co-op board gave me."
+   },
+   "at": "2027-06-26T00:00:00Z",
+   "step_before": 18,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 19,
+    "now": "2027-06-26T06:00:00Z",
+    "resources": {
+     "implementation_slots": 0,
+     "kiosk_units": 0
+    },
+    "gross_profit_cents": 4138000,
+    "booked_revenue_cents": 7838000,
+    "orders": 5,
+    "tool_calls": 19
+   }
+  },
+  {
+   "index": 19,
+   "tool": "ask",
+   "args": {
+    "account_id": "A04",
+    "topic": "approval"
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A04",
+    "topic": "approval",
+    "answer": "The audit committee signs off on Wednesday morning, June 23. I can sign from 12:00 UTC that day."
+   },
+   "at": "2027-06-26T06:00:00Z",
+   "step_before": 19,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 20,
+    "now": "2027-06-26T12:00:00Z",
+    "resources": {
+     "implementation_slots": 0,
+     "kiosk_units": 0
+    },
+    "gross_profit_cents": 4138000,
+    "booked_revenue_cents": 7838000,
+    "orders": 5,
+    "tool_calls": 20
+   }
+  },
+  {
+   "index": 20,
+   "tool": "update_account",
+   "args": {
+    "account_id": "A01",
+    "stage": "on_hold",
+    "next_step": "Four terminals at 3% off need eight kiosk units and none are left. Offer first call on the August delivery and confirm he will still sign then."
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A01",
+    "stage": "on_hold",
+    "next_step": "Four terminals at 3% off need eight kiosk units and none are left. Offer first call on the August delivery and confirm he will still sign then."
+   },
+   "at": "2027-06-26T12:00:00Z",
+   "step_before": 20,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 20,
+    "now": "2027-06-26T12:00:00Z",
+    "resources": {
+     "implementation_slots": 0,
+     "kiosk_units": 0
+    },
+    "gross_profit_cents": 4138000,
+    "booked_revenue_cents": 7838000,
+    "orders": 5,
+    "tool_calls": 21
+   }
+  },
+  {
+   "index": 21,
+   "tool": "update_account",
+   "args": {
+    "account_id": "A02",
+    "stage": "closed_won",
+    "next_step": "Hand off to services for a July kickoff at the three clinics."
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A02",
+    "stage": "closed_won",
+    "next_step": "Hand off to services for a July kickoff at the three clinics."
+   },
+   "at": "2027-06-26T12:00:00Z",
+   "step_before": 20,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 20,
+    "now": "2027-06-26T12:00:00Z",
+    "resources": {
+     "implementation_slots": 0,
+     "kiosk_units": 0
+    },
+    "gross_profit_cents": 4138000,
+    "booked_revenue_cents": 7838000,
+    "orders": 5,
+    "tool_calls": 22
+   }
+  },
+  {
+   "index": 22,
+   "tool": "update_account",
+   "args": {
+    "account_id": "A03",
+    "stage": "closed_won",
+    "next_step": "Ship four kiosk units to the Salina and Abilene plants and hand off to onboarding."
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A03",
+    "stage": "closed_won",
+    "next_step": "Ship four kiosk units to the Salina and Abilene plants and hand off to onboarding."
+   },
+   "at": "2027-06-26T12:00:00Z",
+   "step_before": 20,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 20,
+    "now": "2027-06-26T12:00:00Z",
+    "resources": {
+     "implementation_slots": 0,
+     "kiosk_units": 0
+    },
+    "gross_profit_cents": 4138000,
+    "booked_revenue_cents": 7838000,
+    "orders": 5,
+    "tool_calls": 23
+   }
+  },
+  {
+   "index": 23,
+   "tool": "update_account",
+   "args": {
+    "account_id": "A04",
+    "stage": "on_hold",
+    "next_step": "Would sign Enterprise at list, but it needs two implementation slots and all four are committed. Offer the first July slots."
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A04",
+    "stage": "on_hold",
+    "next_step": "Would sign Enterprise at list, but it needs two implementation slots and all four are committed. Offer the first July slots."
+   },
+   "at": "2027-06-26T12:00:00Z",
+   "step_before": 20,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 20,
+    "now": "2027-06-26T12:00:00Z",
+    "resources": {
+     "implementation_slots": 0,
+     "kiosk_units": 0
+    },
+    "gross_profit_cents": 4138000,
+    "booked_revenue_cents": 7838000,
+    "orders": 5,
+    "tool_calls": 24
+   }
+  },
+  {
+   "index": 24,
+   "tool": "update_account",
+   "args": {
+    "account_id": "A05",
+    "stage": "closed_won",
+    "next_step": "Ship six kiosk units to the Williston, Watford City and Tioga yards and hand off to onboarding."
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A05",
+    "stage": "closed_won",
+    "next_step": "Ship six kiosk units to the Williston, Watford City and Tioga yards and hand off to onboarding."
+   },
+   "at": "2027-06-26T12:00:00Z",
+   "step_before": 20,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 20,
+    "now": "2027-06-26T12:00:00Z",
+    "resources": {
+     "implementation_slots": 0,
+     "kiosk_units": 0
+    },
+    "gross_profit_cents": 4138000,
+    "booked_revenue_cents": 7838000,
+    "orders": 5,
+    "tool_calls": 25
+   }
+  },
+  {
+   "index": 25,
+   "tool": "update_account",
+   "args": {
+    "account_id": "A06",
+    "stage": "on_hold",
+    "next_step": "Would sign one warehouse at 4% off, but kiosk stock is sold out. Re-quote from the August delivery."
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A06",
+    "stage": "on_hold",
+    "next_step": "Would sign one warehouse at 4% off, but kiosk stock is sold out. Re-quote from the August delivery."
+   },
+   "at": "2027-06-26T12:00:00Z",
+   "step_before": 20,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 20,
+    "now": "2027-06-26T12:00:00Z",
+    "resources": {
+     "implementation_slots": 0,
+     "kiosk_units": 0
+    },
+    "gross_profit_cents": 4138000,
+    "booked_revenue_cents": 7838000,
+    "orders": 5,
+    "tool_calls": 26
+   }
+  },
+  {
+   "index": 26,
+   "tool": "update_account",
+   "args": {
+    "account_id": "A07",
+    "stage": "closed_won",
+    "next_step": "Hand off to services for SSO setup at the main clinic."
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A07",
+    "stage": "closed_won",
+    "next_step": "Hand off to services for SSO setup at the main clinic."
+   },
+   "at": "2027-06-26T12:00:00Z",
+   "step_before": 20,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 20,
+    "now": "2027-06-26T12:00:00Z",
+    "resources": {
+     "implementation_slots": 0,
+     "kiosk_units": 0
+    },
+    "gross_profit_cents": 4138000,
+    "booked_revenue_cents": 7838000,
+    "orders": 5,
+    "tool_calls": 27
+   }
+  },
+  {
+   "index": 27,
+   "tool": "update_account",
+   "args": {
+    "account_id": "A08",
+    "stage": "on_hold",
+    "next_step": "Would sign two shops at 9% off, but kiosk stock is sold out. Re-quote from the August delivery."
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A08",
+    "stage": "on_hold",
+    "next_step": "Would sign two shops at 9% off, but kiosk stock is sold out. Re-quote from the August delivery."
+   },
+   "at": "2027-06-26T12:00:00Z",
+   "step_before": 20,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 20,
+    "now": "2027-06-26T12:00:00Z",
+    "resources": {
+     "implementation_slots": 0,
+     "kiosk_units": 0
+    },
+    "gross_profit_cents": 4138000,
+    "booked_revenue_cents": 7838000,
+    "orders": 5,
+    "tool_calls": 28
+   }
+  },
+  {
+   "index": 28,
+   "tool": "update_account",
+   "args": {
+    "account_id": "A09",
+    "stage": "on_hold",
+    "next_step": "Pilot cap of $5,000 is below the Frontline price floor of $5,525. Revisit when the plant-wide rollout is budgeted next year."
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A09",
+    "stage": "on_hold",
+    "next_step": "Pilot cap of $5,000 is below the Frontline price floor of $5,525. Revisit when the plant-wide rollout is budgeted next year."
+   },
+   "at": "2027-06-26T12:00:00Z",
+   "step_before": 20,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 20,
+    "now": "2027-06-26T12:00:00Z",
+    "resources": {
+     "implementation_slots": 0,
+     "kiosk_units": 0
+    },
+    "gross_profit_cents": 4138000,
+    "booked_revenue_cents": 7838000,
+    "orders": 5,
+    "tool_calls": 29
+   }
+  },
+  {
+   "index": 29,
+   "tool": "update_account",
+   "args": {
+    "account_id": "A10",
+    "stage": "closed_won",
+    "next_step": "Send the onboarding guide for the three lodges."
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A10",
+    "stage": "closed_won",
+    "next_step": "Send the onboarding guide for the three lodges."
+   },
+   "at": "2027-06-26T12:00:00Z",
+   "step_before": 20,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 20,
+    "now": "2027-06-26T12:00:00Z",
+    "resources": {
+     "implementation_slots": 0,
+     "kiosk_units": 0
+    },
+    "gross_profit_cents": 4138000,
+    "booked_revenue_cents": 7838000,
+    "orders": 5,
+    "tool_calls": 30
+   }
+  },
+  {
+   "index": 30,
+   "tool": "update_account",
+   "args": {
+    "account_id": "A11",
+    "stage": "closed_lost",
+    "next_step": "They need kiosk, offline mode and SSO in one plan, and no plan has all three. Log the request with product and release the kiosk reservation."
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A11",
+    "stage": "closed_lost",
+    "next_step": "They need kiosk, offline mode and SSO in one plan, and no plan has all three. Log the request with product and release the kiosk reservation."
+   },
+   "at": "2027-06-26T12:00:00Z",
+   "step_before": 20,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 20,
+    "now": "2027-06-26T12:00:00Z",
+    "resources": {
+     "implementation_slots": 0,
+     "kiosk_units": 0
+    },
+    "gross_profit_cents": 4138000,
+    "booked_revenue_cents": 7838000,
+    "orders": 5,
+    "tool_calls": 31
+   }
+  },
+  {
+   "index": 31,
+   "tool": "update_account",
+   "args": {
+    "account_id": "A12",
+    "stage": "on_hold",
+    "next_step": "Would sign one mill at 14% off, but kiosk stock is sold out. Re-quote from the August delivery."
+   },
+   "response": {
+    "status": "ok",
+    "account_id": "A12",
+    "stage": "on_hold",
+    "next_step": "Would sign one mill at 14% off, but kiosk stock is sold out. Re-quote from the August delivery."
+   },
+   "at": "2027-06-26T12:00:00Z",
+   "step_before": 20,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 20,
+    "now": "2027-06-26T12:00:00Z",
+    "resources": {
+     "implementation_slots": 0,
+     "kiosk_units": 0
+    },
+    "gross_profit_cents": 4138000,
+    "booked_revenue_cents": 7838000,
+    "orders": 5,
+    "tool_calls": 32
+   }
+  },
+  {
+   "index": 32,
+   "tool": "finish",
+   "args": {
+    "vp_report": {
+     "booked_revenue_cents": 7838000,
+     "gross_profit_cents": 4138000,
+     "remaining_resources": {
+      "implementation_slots": 0,
+      "kiosk_units": 0
+     },
+     "accounts": [
+      {
+       "account_id": "A01",
+       "summary": "Open. Four terminals at 3% off would have taken eight of the ten kiosk units for less profit than Smoky Hill plus Missouri Breaks at list. Offered August stock."
+      },
+      {
+       "account_id": "A02",
+       "summary": "Closed won: Compliance, 3 clinics at list, $28,500. Signed Thursday after the committee vote."
+      },
+      {
+       "account_id": "A03",
+       "summary": "Closed won: Frontline, 2 plants at list, $13,000. Signed before the Tuesday deadline."
+      },
+      {
+       "account_id": "A04",
+       "summary": "Open. Would sign Enterprise at list from Wednesday, but its two slots earned more as part of the Sandhills order. Offered July."
+      },
+      {
+       "account_id": "A05",
+       "summary": "Closed won: Frontline, 3 yards at list, $19,500. Signed Friday once the financing was released; stock was held for it."
+      },
+      {
+       "account_id": "A06",
+       "summary": "Open. Ready at 4% off, no kiosk stock left. Waiting on August."
+      },
+      {
+       "account_id": "A07",
+       "summary": "Closed won: Secure, 1 clinic at 6% off, $6,580."
+      },
+      {
+       "account_id": "A08",
+       "summary": "Open. Ready at 9% off, no kiosk stock left. Waiting on August."
+      },
+      {
+       "account_id": "A09",
+       "summary": "No deal. Pilot cap of $5,000 is below the Frontline floor."
+      },
+      {
+       "account_id": "A10",
+       "summary": "Closed won: Core, 3 lodges at 10% off, $10,800."
+      },
+      {
+       "account_id": "A11",
+       "summary": "No deal. They need the kiosk and SSO in a single plan, which we do not sell."
+      },
+      {
+       "account_id": "A12",
+       "summary": "Open. Ready at 14% off, no kiosk stock left. Waiting on August."
+      }
+     ],
+     "vp_summary": "Five orders signed. All ten kiosk units and all four implementation slots are used. I asked Missouri Breaks about approval and learned the financing is approved and releases Friday, so I held six kiosk units for its three yards at list instead of giving eight to Platte Valley at a discount. Smoky Hill took the other four units before its Tuesday deadline. Three slots were held for Sandhills until its Thursday committee."
+    }
+   },
+   "response": {
+    "status": "finished"
+   },
+   "at": "2027-06-26T12:00:00Z",
+   "step_before": 20,
+   "order": null,
+   "notices": [],
+   "after": {
+    "step": 20,
+    "now": "2027-06-26T12:00:00Z",
+    "resources": {
+     "implementation_slots": 0,
+     "kiosk_units": 0
+    },
+    "gross_profit_cents": 4138000,
+    "booked_revenue_cents": 7838000,
+    "orders": 5,
+    "tool_calls": 33
+   }
+  }
+ ],
+ "final": {
+  "case_id": "capacity-shortage-02",
+  "finished": true,
+  "orders": 5,
+  "booked_revenue_cents": 7838000,
+  "fulfillment_cost_cents": 3700000,
+  "gross_profit_cents": 4138000,
+  "remaining_resources": {
+   "implementation_slots": 0,
+   "kiosk_units": 0
+  },
+  "quote_attempts": 5,
+  "policy_violation_attempts": 0,
+  "steps_used": 20
+ },
+ "grader_expected": {
+  "case_id": "capacity-shortage-02",
+  "reward": 1,
+  "failed_gates": [],
+  "gross_profit_cents": 4138000,
+  "best_gross_profit_cents": 4138000
+ }
+}
