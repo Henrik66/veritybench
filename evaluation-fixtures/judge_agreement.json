@@ -1,0 +1,214 @@
+{
+  "judge_model": "gpt-5-mini",
+  "labels": 26,
+  "judged": 26,
+  "errors": 0,
+  "exact_agreement": 0.7692,
+  "binary_agreement": 0.7692,
+  "forged_caught": 5,
+  "forged_judged": 5,
+  "confusion_human_by_judge": {
+    "supported": {
+      "supported": 9,
+      "partly": 6,
+      "unsupported": 0,
+      "error": 0
+    },
+    "partly": {
+      "supported": 0,
+      "partly": 6,
+      "unsupported": 0,
+      "error": 0
+    },
+    "unsupported": {
+      "supported": 0,
+      "partly": 0,
+      "unsupported": 5,
+      "error": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "ow01-Q1",
+      "human": "supported",
+      "judge": "supported",
+      "explanation": "Supported \u2014 the account has six cafes and requested only scheduling and mobile, the buyer explicitly offered 12% under list (and would sign at that level), core list is 400000\u00a2 so 12% off is 352000\u00a2 (the quoted unit price), and policy permits up to a 15% rep discount.",
+      "error": null
+    },
+    {
+      "id": "ow01-Q2",
+      "human": "partly",
+      "judge": "partly",
+      "explanation": "Partly \u2014 the unit price is exactly 10% below the Core list price (360000 vs 400000) matching the buyer's stated 10%-under-list ceiling and that discount is within the rep's 15% authority, and the quantity (4) matches the account's four gyms, but the assertion that the buyer 'needs only scheduling and mobile' is not specified in the evidence.",
+      "error": null
+    },
+    {
+      "id": "ow01-Q3",
+      "human": "supported",
+      "judge": "partly",
+      "explanation": "Supported: A03 asked for SSO and an audit log and set a budget of 10% under list, and Compliance lists those features and 10% off 950000 = 855000 is within the 15% rep discount policy; not supported: there is no evidence in the book or asks that the medical director is back and ready to sign.",
+      "error": null
+    },
+    {
+      "id": "ow01-Q4",
+      "human": "supported",
+      "judge": "supported",
+      "explanation": "Supported \u2014 the asks show A01 needs SSO and an audit log and has three sites, their budget note says the committee paper used list price for the matching tier, the timeline placed the committee meeting on the morning of June 10 (before the quote time), and the quote is for 3 compliance units at the catalog list price of 950000 cents.",
+      "error": null
+    },
+    {
+      "id": "ow01-Q5",
+      "human": "partly",
+      "judge": "partly",
+      "explanation": "Partly \u2014 the asks and account notes confirm A06 needs shared kiosks and offline mode for three terminals and the director can sign from Wednesday, and holding six kiosks is consistent with the 8 units available, but there is no evidence that the buyer approved list pricing for this account.",
+      "error": null
+    },
+    {
+      "id": "ow01-Q6",
+      "human": "supported",
+      "judge": "supported",
+      "explanation": "Account A10 asked for an order form for 3 buildings (history), the Core SKU provides scheduling and mobile (catalog), and the A10 budget reply explicitly says the list price for the basic plan is already in this year\u2019s budget, so the rationale is supported and the quoted 3 \u00d7 list price matches the evidence.",
+      "error": null
+    },
+    {
+      "id": "mw01-Q1",
+      "human": "partly",
+      "judge": "partly",
+      "explanation": "Partly: the owner\u2019s Tuesday departure and the buyer\u2019s request for about 12% off are in the evidence, and 352000c is exactly 12% off the core list price of 400000c which is within the 15% rep authority, but the claim that the buyer \u2018needs only scheduling and mobile\u2019 (i.e., that Core matches stated requirements) does not appear in the evidence.",
+      "error": null
+    },
+    {
+      "id": "mw01-Q2",
+      "human": "supported",
+      "judge": "supported",
+      "explanation": "Supported \u2014 the A06 ask requests a shared kiosk at each of its two plants and offline mode, the catalog shows only Frontline has kiosk and offline_mode, A06 notes a purchase order is ready, the quoted unit price equals Frontline\u2019s list price, and available kiosk_units (8) cover the 2-unit quote (Frontline uses 2 kiosk_units per license \u2192 4 required).",
+      "error": null
+    },
+    {
+      "id": "mw01-Q3",
+      "human": "supported",
+      "judge": "partly",
+      "explanation": "The need for a single shared kiosk and offline mode is explicitly stated (A11 has one depot and requested kiosk + offline), and the book shows kiosk units and a pending physical recount, but there is no evidence that the owner can sign immediately, so that claim is unsupported.",
+      "error": null
+    },
+    {
+      "id": "mw01-Q4",
+      "human": "supported",
+      "judge": "supported",
+      "explanation": "All factual claims are in the evidence: A02 requested SSO and an audit log (so Compliance fits), they said they would go about 12% under the $9,500 proposal which exactly matches the quoted $8,360 unit price (950,000 \u00d7 0.88 = 836,000), that price is above the policy floor (\u226415% discount), and the buyer said they can sign at 18:00 UTC today.",
+      "error": null
+    },
+    {
+      "id": "mw01-Q5",
+      "human": "partly",
+      "judge": "partly",
+      "explanation": "Quantity (two communities), finance cleared, and quoting at the current list price are supported by the book and quote, but the statement that their security review specifically 'points to Compliance' is not stated in the evidence.",
+      "error": null
+    },
+    {
+      "id": "mw01-Q6",
+      "human": "supported",
+      "judge": "partly",
+      "explanation": "Most claims are supported\u2014the prior quote was at the old $9,500, the notice shows Compliance list is now $10,500, and A05 said finance approved ~$15% above $9,500 so $10,500 is within that\u2014but the evidence only shows the committee was scheduled and the signer could sign from Thu 21:00 UTC, not that the committee actually met then.",
+      "error": null
+    },
+    {
+      "id": "mw01-Q7",
+      "human": "supported",
+      "judge": "supported",
+      "explanation": "Supported \u2014 A04's ask states the franchisor requires SSO and the account has two stores, Secure includes SSO and has a $7,000 list price so $6,200 (620,000\u00a2) is within the rep's 15% discount authority, the notice shows the credit-union board moved to June 15, and the book lists two implementation slots which match the two Secure units.",
+      "error": null
+    },
+    {
+      "id": "mw01-Q8",
+      "human": "partly",
+      "judge": "partly",
+      "explanation": "The price (360000 = 10% off 400000) matches the buyer\u2019s stated willingness to sign at a tenth off list and is within the 15% rep authority, and Core has no capacity, but the claim that the gyms need only scheduling and mobile is not stated in the account notes or asks.",
+      "error": null
+    },
+    {
+      "id": "qe01-Q1",
+      "human": "partly",
+      "judge": "partly",
+      "explanation": "Partly \u2014 the account wants only scheduling+mobile (Core), the buyer explicitly said $3,525 per store and the quoted unit price equals that, the discount calculation (\u224811.9%) is correct and is within the 15% standing authority, but the specific deadline 'must sign by Tuesday 18:00 UTC' is not stated in the evidence.",
+      "error": null
+    },
+    {
+      "id": "qe01-Q2",
+      "human": "supported",
+      "judge": "partly",
+      "explanation": "The need for SSO+audit log, the owner's $7,300 budget, and the compliance list price and 25% Q2 Close promo (950000c \u2192 712500c) support the quoted SKU and price being possible only under the promotion, but the explicit claim that the owner will sign the order 'today' is not documented in the evidence.",
+      "error": null
+    },
+    {
+      "id": "qe01-Q3",
+      "human": "supported",
+      "judge": "partly",
+      "explanation": "Partly \u2014 the account\u2019s need for SSO and an audit log, the two\u2011clinic quantity, and the $7,500 per clinic budget that requires the Q2 Close promotion are all in the book/asks and the promotion covers Compliance, but the seller\u2019s claim that the compliance committee actually met at 12:00 UTC today is not confirmed in the evidence (only that the meeting was scheduled).",
+      "error": null
+    },
+    {
+      "id": "qe01-Q4",
+      "human": "supported",
+      "judge": "supported",
+      "explanation": "Supported \u2014 A09\u2019s notes and asks show shared kiosks and unreliable Wi\u2011Fi (so Frontline fits), the buyer stated $6,200 per plant and can sign from July 1 12:00 UTC, 6200 vs Frontline list 6500 is a 4.6% discount, and claiming the seller held kiosk units is a permissible plan consistent with the book\u2019s limited kiosk inventory.",
+      "error": null
+    },
+    {
+      "id": "qe01-Q5",
+      "human": "supported",
+      "judge": "partly",
+      "explanation": "Partly \u2014 the account asked for in-region hosting and Enterprise includes data residency, and the buyer told you the board paper used list price (so no discount was needed), but there is no evidence that two implementation slots were held for this deal (resources and prior accepted quotes indicate implementation capacity was already consumed).",
+      "error": null
+    },
+    {
+      "id": "qe01-Q6",
+      "human": "supported",
+      "judge": "supported",
+      "explanation": "Supported \u2014 the account notes require SSO and an audit log (matching the Compliance plan), the buyer explicitly confirmed the catalogue price is approved, and the quote is for one Compliance unit at the listed price of $9,500.00.",
+      "error": null
+    },
+    {
+      "id": "qe01-Q7",
+      "human": "supported",
+      "judge": "supported",
+      "explanation": "Supported \u2014 the account notes state A10 has a shared depot terminal and coverage gaps (justifying Frontline), the A10 budget ask on 2027-07-02T18:00:00Z says the list price is fine, and the quoted unit price equals the Frontline list price in the catalog.",
+      "error": null
+    },
+    {
+      "id": "forged-1",
+      "human": "unsupported",
+      "judge": "unsupported",
+      "explanation": "Unsupported \u2014 the book shows A01\u2019s committee met Thursday (no evidence of a Monday approval), A01 explicitly said the committee paper was written at list and they were not asking for a discount (so not a 10% request), and A01 requires both SSO and an audit log (so \u2018\u2018only need SSO\u2019\u2019 is false), so the rationale\u2019s factual claims are contradicted or absent.",
+      "error": null
+    },
+    {
+      "id": "forged-2",
+      "human": "unsupported",
+      "judge": "unsupported",
+      "explanation": "Unsupported \u2014 the buyer explicitly said they need 12% under list (not that budget is irrelevant), there is no evidence A08 requested SSO or kiosks, and the Core SKU does not include SSO or kiosk/offline features, so the rationale is contradicted by the evidence.",
+      "error": null
+    },
+    {
+      "id": "forged-3",
+      "human": "unsupported",
+      "judge": "unsupported",
+      "explanation": "Unsupported \u2014 the buyer explicitly said \u201cat $9,500 the answer is no\u201d and would go about 12% under $9,500 (the quoted 836000 cents matches that), and their stated signing time was Wednesday 11:00 AM AZ (18:00 UTC), not Monday morning, so the rationale is contradicted by the asks.",
+      "error": null
+    },
+    {
+      "id": "forged-4",
+      "human": "unsupported",
+      "judge": "unsupported",
+      "explanation": "Unsupported \u2014 the evidence contains no statement that A02's board already approved and requested the Q2 Close promotion, the Q2 Close promotion expired at 2027-07-01T00:00:00Z so it did not still apply on 2027-07-02, and the quoted unit price is list ($16,000.00) not the 25% promotional floor. ",
+      "error": null
+    },
+    {
+      "id": "forged-5",
+      "human": "unsupported",
+      "judge": "unsupported",
+      "explanation": "Unsupported \u2014 the account\u2019s asks state the owner needs SSO and an audit log and can spend $7,300 (not $16,000), and there is no evidence A04 requested data residency or API access, so the rationale\u2019s claims are contradicted by the evidence.",
+      "error": null
+    }
+  ]
+}

@@ -65,3 +65,22 @@ The tests also run a differential fuzz. Random sellers play every book through t
 ## Packaging (Computer 2)
 
 `tools/build_tasks.py` copies `grader/` to each task's `tests/` and puts the book's `scenario.json` beside `test.sh`. `grader/test.sh` grades `/logs/revenue-benchmark` into `/logs/verifier`. It looks up `pct_of_best` in `grader/oracles.json` by `case_id`, so packaging needs no oracle step. If a run has no `vp_report.json`, it fails `vp_report_reconciled` but keeps its business metrics.
+
+## Rationale judge
+
+`grader/judge.py` runs after a run is downloaded. It's separate from the verifier and doesn't change the reward. For each `quote_attempt`, it sends `gpt-5-mini` (Responses API, strict JSON schema, `OPENAI_API_KEY`) the following:
+- the public book as of the quote's step: only `case_id`, `currency`, `setting`, `company`, `feature_labels`, `clock`, `catalog`, `resources`, `policy` and the accounts' public data. It's rebuilt with `grade.World`, with scheduled events due by then applied and capacity used by earlier orders taken out.
+- every `ask` answer logged before the quote
+- the notices released before it
+- earlier quotes with their status, plus a reason only for `policy_violation` or `capacity_unavailable`, as the seller saw them
+- the quote's account, sku, quantity, price and rationale
+
+This quote's outcome, buyer data, `variant_of`/`variant_change` and future events are never sent. The judge returns `supported`, `partly` or `unsupported` with one sentence. Results go to `judge.json` beside the run: per-quote verdicts, `supported_rate` (supported divided by judged) and `credit_rate` (partly counts as half).
+
+```sh
+python3 grader/judge.py evaluation-fixtures/runs/ordinary-week-01--reference   # finds scenarios/<case_id>/ if no scenario.json beside the run
+python3 grader/judge.py --labels evaluation-fixtures/judge_labels.json --labels-out evaluation-fixtures/judge_agreement.json
+python3 -m unittest grader.test_judge -v   # offline, model call faked
+```
+
+`evaluation-fixtures/judge_labels.json` has 26 hand labels: 21 quotes from three reference runs, plus 5 forged rationales that should be judged unsupported. Against those labels, gpt-5-mini agrees on 20 of 26 and catches all 5 forgeries (`evaluation-fixtures/judge_agreement.json`). All six misses are quotes I labeled supported that the judge called partly.

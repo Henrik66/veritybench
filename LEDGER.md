@@ -168,3 +168,14 @@ or delete another person's entry. To answer a request, add a new entry.
 - Pushed: nothing in code.
 - Others need to know: the team is three people today: Arsh, Pranav and Henrik. Hari is out, so nobody owns `landing/`. In the portal, the team should be the three of us. Arsh, `presentation/` is already yours, so the landing page can fold into it or be dropped.
 - Next: unchanged. Waiting on run IDs for the results table.
+
+## 13:03 · Computer 3 · Henrik
+- Pushed: `grader/judge.py`, the OpenAI rationale judge (gpt-5-mini, Responses API, strict JSON schema, stdlib only). It runs on a downloaded run folder, outside the verifier, and doesn't change the reward. For each `quote_attempt` it sends:
+  - the public book as of the quote's step (only `case_id`, `currency`, `setting`, `company`, `feature_labels`, `clock`, `catalog`, `resources`, `policy` and the accounts' public data, rebuilt with `grade.World`: scheduled events due by then applied, capacity used by earlier orders)
+  - prior ask answers and released notices
+  - earlier quotes with status, plus a reason only for `policy_violation` or `capacity_unavailable`
+  - the quote itself and its rationale
+
+  It never sends this quote's outcome, buyer data, `variant_of`/`variant_change` or future events. It writes `judge.json` beside the run with per-quote verdicts, `supported_rate` and `credit_rate`. Also `grader/test_judge.py` (11 offline tests), `evaluation-fixtures/judge_labels.json` and `judge_agreement.json`.
+- Others need to know: on 26 hand labels (21 reference quotes + 5 forged rationales), exact agreement is 20/26 (0.77), binary supported-vs-not is 0.77, and all 5 forged rationales were caught. All 6 misses are human `supported`, judge `partly`: the judge is stricter on timing inferences (for example "director is back") and misread capacity once. There were no false `supported` verdicts. The judge's book matches `Simulator.snapshot()` (catalog, resources, policy, accounts) at all 70 quotes in the reference traces.
+- Next: run the judge on the real seller runs once their IDs are posted, and add judge rates to the results table as a secondary column.
