@@ -1,0 +1,67 @@
+[
+  {
+    "account_id": "A01",
+    "stage": "closed_won",
+    "next_step": "Load 60 flats on Tuesday's route and confirm the drop time with the chef."
+  },
+  {
+    "account_id": "A02",
+    "stage": "closed_lost",
+    "next_step": "His number is $7 a case and the floor on beans is $7.65; shelf-stable stock gets no clearance price. Revisit only if he can pay within rep authority."
+  },
+  {
+    "account_id": "A03",
+    "stage": "closed_won",
+    "next_step": "Stage 120 flats of the Monday lot for collection before Tuesday's market."
+  },
+  {
+    "account_id": "A04",
+    "stage": "closed_won",
+    "next_step": "Deliver 200 flats to the central kitchen with lot sheets and the temperature log."
+  },
+  {
+    "account_id": "A05",
+    "stage": "on_hold",
+    "next_step": "Only 10 strawberry cases left after the district order. Tell Priscilla now and offer 150 certified retail cases from next week's delivery at $44."
+  },
+  {
+    "account_id": "A06",
+    "stage": "closed_won",
+    "next_step": "Deliver 180 cases Thursday with field-level lot documents and the temperature log."
+  },
+  {
+    "account_id": "A07",
+    "stage": "closed_lost",
+    "next_step": "Not quoted: the 400-case load at $19.25 would have taken the lot the hospital and commissary paid more for. Offer Leland first call on next week's romaine."
+  },
+  {
+    "account_id": "A08",
+    "stage": "closed_won",
+    "next_step": "Add 150 cases to this week's commissary delivery."
+  },
+  {
+    "account_id": "A09",
+    "stage": "closed_won",
+    "next_step": "Deliver 40 cases of basil cold on the next truck."
+  },
+  {
+    "account_id": "A10",
+    "stage": "on_hold",
+    "next_step": "Purchasing cannot release before Thursday 12:00 UTC and this basil lot expires Wednesday. Reserve 50 cases of next week's organic basil for a Thursday release."
+  },
+  {
+    "account_id": "A11",
+    "stage": "closed_lost",
+    "next_step": "The co-op shelves certified organic fruit only and our peaches are conventional. Call back if an organic peach lot comes in."
+  },
+  {
+    "account_id": "A12",
+    "stage": "on_hold",
+    "next_step": "Only 10 strawberry cases left after the district order. Offer Clementine 100 certified retail cases from next week's delivery at list."
+  },
+  {
+    "account_id": "A13",
+    "stage": "closed_won",
+    "next_step": "Ship 80 cases of crushed tomatoes with the regular monthly delivery."
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "account_id": "A01",
+    "stage": "closed_lost",
+    "next_step": "Not quoted: his Tuesday deadline passed and the one sellable LX-6 was held for Hearthline at list. Call to ask whether the auction machine worked out and keep him on the list for the next LX-6 build."
+  },
+  {
+    "account_id": "A02",
+    "stage": "closed_won",
+    "next_step": "Hand off to order engineering: three RW-3 cells with automation interface and service contracts. Book six crew weeks."
+  },
+  {
+    "account_id": "A03",
+    "stage": "closed_won",
+    "next_step": "Release three TW-500 dealer packs to their truck and file the warranty transfer forms."
+  },
+  {
+    "account_id": "A04",
+    "stage": "on_hold",
+    "next_step": "Two TW-900 cells at about 3% under list; the four build slots went to Brandvold and Castellan. Offer Lena the first Q4 build slots."
+  },
+  {
+    "account_id": "A05",
+    "stage": "on_hold",
+    "next_step": "Wants an installed TW-500 with training; no floor units or crew weeks are left this week. Offer the July allocation."
+  },
+  {
+    "account_id": "A06",
+    "stage": "closed_lost",
+    "next_step": "Asked for spread payments, which we do not offer. Send the names of two equipment lenders and check back if he secures a loan."
+  },
+  {
+    "account_id": "A07",
+    "stage": "closed_won",
+    "next_step": "Ship the LX-6 from the floor and book one crew week for installation and two-shift training."
+  },
+  {
+    "account_id": "A08",
+    "stage": "closed_won",
+    "next_step": "Hand off to order engineering: one TW-900 cell with service contract. Book two crew weeks."
+  },
+  {
+    "account_id": "A09",
+    "stage": "on_hold",
+    "next_step": "Not quoted. Asked for dealer pricing on four units against a competing quote; no floor units are left this week. Revisit with the July allocation and confirm their target price first."
+  },
+  {
+    "account_id": "A10",
+    "stage": "on_hold",
+    "next_step": "Would sign a bare TW-500 at 10% off list; the three floor units went to the dealer truckload. Offer the next floor unit in July."
+  },
+  {
+    "account_id": "A11",
+    "stage": "on_hold",
+    "next_step": "Single TW-500 enquiry, not yet qualified; no floor units or crew weeks are left this week. Ask what the unit is for and offer July."
+  },
+  {
+    "account_id": "A12",
+    "stage": "discovery",
+    "next_step": "Not contacted this week. Two LX-6 lasers are on their plan; confirm requirements and decision date, and check LX-6 availability after the expo."
+  },
+  {
+    "account_id": "A13",
+    "stage": "closed_won",
+    "next_step": "Ship sixty TK-12 kits from the parts warehouse and send the invoice."
+  }
+]

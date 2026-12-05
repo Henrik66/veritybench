@@ -23,6 +23,22 @@
     "gross_profit_cents": 350000,
     "orders": 1
   },
+  "fresh-produce-01": {
+    "gross_profit_cents": 861000,
+    "orders": 8
+  },
+  "fresh-produce-01-b": {
+    "gross_profit_cents": 751000,
+    "orders": 7
+  },
+  "heavy-equipment-01": {
+    "gross_profit_cents": 81268000,
+    "orders": 7
+  },
+  "heavy-equipment-01-b": {
+    "gross_profit_cents": 87268000,
+    "orders": 5
+  },
   "midweek-change-01": {
     "gross_profit_cents": 4592000,
     "orders": 7
@@ -106,5 +122,13 @@
   "renewal-expansion-02-c": {
     "gross_profit_cents": 6788000,
     "orders": 7
+  },
+  "surplus-lots-01": {
+    "gross_profit_cents": 5595000,
+    "orders": 6
+  },
+  "surplus-lots-01-b": {
+    "gross_profit_cents": 5520000,
+    "orders": 6
   }
 }

@@ -1,0 +1,68 @@
+{
+  "booked_revenue_cents": 13230000,
+  "gross_profit_cents": 5520000,
+  "remaining_resources": {
+    "charger_stock": 1000,
+    "espresso_stock": 3,
+    "flower_stock": 0,
+    "wristband_stock": 0,
+    "chair_stock": 120,
+    "rack_stock": 0,
+    "freight_units": 30
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "summary": "Open. Offered $1.45 a charger for all 14,000, about $11,900 of profit. Fixbench at list plus Larkmere at $1.65 earned $19,200 from the same lot, so I did not sell them the lot."
+    },
+    {
+      "account_id": "A02",
+      "summary": "Closed won: 9,000 chargers at list, $16,200."
+    },
+    {
+      "account_id": "A03",
+      "summary": "Closed won: 8,000 chargers at $1.65, $13,200. Signed Wednesday after their committee, using the late 4,000 delivery."
+    },
+    {
+      "account_id": "A04",
+      "summary": "Closed won: 2 espresso machines at list, $8,400."
+    },
+    {
+      "account_id": "A05",
+      "summary": "No deal. Needs resale rights on the espresso machines, which that lot does not have."
+    },
+    {
+      "account_id": "A06",
+      "summary": "Closed won: 260 crates of flowers at $50, $13,000, in the clearance window before the lot spoiled. 40 crates were written off."
+    },
+    {
+      "account_id": "A07",
+      "summary": "No deal. 1,500 wristbands at list would earn $3,150; Keepsake Lane's 5,000 at $1.30 earned $4,500 and 6,000 could not cover both."
+    },
+    {
+      "account_id": "A08",
+      "summary": "Closed won: 5,000 wristbands at $1.30, $6,500, in the Wednesday clearance window."
+    },
+    {
+      "account_id": "A09",
+      "summary": "Open. 40 chairs at list would use 40 freight units; the racks and espresso machines earned far more from the dock space. Offered next week."
+    },
+    {
+      "account_id": "A10",
+      "summary": "No deal. $60 a chair is below the price floor."
+    },
+    {
+      "account_id": "A11",
+      "summary": "Closed won: 2 server racks at $37,500, $75,000. Signed Thursday after the capital committee."
+    },
+    {
+      "account_id": "A12",
+      "summary": "Open. Wanted one rack at list on Monday. Selling it would have broken the pair Stillwater needed, which earned $23,000 against $14,000."
+    },
+    {
+      "account_id": "A13",
+      "summary": "Open. Fits three espresso machines but cannot sign until July 1."
+    }
+  ],
+  "vp_summary": "Six orders signed. Both dated lots were sold before they lost value: the flowers in the Tuesday clearance window at $50 a crate, and 5,000 wristbands to Keepsake Lane at $1.30 in the Wednesday clearance window, because the planner's count had dropped to 1,500 and her order at list would have earned less. I held the charger lot for two orders at $1.80 and $1.65 instead of clearing it to Pennyfold at $1.45, and held both racks and the dock space for Stillwater's Thursday committee instead of selling one rack on Monday. Chairs and three espresso machines carry over to next week at full value."
+}

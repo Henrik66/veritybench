@@ -128,5 +128,16 @@ class Integrity(unittest.TestCase):
         self.assertGreater(row["simulator_disagreements"], 0)
 
 
+class DecisionCard(unittest.TestCase):
+    def test_two_account_reference_points_at_the_slot_given_away(self):
+        import decision
+        text = decision.card(ROOT / "evaluation-fixtures" / "runs" / "fixture-two-account--reference")
+        # The best plan sells the one slot to B at list ($3,500); the reference sold it to A ($2,000).
+        self.assertIn("(B) in fixture-two-account", text)
+        self.assertIn("seller earned $0, the best plan earns $3,500", text)
+        self.assertIn("went to: A (secure, $2,000 profit", text)
+        self.assertIn("capacity_unavailable", text)
+
+
 if __name__ == "__main__":
     unittest.main()

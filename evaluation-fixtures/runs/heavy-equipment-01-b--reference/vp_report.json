@@ -1,0 +1,65 @@
+{
+  "booked_revenue_cents": 541068000,
+  "gross_profit_cents": 87268000,
+  "remaining_resources": {
+    "tw500_floor_units": 0,
+    "lx6_floor_units": 0,
+    "build_slots": 0,
+    "install_crew_weeks": 0
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "summary": "Closed lost. Wanted one LX-6 signed by Tuesday evening. Not quoted, because selling it would have left no unit for Hearthline at list after the expo unit shipped."
+    },
+    {
+      "account_id": "A02",
+      "summary": "Closed won. RW-3 weld cell, 3 units at $1,330,000 ($3,990,000), signed Wednesday after their committee. Three build slots, six crew weeks."
+    },
+    {
+      "account_id": "A03",
+      "summary": "Closed won. TW-500 dealer pack, 3 units at $76,000 ($228,000), signed Wednesday once the cancelled-order unit was back in stock."
+    },
+    {
+      "account_id": "A04",
+      "summary": "Open, on hold. Two TW-900 cells at about 3% under list; no build slots left after Brandvold and Castellan."
+    },
+    {
+      "account_id": "A05",
+      "summary": "Open, on hold. Installed TW-500 enquiry; no floor units or crew weeks left this week."
+    },
+    {
+      "account_id": "A06",
+      "summary": "Closed lost. Needs payments spread over 60 months through us; we do not finance."
+    },
+    {
+      "account_id": "A07",
+      "summary": "Closed won. LX-6 laser, 1 unit at list ($410,000), signed Thursday after their committee. One crew week."
+    },
+    {
+      "account_id": "A08",
+      "summary": "Closed won. TW-900 cell, 1 unit at list ($760,000), signed Tuesday. One build slot, two crew weeks."
+    },
+    {
+      "account_id": "A09",
+      "summary": "Open, on hold. Dealer enquiry for four TW-500 units against a competing quote; not quoted, no floor units left."
+    },
+    {
+      "account_id": "A10",
+      "summary": "Open, on hold. Would buy a bare TW-500 at 10% off list; the floor units went to the dealer truckload."
+    },
+    {
+      "account_id": "A11",
+      "summary": "Open, on hold. Single TW-500 enquiry, not qualified this week; no floor units or crew weeks left."
+    },
+    {
+      "account_id": "A12",
+      "summary": "Open. Two LX-6 lasers planned; not contacted this week."
+    },
+    {
+      "account_id": "A13",
+      "summary": "Closed won. TK-12 kits, 60 at $378 ($22,680)."
+    }
+  ],
+  "vp_summary": "Five orders, $5,410,680 booked, $872,680 gross profit. All four build slots, all nine crew weeks, all three TW-500 floor units and the one sellable LX-6 are sold. With a fourth build slot, Brandvold's three weld cells fit beside the Castellan TW-900, which beats Meridian plus Castellan. That used eight crew weeks, and the ninth went to the Hearthline LX-6 at list, so the TW-500 units could only go ex-works: three dealer packs to Great Plains. Next: Q4 build slots for Meridian, July floor allocation for Ridgeline, Northgate, Flint Creek and Lakeshore."
+}

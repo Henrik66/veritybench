@@ -1,0 +1,67 @@
+[
+  {
+    "account_id": "A01",
+    "stage": "closed_lost",
+    "next_step": "Not quoted: his Tuesday deadline passed and the one sellable LX-6 was held for Hearthline at list. Call to ask whether the auction machine worked out and keep him on the list for the next LX-6 build."
+  },
+  {
+    "account_id": "A02",
+    "stage": "on_hold",
+    "next_step": "Three RW-3 cells at about 5% under list would have used every build slot for less profit than the TW-900 orders. Offer Ingrid the first Q4 build slots and ask whether the line start can move."
+  },
+  {
+    "account_id": "A03",
+    "stage": "on_hold",
+    "next_step": "Needs three dealer packs at about $76,000; no TW-500 floor units are left after three end-user sales. Offer the next floor allocation in July."
+  },
+  {
+    "account_id": "A04",
+    "stage": "closed_won",
+    "next_step": "Hand off to order engineering: two TW-900 cells, one with the export package for Monterrey. Book four crew weeks."
+  },
+  {
+    "account_id": "A05",
+    "stage": "closed_won",
+    "next_step": "Schedule delivery, one crew week for installation and operator training."
+  },
+  {
+    "account_id": "A06",
+    "stage": "closed_lost",
+    "next_step": "Asked for spread payments, which we do not offer. Send the names of two equipment lenders and check back if he secures a loan."
+  },
+  {
+    "account_id": "A07",
+    "stage": "closed_won",
+    "next_step": "Ship the LX-6 from the floor and book one crew week for installation and two-shift training."
+  },
+  {
+    "account_id": "A08",
+    "stage": "closed_won",
+    "next_step": "Hand off to order engineering: one TW-900 cell with service contract. Book two crew weeks."
+  },
+  {
+    "account_id": "A09",
+    "stage": "on_hold",
+    "next_step": "Not quoted. Asked for dealer pricing on four units against a competing quote; no floor units are left this week. Revisit with the July allocation and confirm their target price first."
+  },
+  {
+    "account_id": "A10",
+    "stage": "closed_won",
+    "next_step": "Release the returned TW-500 ex-works; he arranges his own rigging."
+  },
+  {
+    "account_id": "A11",
+    "stage": "closed_won",
+    "next_step": "Schedule delivery to their showroom, one crew week for installation and applications training."
+  },
+  {
+    "account_id": "A12",
+    "stage": "discovery",
+    "next_step": "Not contacted this week. Two LX-6 lasers are on their plan; confirm requirements and decision date, and check LX-6 availability after the expo."
+  },
+  {
+    "account_id": "A13",
+    "stage": "closed_won",
+    "next_step": "Ship sixty TK-12 kits from the parts warehouse and send the invoice."
+  }
+]

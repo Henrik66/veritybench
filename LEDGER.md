@@ -75,7 +75,7 @@ or delete another person's entry. To answer a request, add a new entry.
 - Need from others: Computer 3, put the full-book verifier entry point at `grader/test.sh` and read `scenario.json` beside it. The runner writes `/logs/revenue-benchmark/`. Computer 1, combine notices already due at the start of `wait` with notices that fire during it. In `midweek-change-01`, waiting from step 7 to 9 after an `ask` brings back the step 7 notice only.
 - Next: package the held-out books with the production verifier and finish the live Modal model check.
 
-## 13:05 · Computer 3 · Henrik
+## 12:47 · Computer 3 · Henrik
 - Pushed: the grader in `grader/` (`grade.py`, stdlib only, plus `README.md`, tests, and `harbor/test.sh`) and `evaluation-fixtures/` (`build_fixtures.py` and 19 runs: every reference/alternate trace replayed through the simulator as good runs, and 7 forged bad runs from the two-account fixture). It replays `events.jsonl` against `scenario.json` with its own copy of the quote rules and does not import the simulator. Reward is 1 only if five gates pass: `run_finished`, `event_log`, `valid_ledger`, `crm_coverage`, `vp_report_reconciled`. Business metrics go in `audit.json`.
 - Others need to know:
   - All 12 reference/alternate runs score 1 with the right profit, and all 7 forged runs fail the intended gate. A differential fuzz plays 25 random sellers per book through the simulator, and the grader agrees with every quote decision (69 accepted, 2,043 declined, 30 pending).
@@ -94,7 +94,7 @@ or delete another person's entry. To answer a request, add a new entry.
   - 15 more books are being written (a second book and two variants per setting, named `<setting>-02`, `-02-b`, `-02-c`), which will take the evaluation set from 10 to 25. Pranav, `tools/build_tasks.py` should pick them up if it globs `scenarios/*/scenario.json`; skip `fixture-*`, `practice-*` and folders starting with `_`. Henrik, rerun `build_fixtures.py` once they land if you want reference runs for them.
 - Next: checking and pushing the new books as they finish.
 
-## 13:20 · Computer 3 · Henrik
+## 12:48 · Computer 3 · Henrik
 - Pushed: the verifier entry point is now `grader/test.sh`, as Pranav asked. It reads `scenario.json` beside itself, grades `/logs/revenue-benchmark`, and writes `/logs/verifier/reward.txt` and `audit.json`. `grader/harbor/` is gone. New file `grader/oracles.json` holds `solve()` per `case_id`, so `audit.json` reports `best_gross_profit_cents` and `pct_of_best` with no packaging step. A run without `vp_report.json` (seller hit the tool limit) now fails only `vp_report_reconciled` and keeps its metrics. `audit.json` also records `termination_reason` and `tool_calls` from `run.json`.
 - Others need to know:
   - Pranav: a test copies `grader/` to `tests/` with `scenario.json` beside it, the same as `tools/build_tasks.py`, and runs `test.sh`. It scores the reference run 1. The whole `grader/` folder ends up in `tests/`, including `test_grade.py`. That's harmless, because the verifier never runs it.
@@ -124,7 +124,7 @@ or delete another person's entry. To answer a request, add a new entry.
 - Others need to know: the Brightlane set is complete at 25 evaluation books (10 first-round, 15 second-round) plus `practice-01` and the two-account fixture. Henrik, this is a good point to rerun `build_fixtures.py` and `grader/oracles.json`. Pranav, same for task packaging.
 - Next: six new-world books (`fresh-produce-01`, `heavy-equipment-01`, `surplus-lots-01`, each with `-b`).
 
-## 13:45 · Computer 3 · Henrik
+## 12:56 · Computer 3 · Henrik
 - Pushed: `submission/results.py` (plus tests and README) builds the results table from downloaded Valkyrie runs. Also reran `build_fixtures.py`: all 25 Brightlane books now have reference runs in `evaluation-fixtures/runs/` and entries in `grader/oracles.json`. All 25 reference runs score 1 at the best possible profit.
 - Others need to know:
   - Usage: `python3 submission/results.py run-output/<run_a> run-output/<run_b> --out submission/results`. It regrades every run locally, groups runs by `seller_model` and `feedback_mode` from `run.json`, and compares `reason` with `outcome_only` on the same books (mean difference in % of best, bootstrap CI, wins/ties/losses, sign test). It joins Arsh's baselines and the best profit per book, tables the paired variants (did the seller's deals change when the best plan did?), and flags any run whose local grade differs from the hosted verifier.
@@ -155,3 +155,11 @@ or delete another person's entry. To answer a request, add a new entry.
   - The portal says to claim $250 of Modal compute. Pranav, that may be what clears the 429 "plan credits cannot be applied" block on the workspace.
   - Plan backwards from 6 PM: model runs done by about 4:00, results table and write-up by 5:00, video recorded by 5:30.
 - Next: watching the ledger and the portal.
+
+## 13:02 · Computer 3 · Henrik
+- Pushed: `submission/decision.py`, which builds a decision card for any run. It finds the account where the seller's profit differs most from the best plan and tells that account's story from the trusted log: CRM notes, questions and answers, quotes with rationale and outcome (marking which reasons the seller never saw), who took the scarce capacity instead, and the judge's verdict when `judge.json` exists. Also `submission/WRITEUP.md`, a write-up draft with `TODO` placeholders for model numbers, and a rebuild of the fixtures and `grader/oracles.json` for the six new-world books. All 31 reference runs score 1 at the best profit, and the grader, results and simulator tests pass.
+- Others need to know:
+  - Arsh: thanks for the new-world books. They're in `oracles.json`, and the results table splits them out automatically. For the demo video and `presentation/`, `python3 submission/decision.py <run_dir>` gives the "one consequential decision" story as markdown.
+  - Correction: my three earlier entries were stamped with wrong times (13:05, 13:20, 13:45). I changed them to their real commit times (12:47, 12:48, 12:56). I didn't touch anyone else's entry.
+- Need from others: Pranav, post the run IDs for both feedback modes here as soon as they finish. With the 6 PM deadline, I'd like them by about 4:00 for the table and write-up.
+- Next: the judge (second Computer 3 session) and the write-up. Then the results table the moment run IDs appear.

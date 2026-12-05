@@ -1,0 +1,67 @@
+[
+  {
+    "account_id": "A01",
+    "stage": "on_hold",
+    "next_step": "Would take 14,000 chargers at $1.45, but two smaller orders at $1.80 and $1.65 earned more from the same stock. Offer the 1,000 chargers left over, or the next charger lot."
+  },
+  {
+    "account_id": "A02",
+    "stage": "closed_won",
+    "next_step": "Ship 9,000 boxed chargers by courier to the Fixbench depot."
+  },
+  {
+    "account_id": "A03",
+    "stage": "closed_won",
+    "next_step": "Ship 8,000 boxed chargers by courier for the July room rollout."
+  },
+  {
+    "account_id": "A04",
+    "stage": "closed_won",
+    "next_step": "Book delivery of two espresso machines and send the warranty papers."
+  },
+  {
+    "account_id": "A05",
+    "stage": "closed_lost",
+    "next_step": "Needs written resale rights, which the refurbished espresso machines do not carry. Call if a lot with resale rights comes in."
+  },
+  {
+    "account_id": "A06",
+    "stage": "closed_won",
+    "next_step": "Load 260 crates on the Wednesday morning chilled run to the Greenway depot."
+  },
+  {
+    "account_id": "A07",
+    "stage": "closed_lost",
+    "next_step": "Needed 1,500 wristbands at list by Wednesday. The lot could not cover both buyers and Keepsake Lane's 5,000 earned more. Tell the planner today so she can source elsewhere."
+  },
+  {
+    "account_id": "A08",
+    "stage": "closed_won",
+    "next_step": "Courier 5,000 wristbands on the Thursday morning run."
+  },
+  {
+    "account_id": "A09",
+    "stage": "on_hold",
+    "next_step": "Ready to buy 40 chairs at list, but this week's dock freight went to the racks and espresso machines. Chairs keep their value: offer the first truck next week."
+  },
+  {
+    "account_id": "A10",
+    "stage": "closed_lost",
+    "next_step": "Trade price of $60 a chair is below the $76 floor. Revisit only if clearance authority is granted on chairs."
+  },
+  {
+    "account_id": "A11",
+    "stage": "closed_won",
+    "next_step": "Book the freight for both racks and send the warranty and safety certification documents."
+  },
+  {
+    "account_id": "A12",
+    "stage": "on_hold",
+    "next_step": "Would pay list for one rack, but the pair went to Stillwater as a matched lot. Call when the next rack lot arrives."
+  },
+  {
+    "account_id": "A13",
+    "stage": "on_hold",
+    "next_step": "Cannot sign before July 1 when the new fiscal year opens. Three espresso machines remain: quote three at up to $4,000 each on July 1."
+  }
+]

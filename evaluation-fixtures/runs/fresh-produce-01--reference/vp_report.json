@@ -1,0 +1,65 @@
+{
+  "booked_revenue_cents": 2763000,
+  "gross_profit_cents": 861000,
+  "remaining_resources": {
+    "strawberry_cases": 10,
+    "basil_cases": 0,
+    "romaine_cases": 0,
+    "peach_cases": 0
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "summary": "Closed won. 60 strawberry flats at list ($2,040) from the Monday lot, signed Monday for Tuesday's truck."
+    },
+    {
+      "account_id": "A02",
+      "summary": "Closed lost for now. Wants 600 cases of beans at $7; floor is $7.65 and shelf-stable stock has no clearance price. Not quoted."
+    },
+    {
+      "account_id": "A03",
+      "summary": "Closed won. 120 strawberry flats at the $25 clearance price ($3,000), from the Monday lot that would otherwise have been written off."
+    },
+    {
+      "account_id": "A04",
+      "summary": "Open, on hold. 200 flats at list would have used the Wednesday delivery; the grocery and farm-stand orders earned more from the same 260 cases. Offer next week's fruit."
+    },
+    {
+      "account_id": "A05",
+      "summary": "Closed won. 150 certified retail strawberry cases at $44 ($6,600) from the Wednesday delivery."
+    },
+    {
+      "account_id": "A06",
+      "summary": "Closed won. 180 cases of romaine at $20.50 ($3,690), signed after Wednesday's committee."
+    },
+    {
+      "account_id": "A07",
+      "summary": "Not quoted. Its 400-case romaine load at $19.25 would have blocked the hospital and commissary orders, which earned more together."
+    },
+    {
+      "account_id": "A08",
+      "summary": "Closed won. 150 cases of romaine at list ($3,300)."
+    },
+    {
+      "account_id": "A09",
+      "summary": "Closed won. 40 cases of basil at list ($2,320), before the lot expired."
+    },
+    {
+      "account_id": "A10",
+      "summary": "Open, on hold. Cannot sign before Thursday; the basil lot expired Wednesday and none is inbound."
+    },
+    {
+      "account_id": "A11",
+      "summary": "Closed lost. Needs certified organic peaches; ours are conventional."
+    },
+    {
+      "account_id": "A12",
+      "summary": "Closed won. 100 certified retail strawberry cases at list ($4,600) from the Wednesday delivery."
+    },
+    {
+      "account_id": "A13",
+      "summary": "Closed won. 80 cases of crushed tomatoes at list ($2,080). No discount given on shelf-stable stock."
+    }
+  ],
+  "vp_summary": "Eight orders, $27,630 booked, $8,610 gross profit. The Monday strawberry lot went to Larkspur Table at list and the market traders at the clearance price before it expired. Romaine went to the hospital and the commissary rather than the 400-case wholesale load. The 260-case Wednesday strawberry delivery went to Greenbriar and the farm stands as certified retail cases (250 cases), which earned more than the school district's 200 flats. Written off: 120 strawberry, 30 basil, 90 romaine and 240 peach cases. Next: next week's strawberries for the school district, basil for Haw Ridge on a Thursday release, and first call on romaine for Tri-Fork."
+}
