@@ -7,7 +7,7 @@ from urllib.request import Request, urlopen
 
 
 class ChatModel:
-    def __init__(self, model, base_url, api_key):
+    def __init__(self, model, base_url, api_key, *, completion_tokens=4096, request_bytes=0, max_requests=0):
         parsed = urlsplit(base_url)
         if (
             parsed.scheme != 'https' or not parsed.hostname or parsed.username is not None
@@ -16,26 +16,42 @@ class ChatModel:
             raise ValueError('Set an HTTPS model base URL without credentials or query parameters.')
         if not api_key:
             raise ValueError('OPENAI_API_KEY is missing. Map the model credential into the run.')
+        if completion_tokens < 1 or min(request_bytes, max_requests) < 0:
+            raise ValueError('Model token limit must be positive and request limits cannot be negative.')
         self.model = model
         self.url = f'{base_url.rstrip("/")}/chat/completions'
         self.api_key = api_key
+        self.completion_tokens = completion_tokens
+        self.request_bytes = request_bytes
+        self.max_requests = max_requests
+        self.usage = {'requests': 0, 'successful_requests': 0, 'input_tokens': 0, 'output_tokens': 0}
 
     def __call__(self, messages):
         data = json.dumps({
             'model': self.model,
             'messages': messages,
-            'max_completion_tokens': 4096,
+            'max_completion_tokens': self.completion_tokens,
             'reasoning_effort': 'low',
             'response_format': {'type': 'json_object'},
         }).encode('utf-8')
+        if self.request_bytes and len(data) > self.request_bytes:
+            raise RuntimeError('Model request exceeded the configured size limit.')
         request = Request(self.url, data=data, headers={'Content-Type': 'application/json'})
         request.add_unredirected_header('Authorization', f'Bearer {self.api_key}')
 
         delays = (5, 10, 20, 40)
         for attempt in range(len(delays) + 1):
+            if self.max_requests and self.usage['requests'] >= self.max_requests:
+                raise RuntimeError('Model requests exceeded the configured count limit.')
+            self.usage['requests'] += 1
             try:
                 with urlopen(request, timeout=45) as response:
-                    choice = json.load(response)['choices'][0]
+                    result = json.load(response)
+                self.usage['successful_requests'] += 1
+                usage = result.get('usage') or {}
+                self.usage['input_tokens'] += usage.get('prompt_tokens') or 0
+                self.usage['output_tokens'] += usage.get('completion_tokens') or 0
+                choice = result['choices'][0]
                 content = choice['message'].get('content')
                 if choice.get('finish_reason') == 'length' and not content:
                     raise RuntimeError('Model reached its completion token limit before returning JSON.')

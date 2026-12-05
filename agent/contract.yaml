@@ -5,6 +5,8 @@ allow_provider_tools: false
 run_cmd: >-
   PYTHONPATH=/bundle/revenue-seller python3 -m seller.run "{problem_statement_path}"
   --model "{model}" --base-url "{base_url}" --feedback-mode "{feedback_mode}"
+  --completion-tokens "{completion_tokens}" --request-bytes "{request_bytes}"
+  --max-requests "{max_requests}"
 final_output: /logs/revenue-benchmark
 defaults:
   model:
@@ -19,3 +21,15 @@ kwargs:
     required: false
     default: outcome_only
     choices: [outcome_only, reason]
+  completion_tokens:
+    type: int
+    required: false
+    default: 4096
+  request_bytes:
+    type: int
+    required: false
+    default: 0
+  max_requests:
+    type: int
+    required: false
+    default: 0

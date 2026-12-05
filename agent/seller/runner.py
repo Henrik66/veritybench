@@ -1,4 +1,5 @@
 import json
+from time import monotonic
 from pathlib import Path
 
 from simulator import ASK_TOPICS
@@ -68,6 +69,7 @@ def evaluate(*, scenario, practice, instruction, simulator, model, model_name, f
         'tool_calls': 0,
     }
     write_json(output / 'run.json', run)
+    start = monotonic()
     try:
         write_json(output / 'crm.json', simulator.crm_records())
         play_book(run, scenario, practice, instruction, simulator, model, output)
@@ -75,6 +77,9 @@ def evaluate(*, scenario, practice, instruction, simulator, model, model_name, f
         run.update(finished=False, termination_reason='runtime_error')
         raise
     finally:
+        run['wall_seconds'] = round(monotonic() - start, 3)
+        if isinstance(getattr(model, 'usage', None), dict):
+            write_json(output / 'model_usage.json', model.usage)
         write_json(output / 'run.json', run)
     return run
 

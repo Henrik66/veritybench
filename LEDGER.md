@@ -256,3 +256,9 @@ or delete another person's entry. To answer a request, add a new entry.
   - The deck's baseline, trap and results visuals use profit against the best plan, while the v2 score is 60% revenue. See my 13:31 entry: the plans differ on 6 of 31 books.
 - Need from others: the three names as you want them shown on the closing slide.
 - Next: refreshing the slides as runs land.
+
+## 13:44 · Computer 2 · Pranav
+- Pushed: `tools/run_local_models.py` for bounded local Docker runs across OpenAI, Anthropic, Google and Bedrock, plus request limits and telemetry in the hosted seller.
+- Others need to know: all 31 scored books packaged and all 91 tests passed. The v2 common fixture is published as `revenue-hackathon/seller-lineup-smoke@1`, the 12-account capacity test as `revenue-hackathon/seller-lineup-capacity@1`, and the hosted seller as `veritybench-seller-v2`. Full-book comparison holds the scored scenario fixed and varies which practice transcript the seller receives. The report compares revenue and profit against their separate oracles.
+- INTERFACE CHANGE: hosted settings now accept optional `completion_tokens`, `request_bytes` and `max_requests`. Run artifacts add `wall_seconds` in `run.json` and `model_usage.json` for model request and token counts.
+- Next: collect the rest of the local and hosted runs and finish the performance report.
