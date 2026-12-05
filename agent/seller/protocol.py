@@ -5,10 +5,12 @@ FIELDS = {
     'get_book': (),
     'ask': ('account_id', 'topic'),
     'quote': ('account_id', 'sku', 'quantity', 'unit_price_cents', 'rationale'),
+    'wait': (),
     'update_account': ('account_id', 'stage', 'next_step'),
     'save_note': ('text',),
     'finish': ('vp_report',),
 }
+OPTIONAL_FIELDS = {'wait': ('steps',)}
 REPORT_FIELDS = ('booked_revenue_cents', 'gross_profit_cents', 'remaining_resources', 'accounts', 'vp_summary')
 
 
@@ -37,12 +39,14 @@ def read_action(text):
     tool, args = value['tool'], value['args']
     if not isinstance(tool, str) or tool not in FIELDS:
         raise ValueError('Choose one of the listed tools.')
-    if not isinstance(args, dict) or args.keys() != set(FIELDS[tool]):
-        fields = ', '.join(FIELDS[tool]) or 'an empty object'
+    required = set(FIELDS[tool])
+    accepted = required.union(OPTIONAL_FIELDS.get(tool, ()))
+    if not isinstance(args, dict) or not required <= args.keys() <= accepted:
+        fields = tool_arguments(tool) or 'an empty object'
         raise ValueError(f'The {tool} tool expects {fields}.')
     for name, item in args.items():
-        if name in {'quantity', 'unit_price_cents'}:
-            minimum = 1 if name == 'quantity' else 0
+        if name in {'quantity', 'unit_price_cents', 'steps'}:
+            minimum = 0 if name == 'unit_price_cents' else 1
             if type(item) is not int or item < minimum:
                 raise ValueError(f'{name} must be an integer of at least {minimum}.')
         elif name != 'vp_report' and (not isinstance(item, str) or not item.strip()):
@@ -50,6 +54,11 @@ def read_action(text):
     if tool == 'finish':
         validate_report(args['vp_report'])
     return value
+
+
+def tool_arguments(tool):
+    fields = (*FIELDS[tool], *(f'{name} (optional)' for name in OPTIONAL_FIELDS.get(tool, ())))
+    return ', '.join(fields)
 
 
 def validate_report(report):

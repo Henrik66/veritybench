@@ -42,11 +42,12 @@ The simulator accepts a scenario and exposes `snapshot()` and `apply(action)`. `
 | `get_book` | None | Reads the current clock, CRM, catalog, policy, and available capacity. |
 | `ask` | `account_id`, `topic` | Returns the permitted answer for that buyer and topic. Start with `requirements`, `quantity`, `budget`, `timeline`, and `approval`. |
 | `quote` | `account_id`, `sku`, `quantity`, `unit_price_cents`, `rationale` | Checks the offer against product fit, price, timing, inventory, and policy. Returns `accepted` with an order ID, `declined`, or `pending`. The short rationale is recorded with the offer. |
+| `wait` | Optional `steps`, default `1` | Advances time without contacting a buyer and returns the new time and any public notices. |
 | `update_account` | `account_id`, `stage`, `next_step` | Records the seller’s CRM stage and next step. A `closed_won` stage requires a signed order. |
 | `save_note` | `text` | Records a trusted `note_saved` event and appends to the run’s `notes.md`. |
 | `finish` | `vp_report` | Saves the report and ends the task. |
 
-Accept one signed order per account. An accepted quote creates the order and deducts capacity together. Pending and declined quotes leave capacity available. A pending quote requires a fresh `quote` at a later step to create an order. Apply each scheduled event once before processing the first action at that step. Each processed `ask` or `quote` advances the clock. The simulator enforces the step and quote limits, assigns event sequence numbers and timestamps, and owns all six actions. The runner enforces the total tool-call limit, reserves one call for `finish`, and numbers the attempts in `trace.jsonl`.
+Accept one signed order per account. An accepted quote creates the order and deducts capacity together. Pending and declined quotes leave capacity available. A pending quote requires a fresh `quote` at a later step to create an order. The simulator applies each scheduled event when due, advances the clock on `ask`, `quote`, and `wait`, and records events for the seven tools. The runner enforces the total tool-call limit, reserves one call for `finish`, and numbers the attempts in `trace.jsonl`.
 
 Example offer and public response
 

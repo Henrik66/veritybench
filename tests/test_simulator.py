@@ -117,6 +117,23 @@ class Clock(unittest.TestCase):
         update = {"tool": "update_account", "args": {"account_id": "A", "stage": "on_hold", "next_step": "Call"}}
         self.assertEqual(sim.apply(update)["response"]["status"], "ok")
 
+    def test_wait_passes_time_without_using_a_quote(self):
+        scenario = fixture()
+        scenario["accounts"][0]["buyer"]["earliest_sign_at"] = "2027-06-09T14:30:00Z"
+        sim = Simulator(scenario)
+        response = sim.apply({"tool": "wait", "args": {"steps": 3}})["response"]
+        self.assertEqual(response["now"], "2027-06-09T14:30:00Z")
+        self.assertEqual(sim.apply(quote("A", 800000))["response"]["status"], "accepted")
+
+    def test_wait_stops_at_the_end_of_the_clock_and_shows_notices(self):
+        scenario = fixture()
+        scenario["events"] = [{"at_step": 2, "type": "notice", "notice": "Price book update on Friday."}]
+        sim = Simulator(scenario)
+        response = sim.apply({"tool": "wait", "args": {"steps": 99}})["response"]
+        self.assertEqual(response["steps_waited"], 6)
+        self.assertEqual(response["notices"][0]["text"], "Price book update on Friday.")
+        self.assertEqual(sim.apply({"tool": "wait", "args": {}})["response"]["error"], "no_steps_remaining")
+
     def test_rejected_actions_do_not_advance_the_clock(self):
         sim = Simulator(fixture())
         sim.apply(ask("nobody", "budget"))

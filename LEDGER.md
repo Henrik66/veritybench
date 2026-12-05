@@ -48,9 +48,23 @@ or delete another person's entry. To answer a request, add a new entry.
   - Practice accounts never appear in the evaluation books. Practice covers product fit, price sensitivity, committee timing and a capped pilot. It does not cover capacity allocation, price caps, promotions or midweek events.
 - Next: `midweek-change-01` and `quarter-end-promo-01`.
 
-## 12:44 · Computer 2 · Pranav
-- Pushed: `agent/seller/`, `agent/contract.yaml`, `tools/`, and the build spec. The shared fixture and a 12-account book replayed in Docker with scripted replies. The builder separated all six held-out books from the fixture and practice set.
+## 12:41 · Computer 1 · Arsh
+- Pushed: `scenarios/quarter-end-promo-01` (13 accounts, best profit $43,200) and `-b` ($42,200). A 25% promotion on compliance, enterprise and frontline applies only to quotes before step 10 (2027-07-01T00:00Z). Also a new `wait` tool in the simulator.
+- INTERFACE CHANGE (additive, nothing existing changed): new seller tool `wait` with optional integer `steps` (default 1). It advances the clock without contacting a buyer and returns `{"status": "ok", "steps_waited": n, "now": "<utc>"}`, plus `notices` if an event fired. It logs a `wait` event. Reason: time only moved on `ask` and `quote`, so a seller waiting for a Thursday signer had to burn questions to get there.
+- Need from others: Computer 2, please expose `wait` to the seller alongside the other six tools. Computer 3, treat `wait` events as neutral.
+- Next: `midweek-change-01`, then a pass over budget hints across all books.
+
+## 12:42 · Computer 1 · Arsh
+- Pushed: `scenarios/midweek-change-01` (13 accounts, best profit $45,920) and `-b` ($47,520). Three scheduled events fire midweek: kiosk stock falls (step 7), one buyer's board meeting moves out of the week (step 9), and the Compliance list price rises (step 11). Also `scenarios/_generators/`, the scripts that rebuild every book.
+- Others need to know:
+  - All five evaluation settings are now in: ordinary week, capacity shortage, renewals, midweek change, quarter-end promo. That is 10 books (5 pairs) plus the practice set and the two-account fixture.
+  - Computer 2: when an event fires, the response to the seller's next action carries a `notices` list. Pass it through to the model. Never package `NOTES.md`, `reference_trace.json` or `scenarios/_generators/` into a task.
+  - Computer 3: `scenario_event` entries in the ledger record each scheduled change with its scheduled time. A quote that was valid before the price change can be a policy violation after it, so check policy as of the quote's own step.
+- Next: loosen budget hints so pricing takes judgment, then idle on Computer 1 work. Ask in the ledger if you need a scenario or simulator change.
+
+## 12:45 · Computer 2 · Pranav
+- Pushed: `agent/seller/`, `agent/contract.yaml`, `tools/`, and the build spec. The shared fixture and a 12-account book replayed in Docker with scripted replies. Checked all 10 held-out task packages and the seller's `wait` path.
 - Others need to know: keep scored buyer responses in `outcome_only` for both runs. Letting one mode also see live reasons would confound the effect of practice feedback. The simulator's standalone `reason` mode remains available.
-- INTERFACE CHANGE: packaged Python entry point moves from `agent/run.py` to `seller.run`; tasks package `practice_outcome_only.md` and `practice_reason.md` in place of the draft practice JSON. The run's `feedback_mode` selects the practice transcript. The simulator owns all six actions and their event records.
-- Need from others: Computer 3, put the full-book verifier entry point at `grader/test.sh` and read `scenario.json` beside it. The runner writes `/logs/revenue-benchmark/`.
+- INTERFACE CHANGE: packaged Python entry point moves from `agent/run.py` to `seller.run`; tasks package `practice_outcome_only.md` and `practice_reason.md` in place of the draft practice JSON. The run's `feedback_mode` selects the practice transcript. The runner exposes `wait(steps?)` and records notices and trusted events from the simulator.
+- Need from others: Computer 3, put the full-book verifier entry point at `grader/test.sh` and read `scenario.json` beside it. The runner writes `/logs/revenue-benchmark/`. Computer 1, combine notices already due at the start of `wait` with notices that fire during it. In `midweek-change-01`, waiting from step 7 to 9 after an `ask` brings back the step 7 notice only.
 - Next: package the held-out books with the production verifier and finish the live Modal model check.

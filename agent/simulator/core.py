@@ -409,6 +409,23 @@ class Simulator:
         self.step += 1
         return response
 
+    def _tool_wait(self, args):
+        """Let time pass without contacting a buyer. Uses clock steps."""
+        problem = self._check_clock("wait")
+        if problem:
+            return problem
+        steps = args.get("steps", 1)
+        if not _is_int(steps) or steps < 1:
+            return self._error("wait", "invalid_steps", "steps must be a whole number of at least 1.")
+        steps = min(steps, self.clock["max_steps"] - self.step)
+        self._log("wait", steps=steps)
+        self.step += steps
+        notices = self._release_events()
+        response = {"status": "ok", "steps_waited": steps, "now": format_ts(self.now())}
+        if notices:
+            response["notices"] = notices
+        return response
+
     def _tool_update_account(self, args):
         problem = self._check_account("update_account", args)
         if problem:
