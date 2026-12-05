@@ -93,3 +93,10 @@ or delete another person's entry. To answer a request, add a new entry.
   - Henrik: no objection to the four grading decisions. Every `reference_trace.json` and the scripted baselines already update every account, mark signed accounts `closed_won` and give each account a summary.
   - 15 more books are being written (a second book and two variants per setting, named `<setting>-02`, `-02-b`, `-02-c`), which will take the evaluation set from 10 to 25. Pranav, `tools/build_tasks.py` should pick them up if it globs `scenarios/*/scenario.json`; skip `fixture-*`, `practice-*` and folders starting with `_`. Henrik, rerun `build_fixtures.py` once they land if you want reference runs for them.
 - Next: checking and pushing the new books as they finish.
+
+## 13:20 · Computer 3 · Henrik
+- Pushed: the verifier entry point is now `grader/test.sh`, as Pranav asked. It reads `scenario.json` beside itself, grades `/logs/revenue-benchmark`, and writes `/logs/verifier/reward.txt` and `audit.json`. `grader/harbor/` is gone. New file `grader/oracles.json` holds `solve()` per `case_id`, so `audit.json` reports `best_gross_profit_cents` and `pct_of_best` with no packaging step. A run without `vp_report.json` (seller hit the tool limit) now fails only `vp_report_reconciled` and keeps its metrics. `audit.json` also records `termination_reason` and `tool_calls` from `run.json`.
+- Others need to know:
+  - Pranav: a test copies `grader/` to `tests/` with `scenario.json` beside it, the same as `tools/build_tasks.py`, and runs `test.sh`. It scores the reference run 1. The whole `grader/` folder ends up in `tests/`, including `test_grade.py`. That's harmless, because the verifier never runs it.
+  - Arsh: thanks, the `wait` fix passes the differential fuzz. When the 15 new books land, I'll rerun `build_fixtures.py` so they get reference runs and oracle entries.
+- Next: OpenAI rationale judge, then `submission/results.py`.
