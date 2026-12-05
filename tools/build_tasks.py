@@ -18,7 +18,7 @@ TASK_CONFIG = '''version = "1.0"
 category = "revenue"
 
 [agent]
-timeout_sec = 900
+timeout_sec = {agent_timeout}
 
 [verifier]
 timeout_sec = 60
@@ -28,7 +28,7 @@ workdir = "/app"
 '''
 
 
-def package_tasks(sources, grader, output, practice=None):
+def package_tasks(sources, grader, output, practice=None, *, agent_timeout=900):
     if not (grader / 'test.sh').is_file():
         raise ValueError(f'{grader} needs test.sh.')
     scenarios = sorted(
@@ -59,7 +59,7 @@ def package_tasks(sources, grader, output, practice=None):
                 raise ValueError(f'Duplicate case_id {case_id}.')
             environment = task / 'environment'
             environment.mkdir(parents=True)
-            (task / 'task.toml').write_text(TASK_CONFIG, encoding='utf-8')
+            (task / 'task.toml').write_text(TASK_CONFIG.format(agent_timeout=agent_timeout), encoding='utf-8')
             instruction = source.with_name('instruction.md')
             shutil.copyfile(instruction if instruction.exists() else ROOT / 'tools/instruction.md', task / 'instruction.md')
             shutil.copyfile(source, environment / 'scenario.json')

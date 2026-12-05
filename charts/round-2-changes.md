@@ -9,7 +9,7 @@
 | Tool budget | The seller received a call count. Failure to finish could zero the run. | Every response carries remaining calls and clock steps. The five-call warning reserves one for finish. A missing report loses the report component. Authentic sales still earn credit when the gates pass. |
 | Hard cases | One 12-account capacity book in the model sweep | A 20-account pair with overlapping buying windows and a Wednesday staffing update. The standard 50 calls and 20 clock steps still apply. |
 
-Round 2 contains **26 books across 13 pairs**. Its four buyer-shortage tasks have ample supply and six to eight individually viable orders in a twelve-account CRM. Some buyers on the capacity books walk after one poor-fit quote, and others allow one revision.
+The initial Round 2 dataset contained 26 books across 13 pairs. The main dataset now contains **36 books across 18 pairs**, including the [ten expansion tasks](round-2-expansion.md). Its four buyer-shortage tasks have ample supply and six to eight individually viable orders in a twelve-account CRM. Some buyers on the capacity books walk after one poor-fit quote, and others allow one revision.
 
 On the 20-account installation pair, Wednesday releases either three additional slots or one after an emergency reassignment. The verifier's best achievable profits are **$62,970** and **$53,460**, respectively. A replay using seller-visible evidence reached both ceilings. It took the same actions before the notice, then adapted, using **42 calls** and **39 calls**. The remaining calls cover the report and any operational follow-up.
 

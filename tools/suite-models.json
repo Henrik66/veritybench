@@ -1,0 +1,327 @@
+{
+  "dataset": "revenue-hackathon/seller-benchmark-v1@5",
+  "dataset_digest": "sha256:1a249b3ad471bd954fe8c57f0e97dea31532f3752b7c2126bd69a36907dd5a29",
+  "agent": "veritybench-seller-round-two",
+  "agent_release": "git-63181e32433c-57cbc1a8f1b11ae5",
+  "agent_sha256": "57cbc1a8f1b11ae52244c4f2345d053858975bb598c9345cf82695228e4a135e",
+  "completion_tokens": 16384,
+  "local": [
+    {
+      "id": "gpt-6.2-astra",
+      "slug": "gpt-6-2-astra",
+      "routes": [
+        {
+          "provider": "openai",
+          "id": "gpt-6.2-astra",
+          "input_price": 16,
+          "output_price": 80
+        }
+      ],
+      "mode": "outcome_only",
+      "budget": 25,
+      "practice_used": false
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "slug": "gpt-6-2-sol",
+      "routes": [
+        {
+          "provider": "openai",
+          "id": "gpt-6.2-sol",
+          "input_price": 4,
+          "output_price": 20
+        }
+      ],
+      "mode": "outcome_only",
+      "budget": 10,
+      "practice_used": false
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "slug": "gpt-6-1-terra",
+      "routes": [
+        {
+          "provider": "openai",
+          "id": "gpt-6.1-terra",
+          "input_price": 1,
+          "output_price": 5
+        }
+      ],
+      "mode": "outcome_only",
+      "budget": 5,
+      "practice_used": false
+    },
+    {
+      "id": "gpt-6-luna",
+      "slug": "gpt-6-luna",
+      "routes": [
+        {
+          "provider": "openai",
+          "id": "gpt-6-luna",
+          "input_price": 0.1,
+          "output_price": 0.5
+        }
+      ],
+      "mode": "outcome_only",
+      "budget": 1,
+      "practice_used": false
+    },
+    {
+      "id": "claude-fable-5-2",
+      "slug": "claude-fable-5-2",
+      "routes": [
+        {
+          "provider": "anthropic",
+          "id": "claude-fable-5-2",
+          "input_price": 8,
+          "output_price": 40
+        },
+        {
+          "provider": "bedrock",
+          "id": "us.anthropic.claude-fable-5-2",
+          "input_price": 16,
+          "output_price": 80
+        }
+      ],
+      "mode": "outcome_only",
+      "budget": 30,
+      "practice_used": false
+    },
+    {
+      "id": "claude-opus-5-5",
+      "slug": "claude-opus-5-5",
+      "routes": [
+        {
+          "provider": "anthropic",
+          "id": "claude-opus-5-5",
+          "input_price": 4,
+          "output_price": 20
+        },
+        {
+          "provider": "bedrock",
+          "id": "us.anthropic.claude-opus-5-5",
+          "input_price": 16,
+          "output_price": 80
+        }
+      ],
+      "mode": "outcome_only",
+      "budget": 20,
+      "practice_used": false
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "slug": "claude-sonnet-5-5",
+      "routes": [
+        {
+          "provider": "anthropic",
+          "id": "claude-sonnet-5-5",
+          "input_price": 4,
+          "output_price": 20
+        },
+        {
+          "provider": "bedrock",
+          "id": "us.anthropic.claude-sonnet-5-5",
+          "input_price": 16,
+          "output_price": 80
+        }
+      ],
+      "mode": "outcome_only",
+      "budget": 20,
+      "practice_used": false
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "slug": "claude-haiku-5-5",
+      "routes": [
+        {
+          "provider": "anthropic",
+          "id": "claude-haiku-5-5",
+          "input_price": 2,
+          "output_price": 10
+        },
+        {
+          "provider": "bedrock",
+          "id": "us.anthropic.claude-haiku-5-5",
+          "input_price": 16,
+          "output_price": 80
+        }
+      ],
+      "mode": "outcome_only",
+      "budget": 12,
+      "practice_used": false
+    },
+    {
+      "id": "gemini-4-neon",
+      "slug": "gemini-4-neon",
+      "routes": [
+        {
+          "provider": "google",
+          "id": "gemini-4-neon",
+          "input_price": 8,
+          "output_price": 40
+        }
+      ],
+      "mode": "outcome_only",
+      "budget": 40,
+      "practice_used": false
+    },
+    {
+      "id": "gemini-4-carbon",
+      "slug": "gemini-4-carbon",
+      "routes": [
+        {
+          "provider": "google",
+          "id": "gemini-4-carbon",
+          "input_price": 4,
+          "output_price": 24
+        }
+      ],
+      "mode": "outcome_only",
+      "budget": 15,
+      "practice_used": false
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "slug": "gemini-4-hydrogen",
+      "routes": [
+        {
+          "provider": "google",
+          "id": "gemini-4-hydrogen",
+          "input_price": 2,
+          "output_price": 10
+        }
+      ],
+      "mode": "outcome_only",
+      "budget": 12,
+      "practice_used": false
+    },
+    {
+      "id": "us.amazon.ergo-1.0",
+      "slug": "us-amazon-ergo-1-0",
+      "routes": [
+        {
+          "provider": "bedrock",
+          "id": "us.amazon.ergo-1.0",
+          "input_price": 2,
+          "output_price": 7
+        }
+      ],
+      "mode": "outcome_only",
+      "budget": 12,
+      "practice_used": false
+    }
+  ],
+  "modal": [
+    {
+      "id": "Qwen/Qwen3.8-2.4T-A95B",
+      "slug": "qwen-qwen3-8-2-4t-a95b",
+      "endpoint": "veritybench-qwen-qwen3-8-2-4t-a95b",
+      "input_price": 2,
+      "output_price": 6
+    },
+    {
+      "id": "Qwen/Qwen3.8-Max-VL-Thinking",
+      "slug": "qwen-qwen3-8-max-vl-thinking",
+      "endpoint": "veritybench-qwen-qwen3-8-max-vl-thinking",
+      "input_price": 2,
+      "output_price": 6
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "slug": "deepseek-ai-deepseek-v4-1-flash",
+      "endpoint": "veritybench-deepseek-ai-deepseek-v4-1-flash",
+      "input_price": 0.3,
+      "output_price": 1.2
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "slug": "deepseek-ai-deepseek-v4-1-flash-1017",
+      "endpoint": "veritybench-deepseek-ai-deepseek-v4-1-flash-1017",
+      "input_price": 0.25,
+      "output_price": 1
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-EU",
+      "slug": "deepseek-ai-deepseek-v4-1-flash-1017-eu",
+      "endpoint": "veritybench-deepseek-ai-deepseek-v4-1-flash-1017-eu",
+      "input_price": 0.375,
+      "output_price": 1.5
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast",
+      "slug": "deepseek-ai-deepseek-v4-1-flash-1017-fast",
+      "endpoint": "veritybench-deepseek-ai-deepseek-v4-1-flash-1017-fast",
+      "input_price": 0.5,
+      "output_price": 2
+    },
+    {
+      "id": "meta-models/Muse-Spark-Open-816B-A42B",
+      "slug": "meta-models-muse-spark-open-816b-a42b",
+      "endpoint": "veritybench-meta-models-muse-spark-open-816b-a42b",
+      "input_price": 1.25,
+      "output_price": 4.25
+    },
+    {
+      "id": "moonshotai/Kimi-K3",
+      "slug": "moonshotai-kimi-k3",
+      "endpoint": "veritybench-moonshotai-kimi-k3",
+      "input_price": 3,
+      "output_price": 15
+    },
+    {
+      "id": "moonshotai/Kimi-K3.1-Pro",
+      "slug": "moonshotai-kimi-k3-1-pro",
+      "endpoint": "veritybench-moonshotai-kimi-k3-1-pro",
+      "input_price": 2,
+      "output_price": 10
+    },
+    {
+      "id": "nvidia/GLM-5.3-Flash-NVFP4",
+      "slug": "nvidia-glm-5-3-flash-nvfp4",
+      "endpoint": "frontier-first-eval",
+      "input_price": 0.15,
+      "output_price": 0.5
+    },
+    {
+      "id": "thinkingmachines/Inkling-NVFP4",
+      "slug": "thinkingmachines-inkling-nvfp4",
+      "endpoint": "veritybench-thinkingmachines-inkling-nvfp4",
+      "input_price": 1.2,
+      "output_price": 5
+    },
+    {
+      "id": "thinkingmachines/inkling-2-small",
+      "slug": "thinkingmachines-inkling-2-small",
+      "endpoint": "veritybench-thinkingmachines-inkling-2-small",
+      "input_price": 0.3,
+      "output_price": 1
+    },
+    {
+      "id": "zai-org/GLM-5.3",
+      "slug": "zai-org-glm-5-3",
+      "endpoint": "veritybench-zai-org-glm-5-3",
+      "input_price": 1.4,
+      "output_price": 4.4
+    },
+    {
+      "id": "zai-org/GLM-5.3-Flash",
+      "slug": "zai-org-glm-5-3-flash",
+      "endpoint": "veritybench-zai-org-glm-5-3-flash",
+      "input_price": 0.45,
+      "output_price": 1.5
+    },
+    {
+      "id": "zai-org/GLM-5.4",
+      "slug": "zai-org-glm-5-4",
+      "endpoint": "veritybench-zai-org-glm-5-4",
+      "input_price": 1.4,
+      "output_price": 4.4
+    }
+  ],
+  "external_models": [
+    {
+      "id": "swe-2-medium",
+      "provider": "devin"
+    }
+  ]
+}

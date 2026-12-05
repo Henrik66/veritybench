@@ -9,10 +9,12 @@ from tempfile import TemporaryDirectory
 
 if __package__:
     from .build_tasks import ROOT, SCENARIOS, package_tasks
+    from .build_expansion_tasks import add_expansion_cases
     from .build_harder_tasks import check_oracle, harden
     from .installation_planning import installation_book
 else:
     from build_tasks import ROOT, SCENARIOS, package_tasks
+    from build_expansion_tasks import add_expansion_cases
     from build_harder_tasks import check_oracle, harden
     from installation_planning import installation_book
 
@@ -114,5 +116,6 @@ def package_benchmark(output):
             instruction = source.with_name('instruction.md')
             if instruction.is_file():
                 shutil.copyfile(instruction, destination / instruction.name)
+        add_expansion_cases(staging / 'scenarios', oracles)
         registry.write_text(json.dumps(oracles, indent=2) + '\n', encoding='utf-8')
-        return package_tasks(staging / 'scenarios', grader, output)
+        return package_tasks(staging / 'scenarios', grader, output, agent_timeout=1800)

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VerityBench progress</title>
+<style>
+:root{color-scheme:light;font:15px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1a2930;background:#f4f6f5}
+*{box-sizing:border-box}body{margin:0}main{max-width:1050px;margin:0 auto;padding:34px 20px 55px}
+header{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:20px}
+h1{margin:0 0 4px;font:600 clamp(32px,6vw,48px)/1.12 Georgia,serif;letter-spacing:-.045em}
+p{margin:0;color:#4e6068}a{color:#305a5d;text-underline-offset:3px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.card{background:white;border:1px solid #dce5e3;border-radius:9px;padding:12px 16px}.card span{display:block;color:#53666d;font-size:13px}.card strong{font-size:24px;font-variant-numeric:tabular-nums}
+.table-wrap{background:white;border:1px solid #dce5e3;border-radius:9px;overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:570px;text-align:left}th,td{padding:9px 12px;border-bottom:1px solid #ecf0ef}
+th{font-size:12px;color:#50626b;font-weight:700}tbody tr:last-child td{border-bottom:0}td{font-size:14px}
+td:first-child{font-weight:620;overflow-wrap:anywhere}.muted{color:#53666d}.count{font-variant-numeric:tabular-nums}.numeric{text-align:right}
+.badge{display:inline-block;border-radius:5px;padding:3px 6px;background:#e9eeee;color:#4e6067;font-size:11px;white-space:nowrap;font-weight:650}
+[data-status=running]{background:#e5edf9;color:#294e78}[data-status=complete]{background:#e3f0e7;color:#2b6445}
+[data-status=needs-attention],[data-status=unavailable]{background:#f5ebe2;color:#825336}
+.progress{display:flex;gap:8px;align-items:center}progress{appearance:none;height:7px;min-width:45px;width:91px;border:0;border-radius:5px;overflow:hidden;background:#e7edec;color:#397d6b}
+progress::-webkit-progress-bar{background:#e7edec}progress::-webkit-progress-value{background:#397d6b}progress::-moz-progress-bar{background:#397d6b}
+#updated{margin-top:12px;font-size:12px}#errors{margin:10px 0;color:#825336}
+@media(max-width:530px){.card{padding:9px}.card span{font-size:11px}.card strong{font-size:18px}main{padding-inline:10px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>VerityBench progress</h1><p id="dataset">Loading benchmark</p></div><a id="download" href="/results.json" hidden>Results JSON</a></header>
+<div class="cards">
+<div class="card"><span>Models running</span><strong id="running">—</strong></div>
+<div class="card"><span>Task scores saved</span><strong id="scored">—</strong></div>
+<div class="card"><span>Models complete</span><strong id="complete">—</strong></div>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Route</th><th>Status</th><th>Scored tasks</th><th class="numeric">Mean score</th></tr></thead><tbody id="models"></tbody></table></div>
+<p id="errors" role="status" hidden></p><p id="updated"></p>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+function cell(row,text,className){const td=row.insertCell();td.textContent=text;if(className)td.className=className;return td;}
+function paint(data){
+  get('dataset').textContent=`${data.task_count} cold-start tasks · ${data.dataset.split('/').at(-1)}`;
+  const models=data.models;
+  get('running').textContent=models.filter(row=>row.status==='Running').length;
+  get('complete').textContent=models.filter(row=>row.status==='Complete').length;
+  get('scored').textContent=models.reduce((total,row)=>total+row.scored,0);
+  get('download').hidden=!data.results_ready;
+  const rows=models.map(model=>{
+    const row=document.createElement('tr');
+    cell(row,model.model); cell(row,model.route,'muted');
+    const badge=document.createElement('span'); badge.className='badge'; badge.dataset.status=model.status.toLowerCase().replaceAll(' ','-');
+    badge.textContent=model.status; if(model.errors) badge.title=`${model.errors} task errors`; cell(row,'').append(badge);
+    const progress=document.createElement('progress'); progress.max=data.task_count; progress.value=model.scored;
+    progress.setAttribute('aria-label',`${model.model} scored tasks`);
+    const label=document.createElement('span'); label.textContent=`${model.scored}/${data.task_count}`;
+    const count=cell(row,''); const wrap=document.createElement('div'); wrap.className='progress count'; wrap.append(progress,label); count.append(wrap);
+    cell(row,model.mean===null?'—':model.mean.toFixed(3),'numeric count');
+    return row;
+  });
+  get('models').replaceChildren(...rows);
+  get('updated').textContent=`Updated ${new Date().toLocaleTimeString()} · refreshes every 5 seconds`;
+}
+async function update(){
+  try {const res=await fetch('/progress.json',{cache:'no-store'});if(!res.ok)throw new Error();paint(await res.json());get('errors').hidden=true;}
+  catch {get('errors').textContent='The local progress server is reconnecting.';get('errors').hidden=false;}
+}
+update();setInterval(update,5000);
+</script>
+</body>
+</html>

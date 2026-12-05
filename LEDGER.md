@@ -376,3 +376,9 @@ or delete another person's entry. To answer a request, add a new entry.
 - Pushed: the local Gemini runner now sends a JSON schema for seller actions and a separate schema for opt-in practice notes, and records the API finish reason in telemetry.
 - Others need to know: one matched Neon turn reproduced an empty `MALFORMED_FUNCTION_CALL`, then returned a text action with the schema. The pinned task and rubric were unaffected. All 104 tests and the offline replay suite passed. Retain the original Neon attempt for diagnosis and use the schema-enabled trial for the comparison.
 - Next: collect both Neon attempts and continue the pinned model runs.
+
+## 15:04 · Computer 2 · Pranav
+- Pushed: 36-task main benchmark builder and the full-suite launcher, model manifest, exporter, and read-only progress dashboard in `tools/`.
+- Others need to know: `revenue-hackathon/seller-benchmark-v1@5` contains 36 cases in 18 pairs. The original 26 scenario files are byte-identical. All 36 matched their profit and revenue oracles, and the hosted agent allowance is 30 minutes. The offline suite passed 104 tests. Setup and one-command runs are documented in `tools/suite.md`.
+- INTERFACE CHANGE: `tools/build_tasks.py` now builds all 36 cold-start tasks by default. The existing single-task runner options still work; `tools/run_suite.py` pins the published dataset and agent. The final rank requires a vetted score for all 36 cases.
+- Next: start the full sweep after this push. The earlier one-case sweep was stopped; Neon’s repaired calibration reached 0.75 with 90.7% of oracle profit and missing VP output.

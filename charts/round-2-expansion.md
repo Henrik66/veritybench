@@ -14,4 +14,4 @@ The simulator replayed both the profit and revenue optima for all ten cases. Add
 
 In the base equipment case, the highest-revenue plan earns $65,950 gross profit. The profit-optimal plan earns $85,950 by using the crew's time on other orders. In the buyer-shortage pair, increasing inventory leaves both optima unchanged.
 
-Build the ten tasks with `python3 tools/build_expansion_tasks.py --output build/benchmark-expansion`. They are also available as `revenue-hackathon/seller-benchmark-expansion-v1@1` in Valkyrie. Both datasets use the same seller and verifier.
+Build the ten tasks with `python3 tools/build_expansion_tasks.py --output build/benchmark-expansion`. All ten are now in the 36-task main dataset `revenue-hackathon/seller-benchmark-v1@5`. The separate 10-task revision `revenue-hackathon/seller-benchmark-expansion-v1@1` also remains available.

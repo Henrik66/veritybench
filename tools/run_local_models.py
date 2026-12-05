@@ -275,25 +275,61 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--env-file', required=True, type=Path)
     parser.add_argument('--manifest', required=True, type=Path)
-    parser.add_argument('--task', required=True, type=Path)
+    tasks = parser.add_mutually_exclusive_group(required=True)
+    tasks.add_argument('--task', type=Path)
+    tasks.add_argument('--tasks', type=Path, help='Run every task folder in a packaged dataset.')
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--budget', required=True, type=Decimal)
     parser.add_argument('--max-output-tokens', type=int, default=1536)
     parser.add_argument('--workers', type=int, default=12)
+    parser.add_argument('--provider-concurrency', type=int, default=3)
+    parser.add_argument('--retry-errors', action='store_true', help='Preserve prior artifacts and rerun failed episodes.')
     args = parser.parse_args()
+    if min(args.workers, args.provider_concurrency, args.max_output_tokens) < 1:
+        parser.error('Worker counts and output token limits must be positive.')
+    SLOTS.update({name: BoundedSemaphore(args.provider_concurrency) for name in KEY_NAMES})
     settings = read_settings(args.env_file)
     jobs = json.loads(args.manifest.read_text())
-    if sum((Decimal(str(job['budget'])) for job in jobs), Decimal(0)) > args.budget:
+    paths = [(args.task, args.output)] if args.task else [
+        (path, args.output / path.name) for path in sorted(args.tasks.iterdir())
+        if (path / 'environment/scenario.json').is_file()
+    ]
+    if not jobs or not paths:
+        parser.error('The manifest and task selection must both be nonempty.')
+    pending = []
+    for task, output in paths:
+        for job in jobs:
+            episode = output / job['slug'] / job['mode']
+            summary = episode / 'summary.json'
+            if summary.is_file():
+                previous = json.loads(summary.read_text())
+                if not args.retry_errors or previous['status'] not in {'provider_error', 'runner_error'}:
+                    continue
+            pending.append((task, output, job, episode))
+    if sum((Decimal(str(job['budget'])) for _, _, job, _ in pending), Decimal(0)) > args.budget:
         parser.error('Job reservations exceed the total spend limit.')
+    for _, _, _, episode in pending:
+        if episode.exists():
+            attempt = 1
+            while episode.with_name(f'{episode.name}.attempt-{attempt}').exists():
+                attempt += 1
+            episode.rename(episode.with_name(f'{episode.name}.attempt-{attempt}'))
+    print(f'Starting {len(pending)} local episodes.', flush=True)
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = {pool.submit(run_one, job, settings, args.task, args.output, args.max_output_tokens): job for job in jobs}
+        futures = {
+            pool.submit(run_one, job, settings, task, output, args.max_output_tokens): (task, job, episode)
+            for task, output, job, episode in pending
+        }
         for future in as_completed(futures):
+            task, job, episode = futures[future]
             try:
                 row = future.result()
-                print(row['model'], row['mode'], row['status'], row['score'], flush=True)
             except Exception as error:
-                job = futures[future]
-                print(job['id'], job['mode'], 'runner_error', type(error).__name__, str(error), flush=True)
+                row = {'model': job['id'], 'mode': job['mode'], 'case_id': task.name, 'status': 'runner_error',
+                       'score': None, 'error': f'{type(error).__name__}: {error}'}
+                episode.mkdir(parents=True, exist_ok=True)
+                write_json(episode / 'summary.json', row)
+            print(row['case_id'], row['model'], row['status'], row['score'], flush=True)
 
 
 if __name__ == '__main__':
