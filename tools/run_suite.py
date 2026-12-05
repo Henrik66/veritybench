@@ -2,6 +2,7 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import ExitStack
 import fcntl
 from hashlib import sha256
 import json
@@ -139,8 +140,7 @@ def begin(valk, args, config, job, case_count):
                 'request_bytes': 262144, 'max_requests': 75, 'request_timeout': 150,
                 'token_budget_cents': 3000, 'input_price': job['input_price'], 'output_price': job['output_price']}
     command = valk + [
-        'run', 'start', '--agent', config['agent'], '--agent-release', config['agent_release'],
-        '--agent-sha256', config['agent_sha256'], '--dataset', config['dataset'], '--provider', 'modal',
+        'run', 'start', '--agent', config['agent'], '--dataset', config['dataset'], '--provider', 'modal',
         '--model', job['id'], '--concurrency', str(args.modal_concurrency), '--label', label,
         '-s', 'OPENAI_API_KEY', args.modal_secret, '--json',
     ]
@@ -170,7 +170,9 @@ def fetch_hosted(valk, args, config, cases, job, entry):
         return True
     run_id = entry['run_id']
     state = cli_json(valk + ['run', 'show', run_id, '--json'])['run']
-    if state.get('executor_artifact_digest') != config['agent_sha256']:
+    digest = state.get('executor_artifact_digest')
+    if digest and digest != config['agent_sha256']:
+        cli_json(valk + ['run', 'stop', run_id, '--yes', '--json'])
         raise ValueError(f'{job["id"]}: hosted agent checksum does not match the suite.')
     details = state['details']
     status = details['status']
@@ -179,6 +181,8 @@ def fetch_hosted(valk, args, config, cases, job, entry):
     save_json(folder / 'progress.json', counts)
     if status not in TERMINAL:
         return False
+    if not digest:
+        raise ValueError(f'{job["id"]}: hosted run has no agent checksum to verify.')
     tasks = cli_json(valk + ['run', 'tasks', run_id, '--limit', str(len(cases)), '--json'])
     if not isinstance(tasks, list):
         tasks = tasks['tasks']
@@ -273,25 +277,32 @@ def main():
     if args.dry_run:
         return
     args.output.mkdir(parents=True, exist_ok=True)
-    with (args.output / '.runner.lock').open('a') as lock:
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            parser.error('Another process is already using this output directory.')
+    with ExitStack() as locks:
+        for provider, enabled in (('local', local), ('modal', modal)):
+            if not enabled:
+                continue
+            lock = locks.enter_context((args.output / f'.{provider}.lock').open('a'))
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                parser.error(f'Another process is already running the {provider} part of this sweep.')
         execute(args, config, cases, remote, local, modal, valk)
 
 
 def execute(args, config, cases, remote, local, modal, valk):
-    suite_file = args.output / 'suite.json'
-    revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
-    if suite_file.is_file():
-        previous = read_json(suite_file)
-        if previous['config'] != config or previous['cases'] != cases or previous.get('label') != args.label:
-            raise ValueError('The output directory belongs to a different dataset, configuration or run label.')
-        remote = remote or previous.get('hosted_task_digests')
-        revision = previous['source_revision']
-    save_json(suite_file, {'config': config, 'cases': cases, 'hosted_task_digests': remote,
-                           'source_revision': revision, 'label': args.label})
+    plan = args.output / '.suite-plan.lock'
+    with plan.open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        suite_file = args.output / 'suite.json'
+        revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+        if suite_file.is_file():
+            previous = read_json(suite_file)
+            if previous['config'] != config or previous['cases'] != cases or previous.get('label') != args.label:
+                raise ValueError('The output directory belongs to a different dataset, configuration or run label.')
+            remote = remote or previous.get('hosted_task_digests')
+            revision = previous['source_revision']
+        save_json(suite_file, {'config': config, 'cases': cases, 'hosted_task_digests': remote,
+                               'source_revision': revision, 'label': args.label})
     with ThreadPoolExecutor(max_workers=2) as pool:
         tasks = []
         if local:
@@ -305,7 +316,9 @@ def execute(args, config, cases, remote, local, modal, valk):
         from .report_suite import report
     else:
         from report_suite import report
-    report(args.output)
+    with plan.open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        report(args.output)
 
 
 if __name__ == '__main__':

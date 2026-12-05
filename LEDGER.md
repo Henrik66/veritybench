@@ -382,3 +382,8 @@ or delete another person's entry. To answer a request, add a new entry.
 - Others need to know: `revenue-hackathon/seller-benchmark-v1@5` contains 36 cases in 18 pairs. The original 26 scenario files are byte-identical. All 36 matched their profit and revenue oracles, and the hosted agent allowance is 30 minutes. The offline suite passed 104 tests. Setup and one-command runs are documented in `tools/suite.md`.
 - INTERFACE CHANGE: `tools/build_tasks.py` now builds all 36 cold-start tasks by default. The existing single-task runner options still work; `tools/run_suite.py` pins the published dataset and agent. The final rank requires a vetted score for all 36 cases.
 - Next: start the full sweep after this push. The earlier one-case sweep was stopped; Neon’s repaired calibration reached 0.75 with 90.7% of oracle profit and missing VP output.
+
+## 15:05 · Computer 2 · Pranav
+- Pushed: Valkyrie launch compatibility and independently resumable Docker and Modal runners.
+- Others need to know: the CLI rejected the retained-release identifier from a legacy single-case run. The launcher now uses the published alias and checks the frozen agent checksum after starting each run. The 432 Docker episodes already started on the pinned suite, and the rejected Modal requests allocated no tasks.
+- Next: start the checksum-verified Modal half and collect all task artifacts.
