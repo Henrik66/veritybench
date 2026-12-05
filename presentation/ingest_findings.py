@@ -323,6 +323,12 @@ SUITE_PATHS = ("run-output/veritybench-v1/results.json", "charts/veritybench-v1.
                "charts/results.json")
 
 
+def newest_suite():
+    """The newest committed aggregate of the suite sweep, data/source/suite-results-*.json, or None."""
+    paths = sorted(glob.glob(os.path.join(SOURCE_DIR, "suite-results-*.json")))
+    return paths[-1] if paths else None
+
+
 def suite_results(path=None):
     """The full-suite sweep, reduced to what the scores slide draws, or None when no model is complete yet.
 
@@ -337,14 +343,19 @@ def suite_results(path=None):
             text = build_data.repo_text(found)
             if text:
                 break
+        if not text and newest_suite():
+            found = os.path.relpath(newest_suite(), build_data.ROOT)
+            text = open(newest_suite(), encoding="utf-8").read()
     if not text:
         return None
     raw = json.loads(text)
     if not isinstance(raw, dict) or "cases" not in raw or "models" not in raw:
         return None
-    models = [{"model": m["model"], "mean_score": m["mean_score"], "ci95": m.get("paired_bootstrap_95_ci"),
+    models = [{"model": m["model"], "label": m.get("label"), "mean_score": m["mean_score"],
+               "ci95": m.get("paired_bootstrap_95_ci", m.get("ci95")),
                "scored": m["scored"], "planned": m["planned"], "gates_passed": m.get("gates_passed"),
-               "profit_share": m.get("gross_profit_oracle_share"), "failed_gates": m.get("failed_gates") or {}}
+               "profit_share": m.get("gross_profit_oracle_share"), "failed_gates": m.get("failed_gates") or {},
+               "mean_vp": m.get("mean_vp"), "runs_at_tool_limit": m.get("runs_at_tool_limit")}
               for m in raw["models"] if m.get("complete") and m.get("mean_score") is not None]
     if not models:
         return None
@@ -358,7 +369,13 @@ def suite_results(path=None):
             "rollouts_per_case": raw.get("rollouts_per_case"), "models": models,
             "models_planned": len(raw["models"]), "models_complete": len(models),
             "planned_episodes": stats.get("planned_episodes"), "scored_episodes": stats.get("scored_episodes"),
-            "failed_gates": dict(sorted(gates.items())), "baselines": suite_baselines(raw.get("scripted_baselines"))}
+            "failed_gates": dict(sorted(gates.items())), "baselines": suite_baselines(raw.get("scripted_baselines")),
+            "pairs": len([c for c in raw["cases"].values() if isinstance(c, dict) and c.get("variant_of")]) or None,
+            "omitted_models": [{"model": o.get("model"), "scored": o.get("scored"), "planned": o.get("planned")}
+                               for o in raw.get("omitted_incomplete_models") or []],
+            "gate_failures": raw.get("gate_failures"), "vp_report_note": raw.get("vp_report_note"),
+            "featured_runs": raw.get("featured_runs") or [], "featured_models": raw.get("featured_models") or [],
+            "baseline_profit_share": ((raw.get("scripted_baselines") or {}).get("mean_share_of_oracle_profit") or {})}
 
 
 def suite_baselines(raw):

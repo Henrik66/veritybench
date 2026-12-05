@@ -16,7 +16,9 @@ What it reads:
     run-output/                      downloaded runs, regraded with submission/results.py into a
                                      temporary folder when no results.json exists yet
     presentation/data/source/        a findings export (findings-*.md), used through ingest_findings.py
-                                     when the repo holds no run folders and no results.json
+                                     when the repo holds no run folders and no results.json; and the
+                                     committed aggregate of the 36-task suite (suite-results-*.json), used
+                                     for slides 5, 7, 8 and 9 when no fuller suite results.json is found
 
 What it writes: only files in presentation/data/. It never writes model numbers that did not come
 from the results builder. With no results it keeps the "awaiting runs" state.
@@ -85,6 +87,7 @@ def facts():
         "deal view against book view": gap_line(story.get("gap")),
         "books in baselines.json": len(baselines.get("books", [])),
         "model results": results_line(results),
+        "full suite": suite_line(results.get("suite")),
     }
     return out
 
@@ -122,6 +125,16 @@ def results_line(results):
     return "%d model(s) from %s, scores: %s" % (len(parts), results.get("source"), "; ".join(parts))
 
 
+def suite_line(suite):
+    if not suite:
+        return "none"
+    gates = suite.get("gate_failures") or {}
+    top, low = suite["models"][0], suite["models"][-1]
+    return "%s: %d tasks, %d models, %s of %s runs scored, top %s %.4f, bottom %s %.4f, %s runs zeroed by a gate" % (
+        suite["source"], suite["tasks"], len(suite["models"]), suite.get("scored_episodes"), suite.get("planned_episodes"),
+        top["model"], top["mean_score"], low["model"], low["mean_score"], gates.get("episodes_failed_any_gate"))
+
+
 def find_results(explicit):
     """Return (path to a results.json, note), or (None, note) when there are no model results."""
     if explicit:
@@ -149,6 +162,7 @@ def stale_numbers(counts):
     """Flag hand-written text that states a book count different from the data."""
     warnings = []
     books = counts.get("evaluation_books")
+    tasks = (load("story.json").get("suite") or {}).get("tasks")    # the 36 benchmark tasks are books too
     for name in ("NOTES.md", "SCRIPT.md", "index.html"):
         path = os.path.join(HERE, name)
         if not os.path.isfile(path):
@@ -158,7 +172,7 @@ def stale_numbers(counts):
             text = " ".join(re.findall(r'<p class="note"[^>]*>(.*?)</p>', text, re.S))
         for match in re.finditer(r"\b(\d+) (?:evaluation |scored |sales )?books\b", text):
             stated = int(match.group(1))
-            if books and stated != books and stated > 20:
+            if books and stated not in (books, tasks) and stated > 20:
                 warnings.append("%s says '%s' but the repo has %d evaluation books" % (name, match.group(0), books))
     return sorted(set(warnings))
 

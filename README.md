@@ -110,9 +110,66 @@ The whole lineup, 27 model routes on all 36 tasks (12 in local Docker, 15 throug
 
 ## Results
 
-- **36-task sweep (27 model routes, one rollout per task).** In progress. Nothing from it is in the repo yet: no leaderboard table, no per-task scores and no chart. The release is task-only, so per-model run logs (traces, event logs, CRM and VP reports) stay on the team's machines and will not be committed. No numbers are quoted here.
-- **Round 1 (15 models, one 12-account book, one rollout per model and feedback mode).** [charts/findings.md](charts/findings.md) has the original revenue-scored results. [charts/round-1-rescored.md](charts/round-1-rescored.md) and `.json` apply the profit rubric with strict gates to the same saved runs. `charts/veritybench-v1.png` and `.pdf` are the Round 1 chart. Those run folders are not committed either, so Round 1 cannot be regraded from a clone.
-- **What changed between rounds.** [charts/round-2-changes.md](charts/round-2-changes.md).
+The final run is dataset `revenue-hackathon/seller-benchmark-v1@5`: 36 tasks in 18 matched pairs, 26 complete models, one run per model per task with a fresh CRM and no practice, 936 scored episodes of 972 scheduled. Aggregates are in [presentation/data/source/suite-results-2026-12-05.json](presentation/data/source/suite-results-2026-12-05.json), with a prose summary in [suite-findings-2026-12-05.md](presentation/data/source/suite-findings-2026-12-05.md). The score is 75% gross profit against the best plan, 15% VP report, 10% speed, and zero if a gate fails; it is the mean over the 36 tasks, shown out of 100. The 95% interval is a paired bootstrap over the 18 pairs. "% of oracle profit" is the model's summed profit over the summed best profit ($3,511,760.00 across the 36 tasks).
+
+| Model | Score | 95% interval | % of oracle profit | Gates passed |
+| --- | ---: | --- | ---: | ---: |
+| GPT-6.2 Astra (`gpt-6.2-astra`) | 88.9 | 84.8 to 92.6 | 91.6% | 36/36 |
+| Claude Fable 5.2 (`claude-fable-5-2`) | 84.0 | 78.6 to 88.8 | 85.4% | 36/36 |
+| GPT-6.2 Sol (`gpt-6.2-sol`) | 78.7 | 72.1 to 84.8 | 85.0% | 35/36 |
+| GPT-6.1 Terra (`gpt-6.1-terra`) | 73.4 | 64.6 to 81.7 | 82.4% | 34/36 |
+| Gemini 4 Neon (`gemini-4-neon`) | 73.1 | 68.5 to 77.2 | 76.6% | 36/36 |
+| Gemini 4 Carbon (`gemini-4-carbon`) | 66.7 | 61.0 to 72.0 | 87.6% | 36/36 |
+| Claude Opus 5.5 (`claude-opus-5-5`) | 66.6 | 53.9 to 77.3 | 63.3% | 33/36 |
+| Claude Sonnet 5.5 (`claude-sonnet-5-5`) | 60.3 | 48.8 to 70.4 | 73.2% | 33/36 |
+| Gemini 4 Hydrogen (`gemini-4-hydrogen`) | 60.1 | 54.8 to 65.5 | 80.4% | 36/36 |
+| Amazon Ergo 1.0 (`us.amazon.ergo-1.0`) | 56.7 | 48.0 to 64.6 | 77.9% | 31/36 |
+| DeepSeek Flash 1017 (`deepseek-ai/DeepSeek-V4.1-Flash-1017`) | 55.2 | 45.9 to 64.1 | 54.2% | 33/36 |
+| Kimi-K3.1-Pro (`moonshotai/Kimi-K3.1-Pro`) | 53.8 | 39.5 to 66.8 | 61.5% | 29/36 |
+| DeepSeek Flash 1017 Fast (`deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast`) | 50.2 | 40.7 to 59.7 | 68.0% | 31/36 |
+| DeepSeek Flash 1017 EU (`deepseek-ai/DeepSeek-V4.1-Flash-1017-EU`) | 47.8 | 37.9 to 58.1 | 68.5% | 30/36 |
+| GPT-6 Luna (`gpt-6-luna`) | 47.7 | 40.0 to 56.1 | 47.5% | 33/36 |
+| GLM-5.4 (`zai-org/GLM-5.4`) | 38.4 | 28.2 to 49.0 | 46.9% | 25/36 |
+| GLM-5.3 (`zai-org/GLM-5.3`) | 35.3 | 23.7 to 46.7 | 58.9% | 23/36 |
+| Qwen 3.8 A95B (`Qwen/Qwen3.8-2.4T-A95B`) | 33.3 | 22.3 to 43.9 | 74.2% | 18/36 |
+| Claude Haiku 5.5 (`claude-haiku-5-5`) | 33.1 | 23.4 to 42.8 | 58.3% | 27/36 |
+| DeepSeek V4.1 Flash (`deepseek-ai/DeepSeek-V4.1-Flash`) | 32.1 | 20.2 to 44.4 | 66.0% | 19/36 |
+| Kimi-K3 (`moonshotai/Kimi-K3`) | 28.7 | 15.6 to 44.0 | 67.8% | 16/36 |
+| GLM-5.3-Flash (`zai-org/GLM-5.3-Flash`) | 26.6 | 17.0 to 37.4 | 69.5% | 18/36 |
+| Inkling 2 Small (`thinkingmachines/inkling-2-small`) | 24.1 | 15.1 to 33.1 | 49.5% | 20/36 |
+| GLM 5.3 Flash NVFP4 (`nvidia/GLM-5.3-Flash-NVFP4`) | 20.3 | 10.6 to 30.9 | 55.1% | 16/36 |
+| Muse Spark Open (`meta-models/Muse-Spark-Open-816B-A42B`) | 16.3 | 9.5 to 23.4 | 49.9% | 14/36 |
+| Inkling NVFP4 (`thinkingmachines/Inkling-NVFP4`) | 0.3 | 0.0 to 1.0 | 0.0% | 36/36 |
+
+The median model scores 49.0 and the spread is 88.6 points. Inkling NVFP4 earned $0, and 35 of its 36 runs hit the tool limit.
+
+**Scripted baselines.** The same 36 tasks played by scripts that use no model. Scripts have no score, so these are shares of best profit. "Average task" is the mean of per-task shares; "summed" is summed profit over summed best profit, the aggregation used for the models above. Briefed scripts get every buyer's discovery answers without a clock charge.
+
+| Script | Best profit, average task | Best profit, summed |
+| --- | ---: | ---: |
+| First come | 32% | 23% |
+| Per-deal expert | 31% | 50% |
+| Greedy by value | 27% | 18% |
+| Discount first | 24% | 18% |
+| Do nothing | 0% | 0% |
+| Per-deal expert, briefed | 66% | 75% |
+| Greedy by value, briefed | 79% | 85% |
+
+Only one model (Inkling NVFP4) earns less profit than the first-come script. Six models earn more than 79% of oracle profit; on the same summed basis, three beat the briefed greedy script (85%).
+
+**Gates.** 202 of 936 episodes failed at least one gate and scored zero: 136 on CRM integrity, 88 on pricing policy, 1 on retention (23 failed two). 237 episodes scored zero in all, and 145 ended without a finish call. Two examples: Amazon Ergo 1.0 on `buyer-shortage-01-b` earned 100% of the best profit and would have scored 0.96, but only 5 of 12 accounts were right in the CRM, so it scored 0. Qwen3.8-2.4T-A95B earned 74.2% of oracle profit and scored 33.3 because only 18 of its 36 runs passed every gate (15 CRM, 6 pricing policy failures).
+
+**Limits of these results.**
+
+- One run per model per task, with unpinned sampling seeds, so there is no estimate of run-to-run variance and close models could swap on a rerun.
+- The 95% intervals resample the 18 pairs and reflect variation across books, not sampling noise. Neighbours overlap: GPT-6.2 Astra 84.8 to 92.6, Claude Fable 5.2 78.6 to 88.8.
+- Qwen/Qwen3.8-Max-VL-Thinking is excluded: only 21 of its 36 tasks had finished at the cutoff.
+- The three Gemini models get 0 VP report credit while passing 36 of 36 gates. Every one of their 108 runs used all 50 tool calls and ended at the tool limit without a finish call, so no report was filed; there were no provider errors. Not finishing is not a gate, so profit and speed still count (Gemini 4 Carbon: 87.6% of oracle profit, second highest, score 66.7). Why they never called finish is not determined.
+- The team wrote every book. No sales practitioner has reviewed them.
+- The design target was a top score below 80. It was missed (88.9). The spread target of at least 25 points was met.
+- Per-model run logs (traces, event logs, CRM and VP reports) stay on the team's machines and are not committed, so a model score can be checked only by rerunning the model.
+
+**Earlier results.** Round 1 (15 models, one 12-account book, one run per model and feedback mode): [charts/findings.md](charts/findings.md) has the original revenue-scored results, and [charts/round-1-rescored.md](charts/round-1-rescored.md) and `.json` apply the profit rubric with strict gates to the same saved runs. Those run folders are not committed either. What changed between rounds: [charts/round-2-changes.md](charts/round-2-changes.md).
 
 ## What is in the repo
 
@@ -137,7 +194,7 @@ The whole lineup, 27 model routes on all 36 tasks (12 in local Docker, 15 throug
 
 - Buyers are deterministic and rule-based. They answer questions and accept or decline quotes. They do not negotiate.
 - One rollout per model per task. Live model calls can differ between attempts, so differences between close models are not established. Complete models get an interval from resampling the 18 pairs.
-- No per-model run logs are in the repo, and no 36-task results yet. A clone can verify the tasks, the best plans, the grader and the reference solutions, but it can check a model score only by rerunning that model.
+- The 36-task results are one run per model per task; 95% intervals resample the 18 task pairs. Run logs are kept locally; aggregates are in `presentation/data/source/`.
 - `make verify` checks the 31 authored books and `make reproduce` checks the 36 released tasks. Neither needs the other.
 - `make reproduce` fails if `grader/grade.py`, `tools/profit_score.py` or `tools/round_two_score.py` is edited without rebuilding `tasks/`.
 - The packaged verifier runs on Python 3.12. The team ledger notes that other Python versions can differ by a hundredth in a score when a sum lands exactly on a half point. `make reproduce` printed identical lines on 3.10.7 and 3.12.12.

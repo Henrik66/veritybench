@@ -309,3 +309,14 @@ h1 em.r, h2 em.r { color: var(--red); }
   [data-b] { opacity: 1; transform: none; }
   .progress { display: none; }
 }
+
+/* ---------------------------------------------------------- full-suite scores: two ranked columns */
+
+.rk2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; }
+.rk2 .rk { grid-template-columns: 400px 1fr; column-gap: 20px; padding: 12px 92px 0 0; }
+.rk2 .rk-name, .rk2 .rk-track em { font-size: 29px; line-height: 44px; }
+.rk2 .rk-track { height: 44px; }
+.rk2 .rk-track .hb-fill { top: 10px; bottom: 10px; }
+.rk2 .rk-track em { margin-left: 16px; }
+.rk2 sup { font-size: 0.75em; line-height: 0; margin-left: 4px; color: var(--grey); }
+.rk-foot { font-size: 26px; line-height: 1.3; color: var(--grey); margin-top: 22px; }

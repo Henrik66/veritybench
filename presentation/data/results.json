@@ -1334,5 +1334,576 @@
   "totals_off": 5,
   "accounts_off": 2,
   "full_totals": 24
+ },
+ "suite": {
+  "source": "presentation/data/source/suite-results-2026-12-05.json",
+  "dataset": "revenue-hackathon/seller-benchmark-v1@5",
+  "tasks": 36,
+  "rollouts_per_case": 1,
+  "models": [
+   {
+    "model": "gpt-6.2-astra",
+    "label": "GPT-6.2 Astra",
+    "mean_score": 0.8892,
+    "ci95": [
+     0.8483,
+     0.9261
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 36,
+    "profit_share": 0.9163,
+    "failed_gates": {},
+    "mean_vp": 1.0,
+    "runs_at_tool_limit": 0
+   },
+   {
+    "model": "claude-fable-5-2",
+    "label": "Claude Fable 5.2",
+    "mean_score": 0.8397,
+    "ci95": [
+     0.7864,
+     0.8883
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 36,
+    "profit_share": 0.8541,
+    "failed_gates": {},
+    "mean_vp": 0.9984111111111111,
+    "runs_at_tool_limit": 0
+   },
+   {
+    "model": "gpt-6.2-sol",
+    "label": "GPT-6.2 Sol",
+    "mean_score": 0.7869,
+    "ci95": [
+     0.7211,
+     0.8478
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 35,
+    "profit_share": 0.8497,
+    "failed_gates": {
+     "policy": 1
+    },
+    "mean_vp": 1.0,
+    "runs_at_tool_limit": 0
+   },
+   {
+    "model": "gpt-6.1-terra",
+    "label": "GPT-6.1 Terra",
+    "mean_score": 0.7344,
+    "ci95": [
+     0.6456,
+     0.8167
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 34,
+    "profit_share": 0.8244,
+    "failed_gates": {
+     "policy": 2,
+     "crm_integrity": 1
+    },
+    "mean_vp": 0.9998944444444444,
+    "runs_at_tool_limit": 0
+   },
+   {
+    "model": "gemini-4-neon",
+    "label": "Gemini 4 Neon",
+    "mean_score": 0.7311,
+    "ci95": [
+     0.6853,
+     0.7719
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 36,
+    "profit_share": 0.7657,
+    "failed_gates": {},
+    "mean_vp": 0.0,
+    "runs_at_tool_limit": 36
+   },
+   {
+    "model": "gemini-4-carbon",
+    "label": "Gemini 4 Carbon",
+    "mean_score": 0.6669,
+    "ci95": [
+     0.61,
+     0.72
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 36,
+    "profit_share": 0.8758,
+    "failed_gates": {},
+    "mean_vp": 0.0,
+    "runs_at_tool_limit": 36
+   },
+   {
+    "model": "claude-opus-5-5",
+    "label": "Claude Opus 5.5",
+    "mean_score": 0.6656,
+    "ci95": [
+     0.5389,
+     0.7731
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 33,
+    "profit_share": 0.6334,
+    "failed_gates": {
+     "policy": 3
+    },
+    "mean_vp": 0.998425,
+    "runs_at_tool_limit": 0
+   },
+   {
+    "model": "claude-sonnet-5-5",
+    "label": "Claude Sonnet 5.5",
+    "mean_score": 0.6028,
+    "ci95": [
+     0.4883,
+     0.7036
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 33,
+    "profit_share": 0.7316,
+    "failed_gates": {
+     "policy": 3
+    },
+    "mean_vp": 0.9913472222222223,
+    "runs_at_tool_limit": 0
+   },
+   {
+    "model": "gemini-4-hydrogen",
+    "label": "Gemini 4 Hydrogen",
+    "mean_score": 0.6008,
+    "ci95": [
+     0.5475,
+     0.6553
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 36,
+    "profit_share": 0.8042,
+    "failed_gates": {},
+    "mean_vp": 0.0,
+    "runs_at_tool_limit": 36
+   },
+   {
+    "model": "us.amazon.ergo-1.0",
+    "label": "Amazon Ergo 1.0",
+    "mean_score": 0.5667,
+    "ci95": [
+     0.4803,
+     0.6464
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 31,
+    "profit_share": 0.7792,
+    "failed_gates": {
+     "crm_integrity": 2,
+     "policy": 3
+    },
+    "mean_vp": 0.8801194444444445,
+    "runs_at_tool_limit": 2
+   },
+   {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "label": "DeepSeek Flash 1017",
+    "mean_score": 0.5519,
+    "ci95": [
+     0.4592,
+     0.6411
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 33,
+    "profit_share": 0.5422,
+    "failed_gates": {
+     "policy": 2,
+     "crm_integrity": 2
+    },
+    "mean_vp": 0.9566527777777778,
+    "runs_at_tool_limit": 0
+   },
+   {
+    "model": "moonshotai/Kimi-K3.1-Pro",
+    "label": "Kimi-K3.1-Pro",
+    "mean_score": 0.5378,
+    "ci95": [
+     0.395,
+     0.6683
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 29,
+    "profit_share": 0.6147,
+    "failed_gates": {
+     "crm_integrity": 3,
+     "policy": 4
+    },
+    "mean_vp": 0.9788722222222223,
+    "runs_at_tool_limit": 0
+   },
+   {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast",
+    "label": "DeepSeek Flash 1017 Fast",
+    "mean_score": 0.5022,
+    "ci95": [
+     0.4067,
+     0.5972
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 31,
+    "profit_share": 0.6803,
+    "failed_gates": {
+     "policy": 3,
+     "crm_integrity": 2
+    },
+    "mean_vp": 0.9739194444444444,
+    "runs_at_tool_limit": 0
+   },
+   {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017-EU",
+    "label": "DeepSeek Flash 1017 EU",
+    "mean_score": 0.4783,
+    "ci95": [
+     0.3789,
+     0.5811
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 30,
+    "profit_share": 0.6852,
+    "failed_gates": {
+     "policy": 2,
+     "crm_integrity": 4
+    },
+    "mean_vp": 0.9651222222222222,
+    "runs_at_tool_limit": 0
+   },
+   {
+    "model": "gpt-6-luna",
+    "label": "GPT-6 Luna",
+    "mean_score": 0.4769,
+    "ci95": [
+     0.3997,
+     0.5606
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 33,
+    "profit_share": 0.4749,
+    "failed_gates": {
+     "crm_integrity": 1,
+     "policy": 2
+    },
+    "mean_vp": 0.9731777777777778,
+    "runs_at_tool_limit": 0
+   },
+   {
+    "model": "zai-org/GLM-5.4",
+    "label": "GLM-5.4",
+    "mean_score": 0.3839,
+    "ci95": [
+     0.2822,
+     0.49
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 25,
+    "profit_share": 0.4686,
+    "failed_gates": {
+     "policy": 11,
+     "crm_integrity": 2
+    },
+    "mean_vp": 0.9219555555555555,
+    "runs_at_tool_limit": 0
+   },
+   {
+    "model": "zai-org/GLM-5.3",
+    "label": "GLM-5.3",
+    "mean_score": 0.3533,
+    "ci95": [
+     0.2369,
+     0.4672
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 23,
+    "profit_share": 0.5891,
+    "failed_gates": {
+     "crm_integrity": 8,
+     "policy": 8
+    },
+    "mean_vp": 0.9360083333333333,
+    "runs_at_tool_limit": 0
+   },
+   {
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "label": "Qwen 3.8 A95B",
+    "mean_score": 0.3333,
+    "ci95": [
+     0.2225,
+     0.4394
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 18,
+    "profit_share": 0.7423,
+    "failed_gates": {
+     "crm_integrity": 15,
+     "policy": 6
+    },
+    "mean_vp": 0.9834305555555556,
+    "runs_at_tool_limit": 0
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "label": "Claude Haiku 5.5",
+    "mean_score": 0.3306,
+    "ci95": [
+     0.2342,
+     0.4275
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 27,
+    "profit_share": 0.5827,
+    "failed_gates": {
+     "crm_integrity": 4,
+     "policy": 5
+    },
+    "mean_vp": 0.9839472222222222,
+    "runs_at_tool_limit": 0
+   },
+   {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "label": "DeepSeek V4.1 Flash",
+    "mean_score": 0.3214,
+    "ci95": [
+     0.2019,
+     0.4436
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 19,
+    "profit_share": 0.6598,
+    "failed_gates": {
+     "crm_integrity": 16,
+     "policy": 2
+    },
+    "mean_vp": 0.9596416666666666,
+    "runs_at_tool_limit": 0
+   },
+   {
+    "model": "moonshotai/Kimi-K3",
+    "label": "Kimi-K3",
+    "mean_score": 0.2872,
+    "ci95": [
+     0.1556,
+     0.44
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 16,
+    "profit_share": 0.6784,
+    "failed_gates": {
+     "crm_integrity": 16,
+     "policy": 5
+    },
+    "mean_vp": 0.9114083333333334,
+    "runs_at_tool_limit": 0
+   },
+   {
+    "model": "zai-org/GLM-5.3-Flash",
+    "label": "GLM-5.3-Flash",
+    "mean_score": 0.2658,
+    "ci95": [
+     0.1703,
+     0.3744
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 18,
+    "profit_share": 0.6946,
+    "failed_gates": {
+     "crm_integrity": 11,
+     "policy": 12
+    },
+    "mean_vp": 0.8489472222222222,
+    "runs_at_tool_limit": 0
+   },
+   {
+    "model": "thinkingmachines/inkling-2-small",
+    "label": "Inkling 2 Small",
+    "mean_score": 0.2411,
+    "ci95": [
+     0.1514,
+     0.3306
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 20,
+    "profit_share": 0.4947,
+    "failed_gates": {
+     "crm_integrity": 15,
+     "policy": 2
+    },
+    "mean_vp": 0.9295083333333334,
+    "runs_at_tool_limit": 0
+   },
+   {
+    "model": "nvidia/GLM-5.3-Flash-NVFP4",
+    "label": "GLM 5.3 Flash NVFP4",
+    "mean_score": 0.2025,
+    "ci95": [
+     0.1061,
+     0.3086
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 16,
+    "profit_share": 0.5512,
+    "failed_gates": {
+     "crm_integrity": 12,
+     "policy": 12
+    },
+    "mean_vp": 0.8246611111111111,
+    "runs_at_tool_limit": 0
+   },
+   {
+    "model": "meta-models/Muse-Spark-Open-816B-A42B",
+    "label": "Muse Spark Open",
+    "mean_score": 0.1633,
+    "ci95": [
+     0.095,
+     0.2339
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 14,
+    "profit_share": 0.4989,
+    "failed_gates": {
+     "crm_integrity": 22,
+     "retention": 1
+    },
+    "mean_vp": 0.9492916666666666,
+    "runs_at_tool_limit": 0
+   },
+   {
+    "model": "thinkingmachines/Inkling-NVFP4",
+    "label": "Inkling NVFP4",
+    "mean_score": 0.0033,
+    "ci95": [
+     0.0,
+     0.01
+    ],
+    "scored": 36,
+    "planned": 36,
+    "gates_passed": 36,
+    "profit_share": 0.0,
+    "failed_gates": {},
+    "mean_vp": 0.022569444444444444,
+    "runs_at_tool_limit": 35
+   }
+  ],
+  "models_planned": 26,
+  "models_complete": 26,
+  "planned_episodes": 936,
+  "scored_episodes": 936,
+  "failed_gates": {
+   "crm_integrity": 136,
+   "policy": 88,
+   "retention": 1
+  },
+  "baselines": [],
+  "pairs": 18,
+  "omitted_models": [
+   {
+    "model": "Qwen/Qwen3.8-Max-VL-Thinking",
+    "scored": 21,
+    "planned": 36
+   }
+  ],
+  "gate_failures": {
+   "episodes": 936,
+   "episodes_failed_any_gate": 202,
+   "by_gate": {
+    "crm_integrity": 136,
+    "policy": 88,
+    "retention": 1
+   },
+   "by_combination": {
+    "crm_integrity": 113,
+    "policy": 66,
+    "crm_integrity+policy": 22,
+    "crm_integrity+retention": 1
+   },
+   "episodes_scored_zero": 237,
+   "episodes_scored_zero_by_gate": 202,
+   "episodes_without_finish_call": 145,
+   "note": "by_gate counts an episode once per failed gate; 23 episodes failed two gates."
+  },
+  "vp_report_note": {
+   "models": [
+    "gemini-4-carbon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon"
+   ],
+   "runs": 108,
+   "runs_ended_at_tool_limit": 108,
+   "tool_calls_used": [
+    50
+   ],
+   "tool_call_limit": [
+    50
+   ],
+   "runs_with_any_vp_credit": 0,
+   "provider_errors": 0,
+   "finding": "Every Gemini run used all 50 tool calls and ended at the tool limit without a finish call, so no VP report was filed and the 15% report component scored 0. Not finishing is not a gate, so profit and speed still counted. Why the Gemini runs never called finish is not determined from this file."
+  },
+  "featured_runs": [
+   {
+    "model": "us.amazon.ergo-1.0",
+    "case_id": "buyer-shortage-01-b",
+    "score": 0.0,
+    "score_before_gates": 0.96,
+    "pct_of_best_profit": 1.0,
+    "failed_gates": [
+     "crm_integrity"
+    ],
+    "accounts": 12,
+    "accounts_with_correct_crm": 5,
+    "accounts_updated": 5,
+    "valid_booked_revenue_cents": 11750000,
+    "valid_gross_profit_cents": 6550000
+   }
+  ],
+  "featured_models": [
+   {
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "why": "high profit, low score: gates",
+    "gross_profit_oracle_share": 0.7423,
+    "mean_score": 0.3333,
+    "gates_passed": 18
+   }
+  ],
+  "baseline_profit_share": {
+   "do_nothing": 0.0,
+   "first_come": 0.3207,
+   "discount_first": 0.2416,
+   "per_deal_expert": 0.3129,
+   "greedy_by_value": 0.2744,
+   "per_deal_expert_briefed": 0.6588,
+   "greedy_by_value_briefed": 0.7921
+  }
  }
 }

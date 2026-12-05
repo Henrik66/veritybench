@@ -541,6 +541,13 @@
         (s.price_capture == null ? '<span class="dim">n/a</span>' : pct(s.price_capture, 1)) + "</td><td>" + pct(s.share_of_best_profit) + "</td></tr>";
     }).join("");
   }
+  // Slide 5 small print: the same scripts on the 36 benchmark tasks, once the suite results are in.
+  function suiteBaselines(su) {
+    var b = su.baseline_profit_share || {}, gap = S.gap;
+    if (!gap || b.first_come == null || b.per_deal_expert == null) return;
+    $("rangeSub").textContent = "Two scripted sellers on " + gap.books + " books. Scripts, not models. On the " + su.tasks +
+      " benchmark tasks: first come " + pct(b.first_come) + ", per-deal script " + pct(b.per_deal_expert) + " of best profit.";
+  }
   // Without a gap report: the scripted baselines on the replay book.
   function buildRangeFallback() {
     if (!B.books.length || !S.trap) return;
@@ -619,8 +626,38 @@
   // Slide: one bar per model. The bar and its number are the same score, so longer always means higher.
   function renderRanked(res) {
     var suite = res.suite;
+    if (suite && suite.models.length > 15) return renderSuite(suite);
     if (!(suite && suite.models.length) && res.scope && res.scope.oracle_profit_cents) return renderProfit(res);
     return renderScores(res);
+  }
+
+  // Slide: the full-suite sweep. Every complete model, mean score out of 100, in two columns ranked top to bottom,
+  // left column first. Bar and number are the same score on one linear scale from zero (100 is the full track).
+  function out100(x) { return (Math.round(x * 1000 + 1e-6) / 10).toFixed(1); }
+  function renderSuite(suite) {
+    var rows = suite.models.slice().sort(function (a, b) { return b.mean_score - a.mean_score; });
+    var hi = rows[0].mean_score * 100, lo = rows[rows.length - 1].mean_score * 100;
+    var vp = suite.vp_report_note || {}, marked = {};
+    (vp.models || []).forEach(function (m) { marked[m] = true; });
+    $("resultsHead").innerHTML = "Scores run from <em>" + Math.round(hi) + "</em> to " + (lo < 1 ? lo.toFixed(1) : String(Math.round(lo))) + ".";
+    $("resultsSub").textContent = suite.tasks + " tasks, " + rows.length + " models, one run each. Mean score out of 100.";
+    var half = Math.ceil(rows.length / 2), html = '<div class="rk2">';
+    [rows.slice(0, half), rows.slice(half)].forEach(function (col, c) {
+      html += '<div class="rk">';
+      col.forEach(function (m, i) {
+        var v = Math.max(0, Math.min(1, m.mean_score)), name = m.label || shortModel(m.model);
+        html += '<p class="rk-name">' + logo(m.model) + esc(name) + (marked[m.model] ? '<sup class="dim">*</sup>' : "") + '</p><div class="rk-track"><span class="hb-fill"' + barData(out100(m.mean_score), 100) +
+          ' style="width:' + v * 100 + '%;transition-delay:' + (0.1 + (c * half + i) * 0.02) + 's"></span><em style="left:' + v * 100 + '%">' + out100(m.mean_score) + "</em></div>";
+      });
+      html += "</div>";
+    });
+    var foot = [];
+    if (vp.models && vp.models.length) foot.push("* No VP report credit: all " + vp.runs + " runs of these " + word(vp.models.length).toLowerCase() +
+      " Gemini models used the " + vp.tool_call_limit[0] + "-call limit and never finished, so no report was filed.");
+    var fc = (suite.baseline_profit_share || {}).first_come;
+    if (fc != null) foot.push("For reference, a first-come script earns " + pct(fc) + " of best profit on an average task (scripts have no score).");
+    (suite.omitted_models || []).forEach(function (o) { foot.push(shortModel(o.model) + " left out: " + o.scored + " of " + o.planned + " tasks done at the cutoff."); });
+    $("resultsFig").innerHTML = html + '</div><p class="rk-foot">' + esc(foot.join(" ")) + "</p>";
   }
 
   // Slide: Round 1 gross profit as a share of the best plan, mean of the runs each model has,
@@ -689,6 +726,7 @@
 
   // Slide: three runs side by side, and the count of reports that did not reconcile.
   function renderWrong(res) {
+    if (res.suite && res.suite.gate_failures && (res.suite.featured_runs || []).length) return renderWrongSuite(res.suite);
     var g = res.gates, f = res.failures, eps = res.episodes || [];
     $("wrongSub").textContent = g ? "Round 1, both arms, rescored on profit: " + g.runs_failed + " of " + g.graded_runs + " runs failed a gate and scored zero."
       : f ? f.vp_report_reconciled + " of " + f.graded_runs + " reports failed an exact-match check." : "";
@@ -698,6 +736,29 @@
       return "<div" + (i ? ' data-b="' + i + '"' : "") + '><p class="ep-num' + tone + '">' + fix2(e.score) + '</p><p class="ep-label">' + esc(e.label) +
         '</p><p class="label">' + modelLabel(e.model) + '</p><p class="label">' + esc(detail) + "</p></div>";
     }).join("") + "</div>" : "";
+  }
+
+  // Slide: the suite. One run that sold well and scored zero, one model that sold well and scored low,
+  // and the count of runs a gate zeroed. Three columns, the second and third revealed by the two build steps.
+  var GATE_SHORT = { crm_integrity: "CRM", crm_coverage: "CRM", policy: "policy", retention: "retention" };
+  function renderWrongSuite(su) {
+    var g = su.gate_failures, run = su.featured_runs[0], by = {};
+    su.models.forEach(function (m) { by[m.model] = m; });
+    var low = by[((su.featured_models || [])[0] || {}).model] || su.models.filter(function (m) { return m.profit_share != null; })
+      .sort(function (a, b) { return (b.profit_share - b.mean_score) - (a.profit_share - a.mean_score); })[0];
+    var items = [
+      { num: String(Math.round(run.score * 100)), tone: run.score === 0 ? " r" : "", label: pct(run.pct_of_best_profit) + " of best profit",
+        who: run.model, name: (by[run.model] || {}).label, detail: run.accounts_with_correct_crm + " of " + run.accounts + " accounts right in CRM" },
+      { num: String(Math.round(low.mean_score * 100)), tone: "", label: pct(low.profit_share) + " of best profit",
+        who: low.model, name: low.label, detail: (low.planned - low.gates_passed) + " of " + low.planned + " books failed a gate" },
+      { num: String(g.episodes_failed_any_gate), tone: " r", label: "of " + g.episodes + " runs zeroed by a gate",
+        detail: Object.keys(g.by_gate).map(function (k) { return g.by_gate[k] + " " + (GATE_SHORT[k] || k); }).join(", ") }
+    ];
+    $("wrongSub").textContent = su.tasks + " tasks, one run each. A failed gate zeroes the run, whatever it sold.";
+    $("wrongFig").innerHTML = '<div class="ep">' + items.map(function (e, i) {
+      return "<div" + (i ? ' data-b="' + i + '"' : "") + '><p class="ep-num' + e.tone + '">' + esc(e.num) + '</p><p class="ep-label">' + esc(e.label) + "</p>" +
+        (e.who ? '<p class="label">' + logo(e.who) + esc(e.name || shortModel(e.who)) + "</p>" : "") + '<p class="label">' + esc(e.detail) + "</p></div>";
+    }).join("") + "</div>";
   }
 
   // Slide: one line per model with matched settings, outcome only on the left, with reasons on the right.
@@ -780,6 +841,12 @@
       safe("pairs", function () { renderPairs(res); });
       safe("models", function () { renderModelsTable(res); });
       safe("harder", function () { renderHarder(res); });
+      if (res.suite) {
+        if ($("fbResSub").textContent.indexOf("Earlier") !== 0) $("fbResSub").textContent = "Earlier single-book round. " + $("fbResSub").textContent;
+        if ($("harderSub").textContent.indexOf("Earlier") !== 0) $("harderSub").textContent = "Earlier round. " + $("harderSub").textContent;
+        safe("rigor", function () { buildRigor(res.suite); });
+        safe("range", function () { suiteBaselines(res.suite); });
+      }
     }
     if (current >= 0) { setBuild(built); showNotes(); }
   }
@@ -793,10 +860,13 @@
 
   // ---------------------------------------------------------------- 12 close
   // Slide: scale and rigor, three numbers from the data.
-  function buildRigor() {
+  function buildRigor(run) {
     var c = S.counts || {}, j = (S.grader || {}).judge, su = S.suite;
     var searched = B.books.filter(function (b) { return b.oracle_cents > 0; }).length;
-    var items = su ? [
+    var items = su && run && run.scored_episodes ? [
+      [String(su.tasks), "Tasks in " + su.pairs + " pairs", "Each with a searched best plan"],
+      [String(run.scored_episodes), "Scored runs", run.models_complete + " models, one run each"]
+    ] : su ? [
       [String(su.tasks), "Benchmark tasks", "Each with a searched best plan"],
       [String(su.pairs), "Pairs", "One fact changes, and the plan"]
     ] : [

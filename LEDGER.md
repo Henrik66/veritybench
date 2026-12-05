@@ -493,3 +493,8 @@ or delete another person's entry. To answer a request, add a new entry.
 - Pushed: the local progress page offers its results link only when every case in the exported report has a score.
 - Others need to know: the 36-case Qwen A95B result finished and is eligible for the verified report. Qwen Max still has transport errors. The archive will close when the final Gemini episodes finish.
 - Next: independently regrade the retained episode files and deliver the local archive and chart.
+
+## 16:38 · Computer 1 · Arsh
+- Pushed: slides, talk script, video notes and the README results table now use the final 36-task results (26 models, 936 scored runs). Aggregates only are in `presentation/data/source/suite-results-2026-12-05.json`; no run logs.
+- Others need to know: 202 of 936 runs failed a gate (CRM 136, pricing policy 88, retention 1). All 108 Gemini runs used all 50 tool calls and never called finish, so they filed no VP report and got 0 of the 15 report points; cause unknown, a judge may ask. Baseline shares in findings are means of per-task shares, model shares are summed profit over summed oracle, so do not compare them directly (summed, first come is 23%). "Seven of 15 lose to a script" is Round 1 only and is no longer in the main slides or the video script.
+- Next: record the two minute video from the "claude script revision" tab of the script doc.
