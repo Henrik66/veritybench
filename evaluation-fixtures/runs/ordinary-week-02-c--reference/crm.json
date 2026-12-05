@@ -1,0 +1,62 @@
+[
+  {
+    "account_id": "A01",
+    "stage": "negotiation",
+    "next_step": "Secure for three clinics at list is agreed in principle but needs three implementation slots. Reserve them from next week's allocation and send the order form."
+  },
+  {
+    "account_id": "A02",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation; kickoff for both residences."
+  },
+  {
+    "account_id": "A03",
+    "stage": "closed_won",
+    "next_step": "Ship four kiosk units and schedule depot installs."
+  },
+  {
+    "account_id": "A04",
+    "stage": "closed_won",
+    "next_step": "Send onboarding guide for the five inns."
+  },
+  {
+    "account_id": "A05",
+    "stage": "on_hold",
+    "next_step": "CRM suggests kiosks, but all kiosk units and implementation slots are committed. Ask requirements and budget first thing next week before quoting anything."
+  },
+  {
+    "account_id": "A06",
+    "stage": "closed_won",
+    "next_step": "Ship two kiosk units for the yard shed."
+  },
+  {
+    "account_id": "A07",
+    "stage": "negotiation",
+    "next_step": "Needs Enterprise for data residency; board met Wednesday. Reserve two implementation slots next week, confirm budget and quote."
+  },
+  {
+    "account_id": "A08",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation; kickoff for the four offices."
+  },
+  {
+    "account_id": "A09",
+    "stage": "closed_won",
+    "next_step": "Send onboarding guide for the five shops before the owner returns."
+  },
+  {
+    "account_id": "A10",
+    "stage": "on_hold",
+    "next_step": "Last quarter's Compliance proposal may be stale. Ask requirements and budget next week before spending a quote."
+  },
+  {
+    "account_id": "A11",
+    "stage": "on_hold",
+    "next_step": "Frontline for three buildings at 8% under list needs six kiosk units; none left this week. Quote on restock."
+  },
+  {
+    "account_id": "A12",
+    "stage": "discovery",
+    "next_step": "Not contacted this week. Ask purchasing what certifications they require before investing more time."
+  }
+]

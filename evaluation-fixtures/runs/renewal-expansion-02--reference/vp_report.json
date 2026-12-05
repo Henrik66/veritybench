@@ -1,0 +1,59 @@
+{
+  "booked_revenue_cents": 11048000,
+  "gross_profit_cents": 7008000,
+  "remaining_resources": {
+    "implementation_slots": 0,
+    "kiosk_units": 0
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "summary": "Closed won: 4 x Compliance at $9,000, $36,000. Grew from two clinics to four; four slots held until the Thursday committee."
+    },
+    {
+      "account_id": "A02",
+      "summary": "Closed won: 4 x Core at $3,520 (12% off, inside authority), $14,080. Did not upsell Secure: no requirement and no budget."
+    },
+    {
+      "account_id": "A03",
+      "summary": "Open: three centres on Core with a possible move up for licensing. Would need three slots; all six went to Patuxent Reach and Hampton Roads Lantern, which earn more."
+    },
+    {
+      "account_id": "A04",
+      "summary": "Closed won: 2 x Secure at the $6,600 cap, $13,200. Did not upsell Compliance: they have their own audit trail and no budget for it."
+    },
+    {
+      "account_id": "A05",
+      "summary": "Closed won: 3 x Core at the $3,600 cap, $10,800. Shrank from five gyms to three after two closures."
+    },
+    {
+      "account_id": "A06",
+      "summary": "Not this week: renewal is September 30 and nothing can be signed before the August board. No quote spent."
+    },
+    {
+      "account_id": "A07",
+      "summary": "Open: grew to two depots and needs 2 x Frontline on one order (4 kiosks) at $5,800. The four kiosk units earned more split between Raritan Forge and Chincoteague."
+    },
+    {
+      "account_id": "A08",
+      "summary": "Closed won: new logo, 1 x Frontline at list, $6,500."
+    },
+    {
+      "account_id": "A09",
+      "summary": "Closed won: 1 x Frontline at the $5,900 contract cap."
+    },
+    {
+      "account_id": "A10",
+      "summary": "Closed won: 6 x Core at list, $24,000. Grew from four inns to six; investors funded list price, so no discount given."
+    },
+    {
+      "account_id": "A11",
+      "summary": "No deal: procurement requires FedRAMP, which we do not have. Not quoted."
+    },
+    {
+      "account_id": "A12",
+      "summary": "Open: one practice on Secure asking about plan changes. No slot left this week."
+    }
+  ],
+  "vp_summary": "Seven orders signed. Patuxent Reach had grown from two clinics to four, so its Compliance renewal needed four of the six implementation slots; those were held until its Thursday committee and the other two went to the Hampton Roads Lantern Secure renewal. That left no slots for Rappahannock Wren or Severn Point, which stay open for the next allocation. Cape Henlopen expanded to six inns at list, Pinelands Anvil shrank to three gyms at its cap, and Brandywine Trellis renewed Core at 12% off with no upsell. The four kiosk units went to Raritan Forge and Chincoteague rather than Delmarva's two-depot order, which earns less. Blue Ridge Hearthstone renews in September and Nanticoke Basin needs FedRAMP."
+}

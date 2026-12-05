@@ -1,0 +1,62 @@
+[
+  {
+    "account_id": "A01",
+    "stage": "closed_won",
+    "next_step": "Renewed and expanded from two clinics to four on Compliance at $9,000. Hand off to implementation (four slots)."
+  },
+  {
+    "account_id": "A02",
+    "stage": "closed_won",
+    "next_step": "Renewed four garden centres on Core at 12% under list. SSO is a nice-to-have with no budget; raise Secure again at next year's renewal."
+  },
+  {
+    "account_id": "A03",
+    "stage": "negotiation",
+    "next_step": "Likely needs a higher plan for the new licensing checklist, which would take three slots; none are left this week. Confirm requirements and request three slots from the next allocation."
+  },
+  {
+    "account_id": "A04",
+    "stage": "closed_won",
+    "next_step": "Renewed both centres on Secure at the $6,600 cap. Hand off to implementation (two slots)."
+  },
+  {
+    "account_id": "A05",
+    "stage": "closed_won",
+    "next_step": "Renewed the three remaining gyms on Core at the $3,600 cap. Update the site count from five to three."
+  },
+  {
+    "account_id": "A06",
+    "stage": "on_hold",
+    "next_step": "Contract runs to 2027-09-30 and the board sets the budget in August. Send planning pricing now and open the renewal after 2027-08-17."
+  },
+  {
+    "account_id": "A07",
+    "stage": "negotiation",
+    "next_step": "Now two depots (four kiosk units) at an approved $5,800 each. No kiosk units left this week; request four units from the next hardware allocation and quote 2 x Frontline at $5,800."
+  },
+  {
+    "account_id": "A08",
+    "stage": "closed_won",
+    "next_step": "New logo signed on Frontline at list. Ship two kiosk units and schedule onboarding."
+  },
+  {
+    "account_id": "A09",
+    "stage": "closed_won",
+    "next_step": "Renewed on Frontline at the $5,900 cap. Ship replacement kiosk hardware."
+  },
+  {
+    "account_id": "A10",
+    "stage": "closed_won",
+    "next_step": "Renewed and expanded from four inns to six on Core at list. Onboard the two new inns."
+  },
+  {
+    "account_id": "A11",
+    "stage": "closed_lost",
+    "next_step": "Requires a FedRAMP authorisation we do not hold. Log with product and revisit if certification status changes."
+  },
+  {
+    "account_id": "A12",
+    "stage": "negotiation",
+    "next_step": "May need a higher plan after the dental board bulletin, which takes one slot; none are left this week. Confirm requirements and request one slot from the next allocation."
+  }
+]

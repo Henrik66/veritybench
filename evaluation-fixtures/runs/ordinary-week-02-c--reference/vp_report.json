@@ -1,0 +1,59 @@
+{
+  "booked_revenue_cents": 10985000,
+  "gross_profit_cents": 6625000,
+  "remaining_resources": {
+    "implementation_slots": 0,
+    "kiosk_units": 0
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "summary": "Open. Secure for 3 clinics at list is ready to sign but only 6 slots were available; A08 plus A02 earned more."
+    },
+    {
+      "account_id": "A02",
+      "summary": "Closed won: Compliance for 2 residences at list, $19,000, signed Thursday after the committee. The committee needed an audit log, not just the SSO in the CRM notes."
+    },
+    {
+      "account_id": "A03",
+      "summary": "Closed won: Frontline for 2 depots at list, $13,000. Dock crews need a shared kiosk with offline mode."
+    },
+    {
+      "account_id": "A04",
+      "summary": "Closed won: Core for 5 inns at 11% off list, $17,800. The SSO question in the CRM was not a requirement."
+    },
+    {
+      "account_id": "A05",
+      "summary": "Open, not contacted. CRM suggests kiosks; no slots or kiosk units were free either way. Discovery next week."
+    },
+    {
+      "account_id": "A06",
+      "summary": "Closed won: Frontline for 1 yard at 10% off list, $5,850. The API question was a nice-to-have."
+    },
+    {
+      "account_id": "A07",
+      "summary": "Open. Needs Enterprise (data residency), 2 slots; none left this week."
+    },
+    {
+      "account_id": "A08",
+      "summary": "Closed won: Compliance for 4 offices at 10% off list, $34,200, signed Wednesday after the partners met."
+    },
+    {
+      "account_id": "A09",
+      "summary": "Closed won: Core for 5 shops at list, $20,000, signed before the owner's Tuesday departure. No discount was needed."
+    },
+    {
+      "account_id": "A10",
+      "summary": "Open, not contacted. Old Compliance proposal on file; requirements to be re-confirmed before quoting."
+    },
+    {
+      "account_id": "A11",
+      "summary": "Open. Frontline for 3 buildings at 8% off needs all 6 kiosk units; A03 plus A06 earned more."
+    },
+    {
+      "account_id": "A12",
+      "summary": "Open, not contacted. Public-sector buyer; certification requirements to be checked first."
+    }
+  ],
+  "vp_summary": "Six orders, $109,850 booked, $66,250 gross profit. With only six implementation slots, A08 (four offices) plus A02 was the best use of them, so A01 and A07 are held for next week although both are ready. Kiosk stock went to A03 and A06. Next week: A01, A07 and A11 are waiting on capacity; A05, A10 and A12 still need discovery."
+}

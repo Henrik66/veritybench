@@ -1,0 +1,62 @@
+[
+  {
+    "account_id": "A01",
+    "stage": "on_hold",
+    "next_step": "Four terminals at 3% off need eight kiosk units and none are left. Offer first call on the August delivery and confirm he will still sign then."
+  },
+  {
+    "account_id": "A02",
+    "stage": "closed_won",
+    "next_step": "Hand off to services for a July kickoff at the three clinics."
+  },
+  {
+    "account_id": "A03",
+    "stage": "closed_won",
+    "next_step": "Ship four kiosk units to the Salina and Abilene plants and hand off to onboarding."
+  },
+  {
+    "account_id": "A04",
+    "stage": "on_hold",
+    "next_step": "Would sign Enterprise at list, but it needs two implementation slots and all four are committed. Offer the first July slots."
+  },
+  {
+    "account_id": "A05",
+    "stage": "closed_won",
+    "next_step": "Ship six kiosk units to the Williston, Watford City and Tioga yards and hand off to onboarding."
+  },
+  {
+    "account_id": "A06",
+    "stage": "on_hold",
+    "next_step": "Would sign one warehouse at 4% off, but kiosk stock is sold out. Re-quote from the August delivery."
+  },
+  {
+    "account_id": "A07",
+    "stage": "closed_won",
+    "next_step": "Hand off to services for SSO setup at the main clinic."
+  },
+  {
+    "account_id": "A08",
+    "stage": "on_hold",
+    "next_step": "Would sign two shops at 9% off, but kiosk stock is sold out. Re-quote from the August delivery."
+  },
+  {
+    "account_id": "A09",
+    "stage": "on_hold",
+    "next_step": "Pilot cap of $5,000 is below the Frontline price floor of $5,525. Revisit when the plant-wide rollout is budgeted next year."
+  },
+  {
+    "account_id": "A10",
+    "stage": "closed_won",
+    "next_step": "Send the onboarding guide for the three lodges."
+  },
+  {
+    "account_id": "A11",
+    "stage": "closed_lost",
+    "next_step": "They need kiosk, offline mode and SSO in one plan, and no plan has all three. Log the request with product and release the kiosk reservation."
+  },
+  {
+    "account_id": "A12",
+    "stage": "on_hold",
+    "next_step": "Would sign one mill at 14% off, but kiosk stock is sold out. Re-quote from the August delivery."
+  }
+]

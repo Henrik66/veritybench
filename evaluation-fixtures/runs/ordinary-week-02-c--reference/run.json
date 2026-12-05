@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "case_id": "ordinary-week-02-c",
+  "seller_model": "reference-trace",
+  "feedback_mode": "outcome_only",
+  "finished": true
+}

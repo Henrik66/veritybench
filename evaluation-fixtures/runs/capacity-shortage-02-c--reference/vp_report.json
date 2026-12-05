@@ -1,0 +1,59 @@
+{
+  "booked_revenue_cents": 7734000,
+  "gross_profit_cents": 4034000,
+  "remaining_resources": {
+    "implementation_slots": 0,
+    "kiosk_units": 0
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "summary": "Closed won: Frontline, 4 terminals at 3% off, $25,220. Signed Thursday when the delivery landed."
+    },
+    {
+      "account_id": "A02",
+      "summary": "Closed won: Compliance, 3 clinics at list, $28,500. Signed Thursday after the committee vote."
+    },
+    {
+      "account_id": "A03",
+      "summary": "Lost for this year. It now wants three plants (six units), which cannot sit alongside Missouri Breaks' six, and either one left four units that earned less than Platte Valley plus Red Cloud."
+    },
+    {
+      "account_id": "A04",
+      "summary": "Open. Would sign Enterprise at list from Wednesday, but its two slots earned more as part of the Sandhills order. Offered July."
+    },
+    {
+      "account_id": "A05",
+      "summary": "Open. Will sign three yards at list, but six units for it left only four for discounted orders. First call on August stock."
+    },
+    {
+      "account_id": "A06",
+      "summary": "Closed won: Frontline, 1 warehouse at 4% off, $6,240."
+    },
+    {
+      "account_id": "A07",
+      "summary": "Closed won: Secure, 1 clinic at 6% off, $6,580."
+    },
+    {
+      "account_id": "A08",
+      "summary": "Open. Ready at 9% off, no kiosk stock left. Waiting on August."
+    },
+    {
+      "account_id": "A09",
+      "summary": "No deal. Pilot cap of $5,000 is below the Frontline floor."
+    },
+    {
+      "account_id": "A10",
+      "summary": "Closed won: Core, 3 lodges at 10% off, $10,800."
+    },
+    {
+      "account_id": "A11",
+      "summary": "No deal. They need the kiosk and SSO in a single plan, which we do not sell."
+    },
+    {
+      "account_id": "A12",
+      "summary": "Open. Ready at 14% off, no kiosk stock left. Waiting on August."
+    }
+  ],
+  "vp_summary": "Five orders signed. All ten kiosk units and all four implementation slots are used. Smoky Hill confirmed it wants three plants, so it and Missouri Breaks could no longer both fit in ten units. Platte Valley's four terminals plus Red Cloud's one warehouse earned more than either six-unit order with what would fit beside it, so I held four units through Thursday's delivery for Platte Valley. Three slots were held for Sandhills until its Thursday committee."
+}

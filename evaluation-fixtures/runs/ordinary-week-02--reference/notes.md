@@ -1,0 +1,2 @@
+- Slots (7). A01 Secure x3 at list = 3 slots, $13,500. A02 Compliance x2 at list = 2 slots, $12,000, signs Thu 17:00Z. A07 Enterprise x1 at list = 2 slots, $9,000, signs from Wed 18:00Z. A08 Compliance x4 at 10% off = 4 slots, $20,200. A01+A02+A07 fills 7 slots for $34,500; A08+A01 gives $33,700 and A08+A02 $32,200. Passing on A08 this week.
+- Kiosks (6). A03 Frontline x2 at list = 4 units, $4,600. A06 Frontline x1 at 10% off = 2 units, $1,650. A11 Frontline x3 at 8% off = 6 units, $5,340. A03+A06 ($6,250) beats A11 alone.

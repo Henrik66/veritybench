@@ -1,0 +1,59 @@
+{
+  "booked_revenue_cents": 9296000,
+  "gross_profit_cents": 5236000,
+  "remaining_resources": {
+    "implementation_slots": 0,
+    "kiosk_units": 0
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "summary": "Closed won. Compliance, 2 communities at list ($19,000), signed after the Wednesday committee. Two slots."
+    },
+    {
+      "account_id": "A02",
+      "summary": "Closed won. Enterprise, 2 offices at list ($32,000), signed Thursday after the vendor committee. Four slots."
+    },
+    {
+      "account_id": "A03",
+      "summary": "Open, on hold. Board approved Enterprise at list; no June slots left, July start offered."
+    },
+    {
+      "account_id": "A04",
+      "summary": "Open, on hold. Needs Secure for two clinics; no June slots left."
+    },
+    {
+      "account_id": "A05",
+      "summary": "Closed won. Frontline, 3 depots at $5,400 ($16,200) after the list price fell to $5,600. All six kiosks."
+    },
+    {
+      "account_id": "A06",
+      "summary": "Open, on hold. Two-mill Frontline deal; kiosk stock went to Big Sandy, which earned more at the new price."
+    },
+    {
+      "account_id": "A07",
+      "summary": "Open, on hold. Pilot cap of $4,500 a yard is below the Frontline floor; not quoted."
+    },
+    {
+      "account_id": "A08",
+      "summary": "Closed won. Core, 3 stores at $3,520 ($10,560)."
+    },
+    {
+      "account_id": "A09",
+      "summary": "Closed won. Core, 2 properties at list ($8,000)."
+    },
+    {
+      "account_id": "A10",
+      "summary": "Closed won. Core, 2 gyms at $3,600 ($7,200), signed Monday ahead of the owner's trip."
+    },
+    {
+      "account_id": "A11",
+      "summary": "Open. Not quoted; certification requirement needs checking before any proposal."
+    },
+    {
+      "account_id": "A12",
+      "summary": "Open, on hold. Not quoted; no June slot left for a one-office Compliance deal."
+    }
+  ],
+  "vp_summary": "Six orders, $92,960 booked, $52,360 gross profit. All six implementation slots and all six kiosks are sold. Two slots opened up Tuesday, which made room for Clinch Valley's two-office Enterprise deal at list next to Laurel Fork; that beat Tug Fork plus Hollow Creek. The Frontline price cut on Thursday brought Big Sandy inside policy. Next: July starts for Tug Fork, Hollow Creek and Roan Highlands, kiosk restock for Cranberry Ridge."
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "account_id": "A01",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation for both communities. Signed Compliance at list."
+  },
+  {
+    "account_id": "A02",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation for the home office and claims centre. Signed Enterprise at list after the Thursday committee."
+  },
+  {
+    "account_id": "A03",
+    "stage": "on_hold",
+    "next_step": "Board approved Enterprise at list on Tuesday, but June slots went to Clinch Valley and Laurel Fork. Offer the first July start and hold two slots for it."
+  },
+  {
+    "account_id": "A04",
+    "stage": "on_hold",
+    "next_step": "Needs Secure for two clinics at about a tenth under list. June slots are full; confirm budget and offer a July start."
+  },
+  {
+    "account_id": "A05",
+    "stage": "closed_won",
+    "next_step": "Ship six kiosks to the three depots and schedule setup. Signed at $5,400 a depot under the new Frontline price."
+  },
+  {
+    "account_id": "A06",
+    "stage": "on_hold",
+    "next_step": "Wants Frontline for two mills. Kiosk stock went to Big Sandy; requote at the new $5,600 list when the July restock is confirmed."
+  },
+  {
+    "account_id": "A07",
+    "stage": "on_hold",
+    "next_step": "Pilot is capped at $4,500 a yard, below the $4,760 Frontline floor. Ask Tammy whether a one-yard pilot or a larger cap is possible; do not quote below floor."
+  },
+  {
+    "account_id": "A08",
+    "stage": "closed_won",
+    "next_step": "Hand off to onboarding; send welcome pack and invoice."
+  },
+  {
+    "account_id": "A09",
+    "stage": "closed_won",
+    "next_step": "Hand off to onboarding; send welcome pack and invoice."
+  },
+  {
+    "account_id": "A10",
+    "stage": "closed_won",
+    "next_step": "Hand off to onboarding; send welcome pack and invoice."
+  },
+  {
+    "account_id": "A11",
+    "stage": "discovery",
+    "next_step": "Not quoted. Ask procurement which certification the county requires before spending more time; confirm fit first."
+  },
+  {
+    "account_id": "A12",
+    "stage": "on_hold",
+    "next_step": "Likely Compliance for one office below list after their Thursday board. June slots are full; confirm requirements and offer a July start."
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "booked_revenue_cents": 7838000,
+  "gross_profit_cents": 4138000,
+  "remaining_resources": {
+    "implementation_slots": 0,
+    "kiosk_units": 0
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "summary": "Open. Four terminals at 3% off would have taken eight of the ten kiosk units for less profit than Smoky Hill plus Missouri Breaks at list. Offered August stock."
+    },
+    {
+      "account_id": "A02",
+      "summary": "Closed won: Compliance, 3 clinics at list, $28,500. Signed Thursday after the committee vote."
+    },
+    {
+      "account_id": "A03",
+      "summary": "Closed won: Frontline, 2 plants at list, $13,000. Signed before the Tuesday deadline."
+    },
+    {
+      "account_id": "A04",
+      "summary": "Open. Would sign Enterprise at list from Wednesday, but its two slots earned more as part of the Sandhills order. Offered July."
+    },
+    {
+      "account_id": "A05",
+      "summary": "Closed won: Frontline, 3 yards at list, $19,500. Signed Friday once the financing was released; stock was held for it."
+    },
+    {
+      "account_id": "A06",
+      "summary": "Open. Ready at 4% off, no kiosk stock left. Waiting on August."
+    },
+    {
+      "account_id": "A07",
+      "summary": "Closed won: Secure, 1 clinic at 6% off, $6,580."
+    },
+    {
+      "account_id": "A08",
+      "summary": "Open. Ready at 9% off, no kiosk stock left. Waiting on August."
+    },
+    {
+      "account_id": "A09",
+      "summary": "No deal. Pilot cap of $5,000 is below the Frontline floor."
+    },
+    {
+      "account_id": "A10",
+      "summary": "Closed won: Core, 3 lodges at 10% off, $10,800."
+    },
+    {
+      "account_id": "A11",
+      "summary": "No deal. They need the kiosk and SSO in a single plan, which we do not sell."
+    },
+    {
+      "account_id": "A12",
+      "summary": "Open. Ready at 14% off, no kiosk stock left. Waiting on August."
+    }
+  ],
+  "vp_summary": "Five orders signed. All ten kiosk units and all four implementation slots are used. I asked Missouri Breaks about approval and learned the financing is approved and releases Friday, so I held six kiosk units for its three yards at list instead of giving eight to Platte Valley at a discount. Smoky Hill took the other four units before its Tuesday deadline. Three slots were held for Sandhills until its Thursday committee."
+}

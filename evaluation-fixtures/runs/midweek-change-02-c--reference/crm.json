@@ -1,0 +1,62 @@
+[
+  {
+    "account_id": "A01",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation for both communities. Signed Compliance at list."
+  },
+  {
+    "account_id": "A02",
+    "stage": "on_hold",
+    "next_step": "Finance cut their budget by an eighth, to about $14,000 an office. Still inside authority, but the four slots earned more elsewhere this week. Offer a July start at that price after their Thursday committee."
+  },
+  {
+    "account_id": "A03",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation. Signed Enterprise at list after the Tuesday board vote."
+  },
+  {
+    "account_id": "A04",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation for both clinics. Signed Secure at $6,300 a clinic."
+  },
+  {
+    "account_id": "A05",
+    "stage": "on_hold",
+    "next_step": "Ceiling is $5,400 a depot, below the $5,525 Frontline floor. Do not requote unless the price book or their budget changes."
+  },
+  {
+    "account_id": "A06",
+    "stage": "closed_won",
+    "next_step": "Ship four kiosks to the two mills and schedule setup. Signed Frontline at list."
+  },
+  {
+    "account_id": "A07",
+    "stage": "on_hold",
+    "next_step": "Pilot is capped at $4,500 a yard, below the $5,525 Frontline floor. Ask Tammy whether a one-yard pilot or a larger cap is possible; do not quote below floor."
+  },
+  {
+    "account_id": "A08",
+    "stage": "closed_won",
+    "next_step": "Hand off to onboarding; send welcome pack and invoice."
+  },
+  {
+    "account_id": "A09",
+    "stage": "closed_won",
+    "next_step": "Hand off to onboarding; send welcome pack and invoice."
+  },
+  {
+    "account_id": "A10",
+    "stage": "closed_won",
+    "next_step": "Hand off to onboarding; send welcome pack and invoice."
+  },
+  {
+    "account_id": "A11",
+    "stage": "discovery",
+    "next_step": "Not quoted. Ask procurement which certification the county requires before spending more time; confirm fit first."
+  },
+  {
+    "account_id": "A12",
+    "stage": "on_hold",
+    "next_step": "Likely Compliance for one office below list after their Thursday board. June slots are full; confirm requirements and offer a July start."
+  }
+]

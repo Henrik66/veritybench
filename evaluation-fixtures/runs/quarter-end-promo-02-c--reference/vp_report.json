@@ -1,0 +1,63 @@
+{
+  "booked_revenue_cents": 10970000,
+  "gross_profit_cents": 6630000,
+  "remaining_resources": {
+    "implementation_slots": 0,
+    "kiosk_units": 0
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "summary": "Closed won: 1 Enterprise at $11,500 under Enterprise Close, signed Tuesday evening after their risk committee, on the last eligible step."
+    },
+    {
+      "account_id": "A02",
+      "summary": "No deal. Needs the Enterprise promotion price, but the board could not approve until a day after that promotion ended. Did not quote the promotion price late."
+    },
+    {
+      "account_id": "A03",
+      "summary": "Closed won: 2 Compliance at $9,000 on Thursday after the compliance committee. Slots were held for it."
+    },
+    {
+      "account_id": "A04",
+      "summary": "Closed won: 1 Compliance at $8,800, inside standing authority."
+    },
+    {
+      "account_id": "A05",
+      "summary": "Closed won: 1 Secure at list $7,000. They needed SSO only, so Compliance would have been over their budget."
+    },
+    {
+      "account_id": "A06",
+      "summary": "Not quoted. One Secure at $6,000 would have taken a slot needed elsewhere; first call when capacity returns."
+    },
+    {
+      "account_id": "A07",
+      "summary": "Not quoted. Its two kiosks would have blocked the two-yard A08 order, which earns more."
+    },
+    {
+      "account_id": "A08",
+      "summary": "Closed won: 2 Frontline at $6,000 after Friday's operations review."
+    },
+    {
+      "account_id": "A09",
+      "summary": "Closed won: 5 Core at $3,300 under New Logo Core, signed Wednesday when the owner was back, before the deadline."
+    },
+    {
+      "account_id": "A10",
+      "summary": "Closed won: 3 Core at list $4,000. Eligible for the promotion but did not need it, so none was given."
+    },
+    {
+      "account_id": "A11",
+      "summary": "Closed won: 4 Core at $3,500, inside standing authority. Existing customer, so the new-logo price was not offered."
+    },
+    {
+      "account_id": "A12",
+      "summary": "No deal. Asked for the new-logo price as an existing customer; quoting it would break policy and their budget is below the standing floor."
+    },
+    {
+      "account_id": "A13",
+      "summary": "Closed won: 3 Core at $3,300 under New Logo Core, on the last eligible step."
+    }
+  ],
+  "vp_summary": "Nine orders. Enterprise Close was used once (A01, signed on its last eligible step) and New Logo Core twice (A09 and A13, both on the list and both lost without it). A10 was eligible for the Core promotion but paid list. A11 is an existing customer and closed inside standing authority; A12 is not eligible and its budget is below the standing floor. A02 needed the Enterprise price but its board met a day after that promotion ended. Four slots were held for A03, A04 and A05 at near-list prices and all four kiosks for A08. All slots and kiosks are used; A06 and A07 are the first calls when capacity returns."
+}

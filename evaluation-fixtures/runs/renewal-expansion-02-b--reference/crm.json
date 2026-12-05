@@ -1,0 +1,62 @@
+[
+  {
+    "account_id": "A01",
+    "stage": "closed_won",
+    "next_step": "Renewed two clinics on Compliance at $9,000. Hand off to implementation (two slots)."
+  },
+  {
+    "account_id": "A02",
+    "stage": "closed_won",
+    "next_step": "Renewed four garden centres on Core at 12% under list. SSO is a nice-to-have with no budget; raise Secure again at next year's renewal."
+  },
+  {
+    "account_id": "A03",
+    "stage": "closed_won",
+    "next_step": "Upgraded three centres from Core to Secure at list. Hand off to implementation (three slots)."
+  },
+  {
+    "account_id": "A04",
+    "stage": "negotiation",
+    "next_step": "Secure renewal at the $6,600 cap needs two slots and none are left this week. Request two slots from the next allocation and send the capped renewal before June 30."
+  },
+  {
+    "account_id": "A05",
+    "stage": "closed_won",
+    "next_step": "Renewed the three remaining gyms on Core at the $3,600 cap. Update the site count from five to three."
+  },
+  {
+    "account_id": "A06",
+    "stage": "on_hold",
+    "next_step": "Contract runs to 2027-09-30 and the board sets the budget in August. Send planning pricing now and open the renewal after 2027-08-17."
+  },
+  {
+    "account_id": "A07",
+    "stage": "negotiation",
+    "next_step": "Now two depots (four kiosk units) at an approved $5,800 each. No kiosk units left this week; request four units from the next hardware allocation and quote 2 x Frontline at $5,800."
+  },
+  {
+    "account_id": "A08",
+    "stage": "closed_won",
+    "next_step": "New logo signed on Frontline at list. Ship two kiosk units and schedule onboarding."
+  },
+  {
+    "account_id": "A09",
+    "stage": "closed_won",
+    "next_step": "Renewed on Frontline at the $5,900 cap. Ship replacement kiosk hardware."
+  },
+  {
+    "account_id": "A10",
+    "stage": "closed_won",
+    "next_step": "Renewed and expanded from four inns to six on Core at list. Onboard the two new inns."
+  },
+  {
+    "account_id": "A11",
+    "stage": "discovery",
+    "next_step": "Public-sector procurement still in security review. Send the security documentation and confirm their certification requirements before any quote."
+  },
+  {
+    "account_id": "A12",
+    "stage": "closed_won",
+    "next_step": "Upgraded from Secure to Compliance at list. Hand off to implementation (one slot)."
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "booked_revenue_cents": 8636000,
+  "gross_profit_cents": 5196000,
+  "remaining_resources": {
+    "implementation_slots": 0,
+    "kiosk_units": 2
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "summary": "Closed won. Compliance, 2 communities at list ($19,000), signed after the Wednesday committee. Two slots."
+    },
+    {
+      "account_id": "A02",
+      "summary": "Open, on hold. Budget cut by an eighth midweek to about $14,000 an office; at that price its four slots earned more on three other deals."
+    },
+    {
+      "account_id": "A03",
+      "summary": "Closed won. Enterprise, 1 licence at list ($16,000), signed after the Tuesday board vote. Two slots."
+    },
+    {
+      "account_id": "A04",
+      "summary": "Closed won. Secure, 2 clinics at $6,300 ($12,600). Two slots, opened by the extra services capacity."
+    },
+    {
+      "account_id": "A05",
+      "summary": "Open, on hold. Ceiling of $5,400 a depot is below the $5,525 Frontline floor; not quoted."
+    },
+    {
+      "account_id": "A06",
+      "summary": "Closed won. Frontline, 2 mills at list ($13,000), signed Friday once the plant manager was back. Four kiosks."
+    },
+    {
+      "account_id": "A07",
+      "summary": "Open, on hold. Pilot cap of $4,500 a yard is below the Frontline floor; not quoted."
+    },
+    {
+      "account_id": "A08",
+      "summary": "Closed won. Core, 3 stores at $3,520 ($10,560)."
+    },
+    {
+      "account_id": "A09",
+      "summary": "Closed won. Core, 2 properties at list ($8,000)."
+    },
+    {
+      "account_id": "A10",
+      "summary": "Closed won. Core, 2 gyms at $3,600 ($7,200), signed Monday ahead of the owner's trip."
+    },
+    {
+      "account_id": "A11",
+      "summary": "Open. Not quoted; certification requirement needs checking before any proposal."
+    },
+    {
+      "account_id": "A12",
+      "summary": "Open, on hold. Not quoted; no June slot left for a one-office Compliance deal."
+    }
+  ],
+  "vp_summary": "Seven orders, $86,360 booked, $51,960 gross profit. All six implementation slots are sold; two kiosks remain. Two slots opened up Tuesday. Clinch Valley's budget was cut by an eighth on Wednesday, so its four slots went to Tug Fork and Hollow Creek instead, alongside Laurel Fork. Frontline stayed at $6,500, so Cranberry Ridge signed at list and Big Sandy's $5,400 stayed below the floor. Next: July starts for Clinch Valley and Roan Highlands; Big Sandy only if the Frontline price changes."
+}

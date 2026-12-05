@@ -1,0 +1,67 @@
+[
+  {
+    "account_id": "A01",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation; send the data residency addendum."
+  },
+  {
+    "account_id": "A02",
+    "stage": "on_hold",
+    "next_step": "Board meets June 30, after Enterprise Close ended. Their $12,400 is below the standing floor of $13,600; revisit if a new programme or a larger budget appears."
+  },
+  {
+    "account_id": "A03",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation for both clinics."
+  },
+  {
+    "account_id": "A04",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation."
+  },
+  {
+    "account_id": "A05",
+    "stage": "closed_won",
+    "next_step": "Hand off to implementation; SSO setup only."
+  },
+  {
+    "account_id": "A06",
+    "stage": "on_hold",
+    "next_step": "No implementation slots left. Re-quote 1 Secure at $6,000 when services capacity opens; no deadline on their side."
+  },
+  {
+    "account_id": "A07",
+    "stage": "on_hold",
+    "next_step": "Kiosk stock is used up. Re-quote 1 Frontline at $6,200 when hardware is restocked."
+  },
+  {
+    "account_id": "A08",
+    "stage": "closed_won",
+    "next_step": "Ship four kiosk units and schedule both yards with Travis."
+  },
+  {
+    "account_id": "A09",
+    "stage": "closed_won",
+    "next_step": "Send onboarding links for the five shops."
+  },
+  {
+    "account_id": "A10",
+    "stage": "closed_won",
+    "next_step": "Send onboarding links for the three garden centres."
+  },
+  {
+    "account_id": "A11",
+    "stage": "closed_won",
+    "next_step": "Add the four clubs to the existing contract and send onboarding links."
+  },
+  {
+    "account_id": "A12",
+    "stage": "on_hold",
+    "next_step": "Existing customer, not eligible for New Logo Core. Their $3,250 a property is below the standing floor of $3,400; revisit if the owners approve $3,400 or more."
+  },
+  {
+    "account_id": "A13",
+    "stage": "on_hold",
+    "next_step": "Not on the new-logo list, so the Core floor is $3,400 and their $3,300 does not reach it. Ask sales ops whether the account belongs on the list for any future programme."
+  }
+]

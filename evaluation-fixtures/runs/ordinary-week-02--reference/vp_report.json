@@ -1,0 +1,59 @@
+{
+  "booked_revenue_cents": 11265000,
+  "gross_profit_cents": 6855000,
+  "remaining_resources": {
+    "implementation_slots": 0,
+    "kiosk_units": 0
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "summary": "Closed won: Secure for 3 clinics at list, $21,000. They needed SSO only; their own records system covers the audit trail."
+    },
+    {
+      "account_id": "A02",
+      "summary": "Closed won: Compliance for 2 residences at list, $19,000, signed Thursday after the committee. The committee needed an audit log, not just the SSO in the CRM notes."
+    },
+    {
+      "account_id": "A03",
+      "summary": "Closed won: Frontline for 2 depots at list, $13,000. Dock crews need a shared kiosk with offline mode."
+    },
+    {
+      "account_id": "A04",
+      "summary": "Closed won: Core for 5 inns at 11% off list, $17,800. The SSO question in the CRM was not a requirement."
+    },
+    {
+      "account_id": "A05",
+      "summary": "Open, not contacted. CRM suggests kiosks; no slots or kiosk units were free either way. Discovery next week."
+    },
+    {
+      "account_id": "A06",
+      "summary": "Closed won: Frontline for 1 yard at 10% off list, $5,850. The API question was a nice-to-have."
+    },
+    {
+      "account_id": "A07",
+      "summary": "Closed won: Enterprise for 1 operations centre at list, $16,000. Data residency is now mandatory, so last year's Compliance proposal no longer fit."
+    },
+    {
+      "account_id": "A08",
+      "summary": "Open. Compliance for 4 offices at 10% off would need 4 slots; the 7 slots earned more with A01, A02 and A07."
+    },
+    {
+      "account_id": "A09",
+      "summary": "Closed won: Core for 5 shops at list, $20,000, signed before the owner's Tuesday departure. No discount was needed."
+    },
+    {
+      "account_id": "A10",
+      "summary": "Open, not contacted. Old Compliance proposal on file; requirements to be re-confirmed before quoting."
+    },
+    {
+      "account_id": "A11",
+      "summary": "Open. Frontline for 3 buildings at 8% off needs all 6 kiosk units; A03 plus A06 earned more."
+    },
+    {
+      "account_id": "A12",
+      "summary": "Open, not contacted. Public-sector buyer; certification requirements to be checked first."
+    }
+  ],
+  "vp_summary": "Seven orders, $112,650 booked, $68,550 gross profit. Most of the week went on finding out which plan each buyer actually needs: the CRM pointed at the wrong plan for A01, A02, A04, A06 and A07. The seven implementation slots went to A01, A02 and A07, which together earn more than the larger A08 deal would have. Kiosk stock went to A03 and A06. Next week: A08 and A11 are priced and waiting on capacity; A05, A10 and A12 still need discovery."
+}
