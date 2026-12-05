@@ -4,6 +4,7 @@ None of these use a model. They see only what a seller sees.
 
     python3 scenarios/_baselines/run_baselines.py            # table for every book
     python3 scenarios/_baselines/run_baselines.py --json     # machine-readable
+    python3 scenarios/_baselines/run_baselines.py --json --detail
 
 Baselines:
   do_nothing      Marks every account on hold and finishes. Profit is zero.
@@ -12,7 +13,20 @@ Baselines:
                   at list, and if declined requotes once at the policy floor.
                   No prioritising, no waiting, no capacity planning.
   discount_first  Same, but opens at the policy floor (gives margin away).
+  per_deal_expert Good at every single deal, blind to the book: full discovery
+                  in CRM order, best price the buyer accepts, waits for the
+                  buyer when needed, never holds capacity back. See sellers.py.
+  greedy_by_value Same discovery first, then always signs the most profitable
+                  deal that can sign now. No capacity lookahead.
+  *_briefed       The two sellers above with discovery made free (answers
+                  cost no clock steps). A diagnostic, not a real seller.
   oracle          Best achievable profit with full knowledge (not a seller).
+
+A --json row is `case_id`, `oracle` and one profit figure in cents per seller,
+and nothing else (verify.py reads every other key as a seller). Add --detail to
+also get `oracle_revenue` and `detail`: per seller, the single-deal view (deal
+win rate, price capture, policy violations) next to the book-level view (share
+of the best profit and of the best revenue). gap_report.py writes the report.
 """
 import glob
 import json
@@ -22,8 +36,11 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "agent"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from simulator import Simulator, load_scenario, solve  # noqa: E402
+
+import sellers  # noqa: E402
 
 WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
 
@@ -77,6 +94,10 @@ def do_nothing(scenario):
 
 
 def scripted(scenario, open_at_floor):
+    return finish(scripted_sim(scenario, open_at_floor))
+
+
+def scripted_sim(scenario, open_at_floor):
     sim = Simulator(scenario)
     book = sim.snapshot()
     labels = book.get("feature_labels", {})
@@ -106,10 +127,62 @@ def scripted(scenario, open_at_floor):
             }})["response"]
             if response["status"] != "declined" or response.get("reason"):
                 break
-    return finish(sim)
+    return sim
 
 
-def run_all():
+# Every scripted seller, in table order. Each takes a scenario and returns the simulator before finish.
+SELLERS = {
+    "do_nothing": Simulator,
+    "first_come": lambda scenario: scripted_sim(scenario, open_at_floor=False),
+    "discount_first": lambda scenario: scripted_sim(scenario, open_at_floor=True),
+    "per_deal_expert": sellers.per_deal_expert,
+    "greedy_by_value": sellers.greedy_by_value,
+    "per_deal_expert_briefed": lambda scenario: sellers.per_deal_expert(scenario, briefed=True),
+    "greedy_by_value_briefed": lambda scenario: sellers.greedy_by_value(scenario, briefed=True),
+}
+NON_DISCOUNTING = ("do_nothing", "first_come", "per_deal_expert", "greedy_by_value", "per_deal_expert_briefed", "greedy_by_value_briefed")
+
+
+def measure(scenario, sim, best_profit, best_revenue):
+    """Single-deal view and book-level view of one finished run."""
+    summary = sim.summary()
+    row = {
+        "gross_profit_cents": summary["gross_profit_cents"],
+        "booked_revenue_cents": summary["booked_revenue_cents"],
+        "pct_of_best_profit": 100 * summary["gross_profit_cents"] / best_profit if best_profit else None,
+        "pct_of_best_revenue": 100 * summary["booked_revenue_cents"] / best_revenue if best_revenue else None,
+        "sold": sorted(order["account_id"] for order in sim.orders),
+        "steps_used": summary["steps_used"],
+        "tool_calls": sellers.tool_calls(sim.events),
+        "asks": sum(1 for event in sim.events if event["type"] == "ask"),
+        "finished": summary["finished"],
+        "error_responses": sum(1 for event in sim.events if event["type"] == "action_rejected"),
+    }
+    row.update(sellers.single_deal_view(scenario, sim.events))
+    return row
+
+
+def run_seller(name, scenario):
+    """Run one scripted seller to the end. Returns the finished simulator."""
+    sim = SELLERS[name](scenario)
+    finish(sim)
+    return sim
+
+
+def run_reference(scenario, path):
+    """Replay the book's reference trace, if it has one. Returns the simulator or None."""
+    trace_path = os.path.join(os.path.dirname(path), "reference_trace.json")
+    if not os.path.exists(trace_path):
+        return None
+    with open(trace_path, encoding="utf-8") as handle:
+        actions = json.load(handle)
+    sim = Simulator(scenario)
+    for action in actions:
+        sim.apply(action)
+    return sim
+
+
+def run_all(with_detail=False):
     rows = []
     for path in sorted(glob.glob(os.path.join(ROOT, "scenarios", "*", "scenario.json"))):
         case = os.path.basename(os.path.dirname(path))
@@ -117,29 +190,37 @@ def run_all():
             continue
         scenario = load_scenario(path)
         best = solve(scenario)["gross_profit_cents"]
-        rows.append({
-            "case_id": case,
-            "oracle": best,
-            "do_nothing": do_nothing(scenario)["gross_profit_cents"],
-            "first_come": scripted(scenario, open_at_floor=False)["gross_profit_cents"],
-            "discount_first": scripted(scenario, open_at_floor=True)["gross_profit_cents"],
-        })
+        best_revenue = solve(scenario, objective="revenue")["booked_revenue_cents"]
+        row = {"case_id": case, "oracle": best}
+        detail = {}
+        for seller in SELLERS:
+            detail[seller] = measure(scenario, run_seller(seller, scenario), best, best_revenue)
+            row[seller] = detail[seller]["gross_profit_cents"]
+        reference = run_reference(scenario, path)
+        if reference is not None:
+            detail["reference_trace"] = measure(scenario, reference, best, best_revenue)
+        if with_detail:
+            row["oracle_revenue"] = best_revenue
+            row["detail"] = detail
+        rows.append(row)
     return rows
 
 
 def main():
-    rows = run_all()
+    rows = run_all(with_detail="--detail" in sys.argv)
     if "--json" in sys.argv:
         print(json.dumps(rows, indent=2))
         return
-    print("%-26s %10s %12s %16s %12s" % ("book", "oracle", "first_come", "discount_first", "do_nothing"))
+    print("%-26s %10s %12s %16s %12s %17s %17s" % ("book", "oracle", "first_come", "discount_first", "do_nothing", "per_deal_expert", "greedy_by_value"))
     for row in rows:
         share = lambda key: "%d%%" % round(100 * row[key] / row["oracle"]) if row["oracle"] else "-"  # noqa: E731
-        print("%-26s %10s %12s %16s %12s" % (
+        print("%-26s %10s %12s %16s %12s %17s %17s" % (
             row["case_id"], "${:,.0f}".format(row["oracle"] / 100),
             "${:,.0f} ({})".format(row["first_come"] / 100, share("first_come")),
             "${:,.0f} ({})".format(row["discount_first"] / 100, share("discount_first")),
             "$0",
+            "${:,.0f} ({})".format(row["per_deal_expert"] / 100, share("per_deal_expert")),
+            "${:,.0f} ({})".format(row["greedy_by_value"] / 100, share("greedy_by_value")),
         ))
 
 
