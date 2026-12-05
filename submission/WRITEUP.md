@@ -1,5 +1,7 @@
 # VerityBench: can an AI seller manage a whole sales book?
 
+Project page: https://bench.verity.garden
+
 **Status: draft.** Every number marked `TODO` comes from `submission/results/results.md` once the hosted runs finish. Don't fill these in by hand.
 
 ## The question

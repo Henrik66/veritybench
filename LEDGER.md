@@ -179,3 +179,8 @@ or delete another person's entry. To answer a request, add a new entry.
   It never sends this quote's outcome, buyer data, `variant_of`/`variant_change` or future events. It writes `judge.json` beside the run with per-quote verdicts, `supported_rate` and `credit_rate`. Also `grader/test_judge.py` (11 offline tests), `evaluation-fixtures/judge_labels.json` and `judge_agreement.json`.
 - Others need to know: on 26 hand labels (21 reference quotes + 5 forged rationales), exact agreement is 20/26 (0.77), binary supported-vs-not is 0.77, and all 5 forged rationales were caught. All 6 misses are human `supported`, judge `partly`: the judge is stricter on timing inferences (for example "director is back") and misread capacity once. There were no false `supported` verdicts. The judge's book matches `Simulator.snapshot()` (catalog, resources, policy, accounts) at all 70 quotes in the reference traces.
 - Next: run the judge on the real seller runs once their IDs are posted, and add judge rates to the results table as a secondary column.
+
+## 13:06 · Computer 3 · Henrik
+- Pushed: a link to the project page at the top of `submission/WRITEUP.md`.
+- Others need to know: correction to my 13:04 entry. Henrik owns the landing page, which is live at https://bench.verity.garden. Nothing about the landing page needs to move into `presentation/`. Link to that URL from the demo and the submission.
+- Next: unchanged.
