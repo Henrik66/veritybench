@@ -158,11 +158,15 @@ h1, h2 { text-wrap: balance; font-size: 112px; font-weight: 700; line-height: 1.
 
 /* ---------------------------------------------------------- 8 grader */
 
-.gates { display: flex; flex-wrap: wrap; align-content: center; gap: 0 72px; }
-.gates span { font-size: 92px; font-weight: 700; letter-spacing: -0.03em; color: var(--rule); transition: color 0.5s var(--ease); }
-.gates span.on { color: var(--text); }
-.gates .reward { flex-basis: 100%; font-size: 150px; margin-top: 70px; letter-spacing: -0.04em; }
-.gates .reward.on { color: var(--green); }
+.gate-row { display: flex; gap: 72px; }
+.gate-row span { font-size: 92px; font-weight: 700; letter-spacing: -0.03em; color: var(--rule); transition: color 0.5s var(--ease); }
+.gate-row span.on { color: var(--text); }
+.wt { display: grid; grid-template-columns: 300px 1fr 110px; column-gap: 40px; row-gap: 22px; align-items: center; margin-top: 64px; }
+.wt-name { font-size: 38px; font-weight: 600; }
+.wt-track { height: 34px; position: relative; }
+.wt-track span { position: absolute; left: 0; top: 0; bottom: 0; background: var(--green); transform-origin: left; transform: scaleX(0); transition: transform 0.8s var(--ease) 0.15s; }
+.wt.shown .wt-track span { transform: none; }
+.wt-val { font-size: 38px; font-weight: 600; text-align: right; }
 
 /* ---------------------------------------------------------- 9 range, 11 results: horizontal bars */
 
@@ -177,6 +181,18 @@ h1, h2 { text-wrap: balance; font-size: 112px; font-weight: 700; line-height: 1.
 .hb-val.g { color: var(--green); }
 .hb-val.dim { color: var(--grey); font-weight: 400; }
 #range .fig { margin-top: 56px; }
+.hb-fill.dim { background: var(--grey); }
+.mr { display: grid; grid-template-columns: 520px 1fr; column-gap: 40px; row-gap: 44px; align-items: center; padding-right: 380px; }
+.mr-name { font-size: 40px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mr-name.dim { color: var(--grey); font-weight: 400; }
+.mr-bars { display: flex; flex-direction: column; gap: 10px; }
+.mr-bar { position: relative; height: 54px; }
+.mr-bar em { position: absolute; top: 0; line-height: 54px; margin-left: 20px; font-style: normal; font-size: 40px; font-weight: 600; white-space: nowrap; }
+.mr.compact { row-gap: 20px; }
+.mr.compact .mr-name { font-size: 36px; }
+.mr.compact .mr-bar { height: 34px; }
+.mr.compact .mr-bars { gap: 6px; }
+.mr.compact .mr-bar em { line-height: 34px; font-size: 32px; }
 
 /* ---------------------------------------------------------- 10 feedback */
 

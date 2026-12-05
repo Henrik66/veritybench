@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Refresh every data file the slideshow reads, from the current state of the repo.
+
+    python3 presentation/refresh.py                  # everything
+    python3 presentation/refresh.py --results PATH   # use this results.json or results folder
+    python3 presentation/refresh.py --awaiting       # put the results slide back to "awaiting runs"
+
+What it reads:
+    scenarios/                       books, reference traces, practice transcripts, baseline script
+    agent/simulator/                 replays the reference trace and solves for the best plan
+    evaluation-fixtures/runs/        grader fixtures (reference and forged runs)
+    grader/grade.py                  the score weights
+    submission/results/results.json  model results written by submission/results.py, if present
+    run-output/                      downloaded runs, regraded with submission/results.py into a
+                                     temporary folder when no results.json exists yet
+
+What it writes: only files in presentation/data/. It never writes model numbers that did not come
+from the results builder. With no results it keeps the "awaiting runs" state.
+
+It ends with a summary of what changed and a warning for any number in the speaker notes or script
+that no longer matches the data.
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import build_data  # noqa: E402
+
+DATA = build_data.DATA
+FILES = ["baselines.json", "replay.json", "story.json", "data.js", "results.json", "results.js"]
+
+
+def digest(name):
+    path = os.path.join(DATA, name)
+    if not os.path.isfile(path):
+        return None
+    with open(path, "rb") as handle:
+        return hashlib.sha256(handle.read()).hexdigest()
+
+
+def load(name):
+    path = os.path.join(DATA, name)
+    if not os.path.isfile(path):
+        return {}
+    try:
+        return build_data.read_json(path)
+    except ValueError:
+        return {}
+
+
+def facts():
+    """The headline numbers the slides show, for the before and after comparison."""
+    story, baselines, results = load("story.json"), load("baselines.json"), load("results.json")
+    counts = story.get("counts", {})
+    replay = load("replay.json")
+    out = {
+        "evaluation books": counts.get("evaluation_books"),
+        "worlds": counts.get("worlds"),
+        "variant books": counts.get("variant_books"),
+        "accounts per book": "%s to %s" % (counts.get("accounts_min"), counts.get("accounts_max")),
+        "first come, share of best": share_range(counts, "first_come"),
+        "discount first, share of best": share_range(counts, "discount_first"),
+        "replay": "%s, %s actions, final profit %s" % (
+            (replay.get("scenario") or {}).get("case_id"), len(replay.get("steps", [])),
+            dollars((replay.get("final") or {}).get("gross_profit_cents"))),
+        "trap": "%s against %s" % (dollars(((story.get("trap") or {}).get("greedy") or {}).get("profit_cents")),
+                                   dollars(((story.get("trap") or {}).get("best") or {}).get("profit_cents"))),
+        "reference runs at best profit": "%s of %s" % ((story.get("grader") or {}).get("good_runs_at_best"),
+                                                       (story.get("grader") or {}).get("good_runs")),
+        "forged runs": len((story.get("grader") or {}).get("forged", [])),
+        "score weights": (story.get("grader") or {}).get("weights"),
+        "books in baselines.json": len(baselines.get("books", [])),
+        "model results": results_line(results),
+    }
+    return out
+
+
+def share_range(counts, key):
+    low, high = counts.get(key + "_share_min"), counts.get(key + "_share_max")
+    return None if low is None else "%.0f%% to %.0f%%" % (100 * low, 100 * high)
+
+
+def dollars(cents):
+    return None if cents is None else "$" + format(round(cents / 100), ",")
+
+
+def results_line(results):
+    if not build_data.has_runs(results):
+        return "awaiting runs"
+    parts = []
+    for model in results["models"]:
+        modes = ", ".join("%s %s" % (mode, "n/a" if row["mean_pct_of_best"] is None else "%.1f%%" % (100 * row["mean_pct_of_best"]))
+                          for mode, row in sorted(model["modes"].items()))
+        parts.append("%s (%s)" % (model["model"], modes))
+    return "%d model(s) from %s: %s" % (len(parts), results.get("source"), "; ".join(parts))
+
+
+def find_results(explicit):
+    """Return (path to a results.json, note), or (None, note) when there are no model results."""
+    if explicit:
+        path = os.path.join(explicit, "results.json") if os.path.isdir(explicit) else explicit
+        if not os.path.isfile(path):
+            raise SystemExit("no results.json at %s" % explicit)
+        return path, "given on the command line"
+    built = os.path.join(ROOT, "submission", "results", "results.json")
+    if os.path.isfile(built):
+        return built, "written by submission/results.py"
+    runs = os.path.join(ROOT, "run-output")
+    if os.path.isdir(runs) and any("run.json" in files for _, _, files in os.walk(runs)):
+        out = tempfile.mkdtemp(prefix="verity-results-")
+        done = subprocess.run([sys.executable, os.path.join(ROOT, "submission", "results.py"), runs, "--out", out],
+                              capture_output=True, text=True, cwd=ROOT)
+        path = os.path.join(out, "results.json")
+        if done.returncode == 0 and os.path.isfile(path):
+            return path, "regraded from run-output/ (temporary folder, nothing written under submission/)"
+        print("warning: submission/results.py failed on run-output/, results left as they were:\n" + done.stderr[-600:])
+        return None, "results builder failed"
+    return None, "no submission/results/results.json and no runs under run-output/"
+
+
+def stale_numbers(counts):
+    """Flag hand-written text that states a book count different from the data."""
+    warnings = []
+    books = counts.get("evaluation_books")
+    for name in ("NOTES.md", "SCRIPT.md", "index.html"):
+        path = os.path.join(HERE, name)
+        if not os.path.isfile(path):
+            continue
+        text = open(path).read()
+        if name == "index.html":      # only the hand-written speaker notes; bound numbers update themselves
+            text = " ".join(re.findall(r'<p class="note"[^>]*>(.*?)</p>', text, re.S))
+        for match in re.finditer(r"\b(\d+) (?:evaluation |scored |sales )?books\b", text):
+            stated = int(match.group(1))
+            if books and stated != books and stated > 20:
+                warnings.append("%s says '%s' but the repo has %d evaluation books" % (name, match.group(0), books))
+    return sorted(set(warnings))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--results", metavar="PATH", help="a results.json, or the folder submission/results.py wrote")
+    parser.add_argument("--awaiting", action="store_true", help="reset the results slide to the awaiting state")
+    args = parser.parse_args()
+
+    before_hash = {name: digest(name) for name in FILES}
+    before = facts()
+
+    build_data.main([])                                          # baselines, replay, story, data.js
+    if args.awaiting:
+        build_data.sync_results(awaiting=True)
+        note = "reset on request"
+    else:
+        path, note = find_results(args.results)
+        if path:
+            build_data.sync_results(source=path)
+        elif not build_data.has_runs(load("results.json")):
+            build_data.sync_results(awaiting=True)
+
+    after = facts()
+    changed_files = [name for name in FILES if digest(name) != before_hash[name]]
+    print()
+    print("results source: %s" % note)
+    print("files changed: %s" % (", ".join(changed_files) if changed_files else "none"))
+    moved = [key for key in after if after[key] != before.get(key)]
+    for key in after:
+        if key in moved:
+            print("  CHANGED  %s: %s  (was %s)" % (key, after[key], before.get(key)))
+        else:
+            print("           %s: %s" % (key, after[key]))
+    for warning in stale_numbers(load("story.json").get("counts", {})):
+        print("warning: " + warning)
+
+
+if __name__ == "__main__":
+    main()

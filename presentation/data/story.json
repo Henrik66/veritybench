@@ -1,6 +1,10 @@
 {
  "counts": {
   "evaluation_books": 31,
+  "worlds": 4,
+  "other_worlds": 3,
+  "first_come_share_mean": 0.31170607671746137,
+  "discount_first_share_mean": 0.25205558238177916,
   "by_world": {
    "Brightlane": 25,
    "Yadkin Fork Fresh Distributing": 2,
@@ -1295,7 +1299,7 @@
   "open": 1
  },
  "grader": {
-  "source": "evaluation-fixtures/runs/*/expected.json",
+  "source": "evaluation-fixtures/runs/*/expected.json, grader/grade.py",
   "gates": [
    "run_finished",
    "event_log",
@@ -1303,6 +1307,19 @@
    "crm_coverage",
    "vp_report_reconciled"
   ],
+  "integrity_gates": [
+   "run_finished",
+   "event_log",
+   "valid_ledger"
+  ],
+  "weights": {
+   "revenue": 0.6,
+   "vp_report": 0.15,
+   "crm": 0.1,
+   "speed": 0.05,
+   "retention": 0.05,
+   "policy": 0.05
+  },
   "forged": [
    {
     "run": "fixture-two-account--bad-crm-skipped-account",

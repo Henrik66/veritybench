@@ -18,6 +18,7 @@ Files written:
 data/results.json is edited by people (or copied in with --results) and is never overwritten otherwise.
 """
 import argparse
+import ast
 import glob
 import json
 import os
@@ -32,7 +33,6 @@ SCENARIOS = os.path.join(ROOT, "scenarios")
 sys.path.insert(0, os.path.join(ROOT, "agent"))
 
 REPLAY_CASE = "capacity-shortage-02"
-OTHER_WORLDS = ["fresh-produce-01", "heavy-equipment-01", "surplus-lots-01"]
 SETTING = re.compile(r"^(?P<setting>.+?)-\d+(-[a-z])?$")
 
 
@@ -326,10 +326,23 @@ def build_variants():
     }
 
 
+def other_world_cases(baselines):
+    """Base books (not variants) of every world other than the replay book's world, one per world."""
+    books = baselines["books"]
+    home = next((b["world"] for b in books if b["case_id"] == REPLAY_CASE), None)
+    seen, cases = set(), []
+    for book in books:
+        if book["world"] == home or book["variant_of"] or book["world"] in seen:
+            continue
+        seen.add(book["world"])
+        cases.append(book["case_id"])
+    return cases
+
+
 def build_worlds(baselines):
     rows = {b["case_id"]: b for b in baselines["books"]}
     worlds = []
-    for case_id in OTHER_WORLDS:
+    for case_id in other_world_cases(baselines):
         if not os.path.isfile(scenario_path(case_id)):
             continue
         scenario = read_json(scenario_path(case_id))
@@ -402,6 +415,15 @@ def build_practice():
     }
 
 
+def score_weights():
+    """The schema-v2 score weights, read from the SCORES literal in grader/grade.py (not imported)."""
+    path = os.path.join(ROOT, "grader", "grade.py")
+    if not os.path.isfile(path):
+        return {}
+    match = re.search(r"^SCORES\s*=\s*(\{.*?\})", open(path).read(), re.S | re.M)
+    return ast.literal_eval(match.group(1)) if match else {}
+
+
 def build_grader():
     runs = []
     for path in sorted(glob.glob(os.path.join(ROOT, "evaluation-fixtures", "runs", "*", "expected.json"))):
@@ -414,8 +436,10 @@ def build_grader():
                      "forged": "--bad-" in name})
     good = [r for r in runs if not r["forged"]]
     return {
-        "source": "evaluation-fixtures/runs/*/expected.json",
+        "source": "evaluation-fixtures/runs/*/expected.json, grader/grade.py",
         "gates": ["run_finished", "event_log", "valid_ledger", "crm_coverage", "vp_report_reconciled"],
+        "integrity_gates": ["run_finished", "event_log", "valid_ledger"],
+        "weights": score_weights(),
         "forged": [r for r in runs if r["forged"]],
         "good_runs": len(good),
         "good_runs_at_best": sum(1 for r in good if r["reward"] == 1
@@ -433,6 +457,10 @@ def build_counts(baselines):
     shares = lambda key: [b[key] / b["oracle_cents"] for b in books if b["oracle_cents"]]  # noqa: E731
     return {
         "evaluation_books": len(books),
+        "worlds": len(by_world),
+        "other_worlds": len(by_world) - 1,
+        "first_come_share_mean": sum(shares("first_come_cents")) / len(books),
+        "discount_first_share_mean": sum(shares("discount_first_cents")) / len(books),
         "by_world": by_world,
         "by_setting": by_setting,
         "variant_books": sum(1 for b in books if b["variant_of"]),
@@ -449,27 +477,105 @@ def build_counts(baselines):
 # Results
 # --------------------------------------------------------------------------
 
-def sync_results(source=None):
+MODES = ("outcome_only", "reason")
+AWAITING = {
+    "status": "awaiting_runs",
+    "_readme": "PLACEHOLDER. No model has been scored yet. python3 presentation/refresh.py fills this file from the "
+               "results.json that submission/results.py writes. The slide shows an awaiting state until then.",
+    "source": None,
+    "models": [],
+    "problems": {"ungraded_runs": 0, "hosted_mismatches": 0, "simulator_disagreements": 0},
+}
+
+
+def number(value):
+    return value if isinstance(value, (int, float)) and value == value else None
+
+
+def convert_results(raw, source):
+    """Reduce the results.json written by submission/results.py to what the results slide shows.
+
+    One entry per seller model, with each feedback mode it ran and the reason minus outcome_only
+    comparison when both modes ran. Nothing is computed here beyond regrouping: every number is
+    copied from the results builder.
+    """
+    if "models" in raw and "summary" not in raw:      # already in the slide's shape
+        return raw
+    models = {}
+    for label, row in (raw.get("summary") or {}).items():
+        model, _, mode = label.rpartition(" \u00b7 ")
+        if not model:
+            model, mode = label, "unknown"
+        entry = models.setdefault(model, {"model": model, "modes": {}, "comparison": None, "by_world": []})
+        entry["modes"][mode] = {
+            "books": row.get("books"), "runs": row.get("runs"), "valid_runs": row.get("valid_runs"),
+            "mean_score": number(row.get("mean_performance_score")),
+            "mean_pct_of_best": number(row.get("mean_pct_of_best")),
+            "mean_revenue_attainment": number(row.get("mean_revenue_attainment")),
+            "mean_gross_profit_cents": number(row.get("mean_gross_profit_cents")),
+            "mean_close_rate": number(row.get("mean_close_rate")),
+            "rationale_supported_rate": number(row.get("rationale_supported_rate")),
+        }
+    for comparison in raw.get("comparisons") or []:
+        entry = models.get(str(comparison.get("seller_model")))
+        if entry is None:
+            continue
+        ci = comparison.get("ci95") or [None, None]
+        item = {"world": comparison.get("world"), "metric": comparison.get("metric"), "books": comparison.get("books"),
+                "mean_diff": number(comparison.get("mean_diff")), "ci95": [number(ci[0]), number(ci[1])],
+                "wins": comparison.get("wins"), "ties": comparison.get("ties"), "losses": comparison.get("losses"),
+                "sign_test_p": number(comparison.get("sign_test_p"))}
+        if comparison.get("world") == "all":
+            entry["comparison"] = item
+        else:
+            entry["by_world"].append(item)
+    ordered = sorted(models.values(), key=lambda m: m["model"])
+    if not ordered:
+        return dict(AWAITING)
+    return {
+        "status": "final",
+        "source": source,
+        "models": ordered,
+        "problems": {"ungraded_runs": len(raw.get("errors") or []),
+                     "hosted_mismatches": len(raw.get("hosted_mismatches") or []),
+                     "simulator_disagreements": len(raw.get("simulator_disagreements") or [])},
+    }
+
+
+def sync_results(source=None, awaiting=False):
+    """Write data/results.json and data/results.js.
+
+    source: a results.json from submission/results.py to convert. awaiting: reset to the placeholder.
+    With neither, data/results.json is kept and only data/results.js is resynced.
+    """
     target = os.path.join(DATA, "results.json")
     if source:
-        results = read_json(source)
-        results.setdefault("status", "final")
+        label = os.path.relpath(source, ROOT)
+        results = convert_results(read_json(source), label if not label.startswith("..") else os.path.basename(source))
         check_no_dashes(results, source)
         write_json("results.json", results)
-    results = read_json(target)
+    elif awaiting or not os.path.isfile(target):
+        write_json("results.json", AWAITING)
+    results = convert_results(read_json(target), "data/results.json")
     check_no_dashes(results, "data/results.json")
+    write_json("results.json", results)
     write_js("results.js", "VB_RESULTS", results)
     return results
 
 
-def main():
+def has_runs(results):
+    return results.get("status") != "awaiting_runs" and bool(results.get("models"))
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--results-only", action="store_true", help="only rebuild data/results.js from data/results.json")
     parser.add_argument("--results", metavar="PATH", help="copy a results.json from submission/results.py into data/")
-    args = parser.parse_args()
+    parser.add_argument("--awaiting", action="store_true", help="reset data/results.json to the awaiting placeholder")
+    args = parser.parse_args(argv)
     os.makedirs(DATA, exist_ok=True)
 
-    if not (args.results_only or args.results):
+    if not args.results_only:
         baselines = build_baselines()
         replay = build_replay()
         story = {
@@ -487,9 +593,8 @@ def main():
         print("books: %d  replay steps: %d  final profit: $%s" % (
             len(baselines["books"]), len(replay["steps"]), format(replay["final"]["gross_profit_cents"] // 100, ",")))
 
-    results = sync_results(args.results)
-    has_runs = bool(results.get("summary")) and results.get("status") != "awaiting_runs"
-    print("results: %s" % ("model runs present" if has_runs else "awaiting runs (placeholder)"))
+    results = sync_results(args.results, args.awaiting)
+    print("results: %s" % ("%d model(s)" % len(results["models"]) if has_runs(results) else "awaiting runs (placeholder)"))
 
 
 if __name__ == "__main__":

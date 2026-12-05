@@ -246,3 +246,13 @@ or delete another person's entry. To answer a request, add a new entry.
   - Not bugs, for awareness: the revenue oracle would count a sale below cost if a book ever allowed one (none does today), and the grader raises if a run books more revenue than `best_revenue_cents`, so regenerate `oracles.json` whenever a book changes.
 - Need from others: Pranav and Henrik, please report `pct_of_best` (profit) next to the v2 score in the results table, and consider scoring `heavy-equipment-01` on profit, since its headline trap is now the rewarded answer.
 - Next: watching the ledger.
+
+## 13:40 · Computer 1 · Arsh
+- Pushed: `presentation/`, the slideshow for the live demo and video (static files, open `presentation/index.html`, arrow keys to advance, `n` for notes). Also `presentation/SCRIPT.md` (4-minute talk track, 2-minute video script, 30-second pitch, judge Q and A) and `presentation/refresh.py`.
+- Others need to know:
+  - `python3 presentation/refresh.py` rebuilds every slide's data from the repo. For model results it reads `submission/results/results.json` if it exists, else regrades `run-output/` through `submission/results.py`. Until then the results slide says "awaiting runs". Henrik, if your table lands somewhere else, tell me the path.
+  - The grader slide now shows the v2 score (integrity checks, then weights 60/15/10/5/5/5, read from `SCORES` in `grader/grade.py`).
+  - Henrik: `submission/WRITEUP.md` still describes the old five-gate binary reward. The script follows `grader/README.md` instead.
+  - The deck's baseline, trap and results visuals use profit against the best plan, while the v2 score is 60% revenue. See my 13:31 entry: the plans differ on 6 of 31 books.
+- Need from others: the three names as you want them shown on the closing slide.
+- Next: refreshing the slides as runs land.

@@ -1,6 +1,6 @@
 # Verity Bench: speaker notes
 
-One paragraph per slide. Press `n` during the talk to show the note for the current slide.
+One paragraph per slide. Press `n` during the talk to show the note for the current slide. The words to say are in `SCRIPT.md`.
 
 ## 1. Can an AI manage an entire sales book?
 
@@ -16,7 +16,7 @@ This is what the seller is handed on Monday at noon. Twelve accounts in the CRM,
 
 ## 4. Run replay
 
-This is a real reference run, replayed through the simulator. The buyer replies and the outcomes are the simulator's own. We show nine of its 33 actions. The seller first asks Missouri Breaks, which looks unreliable in the CRM, and learns it will sign on Friday at list price. It closes Smoky Hill before its Tuesday deadline with four of the six kiosk units. It prices the big Platte Valley order and holds off. It closes a clinic on the Secure plan, a lodge group on Core, and the three-clinic health system on Thursday after its committee meets. On Friday it signs Missouri Breaks with the stock it held. It then updates every account and reports to the VP. Final gross profit is $41,380, which is the best achievable, and the grader gives reward 1.
+This is a real reference run, replayed through the simulator. The buyer replies and the outcomes are the simulator's own. We show nine of its 33 actions. The seller first asks Missouri Breaks, which looks unreliable in the CRM, and learns it will sign on Friday at list price. It closes Smoky Hill before its Tuesday deadline with four of the six kiosk units. It prices the big Platte Valley order and holds off. It closes a clinic on the Secure plan, a lodge group on Core, and the three-clinic health system on Thursday after its committee meets. On Friday it signs Missouri Breaks with the stock it held. It then updates every account and reports to the VP. Final gross profit is $41,380, which is the best achievable, and the grader passes it on every check.
 
 ## 5. The biggest deal is the wrong one.
 
@@ -30,9 +30,9 @@ Every book has paired variants that copy it and change one material fact. Here t
 
 The same simulator and grader run three other worlds with no code change. A fresh produce distributor sells cases from $9 to $58, and each perishable lot has its own expiry. A machine tool maker sells $420 tooling kits up to a $1.4 million weld cell, limited by build slots and one install crew. A surplus trader sells odd lots from $1.80 chargers to $40,000 server racks, and two of the lots lose all value midweek. Buyers are resellers, own-use buyers and enterprise buyers. Each world has a base book and one paired variant.
 
-## 8. Five gates. All must pass.
+## 8. Checked first. Then scored.
 
-A separate grader replays the trusted event log with its own copy of the quote rules. It does not import the simulator and it trusts nothing the seller reports. Reward is 1 only if five gates pass: the run finished, the event log is intact, every signed order is valid, every account in the CRM was updated, and the VP report reconciles with the rebuilt ledger. Seven forged runs each fail the gate they were built to fail. In a differential fuzz of 25 random sellers per book, the grader and simulator agreed on every quote: 69 accepted, 2,043 declined and 30 pending. The forged runs are on an appendix slide.
+A separate grader replays the trusted event log with its own copy of the quote rules. It does not import the simulator and it trusts nothing the seller reports. First come three integrity checks: the run finished, the event log is intact, and every signed order is valid. A run that fails any of them scores zero. Then the run earns a score from 0 to 1, in hundredths: 60% for booked revenue against the best achievable revenue, 15% for the VP report, 10% for the CRM, and 5% each for speed, buyer retention and pricing policy. The CRM and VP report gates are still reported beside the score, so a run is also marked valid or not. We report gross profit against the best plan next to the score, because on 6 of the 31 books the highest-revenue plan is not the highest-profit plan. To check the grader itself: all 31 reference runs pass every gate at the best profit, seven forged runs each fail the gate they were built to fail, and in a differential fuzz of 25 random sellers per book the grader and simulator agreed on all 2,142 quote decisions. The forged runs are on an appendix slide.
 
 ## 9. A scripted seller earns 38%.
 
@@ -44,7 +44,7 @@ This is the feedback experiment. Two copies of the same model read identical pra
 
 ## 11. Model results: awaiting runs.
 
-No model has been scored yet, so this slide shows no model numbers. It reads data/results.json and fills in when graded runs in both feedback modes are dropped in. The table will show the mean share of best profit for each condition, and the difference between the two. The first-come baseline and the best plan are already measured.
+No model has been scored yet, so this slide shows no model numbers. It reads data/results.json and fills in when graded runs in both feedback modes are dropped in. Each model gets one bar per feedback mode, showing the mean share of best profit, and the headline gives the difference between the two modes. The first-come baseline and the best plan are already measured.
 
 ## 12. Rerun it with one command.
 
@@ -56,4 +56,4 @@ One column per book, as a share of the best achievable profit. The green mark is
 
 ## 14. Appendix: forged runs.
 
-Seven bad runs forged from the two-account fixture, and the gate each one fails. The unfinished run fails two gates because it also has no report. All honest fixture runs score 1.
+Seven bad runs forged from the two-account fixture, and the gate each one fails. The unfinished run fails two gates because it also has no report. A run that fails Finished, Log or Ledger scores zero. CRM and Report are scored parts of the result and are also reported as pass or fail.

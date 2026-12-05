@@ -224,9 +224,12 @@
   }
 
   // ---------------------------------------------------------------- 3 world
+  var NUMBER = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen"];
+  function word(n) { return NUMBER[n] || String(n); }
   function buildWorld() {
     if (!R) return;
     var sc = R.scenario;
+    $("worldHead").textContent = word(sc.accounts.length) + " accounts. " + word(totalSupply(sc, "kiosk_units")) + " kiosks. One week.";
     var names = sc.accounts.map(function (a) { return "<li>" + esc(a.name) + "</li>"; }).join("");
     var kiosk = sc.resources.kiosk_units, due = arrivals(sc, "kiosk_units");
     var dueN = due.reduce(function (s, e) { return s + e.delta; }, 0);
@@ -284,7 +287,7 @@
       }
       if (s.tool === "finish") {
         var vp = s.args.vp_report, graded = R.grader_expected && R.grader_expected.reward === 1;
-        return { act: "Reports to the VP of Sales.", reply: "Booked " + money(vp.booked_revenue_cents) + ". Gross profit " + money(vp.gross_profit_cents) + "." + (graded ? " Reward 1." : ""), good: true };
+        return { act: "Reports to the VP of Sales.", reply: "Booked " + money(vp.booked_revenue_cents) + ". Gross profit " + money(vp.gross_profit_cents) + "." + (graded ? " All checks pass." : ""), good: true };
       }
       return { act: esc(s.tool), reply: "", good: false };
     }
@@ -427,6 +430,7 @@
         '<em style="left:' + x(min) + '%" class="lo">' + money(min) + '</em><em style="left:' + x(max) + '%">' + moneyShort(max) + "</em></div>";
     });
     $("worldsFig").innerHTML = html + "</div>";
+    if (S.worlds && S.worlds.length) $("worldsHead").textContent = "Same rules, " + word(S.worlds.length).toLowerCase() + " more business" + (S.worlds.length === 1 ? "." : "es.");
   }
 
   // --------------------------------------------------------------- 8 grader
@@ -440,12 +444,22 @@
     "unfinished": "No finish call",
     "wrong-remaining": "Report misstates remaining stock"
   };
+  var WEIGHT_WORD = { revenue: "Revenue", vp_report: "VP report", crm: "CRM", speed: "Speed", retention: "Retention", policy: "Policy" };
   var graderApi = null;
   function buildGrader() {
     var g = S.grader;
     if (!g) return null;
-    $("gates").innerHTML = g.gates.map(function (name) { return "<span>" + (GATE_WORD[name] || name) + "</span>"; }).join("") + '<span class="reward">Reward 1</span>';
-    var words = $("gates").children, timers = [];
+    var hard = g.integrity_gates || g.gates, weights = g.weights || {};
+    var html = '<div class="gate-row">' + hard.map(function (name) { return "<span>" + (GATE_WORD[name] || name) + "</span>"; }).join("") + "</div>";
+    var keys = Object.keys(weights).sort(function (x, y) { return weights[y] - weights[x]; });
+    if (keys.length) {
+      var top = weights[keys[0]];
+      html += '<div class="wt" data-b="1">' + keys.map(function (k) {
+        return '<p class="wt-name">' + (WEIGHT_WORD[k] || k) + '</p><div class="wt-track"><span style="width:' + (weights[k] / top) * 100 + '%"></span></div><p class="wt-val">' + Math.round(weights[k] * 100) + "</p>";
+      }).join("") + "</div>";
+    }
+    $("gates").innerHTML = html;
+    var words = $("gates").querySelectorAll(".gate-row span"), timers = [];
     $("forgedTable").innerHTML = g.forged.map(function (run) {
       var key = run.run.split("--bad-")[1];
       return "<tr><td>" + esc(FORGED_COPY[key] || key) + '</td><td class="dim">fails</td><td>' +
@@ -460,7 +474,7 @@
         reset();
         Array.prototype.forEach.call(words, function (w, i) {
           if (REDUCED) { w.classList.add("on"); return; }
-          timers.push(setTimeout(function () { w.classList.add("on"); }, 700 + i * 650));
+          timers.push(setTimeout(function () { w.classList.add("on"); }, 600 + i * 600));
         });
       },
       leave: reset
@@ -510,37 +524,64 @@
 
   // -------------------------------------------------------------- 11 results
   function hasRuns(res) {
-    return !!res && res.status !== "awaiting_runs" && res.summary && Object.keys(res.summary).length > 0;
+    return !!res && res.status !== "awaiting_runs" && res.models && res.models.length > 0;
   }
   function meanFirstCome() {
     var shares = B.books.map(function (b) { return b.first_come_cents / b.oracle_cents; });
     return shares.reduce(function (s, x) { return s + x; }, 0) / (shares.length || 1);
   }
-  var CONDITION = { outcome_only: "Outcome only", reason: "With reasons" };
+  var MODE_ORDER = ["outcome_only", "reason"];
+  var MODE_WORD = { outcome_only: "outcome only", reason: "with reasons" };
+  function shortModel(name) { return String(name).split("/").pop(); }
+  function points(x) { return (x >= 0 ? "+" : "-") + Math.abs(x * 100).toFixed(1); }
+  // One row per model. Each feedback mode the model ran is one bar: outcome only in blue, with reasons in green.
+  // The first row labels its bars directly, so there is no legend.
+  function modelRow(m, first) {
+    var bars = "", modes = MODE_ORDER.filter(function (k) { return m.modes[k]; });
+    Object.keys(m.modes).forEach(function (k) { if (modes.indexOf(k) < 0) modes.push(k); });
+    modes.forEach(function (k) {
+      var v = m.modes[k].mean_pct_of_best, known = v != null;
+      var share = known ? Math.max(0, Math.min(1, v)) : 0;
+      bars += '<div class="mr-bar"><span class="hb-fill' + (k === "reason" ? " g" : "") + '" style="width:' + share * 100 + '%"></span>' +
+        '<em style="left:' + share * 100 + '%">' + (known ? pct(v) : "no data") + (first ? " " + esc(MODE_WORD[k] || k) : "") + "</em></div>";
+    });
+    return '<p class="mr-name">' + esc(shortModel(m.model)) + '</p><div class="mr-bars">' + bars + "</div>";
+  }
   function renderResults(res) {
-    var fc = meanFirstCome(), html = '<div class="hb">';
+    var fc = meanFirstCome(), fig = $("resultsFig");
     if (!hasRuns(res)) {
       $("resultsHead").textContent = "Model results: awaiting runs.";
-      html += '<p class="hb-name">Outcome only</p><div class="hb-track empty"></div><p class="hb-val dim">no data</p>' +
-        '<p class="hb-name">With reasons</p><div class="hb-track empty"></div><p class="hb-val dim">no data</p>';
-    } else {
-      var labels = Object.keys(res.summary);
-      var cmp = (res.comparisons || []).filter(function (c) { return c.world === "all"; })[0];
-      $("resultsHead").textContent = cmp ? "Buyer reasons: " + (cmp.mean_diff >= 0 ? "+" : "-") + Math.abs(cmp.mean_diff * 100).toFixed(1) + " points." : "Model results.";
-      labels.forEach(function (label) {
-        var s = res.summary[label];
-        if (s.mean_pct_of_best == null) return;
-        html += hbar(esc(CONDITION[label.split(" \u00b7 ").pop()] || label), s.mean_pct_of_best, pct(s.mean_pct_of_best, 1));
-      });
-      var note = labels.map(function (l) {
-        var s = res.summary[l];
-        return l + ": " + s.runs + " runs on " + s.books + " books, " + s.valid_runs + " with reward 1, mean gross profit " + money(Math.round(s.mean_gross_profit_cents)) + ".";
-      }).join(" ");
-      if (cmp) note += " Reason minus outcome only: " + (cmp.mean_diff * 100).toFixed(1) + " points of best profit, 95% interval " + (cmp.ci95[0] * 100).toFixed(1) + " to " + (cmp.ci95[1] * 100).toFixed(1) + ", " + cmp.wins + " wins, " + cmp.ties + " ties, " + cmp.losses + " losses over " + cmp.books + " books, sign test p " + Number(cmp.sign_test_p).toFixed(3) + ".";
-      $("resultsNote").textContent = note + " Bars are the mean share of best achievable profit.";
+      fig.innerHTML = '<div class="hb"><p class="hb-name">Outcome only</p><div class="hb-track empty"></div><p class="hb-val dim">no data</p>' +
+        '<p class="hb-name">With reasons</p><div class="hb-track empty"></div><p class="hb-val dim">no data</p>' +
+        hbar("First come", fc, pct(fc)) + hbar("Best plan", 1, "100%", "g") + "</div>";
+      showNotes();
+      return;
     }
-    html += hbar("First come", fc, pct(fc)) + hbar("Best plan", 1, "100%", "g") + "</div>";
-    $("resultsFig").innerHTML = html;
+    var models = res.models, paired = models.filter(function (m) { return m.comparison && m.comparison.mean_diff != null; });
+    var head = "Model results.";
+    if (models.length === 1 && paired.length === 1) head = "Buyer reasons: " + points(paired[0].comparison.mean_diff) + " points.";
+    else if (paired.length > 1) head = "Buyer reasons help " + paired.filter(function (m) { return m.comparison.mean_diff > 0; }).length + " of " + paired.length + " models.";
+    $("resultsHead").textContent = head;
+    fig.innerHTML = '<div class="mr' + (models.length > 3 ? " compact" : "") + '">' +
+      models.map(function (m, i) { return modelRow(m, i === 0); }).join("") +
+      '<p class="mr-name dim">First come</p><div class="mr-bars"><div class="mr-bar"><span class="hb-fill dim" style="width:' + fc * 100 + '%"></span><em style="left:' + fc * 100 + '%">' + pct(fc) + "</em></div></div></div>";
+    var note = "Bars are the mean share of the best achievable profit, with 100% at the right edge. Blue is outcome only and green is with buyer reasons. The grey bar is the scripted first-come seller. ";
+    note += models.map(function (m) {
+      var text = shortModel(m.model) + ": " + Object.keys(m.modes).map(function (k) {
+        var r = m.modes[k];
+        return (MODE_WORD[k] || k) + " " + (r.mean_pct_of_best == null ? "no data" : pct(r.mean_pct_of_best, 1)) +
+          (r.mean_score == null ? "" : ", mean score " + r.mean_score.toFixed(2)) + ", " + r.runs + " runs on " + r.books + " books";
+      }).join("; ") + ".";
+      var c = m.comparison;
+      if (c && c.mean_diff != null) {
+        text += " Reasons minus outcome only: " + points(c.mean_diff) + " points" +
+          (c.ci95 && c.ci95[0] != null ? ", 95% interval " + points(c.ci95[0]) + " to " + points(c.ci95[1]) : "") +
+          ", " + c.wins + " wins, " + c.ties + " ties, " + c.losses + " losses on " + c.books + " books" +
+          (c.sign_test_p == null ? "" : ", sign test p " + c.sign_test_p.toFixed(3)) + ".";
+      }
+      return text;
+    }).join(" ");
+    $("resultsNote").textContent = note;
     showNotes();
   }
   function loadResults() {
