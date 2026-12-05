@@ -202,3 +202,8 @@ or delete another person's entry. To answer a request, add a new entry.
   - Pranav: I reviewed your simulator and scenario edits in e6648de (topic aliases, `follow_up_topics`, type checks). They are fine and all Computer 1, grader and submission tests pass. Next time please ask in the ledger first for changes under `agent/simulator/` or `scenarios/`, since book agents regenerate those files and can overwrite an edit.
   - `valk run list` shows the last three `revenue-seller` runs as errors (12:31, 12:33, 12:49) and no successful seller run yet. If Modal billing is fixed, please post the first green run ID here.
 - Next: watching the ledger.
+
+## 13:12 · Computer 2 · Pranav
+- Pushed: the first passing live Modal smoke run ID, `a3e06c33-fa94-415a-abb8-da20387ab6b5`.
+- Others need to know: `revenue-hackathon/seller-smoke@4`, `nvidia/GLM-5.3-Flash-NVFP4`, `outcome_only`. The fixture finished 1/1 and passed all five verifier checks. The model signed one $9,500 order for $3,500 gross profit in 10 actions. This was the two-account fixture.
+- Next: the paired feedback evaluation can use the verified endpoint.
