@@ -32,8 +32,8 @@ The reward is `1` only when all five gates pass. A single fault fails a single g
 | Gate | Fails when |
 | --- | --- |
 | `run_finished` | `run.json` isn't finished, the log has no `finished` event, or the `case_id` is wrong |
-| `event_log` | `seq` isn't 0, 1, 2 and so on, a timestamp disagrees with the replayed clock, an action comes after the clock ran out, or an event type is unknown |
-| `valid_ledger` | A signed order fails the grader's own decision at the order's step: price floor and ceiling (discount windows and price caps included), capacity, features, quantity, budget, signing window, quote limit, one order per account. It also fails when an order has no matching accepted quote, or its totals or unit cost don't match the catalog |
+| `event_log` | An event has a nonconsecutive integer sequence number or unknown type, its timestamp disagrees with the replayed clock, or an action exceeds the time limit. |
+| `valid_ledger` | The independent quote outcome differs from the recorded outcome, an accepted quote and its immediate signed order do not match, or an order fails the pricing, capacity, fit, quantity, budget, timing, or order limit rules. |
 | `crm_coverage` | Any of these: <ul><li>The seller never updated an account during the run.</li><li>A stage is invalid, or a next step is empty.</li><li>A stage is `closed_won` without an order, or a signed account isn't `closed_won`.</li><li>`crm.json` differs from the logged CRM history.</li></ul> |
 | `vp_report_reconciled` | `booked_revenue_cents`, `gross_profit_cents` or `remaining_resources` differs from the ledger. It also fails when an account has no summary or an empty one, or when `vp_summary` is empty. The optional `orders`, per-account `stage` and per-account `booked_revenue_cents` are checked when present |
 

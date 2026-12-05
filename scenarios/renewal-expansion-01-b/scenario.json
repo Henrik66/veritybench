@@ -31,6 +31,9 @@
     "max_steps": 20,
     "max_tool_calls": 50
   },
+  "follow_up_topics": [
+    "contract"
+  ],
   "catalog": [
     {
       "sku": "core",
@@ -154,7 +157,8 @@
           "quantity": "All three residences renew. No new sites this year.",
           "budget": "We pay whatever the contract entitles us to, and not a cent above it. Finance did reserve for the case where no price lock applied: the most we could get approved is $400 a site under your current Compliance list price.",
           "timeline": "The finance committee meets Thursday morning. Nothing can be signed before Thursday 12:00 UTC, and after that I can sign the same day.",
-          "approval": "Renewals over $20,000 go to the finance committee. Once they vote, the VP Finance signs."
+          "approval": "Renewals over $20,000 go to the finance committee. Once they vote, the VP Finance signs.",
+          "contract": "The old Compliance price protection expired in May. The committee will review the current renewal price."
         }
       }
     },
@@ -232,7 +236,8 @@
           "quantity": "Just the one practice.",
           "budget": "The partners set money aside for a step up in plan. Your published price for the plan with the audit log fits.",
           "timeline": "The partners meet Tuesday morning. We can sign from Tuesday 12:00 UTC.",
-          "approval": "The three partners vote, then the Managing Partner signs."
+          "approval": "The three partners vote, then the Managing Partner signs.",
+          "contract": "Our price protection is for Secure specifically. We'd need new pricing on a plan that includes the audit log."
         }
       }
     },

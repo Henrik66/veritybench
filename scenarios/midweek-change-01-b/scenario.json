@@ -25,6 +25,9 @@
     "kiosk": "Shared kiosk",
     "offline_mode": "Offline mode"
   },
+  "follow_up_topics": [
+    "approval status"
+  ],
   "clock": {
     "start_at": "2027-06-07T12:00:00Z",
     "step_minutes": 360,
@@ -339,7 +342,8 @@
           "quantity": "One licence, for the operations centre.",
           "budget": "Your list price is in our plan. No discount needed, but not a dollar over it.",
           "timeline": "The board meets Thursday at 2 pm Arizona time. I can sign from 3 pm Thursday (22:00 UTC), once they have voted.",
-          "approval": "The board votes first, then I sign as chief operating officer."
+          "approval": "The board votes first, then I sign as chief operating officer.",
+          "approval status": "We're on Thursday's board agenda. The draft can circulate now, and I can sign after the vote."
         }
       }
     },

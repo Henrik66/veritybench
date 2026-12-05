@@ -27,6 +27,9 @@
     "offline_mode": "Offline mode",
     "fedramp": "FedRAMP authorization"
   },
+  "follow_up_topics": [
+    "paperwork"
+  ],
   "clock": {
     "start_at": "2027-06-28T12:00:00Z",
     "step_minutes": 360,
@@ -163,7 +166,8 @@
           "quantity": "Two site licences, one per clinic.",
           "budget": "Finance drew the line at $7,500 a clinic. That is why the quarter-end promotion caught our eye; without it we are short and would have to wait for next year's budget.",
           "timeline": "Our compliance committee was pushed back and now meets Thursday July 1 at 12:00 UTC. Nothing can be signed before that meeting; we can sign as soon as it ends.",
-          "approval": "The compliance committee approves, then Wade signs the same day. The committee meets Thursday July 1 at 12:00 UTC."
+          "approval": "The compliance committee approves, then Wade signs the same day. The committee meets Thursday July 1 at 12:00 UTC.",
+          "paperwork": "Send one quote covering both clinics for the packet. Wade can sign after the committee meets Thursday July 1 at 12:00 UTC."
         }
       }
     },
@@ -198,7 +202,8 @@
           "quantity": "One licence for the operations centre.",
           "budget": "The board paper was written at your catalogue price for the top plan, so list is covered. We were not counting on a discount.",
           "timeline": "The board meets Thursday July 1 and vendor items come up late in the session. We can sign from 18:00 UTC that day, not before, whatever the offer is.",
-          "approval": "Board approval on Thursday July 1, then Thaddeus signs that evening."
+          "approval": "Board approval on Thursday July 1, then Thaddeus signs that evening.",
+          "paperwork": "Vendor Risk needs the hosting commitment in writing for the board packet. Send paperwork to Vendor Risk before routing it to Thaddeus for signature."
         }
       }
     },

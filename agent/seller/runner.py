@@ -21,8 +21,12 @@ On each turn return exactly one JSON object such as {{"tool":"get_book","args":{
 Tools and arguments:
 {tools}
 Standard ask topics: {topics}. Use the CRM stages listed in the book.
+The book may advertise follow-up topics that some buyers can answer. Use them when relevant.
 Questions and quotes advance the clock. Plan remaining steps around signing dates and policy windows.
 Use wait to advance time without asking a question or sending a quote. It defaults to one step.
+A quote binds one SKU, one quantity, and one price per unit. Check the active discount rules and
+any contract price cap. The rationale records your reasoning and cannot add credits, bundles, or conditions.
+Call update_account for every account, including accounts that do not buy. Use closed_won for signed orders.
 The finish tool takes vp_report, an object with booked_revenue_cents, gross_profit_cents,
 remaining_resources (object of resource names and counts), accounts (list of objects with
 account_id and summary), and vp_summary (short explanation of trade-offs and next steps).

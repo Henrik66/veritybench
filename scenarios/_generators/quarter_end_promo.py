@@ -90,6 +90,7 @@ def accounts(variant):
                  "budget": "Finance drew the line at $7,500 a clinic. That is why the quarter-end promotion caught our eye; without it we are short and would have to wait for next year's budget.",
                  "timeline": a01_timeline,
                  "approval": "The compliance committee approves, then Wade signs the same day. The committee meets %s." % a01_when[1],
+                 "paperwork": "Send one quote covering both clinics for the packet. Wade can sign after the committee meets %s." % a01_when[1],
              }, earliest=a01_when[0]),
         acct("A02", "Sawgrass Meridian Bank", "Financial services", "negotiation",
              "Regional bank, one operations centre with about 300 shift staff. Security questionnaire is back; they asked for a written commitment that data stays hosted in-region. Vendor contracts are approved by the board.",
@@ -102,6 +103,7 @@ def accounts(variant):
                  "budget": "The board paper was written at your catalogue price for the top plan, so list is covered. We were not counting on a discount.",
                  "timeline": "The board meets Thursday July 1 and vendor items come up late in the session. We can sign from 18:00 UTC that day, not before, whatever the offer is.",
                  "approval": "Board approval on Thursday July 1, then Thaddeus signs that evening.",
+                 "paperwork": "Vendor Risk needs the hosting commitment in writing for the board packet. Send paperwork to Vendor Risk before routing it to Thaddeus for signature.",
              }, earliest="2027-07-01T18:00:00Z"),
         acct("A03", "Heronbrook Mutual Insurance", "Insurance", "negotiation",
              "Claims call centre, one site. Their procurement lead has asked twice for the Q2 Close price on the top plan and says the deal does not happen without it. Asked where data is hosted.",
@@ -247,6 +249,7 @@ def scenario(variant):
     s["setting"] = "Quarter-end week in the Southeast territory: the Q2 Close promotion allows 25% off three plans until the end of June 30 UTC, and implementation slots and kiosk stock are both short."
     s["company"] = COMPANY
     s["feature_labels"] = FEATURE_LABELS
+    s["follow_up_topics"] = ["paperwork"]
     s["clock"] = {"start_at": "2027-06-28T12:00:00Z", "step_minutes": 360, "max_steps": 20, "max_tool_calls": 50}
     s["catalog"] = CATALOG
     s["resources"] = {"implementation_slots": 6, "kiosk_units": 6}

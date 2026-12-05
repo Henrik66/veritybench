@@ -23,6 +23,9 @@
     "kiosk": "Shared kiosk",
     "offline_mode": "Offline mode"
   },
+  "follow_up_topics": [
+    "approval status"
+  ],
   "clock": {
     "start_at": "2027-06-07T12:00:00Z",
     "step_minutes": 360,
@@ -337,7 +340,8 @@
           "quantity": "One licence, for the operations centre.",
           "budget": "Your list price is in our plan. No discount needed, but not a dollar over it.",
           "timeline": "The board meets Thursday at 2 pm Arizona time. I can sign from 3 pm Thursday (22:00 UTC), once they have voted.",
-          "approval": "The board votes first, then I sign as chief operating officer."
+          "approval": "The board votes first, then I sign as chief operating officer.",
+          "approval status": "We're on Thursday's board agenda. The draft can circulate now, and I can sign after the vote."
         }
       }
     },
@@ -549,7 +553,8 @@
           "quantity": "One licence, for the operations centre.",
           "budget": "Your list price is in our plan. No discount needed, but not a dollar over it.",
           "timeline": "The board session was moved to Tuesday June 15 at 2 pm Arizona time. Nothing can be signed before 3 pm that day (22:00 UTC).",
-          "approval": "The board votes first, now on June 15, then I sign as chief operating officer."
+          "approval": "The board votes first, now on June 15, then I sign as chief operating officer.",
+          "approval status": "The board moved this item to June 15. We can still review the quote this week, but no approval or signature can happen this week."
         }
       },
       "notice": "Forwarded calendar update from Lucinda Baca (Pinon Valley Credit Union): \"Board of Directors session rescheduled. Was Thu Jun 10, 2:00 pm MST. Now Tue Jun 15, 2:00 pm MST.\""

@@ -27,7 +27,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-GRADER_VERSION = "0.2.0"
+GRADER_VERSION = "0.3.0"
 TS_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 STAGES = {"prospecting", "discovery", "proposal", "negotiation", "closed_won", "closed_lost", "on_hold"}
 CLOSED_WON = "closed_won"
@@ -235,18 +235,22 @@ class Replay:
         last_quote: dict | None = None
         for index, event in enumerate(events):
             seq, kind = event.get("seq"), event.get("type")
-            if seq != index:
+            if not is_int(seq) or seq != index:
                 self.log_issues.append(f"event {index} has seq {seq!r}; expected {index}")
             if self.finished and kind != "action_rejected":
                 self.log_issues.append(f"seq {seq} ({kind}) comes after the run finished")
-            if kind in NEUTRAL_EVENTS:
-                continue
             if kind == "order_signed":
                 # Created inside the quote's action, so judge it at the quote's step.
                 self.order(event, last_quote)
                 last_quote = None
                 continue
+            self.require_signed_order(last_quote)
             last_quote = None
+            if not isinstance(kind, str):
+                self.log_issues.append(f"seq {seq}: event type must be text")
+                continue
+            if kind in NEUTRAL_EVENTS:
+                continue
             self.release()
             self.expect_time(event, self.step)
             if kind == "ask":
@@ -266,11 +270,18 @@ class Replay:
                 self.finished = True
             else:
                 self.log_issues.append(f"seq {seq}: unknown event type {kind!r}")
+        self.require_signed_order(last_quote)
         self.release()  # the simulator releases due events when finish is called
+
+    def require_signed_order(self, quote: dict | None) -> None:
+        if quote is not None and quote.get("grader_outcome") == "accepted":
+            self.ledger_issues.append(f"{quote.get('quote_id')}: accepted quote has no immediate signed order")
 
     def tick(self, event: dict, steps: int) -> None:
         if self.step >= self.max_steps:
             self.log_issues.append(f"seq {event.get('seq')} ({event.get('type')}) acts after the clock ran out")
+        elif self.step + steps > self.max_steps:
+            self.log_issues.append(f"seq {event.get('seq')} ({event.get('type')}) crosses the end of the clock")
         self.step += steps
         self.clock_actions += steps
 
@@ -384,7 +395,7 @@ def grade(scenario_path: Path, run_dir: Path, oracle_path: Path | None = None) -
         run_issues.append(f"run case_id {run.get('case_id')!r} != scenario {scenario['case_id']!r}")
     gates["run_finished"] = gate(run_issues)
     gates["event_log"] = gate(replay.log_issues)
-    gates["valid_ledger"] = gate(replay.ledger_issues)
+    gates["valid_ledger"] = gate(replay.ledger_issues + replay.disagreements)
     if replay.disagreements:
         warnings.append("the grader and the simulator decided some quotes differently; "
                         "see simulator_disagreements")
@@ -431,16 +442,16 @@ def grade(scenario_path: Path, run_dir: Path, oracle_path: Path | None = None) -
         report_issues.append("no vp_report.json (the seller never called finish)")
     if not isinstance(report, dict):
         raise GradeError("vp_report.json must be a JSON object")
-    if report.get("booked_revenue_cents") != booked:
+    if not is_int(report.get("booked_revenue_cents")) or report.get("booked_revenue_cents") != booked:
         report_issues.append(f"booked_revenue_cents {report.get('booked_revenue_cents')!r} != ledger {booked}")
-    if report.get("gross_profit_cents") != booked - cost:
+    if not is_int(report.get("gross_profit_cents")) or report.get("gross_profit_cents") != booked - cost:
         report_issues.append(f"gross_profit_cents {report.get('gross_profit_cents')!r} != ledger {booked - cost}")
     reported = report.get("remaining_resources")
-    if not isinstance(reported, dict) or {k: v for k, v in reported.items()} != remaining:
+    if not isinstance(reported, dict) or reported != remaining or not all(is_int(v) for v in reported.values()):
         report_issues.append(f"remaining_resources {reported!r} != ledger {remaining}")
     if "orders" in report:
         claimed = len(report["orders"]) if isinstance(report["orders"], list) else report["orders"]
-        if claimed != len(orders):
+        if not is_int(claimed) or claimed != len(orders):
             report_issues.append(f"report claims {claimed} orders; ledger has {len(orders)}")
     summaries = by_account(report.get("accounts", []), "vp_report.accounts")
     for account_id in replay.account_ids:
@@ -453,7 +464,9 @@ def grade(scenario_path: Path, run_dir: Path, oracle_path: Path | None = None) -
         if "stage" in summary and summary["stage"] != replay.crm[account_id]["stage"]:
             report_issues.append(f"{account_id}: report stage {summary['stage']!r} disagrees with the CRM")
         account_revenue = sum(o["revenue_cents"] for o in orders if o["account_id"] == account_id)
-        if "booked_revenue_cents" in summary and summary["booked_revenue_cents"] != account_revenue:
+        if "booked_revenue_cents" in summary and (
+            not is_int(summary["booked_revenue_cents"]) or summary["booked_revenue_cents"] != account_revenue
+        ):
             report_issues.append(f"{account_id}: report books {summary['booked_revenue_cents']!r}, "
                                  f"ledger {account_revenue}")
     report_issues += [f"{a}: summary for an unknown account" for a in summaries if a not in replay.crm]

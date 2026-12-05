@@ -34,6 +34,7 @@ ACCOUNTS = [
             "budget": "We pay whatever the contract entitles us to, and not a cent above it. Finance did reserve for the case where no price lock applied: the most we could get approved is $400 a site under your current Compliance list price.",
             "timeline": "The finance committee meets Thursday morning. Nothing can be signed before Thursday 12:00 UTC, and after that I can sign the same day.",
             "approval": "Renewals over $20,000 go to the finance committee. Once they vote, the VP Finance signs.",
+            "contract": "The existing price protection applies to the Compliance renewal for all three residences. Please use the cap in the signed contract.",
         },
     }),
     acct("A02", {
@@ -73,6 +74,7 @@ ACCOUNTS = [
             "budget": "The partners set money aside for a step up in plan. Your published price for the plan with the audit log fits.",
             "timeline": "The partners meet Tuesday morning. We can sign from Tuesday 12:00 UTC.",
             "approval": "The three partners vote, then the Managing Partner signs.",
+            "contract": "Our price protection is for Secure specifically. We'd need new pricing on a plan that includes the audit log.",
         },
     }),
     acct("A04", {
@@ -266,6 +268,7 @@ BASE = {
         "data_residency": "Data residency", "api_access": "API access", "kiosk": "Shared kiosk", "offline_mode": "Offline mode",
     },
     "clock": {"start_at": "2027-06-21T12:00:00Z", "step_minutes": 360, "max_steps": 20, "max_tool_calls": 50},
+    "follow_up_topics": ["contract"],
     "catalog": CATALOG,
     "resources": {"implementation_slots": 5, "kiosk_units": 6},
     "policy": {
@@ -286,6 +289,9 @@ VAR = {k: v for k, v in list(VAR.items())[:2]} | {
 a01 = VAR["accounts"][0]["public"]
 a01["contract"]["price_protection"] = "Renewal price for Compliance was capped at $7,000 per site for any renewal signed on or before 2027-05-31. That date has passed and no price protection is in force for this renewal."
 del a01["price_caps"]
+VAR["accounts"][0]["buyer"]["disclosures"]["contract"] = (
+    "The old Compliance price protection expired in May. The committee will review the current renewal price."
+)
 
 def ask(a, t): return {"tool": "ask", "args": {"account_id": a, "topic": t}}
 def quote(a, sku, q, p, why): return {"tool": "quote", "args": {"account_id": a, "sku": sku, "quantity": q, "unit_price_cents": p, "rationale": why}}

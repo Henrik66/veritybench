@@ -28,6 +28,9 @@
     "kiosk": "Shared kiosk",
     "offline_mode": "Offline mode"
   },
+  "follow_up_topics": [
+    "rollout"
+  ],
   "clock": {
     "start_at": "2027-06-14T12:00:00Z",
     "step_minutes": 360,
@@ -148,7 +151,8 @@
           "quantity": "One depot, the Toledo cross-dock.",
           "budget": "Your list price for a single site is inside what I can spend. I'm not going to haggle over one depot.",
           "timeline": "Any day this week works. Sooner is better, we want it bedded in before peak.",
-          "approval": "It's my budget line. I can sign it myself."
+          "approval": "It's my budget line. I can sign it myself.",
+          "rollout": "We can start with Toledo alone. The dock has to have its kiosk in place before we can go live, so confirm hardware availability before you schedule us."
         }
       }
     },
@@ -187,7 +191,8 @@
           "quantity": "All three hospitals together. We won't split them.",
           "budget": "The money is in the capital plan at your list price for three sites. Price is not our problem.",
           "timeline": "We want to be live in the third quarter. Paperwork follows the board, whenever that is done.",
-          "approval": "Anything this size goes to the board finance committee. It next meets on June 24, and nobody here can sign before that vote, however much we like the product."
+          "approval": "Anything this size goes to the board finance committee. It next meets on June 24, and nobody here can sign before that vote, however much we like the product.",
+          "rollout": "Plan one rollout for all three hospitals after the finance vote. A one-hospital pilot won't replace the order we are taking to the committee."
         }
       }
     },

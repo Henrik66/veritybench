@@ -42,12 +42,14 @@ A07_DISCLOSURES = {
     "budget": "Your list price is in our plan. No discount needed, but not a dollar over it.",
     "timeline": "The board meets Thursday at 2 pm Arizona time. I can sign from 3 pm Thursday (22:00 UTC), once they have voted.",
     "approval": "The board votes first, then I sign as chief operating officer.",
+    "approval status": "We're on Thursday's board agenda. The draft can circulate now, and I can sign after the vote.",
 }
-A07_DISCLOSURES_MOVED = dict(
-    A07_DISCLOSURES,
-    timeline="The board session was moved to Tuesday June 15 at 2 pm Arizona time. Nothing can be signed before 3 pm that day (22:00 UTC).",
-    approval="The board votes first, now on June 15, then I sign as chief operating officer.",
-)
+A07_DISCLOSURES_MOVED = {
+    **A07_DISCLOSURES,
+    "timeline": "The board session was moved to Tuesday June 15 at 2 pm Arizona time. Nothing can be signed before 3 pm that day (22:00 UTC).",
+    "approval": "The board votes first, now on June 15, then I sign as chief operating officer.",
+    "approval status": "The board moved this item to June 15. We can still review the quote this week, but no approval or signature can happen this week.",
+}
 
 ACCOUNTS = [
     acct("A01", "Rio Seco Freight Lines", "logistics", "proposal",
@@ -228,6 +230,7 @@ def scenario(case_id, events, extra=None):
             "note": "Southwest territory. The services team has five implementation slots left for June starts. Kiosk hardware ships from the Tempe warehouse, where a physical recount is scheduled for midweek; the kiosk count in the book is the pre-count figure. The pricing committee is due to publish the H2 price book this week; no effective date has been announced.",
         },
         "feature_labels": FEATURE_LABELS,
+        "follow_up_topics": ["approval status"],
         "clock": {"start_at": "2027-06-07T12:00:00Z", "step_minutes": 360, "max_steps": 20, "max_tool_calls": 50},
         "catalog": copy.deepcopy(CATALOG),
         "resources": {"implementation_slots": 5, "kiosk_units": 8},

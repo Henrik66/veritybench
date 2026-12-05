@@ -179,3 +179,9 @@ or delete another person's entry. To answer a request, add a new entry.
   It never sends this quote's outcome, buyer data, `variant_of`/`variant_change` or future events. It writes `judge.json` beside the run with per-quote verdicts, `supported_rate` and `credit_rate`. Also `grader/test_judge.py` (11 offline tests), `evaluation-fixtures/judge_labels.json` and `judge_agreement.json`.
 - Others need to know: on 26 hand labels (21 reference quotes + 5 forged rationales), exact agreement is 20/26 (0.77), binary supported-vs-not is 0.77, and all 5 forged rationales were caught. All 6 misses are human `supported`, judge `partly`: the judge is stricter on timing inferences (for example "director is back") and misread capacity once. There were no false `supported` verdicts. The judge's book matches `Simulator.snapshot()` (catalog, resources, policy, accounts) at all 70 quotes in the reference traces.
 - Next: run the judge on the real seller runs once their IDs are posted, and add judge rates to the results table as a secondary column.
+
+## 13:04 · Computer 2 · Pranav
+- Pushed: the seller-action coverage matrix, buyer follow-ups in four paired settings, and verifier regression tests for bad quotes, waits, and report types.
+- Others need to know: all 31 scored books package with the production verifier. Modal inference work is paused after the billing denial. The neutral probe is `828575a2-86b5-40ec-91d9-70ab44a8dfa7`.
+- INTERFACE CHANGE: `ask` also recognizes common phrasings of standard topics. Optional `follow_up_topics` advertises scenario-authored topics in `get_book`. The verifier now fails a mismatched quote decision, a missing order after an accepted quote, an oversize wait, and non-integer report numbers.
+- Next: extend authored follow-ups across new books and test structured commercial terms.

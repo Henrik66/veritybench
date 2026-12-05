@@ -22,6 +22,7 @@ python3 -m unittest discover -s tests                                           
 | `setting` | One line on the business situation | yes |
 | `company` | Our own company: name, product, quarter, quota, booked to date, anything a rep would know | yes |
 | `feature_labels` | `{feature_id: "Human label"}` for every feature used | yes |
+| `follow_up_topics` | Optional list of lower-case topics the book advertises. Individual buyers may have different disclosures. | yes, topic names only |
 | `clock` | `start_at`, `step_minutes`, `max_steps`, `max_tool_calls` | current time and steps left |
 | `catalog[]` | `sku`, `name`, `features[]`, `list_unit_price_cents`, `unit_cost_cents`, `capacity {resource: units used per unit sold}` | yes |
 | `resources` | `{resource_id: quantity available}` | current availability |
@@ -40,7 +41,7 @@ python3 -m unittest discover -s tests                                           
 | `max_total_cents` | Most the buyer will pay in total. Never shown. |
 | `earliest_sign_at` | Optional. A good quote before this time comes back `pending`. |
 | `latest_sign_at` | Optional. Any quote after this time is declined. |
-| `disclosures {topic: text}` | What the buyer says when asked. Topics are lower case. Standard topics: `requirements`, `quantity`, `budget`, `timeline`, `approval`. Other topics are allowed. An unknown topic gets "The buyer has nothing to share on that topic." |
+| `disclosures {topic: text}` | What the buyer says when asked. Topics are lower case. Standard topics are `requirements`, `quantity`, `budget`, `timeline`, and `approval`. An exact authored topic takes precedence over a standard alias such as `who signs` for `approval`. An unknown topic returns the generic response. |
 
 ### Policy
 

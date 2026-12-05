@@ -29,6 +29,16 @@ STAGES = (
     "on_hold",
 )
 ASK_TOPICS = ("requirements", "quantity", "budget", "timeline", "approval")
+TOPIC_ALIASES = {
+    "what are your requirements": "requirements", "what do you need": "requirements",
+    "must-have features": "requirements", "security requirements": "requirements",
+    "how many units": "quantity", "how many sites": "quantity", "number of sites": "quantity",
+    "budget range": "budget", "what's your budget": "budget", "what is your budget": "budget",
+    "how much can you spend": "budget", "can you afford list price": "budget",
+    "when can you sign": "timeline", "signing date": "timeline", "deadline": "timeline",
+    "who signs": "approval", "who can approve": "approval", "decision maker": "approval",
+    "decision-maker": "approval", "approval process": "approval",
+}
 FEEDBACK_MODES = ("outcome_only", "reason")
 NO_ANSWER = "The buyer has nothing to share on that topic."
 TS_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
@@ -275,7 +285,7 @@ class Simulator:
             "accounts": accounts,
             "notices": copy.deepcopy(self.notices),
         }
-        for key in ("company", "feature_labels", "setting"):
+        for key in ("company", "feature_labels", "setting", "follow_up_topics"):
             if key in self.scenario:
                 book[key] = copy.deepcopy(self.scenario[key])
         return book
@@ -286,7 +296,7 @@ class Simulator:
         """Apply one seller action. Returns the public response and new trusted events."""
         first_new = len(self.events)
         tool = action.get("tool") if isinstance(action, dict) else None
-        args = (action.get("args") or {}) if isinstance(action, dict) else {}
+        args = action.get("args", {}) if isinstance(action, dict) else {}
         if self.finished:
             response = self._error(tool, "already_finished", "The task has ended.")
         else:
@@ -307,7 +317,7 @@ class Simulator:
 
     def _check_account(self, tool, args):
         account_id = args.get("account_id")
-        if account_id not in self.crm:
+        if not isinstance(account_id, str) or account_id not in self.crm:
             return self._error(tool, "unknown_account", "No account with that account_id.")
         return None
 
@@ -328,7 +338,11 @@ class Simulator:
             return self._error("ask", "invalid_topic", "topic must be a non-empty string.")
         topic = topic.strip().lower()
         account_id = args["account_id"]
-        answer = self.world["buyers"][account_id].get("disclosures", {}).get(topic, NO_ANSWER)
+        disclosures = self.world["buyers"][account_id].get("disclosures", {})
+        if topic not in disclosures:
+            alias = " ".join(topic.rstrip("?.!").replace("’", "'").split())
+            topic = alias if alias in disclosures else TOPIC_ALIASES.get(alias, topic)
+        answer = disclosures.get(topic, NO_ANSWER)
         self._log("ask", account_id=account_id, topic=topic, answer=answer)
         self.step += 1
         return {"status": "ok", "account_id": account_id, "topic": topic, "answer": answer}
@@ -342,7 +356,7 @@ class Simulator:
         quantity = args.get("quantity")
         price = args.get("unit_price_cents")
         rationale = args.get("rationale")
-        if sku not in self.world["catalog"]:
+        if not isinstance(sku, str) or sku not in self.world["catalog"]:
             return self._error("quote", "unknown_sku", "No catalog item with that sku.")
         if not _is_int(quantity) or quantity < 1:
             return self._error("quote", "invalid_quantity", "quantity must be a whole number of at least 1.")

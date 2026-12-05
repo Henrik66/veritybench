@@ -48,6 +48,13 @@ def validate_scenario(scenario):
         add("case_id must be a non-empty string")
     if not isinstance(scenario.get("currency"), str):
         add("currency must be a string")
+    follow_up_topics = scenario.get("follow_up_topics", [])
+    if not isinstance(follow_up_topics, list) or any(
+        not isinstance(topic, str) or not topic or topic != topic.strip().lower() for topic in follow_up_topics
+    ):
+        add("follow_up_topics must be a list of non-empty lower-case topics")
+    elif len(follow_up_topics) != len(set(follow_up_topics)):
+        add("follow_up_topics cannot contain duplicates")
 
     clock = scenario.get("clock")
     if not isinstance(clock, dict):

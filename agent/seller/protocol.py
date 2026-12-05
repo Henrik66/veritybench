@@ -18,13 +18,22 @@ def message(role, value):
     return {'role': role, 'content': json.dumps(value, ensure_ascii=False)}
 
 
+def unique_fields(pairs):
+    fields = {}
+    for name, value in pairs:
+        if name in fields:
+            raise ValueError(f'Duplicate JSON field {name!r}.')
+        fields[name] = value
+    return fields
+
+
 def read_object(text):
     text = text.strip()
     if text.startswith('```') and text.endswith('```'):
         text = text.partition('\n')[2][:-3].strip()
     try:
-        value = json.loads(text)
-    except ValueError as error:
+        value = json.loads(text, object_pairs_hook=unique_fields)
+    except (json.JSONDecodeError, RecursionError) as error:
         raise ValueError('Return one JSON object.') from error
     if not isinstance(value, dict):
         raise ValueError('Return one JSON object.')

@@ -34,7 +34,8 @@ def package_tasks(sources, grader, output, practice=None):
         raise ValueError(f'{grader} needs test.sh.')
     scenarios = sorted(
         path for path in sources.rglob('scenario.json')
-        if path.parent == sources or not path.parent.name.startswith(('fixture-', 'practice-'))
+        if not any(folder.startswith(('_', 'fixture-', 'practice-'))
+                   for folder in path.relative_to(sources).parts[:-1])
     )
     if not scenarios:
         raise ValueError(f'No scenario.json files found under {sources}.')

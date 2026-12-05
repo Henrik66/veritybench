@@ -74,6 +74,63 @@ class FixtureRuns(unittest.TestCase):
                 self.assertEqual(bool(audit["simulator_disagreements"]), forged_ledger)
 
 
+class VerifierBoundaries(unittest.TestCase):
+    def test_replays_approved_order_and_rejects_tampered_quote_or_missing_order(self):
+        scenario_path = ROOT / "scenarios" / "fixture-two-account" / "scenario.json"
+        reference = RUNS / "fixture-two-account--reference"
+        for mutation in ("quote outcome", "missing order"):
+            with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as directory:
+                run = Path(directory) / "run"
+                shutil.copytree(reference, run)
+                event_path = run / "events.jsonl"
+                events = [json.loads(line) for line in event_path.read_text().splitlines()]
+                if mutation == "quote outcome":
+                    decline = next(row for row in events if row["type"] == "quote_attempt" and row["outcome"] == "declined")
+                    decline.update(outcome="accepted", reason=None)
+                    expected = "grader says declined"
+                else:
+                    events = [row for row in events if row["type"] != "order_signed"]
+                    expected = "accepted quote has no immediate signed order"
+                for seq, event in enumerate(events):
+                    event["seq"] = seq
+                event_path.write_text("".join(json.dumps(event) + "\n" for event in events))
+                audit = grade.grade(scenario_path, run)
+                self.assertEqual(audit["reward"], 0)
+                self.assertIn(expected, "\n".join(audit["gates"]["valid_ledger"]["details"]))
+
+    def test_wait_cannot_overflow_and_zero_totals_must_be_integers(self):
+        scenario_path = ROOT / "scenarios" / "fixture-two-account" / "scenario.json"
+        scenario = load_scenario(scenario_path)
+        sim = Simulator(scenario)
+        sim.apply({"tool": "wait", "args": {"steps": 6}})
+        for account in ("A", "B"):
+            sim.apply({"tool": "update_account", "args": {
+                "account_id": account, "stage": "on_hold", "next_step": "Follow up.",
+            }})
+        sim.apply({"tool": "finish", "args": {"vp_report": {
+            "booked_revenue_cents": 0, "gross_profit_cents": 0,
+            "remaining_resources": {"implementation_slots": 1},
+            "accounts": [{"account_id": account, "summary": "No order."} for account in ("A", "B")],
+            "vp_summary": "Revisit accounts next week.",
+        }}})
+        with tempfile.TemporaryDirectory() as directory:
+            run = Path(directory)
+            write_run(run, sim, scenario, "outcome_only")
+            self.assertEqual(grade.grade(scenario_path, run)["reward"], 1)
+            events = copy.deepcopy(sim.events)
+            events[0]["steps"] = 7
+            for event in events[1:]:
+                event["at"] = "2027-06-09T16:30:00Z"
+            (run / "events.jsonl").write_text("".join(json.dumps(event) + "\n" for event in events))
+            self.assertEqual(failed(grade.grade(scenario_path, run)), ["event_log"])
+
+            write_run(run, sim, scenario, "outcome_only")
+            report = {**sim.vp_report, "booked_revenue_cents": False, "gross_profit_cents": False,
+                      "remaining_resources": {"implementation_slots": True}}
+            (run / "vp_report.json").write_text(json.dumps(report))
+            self.assertEqual(failed(grade.grade(scenario_path, run)), ["vp_report_reconciled"])
+
+
 class RandomSeller:
     """Plays a book with random but well-formed actions, aimed near the decision edges."""
 
