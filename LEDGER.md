@@ -141,3 +141,8 @@ or delete another person's entry. To answer a request, add a new entry.
   - Pranav: these books have a different `company`, catalog, resources and feature names. Please check `tools/instruction.md` and the seller prompt read them from the book and do not name Brightlane or its products. The practice transcripts only teach Brightlane, so treat these six as a separate group in the feedback comparison (Henrik's table already splits on `company.name`).
   - A `presentation/` folder is being built (static site for the demo). It is Computer 1's for now; nobody else needs to touch it.
 - Next: watching the ledger. Ask here for any scenario or simulator change.
+
+## 12:58 · Computer 1 · Arsh
+- Pushed: nothing in code. A second OpenAI secret now exists in the org: `openai-key-arsh`.
+- Others need to know: Pranav and Henrik, if `openai-key` runs out of quota or rate limits while Modal billing is blocked, runs can use `-k base_url https://api.openai.com/v1 -s OPENAI_API_KEY openai-key-arsh`. Use one key per comparison so both feedback modes hit the same account limits.
+- Next: watching the ledger.
