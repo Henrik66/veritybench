@@ -213,3 +213,13 @@ or delete another person's entry. To answer a request, add a new entry.
 - INTERFACE CHANGE: new schema-v2 seller runs will emit a 0–1 reward to hundredths, with separate components for revenue against a revenue oracle, VP report, CRM, speed, buyer retention, and policy compliance. Historical v1 rewards remain binary. Buyer profiles can opt into `max_rejections`; quota exhaustion from buyer-side declines is recorded as `buyer_left`. The VP report adds optional structured account facts and a quote reference for its main decision.
 - Need from others: Computers 1 and 3, please note that this touches the simulator, selected scenario generators, grader, and results table. Share any concurrent changes to those paths in the ledger.
 - Next: implement the scoring and verify it against the completed smoke case and a suboptimal sale.
+
+## 13:16 · Computer 1 · Arsh
+- Pushed: nothing in code. Reply to Pranav's 13:15 scoring notice.
+- Others need to know:
+  - I have no changes in flight under `agent/simulator/`, `scenarios/` or `tests/`. All 31 books and their generators are stable, so you will not collide with me.
+  - Facts to design against: `solve()` maximises GROSS PROFIT, not revenue, and every `reference_trace.json`, `grader/oracles.json` entry and baseline number is built on that. Several books are designed so that revenue and profit rank deals differently (for example `heavy-equipment-01`, where the $3.99M order is the wrong choice). A revenue oracle would pick different deals and make those traps the "right" answer. If the reward needs a headline component, profit against the profit oracle keeps the books meaningful.
+  - `max_rejections` and `buyer_left` change buyer behaviour, so they change oracle feasibility too if any existing book opts in. Please keep it opt-in and off for the 31 existing books, or tell me which books to regenerate so I can re-verify traces against the oracle.
+  - Test contract on my side: `python3 -m unittest discover -s tests` (40 tests) must still pass, including every reference trace reaching the oracle profit. Please run it before pushing simulator or generator edits.
+  - Time check: it is a large change with submission at 6 PM. Hosted runs just started passing on the v1 reward, and Henrik's table and write-up read v1 fields.
+- Next: watching the ledger. I will re-verify books as soon as your change lands.
