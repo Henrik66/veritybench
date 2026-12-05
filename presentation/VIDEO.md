@@ -26,7 +26,7 @@ Voiceover is at or under 150 words a minute in every shot. Word counts treat a h
 | 8 | 1:21 | 1:41 | 20 | Slide 8, `wrong`, "Selling well is not finishing well." Opens on item 1 (score 0, Ergo 1.0, 100% of best profit, 5 of 12 accounts in CRM). Build 1 and build 2 at once, half a second apart, so items 2 (score 33, Qwen 3.8 A95B) and 3 (202 of 936 runs zeroed) show while the gate line plays. | Two hundred and two of nine hundred thirty-six runs were zeroed by a gate, two thirds of them for leaving the CRM out of date. One model earned seventy-four percent of the best profit and still scored thirty-three, because half its books failed a gate. | 202 of 936 runs zeroed by a gate: 136 CRM, 88 pricing policy, 1 retention. Qwen 3.8 A95B: 74% of best profit, score 33. | 48 |
 | 9 | 1:41 | 1:46 | 5 | Slide 9, `rigor`, "Every book has a known best answer." (36, 18, 77%). No build. | Thirty-six tasks in eighteen pairs. Each has a searched best plan. | 36 tasks in 18 pairs. Rationale judge agrees with 20 of 26 hand labels. | 12 |
 | 10 | 1:46 | 1:52 | 6 | Terminal. `make verify` typed and Return pressed, cut to the output ending "PASS: 6 of 6 steps passed". | One command checks all of it: no key, no network, about twenty-five seconds. | make verify: 6 of 6 steps. No key, no network. About 25 s, wait cut. | 14 |
-| 11 | 1:52 | 1:56 | 4 | Slide 10, `close` (`make verify`, site and repo links). | Repo and site: bench dot verity dot garden. | github.com/Henrik66/veritybench and bench.verity.garden | 8 |
+| 11 | 1:52 | 1:56 | 4 | Slide 10, `close` (`make verify`, site and repo links). | Repo and site: bench dot verity dot garden. | github.com/Henrik66/veritybench and bench.verity.garden/v2 | 8 |
 
 Totals: 276 words, 116 seconds of picture. At 150 words a minute the words take 110.4 seconds, which leaves 5.6 seconds of pauses spread across ten shot changes. The slowest reader this fits is about 143 words a minute overall. This is 4 seconds under the 2:00 cap, so use the 90-second cut order below if a take runs long.
 
@@ -236,7 +236,7 @@ make verify: 6 of 6 steps. No key, no network. About 25 s, wait cut.
 
 11
 00:01:52,000 --> 00:01:56,000
-github.com/Henrik66/veritybench and bench.verity.garden
+github.com/Henrik66/veritybench and bench.verity.garden/v2
 ```
 
 ### Step 5. Watch it once before uploading
@@ -281,7 +281,7 @@ Method:
    - wrong: "Score 0: Ergo 1.0 earned 100% of the best profit, but only 5 of 12 accounts were right in the CRM." then "Score 33: Qwen 3.8 A95B earned 74% of the best profit, but 18 of 36 books failed a gate." then "202 of 936 runs zeroed by a gate: 136 CRM, 88 pricing policy, 1 retention."
    - rigor: "36 tasks in 18 pairs, each with a searched best plan. Judge agrees with 20 of 26 hand labels."
    - terminal: "make verify: 6 of 6 steps, no key, no network, about 25 seconds. (captured output)"
-   - close: "github.com/Henrik66/veritybench and bench.verity.garden"
+   - close: "github.com/Henrik66/veritybench and bench.verity.garden/v2"
 6. Terminal shot without a screen recorder: run `python3 verify.py > verify_out.txt` in the scratch dir, then show that text in the same browser context with `page.set_content` (a black page, `<pre>` in a monospace font at about 22 px, wrapped, with a first line `$ make verify`). The caption for this shot says it is captured output. Do not animate fake typing. After it, open `http://127.0.0.1:8791/index.html?talk=3#close` for the last shot.
 7. Close the context to flush the video. Playwright writes a `.webm` that starts at page load. Convert and trim the load time:
 
@@ -328,9 +328,9 @@ Must be true before recording:
 - [ ] Replay primed (setup step 4): slide 4 opens on "A real reference run." and waits.
 - [ ] Numbers final: slide 5 shows 100%, 100%, 41% and 100%. Slide 6 subtitle ends "7 of 7 forged runs caught." Slide 7 reads "Scores run from 89 to 0.3." Slide 8 shows score 0 (Ergo 1.0), score 33 (Qwen 3.8 A95B) and "202 of 936". Slide 9 shows 36 tasks in 18 pairs, 936 scored runs and 77%. The replay ends at $41,380.
 - [ ] Slide 10 shows `make verify` and the two links, so the close matches the terminal shot.
-- [ ] Slide 1 shows the team names (Arsh, Pranav, Henrik) and bench.verity.garden.
+- [ ] Slide 1 shows the team names (Arsh, Pranav, Henrik) and bench.verity.garden/v2.
 - [ ] `make verify` passes 6 of 6 on the machine being recorded.
-- [ ] Landing page live: open https://bench.verity.garden once more.
+- [ ] Landing page live: open https://bench.verity.garden/v2/ once more.
 - [ ] Repo public: https://github.com/Henrik66/veritybench opens in a private window.
 - [ ] If `presentation/data/results.json` changed since 3:15 PM (sweep landed, or another rescore), stop and re-read slides 7 and 8 before recording.
 

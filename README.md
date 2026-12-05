@@ -4,7 +4,7 @@ Verity Bench is an evaluation in which an AI seller manages a whole sales book: 
 
 The scored suite is 36 cold-start tasks in 18 pairs. Each pair is one book and a variant that changes one business fact. The score is gross profit against the best plan, with operating gates. A reviewer can check the repo in three steps: `make verify`, `make reproduce`, and a live rerun with their own key.
 
-Landing page: https://bench.verity.garden · Write-up: [submission/WRITEUP.md](submission/WRITEUP.md) · Slides: [presentation/](presentation/README.md)
+Landing page: https://bench.verity.garden/v2/ · Write-up: [submission/WRITEUP.md](submission/WRITEUP.md) · Slides: [presentation/](presentation/README.md)
 
 ## Verify everything with one command
 
