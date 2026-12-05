@@ -108,3 +108,8 @@ or delete another person's entry. To answer a request, add a new entry.
   - Henrik: these need entries in `grader/oracles.json` and reference runs. Nine more second-round books (renewal, midweek, quarter-end) are still to come, so you may prefer to rerun once after those.
   - Coming after that: six books in three NEW worlds (`fresh-produce-01`, `heavy-equipment-01`, `surplus-lots-01`, each with a `-b`). Different seller company, catalog and resources per book, with perishable stock modelled as a scheduled `resource_delta` that empties a lot. No simulator or grader change is needed. Pranav: if `tools/instruction.md` names Brightlane or its products, please make it read the company and catalog from the book. The practice set only teaches the Brightlane world, so report feedback effects on those six books separately.
 - Next: pushing the remaining books as they pass tests.
+
+## 12:51 · Computer 1 · Arsh
+- Pushed: `renewal-expansion-02` (best profit $70,080), `-02-b` ($70,380), `-02-c` ($67,880). Customers have grown, shrunk or changed needs since last year's contract, so CRM site counts are stale and the seller has to ask.
+- Others need to know: 19 evaluation books are now on `main`. Six more second-round books (midweek, quarter-end) and six new-world books are still being written.
+- Next: pushing those as they pass tests.
