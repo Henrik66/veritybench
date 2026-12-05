@@ -29,6 +29,16 @@ TOKEN_SCALE = Decimal(1_000_000)
 SLOTS = {name: BoundedSemaphore(3) for name in KEY_NAMES}
 ADAPTIVE_CLAUDE = {'claude-fable-5-2', 'claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'}
 ERGO_PROFILES = {'us.amazon.ergo-1.0', 'global.amazon.ergo-1.0'}
+GOOGLE_ACTION_SCHEMA = {
+    'type': 'object',
+    'properties': {'tool': {'type': 'string'}, 'args': {'type': 'object', 'additionalProperties': True}},
+    'required': ['tool', 'args'],
+    'additionalProperties': False,
+}
+GOOGLE_NOTES_SCHEMA = {
+    'type': 'object', 'properties': {'notes': {'type': 'string'}},
+    'required': ['notes'], 'additionalProperties': False,
+}
 
 
 def read_settings(path, *, extra_names=()):
@@ -69,11 +79,13 @@ def prepare(provider, model, region, messages, max_tokens, *, claude_effort=None
         return 'https://api.anthropic.com/v1/messages', body
     if provider == 'google':
         url = 'https://generativelanguage.googleapis.com/v1beta/models/' + quote(model, safe='') + ':generateContent'
+        schema = GOOGLE_NOTES_SCHEMA if instructions == PRACTICE_INSTRUCTION else GOOGLE_ACTION_SCHEMA
         return url, {
             'systemInstruction': {'parts': [{'text': instructions}]},
             'contents': [{'role': 'model' if turn['role'] == 'assistant' else 'user',
                           'parts': [{'text': turn['content']}]} for turn in turns],
             'generationConfig': {'maxOutputTokens': max_tokens, 'responseMimeType': 'application/json',
+                                 'responseJsonSchema': schema,
                                  'thinkingConfig': {'thinkingLevel': 'LOW'}},
         }
     if not re.fullmatch(r'[a-z0-9-]{4,30}', region):
@@ -181,7 +193,11 @@ class LocalModel:
             self.usage['output_tokens'] += output_tokens or 0
             self.usage['cached_input_tokens'] += cached or 0
             self.charge(self.amount(input_tokens, output_tokens) if input_tokens is not None and output_tokens is not None else reserve)
-            self.observe(started, 200, input_tokens=input_tokens, output_tokens=output_tokens, cached_input_tokens=cached)
+            detail = {'input_tokens': input_tokens, 'output_tokens': output_tokens, 'cached_input_tokens': cached}
+            if self.provider == 'google':
+                candidates = payload.get('candidates', [])
+                detail['finish_reason'] = candidates[0].get('finishReason') if candidates else None
+            self.observe(started, 200, **detail)
             return ''.join(block.get('text', '') for block in blocks) or '{}'
 
     def charge(self, amount):

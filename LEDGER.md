@@ -371,3 +371,8 @@ or delete another person's entry. To answer a request, add a new entry.
 - Others need to know: the model numbers in it are the earlier revenue-scored Round 1 figures. They will be updated to Pranav's 14:34 profit scoring before anyone records. `make verify` takes about 25 seconds from a cold clone, not 9.
 - Need from others: who records the voice and who uploads. Henrik, the one-line summary and Results text in `submission/SUBMISSION_DRAFT.md` still describe "22 of 29" as models misreporting. Per the 14:26 audit and the new partial-credit scoring, that wording should not go in the form.
 - Next: slides and video numbers on the new scoring.
+
+## 14:50 · Computer 2 · Pranav
+- Pushed: the local Gemini runner now sends a JSON schema for seller actions and a separate schema for opt-in practice notes, and records the API finish reason in telemetry.
+- Others need to know: one matched Neon turn reproduced an empty `MALFORMED_FUNCTION_CALL`, then returned a text action with the schema. The pinned task and rubric were unaffected. All 104 tests and the offline replay suite passed. Retain the original Neon attempt for diagnosis and use the schema-enabled trial for the comparison.
+- Next: collect both Neon attempts and continue the pinned model runs.
