@@ -5,7 +5,7 @@ The grader scores one sales-book run from its saved artifacts. It replays the tr
 ```sh
 python3 grader/grade.py --scenario scenarios/fixture-two-account/scenario.json \
   --run-dir evaluation-fixtures/runs/fixture-two-account--reference --out /tmp/verifier
-python3 evaluation-fixtures/build_fixtures.py   # rebuild fixture runs after scenario changes
+python3 evaluation-fixtures/build_fixtures.py   # rebuild fixture runs and oracles.json after scenario changes
 python3 -m unittest grader.test_grade -v
 ```
 
@@ -23,7 +23,7 @@ These are the artifacts from spec section 4, in `/logs/revenue-benchmark/`:
 | `vp_report.json` | The `vp_report` argument of `finish`, exactly as the seller sent it |
 | `notes.md` | Not graded. It's read by the rationale judge and the results table |
 
-Optionally, `--oracle oracle.json` takes `solve(scenario)`'s output and adds `best_gross_profit_cents` and `pct_of_best` to the metrics.
+`best_gross_profit_cents` and `pct_of_best` come from `grader/oracles.json`. `build_fixtures.py` regenerates that file from `solve()`, and a test fails if it goes stale. `--oracle file.json` overrides it.
 
 ## Reward
 
@@ -64,4 +64,4 @@ The tests also run a differential fuzz. Random sellers play every book through t
 
 ## Packaging (Computer 2)
 
-`grader/harbor/test.sh` becomes the task's `tests/test.sh`. Copy `grader/grade.py` to `tests/grade.py` and the book's `scenario.json` to `tests/scenario.json`. Optionally, write `solve(scenario)` to `tests/oracle.json`. The agent's `final_output` must be `/logs/revenue-benchmark`.
+`tools/build_tasks.py` copies `grader/` to each task's `tests/` and puts the book's `scenario.json` beside `test.sh`. `grader/test.sh` grades `/logs/revenue-benchmark` into `/logs/verifier`. It looks up `pct_of_best` in `grader/oracles.json` by `case_id`, so packaging needs no oracle step. If a run has no `vp_report.json`, it fails `vp_report_reconciled` but keeps its business metrics.

@@ -5,7 +5,7 @@
 
 Good runs: every scenarios/<case>/reference_trace.json (and alternate_trace.json)
 replayed through the simulator, written in the run-artifact format of spec
-section 4. Bad runs: copies of the two-account reference with one thing
+section 4. Also writes grader/oracles.json (solve() per book). Bad runs: copies of the two-account reference with one thing
 forged, each with the gates the grader must fail.
 
 Each run lands in evaluation-fixtures/runs/<name>/ with expected.json.
@@ -34,7 +34,7 @@ def simulate(scenario: dict, actions: list[dict], feedback_mode: str = "outcome_
                 "feedback_mode": feedback_mode, "finished": sim.finished},
         "events": sim.events,
         "crm": sim.crm_records(),
-        "vp_report": sim.vp_report if sim.vp_report is not None else {},
+        "vp_report": sim.vp_report,  # None when the seller never called finish
         "notes": "".join(f"- {n}\n" for n in sim.notes),
         "summary": sim.summary(),
     }
@@ -46,7 +46,8 @@ def write_run(name: str, case_id: str, artifacts: dict, expected: dict) -> None:
     (folder / "run.json").write_text(json.dumps(artifacts["run"], indent=2) + "\n")
     (folder / "events.jsonl").write_text("".join(json.dumps(e) + "\n" for e in artifacts["events"]))
     (folder / "crm.json").write_text(json.dumps(artifacts["crm"], indent=2) + "\n")
-    (folder / "vp_report.json").write_text(json.dumps(artifacts["vp_report"], indent=2) + "\n")
+    if artifacts["vp_report"] is not None:  # the runner writes it only on finish
+        (folder / "vp_report.json").write_text(json.dumps(artifacts["vp_report"], indent=2) + "\n")
     (folder / "notes.md").write_text(artifacts["notes"])
     (folder / "expected.json").write_text(json.dumps({"case_id": case_id, **expected}, indent=2) + "\n")
 
@@ -61,6 +62,13 @@ def main() -> int:
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
+
+    # Best achievable profit per book, shipped beside the grader for pct_of_best.
+    oracles = {}
+    for path in sorted(ROOT.glob("scenarios/*/scenario.json")):
+        result = solve(load_scenario(path))
+        oracles[result["case_id"]] = {"gross_profit_cents": result["gross_profit_cents"], "orders": result["orders"]}
+    (ROOT / "grader" / "oracles.json").write_text(json.dumps(oracles, indent=2, sort_keys=True) + "\n")
 
     # Good runs: every reference and alternate trace.
     for trace_path in sorted(ROOT.glob("scenarios/*/*_trace.json")):

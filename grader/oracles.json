@@ -1,0 +1,50 @@
+{
+  "capacity-shortage-01": {
+    "gross_profit_cents": 3334000,
+    "orders": 6
+  },
+  "capacity-shortage-01-b": {
+    "gross_profit_cents": 3767000,
+    "orders": 6
+  },
+  "fixture-two-account": {
+    "gross_profit_cents": 350000,
+    "orders": 1
+  },
+  "midweek-change-01": {
+    "gross_profit_cents": 4592000,
+    "orders": 7
+  },
+  "midweek-change-01-b": {
+    "gross_profit_cents": 4752000,
+    "orders": 7
+  },
+  "ordinary-week-01": {
+    "gross_profit_cents": 7457000,
+    "orders": 6
+  },
+  "ordinary-week-01-b": {
+    "gross_profit_cents": 6990000,
+    "orders": 6
+  },
+  "practice-01": {
+    "gross_profit_cents": 15300000,
+    "orders": 5
+  },
+  "quarter-end-promo-01": {
+    "gross_profit_cents": 4320000,
+    "orders": 7
+  },
+  "quarter-end-promo-01-b": {
+    "gross_profit_cents": 4220000,
+    "orders": 7
+  },
+  "renewal-expansion-01": {
+    "gross_profit_cents": 5384000,
+    "orders": 7
+  },
+  "renewal-expansion-01-b": {
+    "gross_profit_cents": 5634000,
+    "orders": 7
+  }
+}

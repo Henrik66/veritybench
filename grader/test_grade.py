@@ -204,5 +204,43 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(audit["metrics"]["pct_of_best"], round(200000 / 350000, 4))
 
 
+class Oracles(unittest.TestCase):
+    def test_oracles_json_matches_solve(self):
+        from simulator import solve
+        oracles = json.loads((ROOT / "grader" / "oracles.json").read_text())
+        for path in SCENARIOS:
+            scenario = load_scenario(path)
+            with self.subTest(case=scenario["case_id"]):
+                self.assertEqual(oracles[scenario["case_id"]]["gross_profit_cents"],
+                                 solve(scenario)["gross_profit_cents"],
+                                 "stale oracles.json: run evaluation-fixtures/build_fixtures.py")
+
+    def test_audit_reports_pct_of_best_by_default(self):
+        audit = grade.grade(ROOT / "scenarios" / "fixture-two-account" / "scenario.json",
+                            RUNS / "fixture-two-account--reference")
+        self.assertEqual(audit["metrics"]["pct_of_best"], round(200000 / 350000, 4))
+
+
+class HarborLayout(unittest.TestCase):
+    """Mimic tools/build_tasks.py: grader/ copied to tests/, scenario.json beside test.sh."""
+
+    def test_test_sh_grades_from_its_own_folder(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            tests = tmp / "tests"
+            shutil.copytree(ROOT / "grader", tests, ignore=shutil.ignore_patterns("__pycache__"))
+            shutil.copyfile(ROOT / "scenarios" / "fixture-two-account" / "scenario.json", tests / "scenario.json")
+            script = (tests / "test.sh").read_text()
+            script = script.replace("/logs/revenue-benchmark", str(RUNS / "fixture-two-account--reference"))
+            script = script.replace("/logs/verifier", str(tmp / "verifier"))
+            (tests / "test.sh").write_text(script)
+            subprocess.run(["sh", str(tests / "test.sh")], check=True, capture_output=True, cwd="/")
+            self.assertEqual((tmp / "verifier" / "reward.txt").read_text(), "1\n")
+            audit = json.loads((tmp / "verifier" / "audit.json").read_text())
+            self.assertEqual(audit["metrics"]["best_gross_profit_cents"], 350000)
+        finally:
+            shutil.rmtree(tmp)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -32,6 +32,9 @@ TS_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 STAGES = {"prospecting", "discovery", "proposal", "negotiation", "closed_won", "closed_lost", "on_hold"}
 CLOSED_WON = "closed_won"
 NEUTRAL_EVENTS = {"note_saved", "action_rejected", "scenario_event"}
+# Best achievable profit per case_id from the simulator's solve(), shipped beside
+# this file. Written by evaluation-fixtures/build_fixtures.py.
+ORACLES = Path(__file__).resolve().parent / "oracles.json"
 
 
 class GradeError(Exception):
@@ -418,9 +421,16 @@ def grade(scenario_path: Path, run_dir: Path, oracle_path: Path | None = None) -
     crm_issues += [f"{a}: record for an unknown account" for a in crm if a not in replay.crm]
     gates["crm_coverage"] = gate(crm_issues)
 
-    # VP report: every number must match the ledger.
-    report = load_json(run_dir / "vp_report.json")
+    # VP report: every number must match the ledger. A run that never called
+    # finish has no report; it fails this gate but keeps its business metrics.
     report_issues = []
+    if (run_dir / "vp_report.json").is_file():
+        report = load_json(run_dir / "vp_report.json")
+    else:
+        report = {}
+        report_issues.append("no vp_report.json (the seller never called finish)")
+    if not isinstance(report, dict):
+        raise GradeError("vp_report.json must be a JSON object")
     if report.get("booked_revenue_cents") != booked:
         report_issues.append(f"booked_revenue_cents {report.get('booked_revenue_cents')!r} != ledger {booked}")
     if report.get("gross_profit_cents") != booked - cost:
@@ -469,8 +479,12 @@ def grade(scenario_path: Path, run_dir: Path, oracle_path: Path | None = None) -
         "clock_steps_used": replay.clock_actions,
         "accounts_updated": len(replay.crm_updated),
     }
+    best = None
     if oracle_path is not None:
         best = load_json(oracle_path).get("gross_profit_cents")
+    elif ORACLES.is_file():
+        best = (load_json(ORACLES).get(scenario["case_id"]) or {}).get("gross_profit_cents")
+    if best is not None:
         if is_int(best) and best > 0:
             metrics["best_gross_profit_cents"] = best
             metrics["pct_of_best"] = round(metrics["valid_gross_profit_cents"] / best, 4)
@@ -480,6 +494,8 @@ def grade(scenario_path: Path, run_dir: Path, oracle_path: Path | None = None) -
         "case_id": scenario["case_id"],
         "seller_model": run.get("seller_model"),
         "feedback_mode": run.get("feedback_mode"),
+        "termination_reason": run.get("termination_reason"),
+        "tool_calls": run.get("tool_calls"),
         "reward": int(all(g["pass"] for g in gates.values())),
         "gates": gates,
         "metrics": metrics,
