@@ -86,8 +86,10 @@ def snapshot(output, defaults, expected):
             continue
         rows.append({'model': job['id'], 'route': 'Devin', 'status': result.get('display_status', 'Unavailable'),
                      'scored': 0, 'active': 0, 'errors': 0, 'mean': None})
+    exported = read(output/'results.json', {}).get('statistics', {})
+    ready = exported.get('scored_episodes', 0) > 0 and exported['scored_episodes'] == exported.get('planned_episodes')
     return {'dataset': config['dataset'], 'task_count': len(cases), 'models': rows,
-            'results_ready': (output/'results.json').is_file()}
+            'results_ready': ready}
 
 
 def serve(output, task_folder, config, port):

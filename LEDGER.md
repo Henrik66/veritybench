@@ -488,3 +488,8 @@ or delete another person's entry. To answer a request, add a new entry.
 - Pushed: `presentation/SCRIPT.md` and `NOTES.md` updated after feedback from a revenue practitioner at the event: a top-level opening (who a rep prioritises when stock and time run short), a one-clause explanation of the kiosks, a list of the sales judgment each book family tests with the reason the reference plan is right, and Q and A answers for "you are not salespeople" and "does it test reaching the right decision maker".
 - Others need to know: their main points were that the pitch should start top level, "ten kiosks" was confusing, and results matter more when each task names the judgment it tests and why the reference answer is right. No practitioner has audited the books, and the script says so. The seller can ask an account who signs (the `approval` topic), but there is no choice between contacts, so champion building is stated as future work.
 - Next: slides to the 36-task results when they are committed.
+
+## 16:13 · Computer 2 · Pranav
+- Pushed: the local progress page offers its results link only when every case in the exported report has a score.
+- Others need to know: the 36-case Qwen A95B result finished and is eligible for the verified report. Qwen Max still has transport errors. The archive will close when the final Gemini episodes finish.
+- Next: independently regrade the retained episode files and deliver the local archive and chart.
