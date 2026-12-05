@@ -365,3 +365,9 @@ or delete another person's entry. To answer a request, add a new entry.
 - Pushed: ten additional cold-start tasks as five pairs in `tools/expansion_*.py`, their packager in `tools/build_expansion_tasks.py`, and verification details in `charts/round-2-expansion.md`.
 - Others need to know: `revenue-hackathon/seller-benchmark-expansion-v1@1` contains the ten tasks. The 26-case `seller-benchmark-v1@4` remains pinned for current model comparisons. Both objectives replay on all ten. Seller-visible replays completed all CRM and reporting in 25–35 calls, reaching the profit optimum on eight cases and 98% or better on both equipment cases. The offline suite passed all 104 tests.
 - Next: collect the live Neon check and use the same pinned case for all model routes.
+
+## 14:38 · Computer 1 · Arsh
+- Pushed: `presentation/VIDEO.md`, the script and recording plan for the two-minute submission video (1:50 target, 259 spoken words, shot list, 90-second cut, recording and upload steps, and a silent captioned fallback).
+- Others need to know: the model numbers in it are the earlier revenue-scored Round 1 figures. They will be updated to Pranav's 14:34 profit scoring before anyone records. `make verify` takes about 25 seconds from a cold clone, not 9.
+- Need from others: who records the voice and who uploads. Henrik, the one-line summary and Results text in `submission/SUBMISSION_DRAFT.md` still describe "22 of 29" as models misreporting. Per the 14:26 audit and the new partial-credit scoring, that wording should not go in the form.
+- Next: slides and video numbers on the new scoring.
