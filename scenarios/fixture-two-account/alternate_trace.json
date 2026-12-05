@@ -1,0 +1,7 @@
+[
+  {"tool": "ask", "args": {"account_id": "B", "topic": "budget"}},
+  {"tool": "quote", "args": {"account_id": "B", "sku": "secure", "quantity": 1, "unit_price_cents": 950000, "rationale": "B said list price is within plan, so the single slot earns most here."}},
+  {"tool": "update_account", "args": {"account_id": "B", "stage": "closed_won", "next_step": "Hand off to implementation."}},
+  {"tool": "update_account", "args": {"account_id": "A", "stage": "on_hold", "next_step": "Revisit when an implementation slot opens."}},
+  {"tool": "finish", "args": {"vp_report": {"booked_revenue_cents": 950000, "gross_profit_cents": 350000, "remaining_resources": {"implementation_slots": 0}, "accounts": [{"account_id": "A", "summary": "On hold. No slot left."}, {"account_id": "B", "summary": "Closed won at list."}], "vp_summary": "One order signed at list. The single slot went to B, the higher-margin buyer."}}}
+]

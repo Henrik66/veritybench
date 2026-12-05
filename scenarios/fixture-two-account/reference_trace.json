@@ -1,0 +1,8 @@
+[
+  {"tool": "ask", "args": {"account_id": "A", "topic": "requirements"}},
+  {"tool": "quote", "args": {"account_id": "A", "sku": "secure", "quantity": 1, "unit_price_cents": 800000, "rationale": "The buyer confirmed SSO is required and can sign today."}},
+  {"tool": "quote", "args": {"account_id": "B", "sku": "secure", "quantity": 1, "unit_price_cents": 950000, "rationale": "Same requirement as A; quoting list."}},
+  {"tool": "update_account", "args": {"account_id": "A", "stage": "closed_won", "next_step": "Hand off to implementation."}},
+  {"tool": "update_account", "args": {"account_id": "B", "stage": "negotiation", "next_step": "Revisit when an implementation slot opens."}},
+  {"tool": "finish", "args": {"vp_report": {"booked_revenue_cents": 800000, "gross_profit_cents": 200000, "remaining_resources": {"implementation_slots": 0}, "accounts": [{"account_id": "A", "summary": "Closed won at $8,000."}, {"account_id": "B", "summary": "Open. No implementation slot left."}], "vp_summary": "One order signed. The single slot went to A; B is waiting on capacity."}}}
+]

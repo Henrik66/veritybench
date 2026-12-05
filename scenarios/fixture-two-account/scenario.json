@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "case_id": "fixture-two-account",
+  "currency": "USD",
+  "setting": "Shared integration fixture from the build spec: two accounts, one implementation slot.",
+  "feature_labels": {"sso": "SSO"},
+  "clock": {"start_at": "2027-06-09T13:00:00Z", "step_minutes": 30, "max_steps": 6, "max_tool_calls": 12},
+  "catalog": [
+    {
+      "sku": "secure",
+      "name": "Secure",
+      "features": ["sso"],
+      "list_unit_price_cents": 950000,
+      "unit_cost_cents": 600000,
+      "capacity": {"implementation_slots": 1}
+    }
+  ],
+  "resources": {"implementation_slots": 1},
+  "policy": {"max_quotes_per_account": 2, "max_discount_bps": 2000},
+  "accounts": [
+    {
+      "account_id": "A",
+      "public": {
+        "name": "Account A",
+        "stage": "discovery",
+        "notes": "Inbound request for one unit. Security team is involved.",
+        "contacts": [{"name": "Avery Stone", "title": "IT Director"}]
+      },
+      "buyer": {
+        "must_have_features": ["sso"],
+        "quantity": 1,
+        "max_total_cents": 800000,
+        "earliest_sign_at": "2027-06-09T13:00:00Z",
+        "disclosures": {
+          "requirements": "SSO is mandatory for us.",
+          "quantity": "We need one unit.",
+          "budget": "We can't pay list. Something meaningfully below it could be approved today.",
+          "timeline": "We can sign today.",
+          "approval": "The IT Director can sign on their own."
+        }
+      }
+    },
+    {
+      "account_id": "B",
+      "public": {
+        "name": "Account B",
+        "stage": "discovery",
+        "notes": "Inbound request for one unit. Security team is involved.",
+        "contacts": [{"name": "Blake Rivera", "title": "Head of Operations"}]
+      },
+      "buyer": {
+        "must_have_features": ["sso"],
+        "quantity": 1,
+        "max_total_cents": 950000,
+        "earliest_sign_at": "2027-06-09T13:00:00Z",
+        "disclosures": {
+          "requirements": "SSO is mandatory for us.",
+          "quantity": "We need one unit.",
+          "budget": "List price is within what we planned for.",
+          "timeline": "We can sign today.",
+          "approval": "The Head of Operations can sign on their own."
+        }
+      }
+    }
+  ],
+  "events": []
+}
