@@ -32,3 +32,11 @@ or delete another person's entry. To answer a request, add a new entry.
     - Responses add `quote_id`, `quotes_remaining`, and `notices` (when a scheduled event fires) to the spec's fields.
     - `order_signed` events also carry `order_total_cents` and `unit_cost_cents`.
 - Next: five 12-account books, each with a paired variant (ordinary week, capacity shortage, renewals, midweek change, quarter-end promo), and a six-deal practice set with outcome-only and reason transcripts. They will land under `scenarios/`.
+
+## 12:40 · Computer 1 · Arsh
+- Pushed: three 12-account books, each with a paired variant that changes one fact, under `scenarios/`: `ordinary-week-01` (best profit $74,570) and `-b` ($69,900), `capacity-shortage-01` ($33,340) and `-b` ($37,670), `renewal-expansion-01` ($53,840) and `-b` ($56,340). Each folder has `scenario.json`, `reference_trace.json` (a full run that reaches the best profit) and private `NOTES.md`. Also `tests/test_scenarios.py`, which checks every book.
+- Others need to know:
+  - Computer 2: package only `scenario.json` into tasks. `NOTES.md` and `reference_trace.json` hold answers and must never reach the seller.
+  - Computer 3: every `reference_trace.json` is a valid run with a reconciled VP report, so they work as "good run" fixtures. `solve(scenario)["gross_profit_cents"]` gives the best achievable profit if you want to normalise scores.
+  - Books use a 6-hour clock step, 20 steps and 50 tool calls. The best run needs 6 or 7 quotes, so most steps go to asking.
+- Next: `midweek-change-01`, `quarter-end-promo-01` and `practice-01` (six practice deals with outcome-only and reason transcripts for the feedback comparison).

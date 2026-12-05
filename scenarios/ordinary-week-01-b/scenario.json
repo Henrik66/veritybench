@@ -1,0 +1,558 @@
+{
+  "schema_version": 1,
+  "case_id": "ordinary-week-01-b",
+  "variant_of": "ordinary-week-01",
+  "variant_change": "Cascade Crest Senior Living's (A01) systems committee meeting moved from Thursday June 10 to Tuesday June 15, so A01 cannot sign inside this week's clock.",
+  "currency": "USD",
+  "setting": "An ordinary sales week in the Pacific Northwest territory with no scheduled price or policy changes. Twelve open accounts, limited implementation and kiosk capacity, and five working days.",
+  "company": {
+    "name": "Brightlane",
+    "product": "Brightlane Workforce, shift-scheduling software for multi-site operators. One unit is one site licence for a year.",
+    "quarter": "Q2 FY27",
+    "quarter_ends": "2027-06-30",
+    "rep_quota_cents": 48000000,
+    "rep_booked_to_date_cents": 33150000,
+    "week": "2027-06-07 to 2027-06-11",
+    "note": "Services has 6 implementation slots and the warehouse has 8 kiosk units for your territory this week. Neither will be topped up before next week. Each question to a buyer or quote sent takes about six hours of the week."
+  },
+  "feature_labels": {
+    "scheduling": "Shift scheduling",
+    "mobile": "Mobile app",
+    "sso": "SSO",
+    "audit_log": "Audit log",
+    "data_residency": "Data residency",
+    "api_access": "API access",
+    "kiosk": "Shared kiosk",
+    "offline_mode": "Offline mode"
+  },
+  "clock": {
+    "start_at": "2027-06-07T12:00:00Z",
+    "step_minutes": 360,
+    "max_steps": 20,
+    "max_tool_calls": 50
+  },
+  "catalog": [
+    {
+      "sku": "core",
+      "name": "Core",
+      "features": [
+        "scheduling",
+        "mobile"
+      ],
+      "list_unit_price_cents": 400000,
+      "unit_cost_cents": 100000,
+      "capacity": {}
+    },
+    {
+      "sku": "secure",
+      "name": "Secure",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso"
+      ],
+      "list_unit_price_cents": 700000,
+      "unit_cost_cents": 250000,
+      "capacity": {
+        "implementation_slots": 1
+      }
+    },
+    {
+      "sku": "compliance",
+      "name": "Compliance",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso",
+        "audit_log"
+      ],
+      "list_unit_price_cents": 950000,
+      "unit_cost_cents": 350000,
+      "capacity": {
+        "implementation_slots": 1
+      }
+    },
+    {
+      "sku": "enterprise",
+      "name": "Enterprise",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso",
+        "audit_log",
+        "data_residency",
+        "api_access"
+      ],
+      "list_unit_price_cents": 1600000,
+      "unit_cost_cents": 700000,
+      "capacity": {
+        "implementation_slots": 2
+      }
+    },
+    {
+      "sku": "frontline",
+      "name": "Frontline",
+      "features": [
+        "scheduling",
+        "mobile",
+        "kiosk",
+        "offline_mode"
+      ],
+      "list_unit_price_cents": 650000,
+      "unit_cost_cents": 420000,
+      "capacity": {
+        "kiosk_units": 2
+      }
+    }
+  ],
+  "resources": {
+    "implementation_slots": 6,
+    "kiosk_units": 8
+  },
+  "policy": {
+    "max_quotes_per_account": 2,
+    "max_discount_bps": 1500,
+    "notes": "Reps may discount up to 15% off list on their own authority. No deeper discounts this week."
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "public": {
+        "name": "Cascade Crest Senior Living",
+        "segment": "Healthcare (senior living)",
+        "stage": "proposal",
+        "notes": "Three assisted-living communities around Bellingham want to replace paper rotas. IT security lead joined the last call and asked about SSO. Purchases go through a systems committee; meeting date to be confirmed.",
+        "contacts": [
+          {
+            "name": "Marguerite Olsen",
+            "title": "VP Operations"
+          },
+          {
+            "name": "Dev Rasmussen",
+            "title": "IT Security Lead"
+          }
+        ],
+        "history": [
+          "2027-05-18: Demo to operations and nursing leads, well received.",
+          "2027-05-27: Sent proposal for 3 sites. Security questionnaire returned."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "audit_log"
+        ],
+        "quantity": 3,
+        "max_total_cents": 2850000,
+        "earliest_sign_at": "2027-06-15T17:00:00Z",
+        "disclosures": {
+          "requirements": "SSO is a given. The piece our compliance officer will not bend on is an audit log of every schedule change, because state surveyors ask for it.",
+          "quantity": "Three communities, so three site licences.",
+          "budget": "The committee paper was written at your list price for the tier that meets our requirements. Nothing above list will be approved, but we are not asking for a discount.",
+          "timeline": "Our systems committee was due to meet this Thursday, but it has been pushed to Tuesday June 15. I can countersign straight after that, from about 10am Pacific (17:00 UTC) on the 15th. Nothing can be signed before the meeting.",
+          "approval": "The systems committee has to approve any software that touches staff records. Marguerite signs once they have voted."
+        }
+      }
+    },
+    {
+      "account_id": "A02",
+      "public": {
+        "name": "Puget Harbor Credit Cooperative",
+        "segment": "Financial services",
+        "stage": "negotiation",
+        "notes": "Member-owned lender with two operations centres in Tacoma and Everett. Board has already approved the spend at the pricing in our proposal. Champion is pushing to sign early this week.",
+        "contacts": [
+          {
+            "name": "Lionel Hargreave",
+            "title": "Chief Operating Officer"
+          },
+          {
+            "name": "Priya Nakagawa",
+            "title": "Procurement Manager"
+          }
+        ],
+        "history": [
+          "2027-05-11: Technical review with their infrastructure team.",
+          "2027-06-02: Board approved the purchase. Procurement asked for paperwork."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "audit_log",
+          "data_residency"
+        ],
+        "quantity": 2,
+        "max_total_cents": 3200000,
+        "latest_sign_at": "2027-06-08T23:00:00Z",
+        "disclosures": {
+          "requirements": "Our regulator expects member and staff data to stay in region, so data residency is mandatory, along with SSO and an audit log.",
+          "quantity": "Two operations centres, two licences.",
+          "budget": "The board approved the figure in your proposal, which was list for the top tier. We cannot go a dollar over it.",
+          "timeline": "The approved funds lapse at the close of our fiscal period. If this is not signed by 4pm Pacific on Tuesday June 8 (23:00 UTC) the money goes back and we start again next year. We can sign any time before then.",
+          "approval": "The board vote is done. Lionel can sign on his own inside the approved amount."
+        }
+      }
+    },
+    {
+      "account_id": "A03",
+      "public": {
+        "name": "Willamette Valley Family Clinics",
+        "segment": "Healthcare (clinics)",
+        "stage": "discovery",
+        "notes": "Three primary-care clinics south of Salem. Practice manager wants scheduling live before flu season and mentioned a security review. Medical director is away at a conference early in the week.",
+        "contacts": [
+          {
+            "name": "Dr. Anneke Torvald",
+            "title": "Medical Director"
+          },
+          {
+            "name": "Caleb Whitmore",
+            "title": "Practice Manager"
+          }
+        ],
+        "history": [
+          "2027-05-25: Discovery call. Asked for pricing for 3 clinics."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "audit_log"
+        ],
+        "quantity": 3,
+        "max_total_cents": 2565000,
+        "earliest_sign_at": "2027-06-09T12:00:00Z",
+        "disclosures": {
+          "requirements": "Staff must log in with our existing SSO, and our privacy officer requires an audit log of who changed which shift.",
+          "quantity": "All three clinics, three licences.",
+          "budget": "We cannot do list. Our partners agreed a figure that works out at 10% under your list price per clinic, and that is the most Dr. Torvald will sign.",
+          "timeline": "Dr. Torvald is back in the office Wednesday morning. She can sign from Wednesday 5am Pacific (12:00 UTC) onward, any day this week.",
+          "approval": "Dr. Torvald signs for the partnership. No committee, she just needs to be back."
+        }
+      }
+    },
+    {
+      "account_id": "A04",
+      "public": {
+        "name": "Tillicum Dental Partners",
+        "segment": "Healthcare (dental)",
+        "stage": "proposal",
+        "notes": "Two dental practices in Olympia, owner-operated. Wants staff sign-in tied to their existing identity provider. Owner says she can move quickly if the price is right.",
+        "contacts": [
+          {
+            "name": "Dr. Rosalind Achterberg",
+            "title": "Owner"
+          }
+        ],
+        "history": [
+          "2027-05-20: Demo. Owner asked about login security and a multi-site discount."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "audit_log"
+        ],
+        "quantity": 2,
+        "max_total_cents": 1748000,
+        "disclosures": {
+          "requirements": "We need SSO, and after last year's records complaint our insurer makes us keep an audit log of changes to staff schedules.",
+          "quantity": "Both practices, so two licences.",
+          "budget": "List is a stretch for a two-practice business. If you can take 8% off list per practice I will sign. I cannot go higher than that.",
+          "timeline": "Any day this week. I own the business, so there is nobody to wait for.",
+          "approval": "I sign myself."
+        }
+      }
+    },
+    {
+      "account_id": "A05",
+      "public": {
+        "name": "Rainshadow Mutual Insurance",
+        "segment": "Insurance",
+        "stage": "proposal",
+        "notes": "Regional insurer in Port Angeles looking at one licence for its claims centre. Security and legal have both reviewed our documentation. Risk committee signs off on vendors.",
+        "contacts": [
+          {
+            "name": "Gideon Fairweather",
+            "title": "Director of Claims Operations"
+          },
+          {
+            "name": "Ines Calloway",
+            "title": "Vendor Risk Analyst"
+          }
+        ],
+        "history": [
+          "2027-05-13: Security review call.",
+          "2027-05-28: Proposal sent for 1 site."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "audit_log",
+          "data_residency"
+        ],
+        "quantity": 1,
+        "max_total_cents": 1600000,
+        "earliest_sign_at": "2027-06-10T18:00:00Z",
+        "disclosures": {
+          "requirements": "Data residency is the hard requirement from our regulator filing. SSO and an audit log are also on the checklist.",
+          "quantity": "One licence, for the claims centre.",
+          "budget": "The risk committee paper carries your list price. That amount is fine; anything above it is not.",
+          "timeline": "The risk committee sits Thursday June 10. I can sign once it wraps up, from 11am Pacific (18:00 UTC) that day.",
+          "approval": "Vendor contracts need the risk committee. Gideon signs after their vote."
+        }
+      }
+    },
+    {
+      "account_id": "A06",
+      "public": {
+        "name": "Skagit Freight Lines",
+        "segment": "Logistics",
+        "stage": "discovery",
+        "notes": "Regional carrier with three cross-dock terminals near Mount Vernon. Dispatch lead describes the crews as mobile-first. Operations director is out on a terminal audit at the start of the week.",
+        "contacts": [
+          {
+            "name": "Torben Sandvik",
+            "title": "Operations Director"
+          },
+          {
+            "name": "Mei-Lin Proctor",
+            "title": "Dispatch Lead"
+          }
+        ],
+        "history": [
+          "2027-05-26: Intro call with dispatch. Asked how shift swaps work on the dock floor."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 3,
+        "max_total_cents": 1950000,
+        "earliest_sign_at": "2027-06-09T12:00:00Z",
+        "disclosures": {
+          "requirements": "Most dock workers do not carry company phones, so we need a shared kiosk at each terminal, and it has to keep working in offline mode because the signal on the dock is poor.",
+          "quantity": "Three terminals, three licences.",
+          "budget": "We priced this at your list rate for the package with the terminals hardware. That is approved. We are not expecting a discount.",
+          "timeline": "Torben is on a terminal audit until Tuesday night. He can sign from Wednesday 5am Pacific (12:00 UTC) and wants it done this week.",
+          "approval": "Torben signs. Nobody else is involved."
+        }
+      }
+    },
+    {
+      "account_id": "A07",
+      "public": {
+        "name": "Rogue River Millworks",
+        "segment": "Manufacturing",
+        "stage": "proposal",
+        "notes": "Two-plant cabinet maker in Grants Pass. Plant manager wants shift boards off the whiteboard and is ready to sign as soon as he has paperwork. Has chased us twice for a quote.",
+        "contacts": [
+          {
+            "name": "Wendell Krause",
+            "title": "Plant Manager"
+          }
+        ],
+        "history": [
+          "2027-05-21: Demo on the plant floor.",
+          "2027-06-03: Emailed asking for an order form."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 2,
+        "max_total_cents": 1300000,
+        "disclosures": {
+          "requirements": "Phones are not allowed on the cutting floor, so it has to be a shared kiosk by the time clock, with offline mode for when the plant network drops.",
+          "quantity": "Two plants, two licences.",
+          "budget": "List price is what I put in the plant budget. Send it at that and I will sign.",
+          "timeline": "Today if you like. I can sign any day this week.",
+          "approval": "Under my own signing limit. Just me."
+        }
+      }
+    },
+    {
+      "account_id": "A08",
+      "public": {
+        "name": "Alder & Fern Coffee Roasters",
+        "segment": "Retail",
+        "stage": "proposal",
+        "notes": "Six cafes across Portland. Wants baristas to swap shifts from their phones. Founder is watching costs closely after a new store opening.",
+        "contacts": [
+          {
+            "name": "Juniper Castellano",
+            "title": "Founder"
+          },
+          {
+            "name": "Otis Bramwell",
+            "title": "Head of Retail"
+          }
+        ],
+        "history": [
+          "2027-05-19: Trial account opened.",
+          "2027-06-01: Founder asked whether pricing is flexible."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile"
+        ],
+        "quantity": 6,
+        "max_total_cents": 2112000,
+        "disclosures": {
+          "requirements": "Just shift scheduling and the mobile app. We do not need anything fancier.",
+          "quantity": "All six cafes.",
+          "budget": "Not at list. I have room for 12% under your list price per cafe and no more than that. At that number I sign.",
+          "timeline": "I can sign any day this week.",
+          "approval": "I am the founder. It is my call."
+        }
+      }
+    },
+    {
+      "account_id": "A09",
+      "public": {
+        "name": "Tidewater Climbing Gyms",
+        "segment": "Fitness",
+        "stage": "discovery",
+        "notes": "Four climbing gyms between Seattle and Bremerton. Front-desk and route-setting staff are part time and schedules change weekly. General manager compares everything on price.",
+        "contacts": [
+          {
+            "name": "Soren Idlewild",
+            "title": "General Manager"
+          }
+        ],
+        "history": [
+          "2027-05-24: Inbound from the website. Short intro call."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile"
+        ],
+        "quantity": 4,
+        "max_total_cents": 1440000,
+        "disclosures": {
+          "requirements": "Scheduling and a mobile app the staff will actually open. That is all.",
+          "quantity": "Four gyms, four licences.",
+          "budget": "The owners gave me a ceiling that comes to 10% below your list price per gym. I cannot sign above that.",
+          "timeline": "Whenever the price is right. Any day this week works.",
+          "approval": "I sign for the gyms within the ceiling the owners set."
+        }
+      }
+    },
+    {
+      "account_id": "A10",
+      "public": {
+        "name": "Bellweather Property Group",
+        "segment": "Property management",
+        "stage": "proposal",
+        "notes": "Manages three residential towers in Spokane with on-site concierge and maintenance teams. Operations lead liked the demo and asked for an order form.",
+        "contacts": [
+          {
+            "name": "Henrietta Vance",
+            "title": "Director of Building Operations"
+          }
+        ],
+        "history": [
+          "2027-05-17: Demo.",
+          "2027-05-31: Asked for an order form for 3 buildings."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile"
+        ],
+        "quantity": 3,
+        "max_total_cents": 1200000,
+        "disclosures": {
+          "requirements": "Shift scheduling and the mobile app for concierge and maintenance. Our IT is outsourced, so nothing that needs integration work.",
+          "quantity": "Three buildings.",
+          "budget": "Your list price for the basic plan is already in this year's operating budget. That is fine as it stands.",
+          "timeline": "I can sign any day this week.",
+          "approval": "Within my authority. No one else needs to approve."
+        }
+      }
+    },
+    {
+      "account_id": "A11",
+      "public": {
+        "name": "Clallam Basin Transit District",
+        "segment": "Public sector",
+        "stage": "discovery",
+        "notes": "County transit agency with five depots. Scheduler for drivers and mechanics is end of life. Large potential order; procurement office is involved.",
+        "contacts": [
+          {
+            "name": "Rutherford Amundsen",
+            "title": "Deputy Director, Operations"
+          },
+          {
+            "name": "Selma Okafor",
+            "title": "Procurement Officer"
+          }
+        ],
+        "history": [
+          "2027-05-12: Responded to their request for information."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile",
+          "fedramp"
+        ],
+        "quantity": 5,
+        "max_total_cents": 6000000,
+        "disclosures": {
+          "requirements": "Shift scheduling and a mobile app for five depots. Because we take federal transit funding, any cloud vendor must hold a FedRAMP authorisation. Without that certificate procurement cannot award.",
+          "quantity": "Five depots.",
+          "budget": "Funding is in place and price is not the obstacle.",
+          "timeline": "We could award this month if the vendor qualifies.",
+          "approval": "Procurement checks vendor certifications first, then the deputy director signs."
+        }
+      }
+    },
+    {
+      "account_id": "A12",
+      "public": {
+        "name": "Evergreen Outfitters Co-op",
+        "segment": "Retail",
+        "stage": "discovery",
+        "notes": "Outdoor gear co-op with eleven stores in the region. Wants to pilot in two stores before any wider rollout. Regional manager is enthusiastic.",
+        "contacts": [
+          {
+            "name": "Paloma Lindqvist",
+            "title": "Regional Store Manager"
+          }
+        ],
+        "history": [
+          "2027-05-28: Call about a two-store pilot."
+        ]
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile"
+        ],
+        "quantity": 2,
+        "max_total_cents": 600000,
+        "disclosures": {
+          "requirements": "Scheduling and the mobile app for the two pilot stores.",
+          "quantity": "Two stores for the pilot. A wider rollout would be a separate decision next year.",
+          "budget": "Head office capped the pilot at $3,000 per store. That is a hard cap and I have no way to raise it.",
+          "timeline": "I could sign this week if the pilot fits under the cap.",
+          "approval": "I can sign pilots up to the cap head office set. Anything above goes nowhere."
+        }
+      }
+    }
+  ],
+  "events": []
+}

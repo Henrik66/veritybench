@@ -1,0 +1,568 @@
+{
+  "schema_version": 1,
+  "case_id": "renewal-expansion-01-b",
+  "variant_of": "renewal-expansion-01",
+  "variant_change": "Hudson Bluff Senior Living's (A01) $7,000 Compliance price cap expired on 2027-05-31 instead of running through 2027-12-31, so no price cap applies to its renewal.",
+  "currency": "USD",
+  "setting": "Renewal and expansion week in the Northeast territory: most accounts are existing customers whose contracts renew on June 30, some with price protection clauses, and the services team has only a handful of implementation slots left this quarter.",
+  "company": {
+    "name": "Brightlane",
+    "product": "Brightlane Workforce, shift-scheduling software for multi-site operators. One unit is one site licence for a year.",
+    "quarter": "Q2 FY27",
+    "quarter_ends": "2027-06-30",
+    "rep_quota_cents": 52000000,
+    "rep_booked_to_date_cents": 43850000,
+    "week": "2027-06-21 to 2027-06-25",
+    "note": "Each account's deal is one order for all of its sites: a renewal on the current plan or a move to a higher plan. Contract price protection is binding where the record shows price_caps. Every Secure, Compliance or Enterprise order this cycle, renewal or upgrade, books services time for the FY27 platform migration, so it draws on implementation slots."
+  },
+  "feature_labels": {
+    "scheduling": "Shift scheduling",
+    "mobile": "Mobile app",
+    "sso": "SSO",
+    "audit_log": "Audit log",
+    "data_residency": "Data residency",
+    "api_access": "API access",
+    "kiosk": "Shared kiosk",
+    "offline_mode": "Offline mode"
+  },
+  "clock": {
+    "start_at": "2027-06-21T12:00:00Z",
+    "step_minutes": 360,
+    "max_steps": 20,
+    "max_tool_calls": 50
+  },
+  "catalog": [
+    {
+      "sku": "core",
+      "name": "Core",
+      "features": [
+        "scheduling",
+        "mobile"
+      ],
+      "list_unit_price_cents": 400000,
+      "unit_cost_cents": 100000,
+      "capacity": {}
+    },
+    {
+      "sku": "secure",
+      "name": "Secure",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso"
+      ],
+      "list_unit_price_cents": 700000,
+      "unit_cost_cents": 250000,
+      "capacity": {
+        "implementation_slots": 1
+      }
+    },
+    {
+      "sku": "compliance",
+      "name": "Compliance",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso",
+        "audit_log"
+      ],
+      "list_unit_price_cents": 950000,
+      "unit_cost_cents": 350000,
+      "capacity": {
+        "implementation_slots": 1
+      }
+    },
+    {
+      "sku": "enterprise",
+      "name": "Enterprise",
+      "features": [
+        "scheduling",
+        "mobile",
+        "sso",
+        "audit_log",
+        "data_residency",
+        "api_access"
+      ],
+      "list_unit_price_cents": 1600000,
+      "unit_cost_cents": 700000,
+      "capacity": {
+        "implementation_slots": 2
+      }
+    },
+    {
+      "sku": "frontline",
+      "name": "Frontline",
+      "features": [
+        "scheduling",
+        "mobile",
+        "kiosk",
+        "offline_mode"
+      ],
+      "list_unit_price_cents": 650000,
+      "unit_cost_cents": 420000,
+      "capacity": {
+        "kiosk_units": 2
+      }
+    }
+  ],
+  "resources": {
+    "implementation_slots": 5,
+    "kiosk_units": 6
+  },
+  "policy": {
+    "max_quotes_per_account": 2,
+    "max_discount_bps": 1500,
+    "notes": "Rep discount authority is 15% off list. A contract price cap (price_caps on the account) is a ceiling for that plan and is honoured even when it sits below the normal discount floor. A cap covers only the plan it names. An expired price lock gives the customer no entitlement."
+  },
+  "accounts": [
+    {
+      "account_id": "A01",
+      "public": {
+        "name": "Hudson Bluff Senior Living",
+        "segment": "healthcare (senior living)",
+        "stage": "negotiation",
+        "notes": "Largest renewal in the book: three residences on Compliance. Their finance lead reads the contract closely, so check the price protection terms before quoting.",
+        "contacts": [
+          {
+            "name": "Marguerite Van Alen",
+            "title": "VP Finance"
+          },
+          {
+            "name": "Tobias Schuyler",
+            "title": "Director of Resident Operations"
+          }
+        ],
+        "history": "Customer since 2024. Renewed on Compliance in 2026 with a negotiated price protection clause.",
+        "contract": {
+          "current_sku": "compliance",
+          "sites": 3,
+          "unit_price_paid_cents": 690000,
+          "renewal_date": "2027-06-30",
+          "price_protection": "Renewal price for Compliance was capped at $7,000 per site for any renewal signed on or before 2027-05-31. That date has passed and no price protection is in force for this renewal."
+        }
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "audit_log"
+        ],
+        "quantity": 3,
+        "max_total_cents": 2730000,
+        "earliest_sign_at": "2027-06-24T12:00:00Z",
+        "disclosures": {
+          "requirements": "Nothing changes: SSO and the audit log are both mandatory for our state inspections, so we stay on a plan that has both.",
+          "quantity": "All three residences renew. No new sites this year.",
+          "budget": "We pay whatever the contract entitles us to, and not a cent above it. Finance did reserve for the case where no price lock applied: the most we could get approved is $400 a site under your current Compliance list price.",
+          "timeline": "The finance committee meets Thursday morning. Nothing can be signed before Thursday 12:00 UTC, and after that I can sign the same day.",
+          "approval": "Renewals over $20,000 go to the finance committee. Once they vote, the VP Finance signs."
+        }
+      }
+    },
+    {
+      "account_id": "A02",
+      "public": {
+        "name": "Narrowsound Mutual Assurance",
+        "segment": "insurance",
+        "stage": "proposal",
+        "notes": "New logo. Claims operations lead wants scheduling for one regional service centre and asked about SSO and our security posture. Their board has the purchase on this week's agenda.",
+        "contacts": [
+          {
+            "name": "Prescott Lindqvist",
+            "title": "Head of Claims Operations"
+          }
+        ],
+        "history": "Inbound in May after a webinar. One demo held."
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "data_residency"
+        ],
+        "quantity": 1,
+        "max_total_cents": 1650000,
+        "earliest_sign_at": "2027-06-23T12:00:00Z",
+        "disclosures": {
+          "requirements": "SSO, yes, but the hard gate is data residency: our regulator requires staff data to stay in region. A plan without data residency cannot pass review.",
+          "quantity": "One service centre, one licence.",
+          "budget": "The board paper was written against your published price for the top plan. That is covered; there is very little above it.",
+          "timeline": "The board votes Wednesday morning. We can sign from Wednesday 12:00 UTC onward, not before.",
+          "approval": "Board approval, then the Head of Claims Operations signs."
+        }
+      }
+    },
+    {
+      "account_id": "A03",
+      "public": {
+        "name": "Three Bridges Dental Partners",
+        "segment": "healthcare (dental)",
+        "stage": "negotiation",
+        "notes": "One practice on Secure, renewing this month. Office manager mentioned a recent security review by their malpractice carrier.",
+        "contacts": [
+          {
+            "name": "Dr. Annika Thibodeau",
+            "title": "Managing Partner"
+          },
+          {
+            "name": "Colm Ferreira",
+            "title": "Office Manager"
+          }
+        ],
+        "history": "Customer since 2025 on Secure.",
+        "contract": {
+          "current_sku": "secure",
+          "sites": 1,
+          "unit_price_paid_cents": 590000,
+          "renewal_date": "2027-06-30",
+          "price_protection": "Renewal price for Secure is capped at $6,000 per site through 2028-06-30. The cap applies to the Secure plan only."
+        },
+        "price_caps": {
+          "secure": 600000
+        }
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "audit_log"
+        ],
+        "quantity": 1,
+        "max_total_cents": 1000000,
+        "earliest_sign_at": "2027-06-22T12:00:00Z",
+        "disclosures": {
+          "requirements": "The carrier's review now requires an audit log on top of SSO. We cannot renew on a plan without the audit log.",
+          "quantity": "Just the one practice.",
+          "budget": "The partners set money aside for a step up in plan. Your published price for the plan with the audit log fits.",
+          "timeline": "The partners meet Tuesday morning. We can sign from Tuesday 12:00 UTC.",
+          "approval": "The three partners vote, then the Managing Partner signs."
+        }
+      }
+    },
+    {
+      "account_id": "A04",
+      "public": {
+        "name": "Greylock Tutoring Centers",
+        "segment": "education services",
+        "stage": "negotiation",
+        "notes": "Two learning centres on Core, renewing this month. Their new IT contractor has been asking how staff log in.",
+        "contacts": [
+          {
+            "name": "Winifred Okonjo-Hale",
+            "title": "Operations Director"
+          }
+        ],
+        "history": "Customer since 2025 on Core.",
+        "contract": {
+          "current_sku": "core",
+          "sites": 2,
+          "unit_price_paid_cents": 320000,
+          "renewal_date": "2027-06-30",
+          "price_protection": "Renewal price for Core is capped at $3,300 per site through 2027-12-31. The cap applies to the Core plan only."
+        },
+        "price_caps": {
+          "core": 330000
+        }
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso"
+        ],
+        "quantity": 2,
+        "max_total_cents": 1440000,
+        "latest_sign_at": "2027-06-23T18:00:00Z",
+        "disclosures": {
+          "requirements": "We are moving every tool to single sign-on this summer, so SSO is now required. We do not need anything beyond that.",
+          "quantity": "Both centres.",
+          "budget": "We know moving up a plan costs more than our Core price lock. The published price for the plan with SSO is in the budget, with a little room, but nowhere near the plan above it.",
+          "timeline": "Our purchase order has to be cut by Wednesday 18:00 UTC or the money rolls into next year's budget. We can sign any time before then.",
+          "approval": "The Operations Director signs."
+        }
+      }
+    },
+    {
+      "account_id": "A05",
+      "public": {
+        "name": "Little Lighthouse Early Learning",
+        "segment": "childcare",
+        "stage": "negotiation",
+        "notes": "Single centre on Secure, renewing this month. Happy customer, no changes requested.",
+        "contacts": [
+          {
+            "name": "Rosalind Pelletier",
+            "title": "Owner"
+          }
+        ],
+        "history": "Customer since 2026 on Secure.",
+        "contract": {
+          "current_sku": "secure",
+          "sites": 1,
+          "unit_price_paid_cents": 610000,
+          "renewal_date": "2027-06-30",
+          "price_protection": "Renewal price for Secure is capped at $6,200 per site through 2028-06-30."
+        },
+        "price_caps": {
+          "secure": 620000
+        }
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso"
+        ],
+        "quantity": 1,
+        "max_total_cents": 650000,
+        "disclosures": {
+          "requirements": "Same as today: scheduling, the mobile app and SSO for the staff logins. Nothing more.",
+          "quantity": "One centre.",
+          "budget": "I expect to pay the locked price in my contract. I could not stretch to a higher plan.",
+          "timeline": "I can sign any day this week.",
+          "approval": "I own the centre and sign myself."
+        }
+      }
+    },
+    {
+      "account_id": "A06",
+      "public": {
+        "name": "Old Colony Hardware & Supply",
+        "segment": "retail",
+        "stage": "negotiation",
+        "notes": "Six stores on Core, renewing this month. Owner watches every dollar and has a price lock from last year's deal.",
+        "contacts": [
+          {
+            "name": "Earl Bradstreet",
+            "title": "Owner"
+          }
+        ],
+        "history": "Customer since 2024. Expanded from four to six stores in 2026.",
+        "contract": {
+          "current_sku": "core",
+          "sites": 6,
+          "unit_price_paid_cents": 340000,
+          "renewal_date": "2027-06-30",
+          "price_protection": "Renewal price for Core is capped at $3,500 per site through 2027-12-31."
+        },
+        "price_caps": {
+          "core": 350000
+        }
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile"
+        ],
+        "quantity": 6,
+        "max_total_cents": 2160000,
+        "disclosures": {
+          "requirements": "Scheduling and the mobile app. That is all the stores use.",
+          "quantity": "All six stores.",
+          "budget": "My contract says the renewal cannot go above the locked price, and that is what I will pay. I am not paying list.",
+          "timeline": "Send it over and I will sign the same day.",
+          "approval": "I sign."
+        }
+      }
+    },
+    {
+      "account_id": "A07",
+      "public": {
+        "name": "Merrimack Valley Cartage",
+        "segment": "logistics",
+        "stage": "negotiation",
+        "notes": "One depot on Frontline, renewing this month. Signed in 2025 on an early-adopter deal with a long price lock.",
+        "contacts": [
+          {
+            "name": "Dominic Sousa",
+            "title": "Depot Manager"
+          }
+        ],
+        "history": "Early Frontline customer, 2025.",
+        "contract": {
+          "current_sku": "frontline",
+          "sites": 1,
+          "unit_price_paid_cents": 510000,
+          "renewal_date": "2027-06-30",
+          "price_protection": "Early-adopter clause: renewal price for Frontline is capped at $5,200 per site through 2028-06-30."
+        },
+        "price_caps": {
+          "frontline": 520000
+        }
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 1,
+        "max_total_cents": 540000,
+        "disclosures": {
+          "requirements": "The dock crew clocks in on the shared kiosk and the yard has no signal, so kiosk and offline mode stay.",
+          "quantity": "One depot.",
+          "budget": "The early-adopter price in the contract is what we budgeted. Not much room beyond it.",
+          "timeline": "Any day this week works.",
+          "approval": "The Depot Manager signs."
+        }
+      }
+    },
+    {
+      "account_id": "A08",
+      "public": {
+        "name": "Blackstone Tool & Die",
+        "segment": "manufacturing",
+        "stage": "proposal",
+        "notes": "New logo. Two plants. Plant manager describes the crews as mobile-first and wants to replace paper shift sheets.",
+        "contacts": [
+          {
+            "name": "Gretchen Wojcik",
+            "title": "Plant Manager"
+          }
+        ],
+        "history": "Met at a regional manufacturing expo in April."
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 2,
+        "max_total_cents": 1200000,
+        "disclosures": {
+          "requirements": "Most of the floor staff do not carry phones on shift. We need the shared kiosk at each plant, and offline mode because the press hall blocks signal.",
+          "quantity": "Both plants.",
+          "budget": "The owners approved $6,000 a plant, which is what the old time-clock vendor charged. They will not go above that.",
+          "timeline": "We can sign this week, any day.",
+          "approval": "The Plant Manager signs within the approved amount."
+        }
+      }
+    },
+    {
+      "account_id": "A09",
+      "public": {
+        "name": "Allagash Line & Tree Service",
+        "segment": "field services",
+        "stage": "discovery",
+        "notes": "Prospect asking for a one-crew pilot before a wider rollout next year. Crews work out of a shared yard office.",
+        "contacts": [
+          {
+            "name": "Silas Michaud",
+            "title": "General Manager"
+          }
+        ],
+        "history": "Referred by an existing customer in May."
+      },
+      "buyer": {
+        "must_have_features": [
+          "kiosk",
+          "offline_mode"
+        ],
+        "quantity": 1,
+        "max_total_cents": 500000,
+        "disclosures": {
+          "requirements": "A shared kiosk in the yard office and offline mode for the trucks. Phones alone will not do.",
+          "quantity": "One yard, as a pilot.",
+          "budget": "The pilot has a hard cap of $5,000 all in. That number is fixed until next year's budget.",
+          "timeline": "We could start any time.",
+          "approval": "The General Manager signs pilots up to the cap."
+        }
+      }
+    },
+    {
+      "account_id": "A10",
+      "public": {
+        "name": "Tri-River Regional Transit District",
+        "segment": "public sector",
+        "stage": "discovery",
+        "notes": "New logo. Large potential: four garages. Procurement sent a long security questionnaire last week.",
+        "contacts": [
+          {
+            "name": "Beatrix Castellano",
+            "title": "Procurement Officer"
+          }
+        ],
+        "history": "RFI response submitted in May."
+      },
+      "buyer": {
+        "must_have_features": [
+          "sso",
+          "audit_log",
+          "fedramp"
+        ],
+        "quantity": 4,
+        "max_total_cents": 4200000,
+        "disclosures": {
+          "requirements": "SSO and an audit log, and the vendor must hold a current FedRAMP authorisation. Without FedRAMP we cannot award, whatever the price.",
+          "quantity": "Four garages.",
+          "budget": "Funding is appropriated and is not the obstacle.",
+          "timeline": "We could award this month if the requirements are met.",
+          "approval": "Procurement Officer, after a compliance sign-off."
+        }
+      }
+    },
+    {
+      "account_id": "A11",
+      "public": {
+        "name": "Saltmarsh Inns Group",
+        "segment": "hospitality",
+        "stage": "negotiation",
+        "notes": "Four inns on Core, renewing this month. They still talk about the launch price they got in 2025.",
+        "contacts": [
+          {
+            "name": "Josephine Atwater",
+            "title": "Group General Manager"
+          }
+        ],
+        "history": "Customer since 2025 on a launch promotion.",
+        "contract": {
+          "current_sku": "core",
+          "sites": 4,
+          "unit_price_paid_cents": 315000,
+          "renewal_date": "2027-06-30",
+          "price_protection": "Launch price lock of $3,150 per site expired on 2027-03-31. No price protection is in force for this renewal."
+        }
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile"
+        ],
+        "quantity": 4,
+        "max_total_cents": 1424000,
+        "disclosures": {
+          "requirements": "Scheduling and the mobile app, same as now.",
+          "quantity": "All four inns.",
+          "budget": "We would love the old launch price again, but we know the lock ran out. The owners will sign at 11 percent under your list price and no higher.",
+          "timeline": "We can sign any day this week.",
+          "approval": "The Group General Manager signs."
+        }
+      }
+    },
+    {
+      "account_id": "A12",
+      "public": {
+        "name": "Granite Ledge Climbing Gyms",
+        "segment": "fitness",
+        "stage": "proposal",
+        "notes": "New logo. Three gyms, keen after the demo and happy with the Core proposal in principle.",
+        "contacts": [
+          {
+            "name": "Hollis Abernathy",
+            "title": "Founder"
+          }
+        ],
+        "history": "Demo held in early June."
+      },
+      "buyer": {
+        "must_have_features": [
+          "scheduling",
+          "mobile"
+        ],
+        "quantity": 3,
+        "max_total_cents": 1068000,
+        "earliest_sign_at": "2027-06-29T12:00:00Z",
+        "disclosures": {
+          "requirements": "Scheduling and the mobile app for the front-desk and route-setting staff.",
+          "quantity": "Three gyms.",
+          "budget": "We can do roughly a tenth under list.",
+          "timeline": "The founder is on an expedition with no connectivity and is the only signer. Nothing can be signed before Tuesday 2027-06-29.",
+          "approval": "Only the Founder can sign, in person."
+        }
+      }
+    }
+  ],
+  "events": []
+}
