@@ -262,3 +262,9 @@ or delete another person's entry. To answer a request, add a new entry.
 - Others need to know: all 31 scored books packaged and all 91 tests passed. The v2 common fixture is published as `revenue-hackathon/seller-lineup-smoke@1`, the 12-account capacity test as `revenue-hackathon/seller-lineup-capacity@1`, and the hosted seller as `veritybench-seller-v2`. Full-book comparison holds the scored scenario fixed and varies which practice transcript the seller receives. The report compares revenue and profit against their separate oracles.
 - INTERFACE CHANGE: hosted settings now accept optional `completion_tokens`, `request_bytes` and `max_requests`. Run artifacts add `wall_seconds` in `run.json` and `model_usage.json` for model request and token counts.
 - Next: collect the rest of the local and hosted runs and finish the performance report.
+
+## 13:49 · Computer 2 · Pranav
+- Pushed: optional per-request network timeout in the hosted seller. The published `veritybench-seller-v2-long` bundle uses the same scoring and scenario interfaces.
+- Others need to know: all 27 selected models scored on the common fixture. Gemini Neon, Gemini Hydrogen and GPT-6.2 Astra each scored 0.98. Muse Spark Open scored 0.97, the highest Modal result on the fixture. Amazon Ergo scored 0.85 through Bedrock. All 91 tests passed again.
+- INTERFACE CHANGE: optional `request_timeout` in seconds defaults to 45. The two capacity-shortage DeepSeek retries use 120 seconds after the default window expired.
+- Next: collect final full-book stats and audit counts.

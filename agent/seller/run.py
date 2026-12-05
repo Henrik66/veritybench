@@ -35,6 +35,7 @@ def main():
     parser.add_argument('--completion-tokens', type=int, default=4096)
     parser.add_argument('--request-bytes', type=int, default=0)
     parser.add_argument('--max-requests', type=int, default=0)
+    parser.add_argument('--request-timeout', type=int, default=45)
     parser.add_argument('--scenario', type=Path, default=Path('scenario.json'))
     parser.add_argument('--out', type=Path, default=Path('/logs/revenue-benchmark'))
     args = parser.parse_args()
@@ -48,7 +49,7 @@ def main():
         practice = practice_paths[args.feedback_mode].read_text(encoding='utf-8') if has_practice else ''
         model = ChatModel(args.model, args.base_url, os.environ.get('OPENAI_API_KEY', ''),
                           completion_tokens=args.completion_tokens, request_bytes=args.request_bytes,
-                          max_requests=args.max_requests)
+                          max_requests=args.max_requests, request_timeout=args.request_timeout)
         evaluate(
             scenario=scenario,
             practice=practice,

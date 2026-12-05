@@ -6,7 +6,7 @@ run_cmd: >-
   PYTHONPATH=/bundle/revenue-seller python3 -m seller.run "{problem_statement_path}"
   --model "{model}" --base-url "{base_url}" --feedback-mode "{feedback_mode}"
   --completion-tokens "{completion_tokens}" --request-bytes "{request_bytes}"
-  --max-requests "{max_requests}"
+  --max-requests "{max_requests}" --request-timeout "{request_timeout}"
 final_output: /logs/revenue-benchmark
 defaults:
   model:
@@ -33,3 +33,7 @@ kwargs:
     type: int
     required: false
     default: 0
+  request_timeout:
+    type: int
+    required: false
+    default: 45

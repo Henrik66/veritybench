@@ -7,7 +7,8 @@ from urllib.request import Request, urlopen
 
 
 class ChatModel:
-    def __init__(self, model, base_url, api_key, *, completion_tokens=4096, request_bytes=0, max_requests=0):
+    def __init__(self, model, base_url, api_key, *, completion_tokens=4096, request_bytes=0,
+                 max_requests=0, request_timeout=45):
         parsed = urlsplit(base_url)
         if (
             parsed.scheme != 'https' or not parsed.hostname or parsed.username is not None
@@ -18,12 +19,15 @@ class ChatModel:
             raise ValueError('OPENAI_API_KEY is missing. Map the model credential into the run.')
         if completion_tokens < 1 or min(request_bytes, max_requests) < 0:
             raise ValueError('Model token limit must be positive and request limits cannot be negative.')
+        if request_timeout < 1:
+            raise ValueError('Model request timeout must be positive.')
         self.model = model
         self.url = f'{base_url.rstrip("/")}/chat/completions'
         self.api_key = api_key
         self.completion_tokens = completion_tokens
         self.request_bytes = request_bytes
         self.max_requests = max_requests
+        self.request_timeout = request_timeout
         self.usage = {'requests': 0, 'successful_requests': 0, 'input_tokens': 0, 'output_tokens': 0}
 
     def __call__(self, messages):
@@ -45,7 +49,7 @@ class ChatModel:
                 raise RuntimeError('Model requests exceeded the configured count limit.')
             self.usage['requests'] += 1
             try:
-                with urlopen(request, timeout=45) as response:
+                with urlopen(request, timeout=self.request_timeout) as response:
                     result = json.load(response)
                 self.usage['successful_requests'] += 1
                 usage = result.get('usage') or {}
