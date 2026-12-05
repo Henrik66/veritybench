@@ -8,8 +8,8 @@ MAX_OUTPUT_TOKENS ?= 1536
 
 help:
 	@echo "make verify     run every offline check and print PASS or FAIL (about 25 seconds)"
-	@echo "make reproduce  recompute the leaderboard from charts/veritybench-v1-replay.json.gz"
-	@echo "                (offline; reports a missing bundle and exits 2 until it is published)"
+	@echo "make reproduce  replay the 36 reference solutions in tasks/ and recompute both best plans"
+	@echo "                (offline, no key, about 3 seconds)"
 	@echo "make test       unit test suites only"
 	@echo "make baselines  scripted sellers against the best plan, per book"
 	@echo "make tasks      package the 36 benchmark tasks in $(TASKS)"
@@ -21,7 +21,7 @@ help:
 verify:
 	@$(PYTHON) verify.py
 
-# Replays the released grading evidence. Separate from verify, which never needs the bundle.
+# Validates the 36 public task folders: both best plans and each reference solution.
 reproduce:
 	@$(PYTHON) tools/reproduce.py
 

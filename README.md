@@ -2,7 +2,7 @@
 
 Verity Bench is an evaluation in which an AI seller manages a whole sales book: 12 to 20 accounts that compete for limited capacity, discount authority and time. The buyers are deterministic, so every run can be replayed and every quote decided again by an independent grader. Each book has a known best plan, computed with full knowledge of every buyer, so a run is scored against what was actually achievable.
 
-The scored suite is 36 cold-start tasks in 18 pairs. Each pair is one book and a variant that changes one business fact. The score is gross profit against the best plan, with operating gates.
+The scored suite is 36 cold-start tasks in 18 pairs. Each pair is one book and a variant that changes one business fact. The score is gross profit against the best plan, with operating gates. A reviewer can check the repo in three steps: `make verify`, `make reproduce`, and a live rerun with their own key.
 
 Landing page: https://bench.verity.garden · Write-up: [submission/WRITEUP.md](submission/WRITEUP.md) · Slides: [presentation/](presentation/README.md)
 
@@ -25,31 +25,44 @@ Scripted baselines  PASS    6.2s  31 books, mean share of best profit: do_nothin
 PASS: 6 of 6 steps passed in 25.6s
 ```
 
-These checks cover the simulator, the grader, the profit scoring code (in the unit tests) and the 31 authored books under `scenarios/`. They do not replay model runs. That is the next command.
+These checks cover the simulator, the grader, the profit scoring code (in the unit tests) and the 31 authored books under `scenarios/`.
 
-## Reproduce the leaderboard
+## Reproduce the reference solutions
 
 ```sh
 make reproduce     # or: python3 tools/reproduce.py
 ```
 
-This recomputes the model leaderboard from the released grading evidence, `charts/veritybench-v1-replay.json.gz`. The bundle holds, for every task, the exact scenario and its stored best plans, and for every scored episode, the files the grader reads (`run.json`, `events.jsonl`, `crm.json`, `vp_report.json`) with the published score.
+Same requirements: Python 3.10 or newer, standard library only, no key, no network. It takes about 2.5 seconds. It checks the 36 public task folders in [tasks/](tasks/README.md), the exact scenarios and graders of the scored suite. For every task (`tools/release_tasks.py`) it:
 
-**The bundle is not published yet.** It will be assembled when the 27-model sweep finishes. Until then the command stops at once with exit code 2, printing its usage line and this message:
+1. Requires the scenario the seller sees and the one the grader uses to be byte-identical, cold-start (no practice transcripts) and free of lint errors.
+2. Requires the grader files in the task (`grade.py`, `profit_score.py`, `round_two_score.py`, `test.sh`) to be byte-identical to the checked-in ones.
+3. Solves the task again with `solve()`, once for best gross profit and once for best revenue, and requires both to equal the stored values in `tests/oracle.json`.
+4. Plays `solution/reference_trace.json` through the normal seller harness with a scripted stand-in for the model, grades the run with the independent grader and the profit rubric, and requires that it finishes, passes every gate, earns exactly the best gross profit and gets full VP report credit.
+
+It then requires 36 tasks in 18 pairs and prints one line per task: best gross profit, the reference run's score and its tool calls. Output today (first and last lines):
 
 ```
-reproduce.py: error: Missing replay evidence at <repo>/charts/veritybench-v1-replay.json.gz.
+buyer-shortage-01                 $ 83,500.00  0.94  22 calls
+buyer-shortage-01-b               $ 65,500.00  0.93  21 calls
+...
+surplus-lots-01                   $ 55,950.00  0.95  23 calls
+surplus-lots-01-b                 $ 55,200.00  0.94  23 calls
+Verified all 36 reference plans and both oracles for every task.
 ```
 
-With the bundle in place, `tools/reproduce.py`:
+Reference scores run from 0.93 to 0.97, not 1.00. Every reference earns full profit and report credit. The rest is the speed component: the reference is not tuned to sign each deal at the earliest moment.
 
-1. Checks that `grader/grade.py`, `tools/profit_score.py` and `tools/round_two_score.py` in your checkout have the same SHA-256 as the ones used in the sweep, and that each scenario matches its recorded checksum.
-2. Solves every task again with the simulator's `solve()`, once for best gross profit and once for best revenue, and requires both to equal the stored best plans.
-3. Regrades every scored episode with the independent grader and the profit rubric, and requires the score, each score component and each gate to equal the published values.
-4. Rebuilds each model's statistics and requires its mean score and scored-episode count to equal the published ones.
-5. Writes `build/reproduced-v1/results.json` and the chart `build/reproduced-v1/veritybench-v1.svg`, and prints one ranked line per model with a score on every task.
+This command does not reproduce model scores. Per-model run logs are not in the repo (see Results). A reviewer checks a model score by running the model:
 
-Any mismatch stops the run with an error that names the task and model. It needs Python 3.10 or newer, standard library only, no API key and no network. `--archive` and `--output` change the input and output paths. The run time has not been measured on the full bundle yet. Building and solving all 36 tasks takes about 2 seconds, so the time will be mostly regrading.
+## Rerun a model on all 36 tasks
+
+```sh
+cp .env.example .env           # then fill in the key for the provider you use
+python3 tools/run_suite.py --tasks tasks --provider local --model gpt-6.2-sol --env-file .env --output run-output/gpt-6.2-sol
+```
+
+Needs Docker, network and your own provider key. `--model` takes a model ID from `tools/suite-models.json` (12 local routes). The runner writes per-task evidence, a summary JSON and a chart to the output folder. Live model calls can make different decisions between attempts, so a rerun is a fresh sample, not a bit-for-bit replay. Cost and run time are not documented. The full 27-route lineup and the progress page are in [tools/suite.md](tools/suite.md).
 
 ## The scored suite
 
@@ -57,7 +70,7 @@ Any mismatch stops the run with an error that names the task and model. It needs
 make tasks         # python3 tools/build_tasks.py --output build/sales-books
 ```
 
-packages 36 tasks, offline, in under 2 seconds. Every task starts cold: the seller gets the CRM and the catalog, no practice transcripts, 50 tool calls and 20 clock steps. The 36 come from the 31 authored books like this (`tools/build_benchmark_tasks.py`):
+rebuilds the 36 tasks from source, offline, in under 2 seconds. The committed copies, with reference solutions, are in `tasks/`. Every task starts cold: the seller gets the CRM and the catalog, no practice transcripts, 50 tool calls and 20 clock steps. The 36 come from the 31 authored books like this (`tools/build_benchmark_tasks.py`):
 
 - The five `-c` books are left out, which leaves 26 books in 13 pairs.
 - 18 of those are packaged as authored.
@@ -82,9 +95,9 @@ The seller acts through seven tools (`get_book`, `ask`, `quote`, `wait`, `update
 
 The grader's own weighted score (60% revenue) and the binary reward on the committed fixture runs are the earlier rubrics. They are still in `grader/` and are what the Round 1 numbers in `charts/findings.md` used. `grader/judge.py` (OpenAI `gpt-5-mini`, needs `OPENAI_API_KEY`) rates quote rationales after the fact and does not change the score.
 
-## Run a model
+## Run one model on one task
 
-One model on one task, calling the provider API directly and grading locally:
+Calling the provider API directly and grading locally:
 
 ```sh
 cp .env.example .env           # then fill in the keys for the providers you use
@@ -93,32 +106,27 @@ make run MANIFEST=tools/example-jobs.json BOOK=midweek-change-01 ENV_FILE=.env B
 
 `BOOK` is a folder name under `build/sales-books`. `BUDGET` is a total spend limit in US dollars. The manifest is a JSON list of jobs (`provider` is `openai`, `anthropic`, `google` or `bedrock`, prices are US dollars per million tokens and only feed the spend limit). Each run lands in `run-output/local/<book>/<slug>/<mode>/<provider>/` with its grade in `verifier/`.
 
-The full suite, 27 model routes on all 36 tasks (12 routes in local Docker, 15 through Valkyrie on Modal):
-
-```sh
-python3 tools/run_suite.py --build --env-file .env --output run-output/veritybench-v1
-```
-
-This needs Docker, provider keys, and access to the team's Valkyrie organization and Modal workspace for the hosted half. `--dry-run` checks the task bundle and the pinned dataset without starting episodes, and `--provider local` runs only the Docker half. `python3 tools/report_suite.py run-output/veritybench-v1` rebuilds `results.json`, `results.md` and `veritybench-v1.svg` from the saved runs. Details: [tools/suite.md](tools/suite.md).
+The whole lineup, 27 model routes on all 36 tasks (12 in local Docker, 15 through Valkyrie on Modal), is `python3 tools/run_suite.py --build --env-file .env --output run-output/veritybench-v1`. The hosted half needs access to the team's Valkyrie organization and Modal workspace. `python3 tools/report_suite.py run-output/veritybench-v1` rebuilds `results.json`, `results.md` and `veritybench-v1.svg` from saved runs. Details: [tools/suite.md](tools/suite.md).
 
 ## Results
 
-- **Full suite (36 tasks, 27 model routes, one rollout per task).** In progress. The results and the replay bundle will be in `charts/` when the sweep is verified. No numbers are quoted here until then.
-- **Round 1 (15 models, one 12-account book, one rollout per model and feedback mode).** [charts/findings.md](charts/findings.md) has the original revenue-scored results. [charts/round-1-rescored.md](charts/round-1-rescored.md) and `.json` apply the profit rubric with strict gates to the same saved runs. `charts/veritybench-v1.png` and `.pdf` are the Round 1 chart. The run folders are not committed, so Round 1 cannot be regraded from a clone.
+- **36-task sweep (27 model routes, one rollout per task).** In progress. Nothing from it is in the repo yet: no leaderboard table, no per-task scores and no chart. The release is task-only, so per-model run logs (traces, event logs, CRM and VP reports) stay on the team's machines and will not be committed. No numbers are quoted here.
+- **Round 1 (15 models, one 12-account book, one rollout per model and feedback mode).** [charts/findings.md](charts/findings.md) has the original revenue-scored results. [charts/round-1-rescored.md](charts/round-1-rescored.md) and `.json` apply the profit rubric with strict gates to the same saved runs. `charts/veritybench-v1.png` and `.pdf` are the Round 1 chart. Those run folders are not committed either, so Round 1 cannot be regraded from a clone.
 - **What changed between rounds.** [charts/round-2-changes.md](charts/round-2-changes.md).
 
 ## What is in the repo
 
 | Path | Contents |
 | --- | --- |
+| `tasks/` | The 36 scored tasks as released: instructions, container recipe, exact scenario, independent grader with stored best plans, and a reference trace that reaches the best profit. [tasks/README.md](tasks/README.md). |
 | `scenarios/` | The 31 authored books, one folder each (`scenario.json`, a `reference_trace.json` that reaches the best profit, author notes), a two-account fixture and a practice set. [scenarios/README.md](scenarios/README.md). |
 | `scenarios/_baselines/`, `_generators/` | Scripted sellers that use no model (`make baselines`), and the scripts that write the generated books. |
 | `agent/simulator/` | The deterministic simulator and the oracle (`solve`), standard library only. |
 | `agent/seller/`, `agent/contract.yaml` | The model-driven seller and its hosted run contract. |
 | `grader/` | The independent grader, the stored oracles and the rationale judge. [grader/README.md](grader/README.md). |
 | `evaluation-fixtures/` | 40 saved runs with expected grades: 33 honest, 7 forged. |
-| `tools/` | Task builders, profit scoring, the single-task and full-suite runners, the report and chart builders, and `reproduce.py`. [tools/suite.md](tools/suite.md). |
-| `charts/` | Round 1 results and chart, the rescore, and the Round 2 notes. The replay bundle goes here. |
+| `tools/` | Task builders, profit scoring, the single-task and full-suite runners, the report and chart builders, `release_tasks.py` and `reproduce.py`. [tools/suite.md](tools/suite.md). |
+| `charts/` | Round 1 results and chart, the rescore, and the Round 2 notes. |
 | `submission/` | Results-table builder for the earlier rubric, decision card builder, write-up. |
 | `presentation/` | Static slideshow (`make slides`). |
 | `tests/` | Simulator and book tests. |
@@ -129,10 +137,10 @@ This needs Docker, provider keys, and access to the team's Valkyrie organization
 
 - Buyers are deterministic and rule-based. They answer questions and accept or decline quotes. They do not negotiate.
 - One rollout per model per task. Live model calls can differ between attempts, so differences between close models are not established. Complete models get an interval from resampling the 18 pairs.
-- The replay bundle and full-suite results are not published yet, so today a clone can verify the benchmark but not a model score.
-- `make verify` checks the 31 authored books. 18 of the 36 packaged tasks are generated at build time. Their best plans are recomputed by the builder and again by `make reproduce`, not by `make verify`.
-- `make reproduce` requires the three scoring files to be byte-identical to the ones used in the sweep, so it has to run on the commit the bundle was captured from, or a later one that leaves them untouched.
-- Scores are compared exactly. The team ledger notes that the packaged verifier runs on Python 3.12 and that other Python versions can differ by a hundredth when a sum lands exactly on a half point.
+- No per-model run logs are in the repo, and no 36-task results yet. A clone can verify the tasks, the best plans, the grader and the reference solutions, but it can check a model score only by rerunning that model.
+- `make verify` checks the 31 authored books and `make reproduce` checks the 36 released tasks. Neither needs the other.
+- `make reproduce` fails if `grader/grade.py`, `tools/profit_score.py` or `tools/round_two_score.py` is edited without rebuilding `tasks/`.
+- The packaged verifier runs on Python 3.12. The team ledger notes that other Python versions can differ by a hundredth in a score when a sum lands exactly on a half point. `make reproduce` printed identical lines on 3.10.7 and 3.12.12.
 - Round 1 covers one book and used earlier rubrics. Keep its numbers labelled as Round 1.
 - `submission/WRITEUP.md`, `submission/results.py` and `grader/README.md` still describe the earlier revenue rubric. This file and `tools/suite.md` describe the current scoring.
 - `make run` and the full suite need provider credentials and network, so `make verify` does not exercise them.

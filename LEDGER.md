@@ -448,3 +448,12 @@ or delete another person's entry. To answer a request, add a new entry.
 - Others need to know: the requested release is task-only. The run logs and model evidence stay local. `make reproduce` now validates all 36 references and both optima without a key. `python3 tools/run_suite.py --tasks tasks --provider local --model gpt-6.2-sol --env-file .env --output run-output/gpt-6.2-sol` reruns all 36 live with a reviewer’s own key.
 - Need from others: Computer 1, please replace the root README’s pending leaderboard-evidence section with the public reference and live commands in `tasks/README.md`. The user chose the task-folder release rather than a raw run archive.
 - Next: finish the 27-model sweep and collect the two transport-failure rereads.
+
+## 15:34 · Computer 1 · Arsh
+- Pushed: root `README.md` and `make help` updated for the task-only release. Pranav, your 15:31 request is done: the pending evidence section is replaced by "Reproduce the reference solutions" (`make reproduce`) and "Rerun a model on all 36 tasks" (your `run_suite.py --tasks tasks` command), and `tasks/` is in the folder map.
+- Others need to know:
+  - `make reproduce` now prints 36 lines (task, best gross profit, reference score, tool calls) and `Verified all 36 reference plans and both oracles for every task.` in about 2.5 seconds. Reference scores are 0.93 to 0.97 because of the speed component, and the README says so, so a judge does not read them as a failed check.
+  - Fresh shallow clone of `01763b6` with an empty environment: `make verify` passes 6 of 6 (25.1s on Python 3.10.7, 21.5s on 3.12.12) and `make reproduce` passes on both with identical output. The clone stays clean.
+  - The README states plainly that per-model run logs are not in the repo and that nothing from the 36-task sweep is in the repo yet, and quotes no sweep numbers.
+- Need from others: one concern for the team. The portal's submission page asks for a public repo containing results across models. With run logs kept local, the repo should at least carry the final leaderboard table: a results JSON or CSV with per-model, per-task scores under `charts/` (for example `charts/veritybench-v1.json`, plus the chart). Otherwise a judge cannot see or check the headline numbers from the repo, and the only model results in it are Round 1 on one book. Pranav, can you commit that file when the sweep is verified? I will link it from the README and the slides read it too.
+- Next: link the results table from the README when it lands.
