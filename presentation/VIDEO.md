@@ -2,106 +2,107 @@
 
 Target length 1:50. Hard cap 2:00 (portal rule). Host as YouTube unlisted, Loom, or Google Drive with link sharing on. Due 6:00 PM ET today, upload target 5:30 PM.
 
-Every number below was checked against the repo on December 5. Where a file disagreed with what the team has been saying, this plan follows the file. The disagreements are listed in section 8. Read that section before recording.
+Every number below was checked against the repo and the running deck on December 5 at 3:15 PM. The deck has 20 slides. The first 10 are the main path and the video follows them in order. Where a file disagreed with another file or with what the team has been saying, this plan follows the deck and its data. The disagreements are listed in section 8. Read that section before recording.
 
-## 0. Changes after this plan was written (read first)
-
-The deck was reordered and rescored after this plan was drafted. The shot table and the claims table in section 2 are updated. The rest of this file (voiceover text in section 3, the 90-second cut, the key cue tables in section 4, and section 8) still describes the old order and the old revenue-weighted numbers and must be read with these changes:
-
-- Slide numbers. Old to new: 1 to 1, 2 to 2, 3 to 3, 4 (replay) to 4, 5 (trap) to 11, 6 (variants) to 12, 7 (other worlds) to 13, 8 (grader) to 6, 9 (deal view, book view) to 5, 10 (model scores) to 7, 11 (three runs) to 8, 12 and 13 (feedback) to 14 and 15, 14 (close) to 10. A new slide 9 shows scale and rigor.
-- Navigation. After the replay, the right arrow now goes to slide 5 (deal view, book view), not to the trap. Record each shot as its own take and open it by address: `index.html#trap`, `#grader`, `#range`, `#results`, `#close`. The cue "Why wait" needs the address bar, not the right arrow.
-- Scoring. The score is now 75% gross profit, 15% VP report with partial credit, 10% speed, and zero if one of six gates fails. Do not say "sixty percent revenue", "exact match and all or nothing" as a current fact, or "point two eight to point nine six".
-- Shot 7 numbers. Old: 0.28 to 0.96; $55,230 revenue scoring 0.96, 0.96, 0.81. New: three models tie at 0.94, three score 0.00 on a failed gate, median 0.58; two models with the same $29,330 profit score 0.87 and 0.85 (speed).
-- Shot 5. The grader slide shows six gate words (Log, Ledger, Case, Policy, CRM, Retention), not three.
-- Shot 9. The close slide has no team names now. Names are on the title slide. It shows `make verify` and two links.
-- On screen. There are no arrows or slide counter any more, only a thin progress bar on the bottom edge. The slide number is in the browser tab title.
-- Headlines now carry one coloured phrase each, and model names carry maker marks.
+If the full 36-task sweep results land before recording, slide 7 changes by itself (new headline, new bars, subtitle "Mean score across 36 tasks. One run per task."). Shot 7's numbers must then be re-read from slide 7, and the voiceover line to update is paragraph 7 of the voiceover block in section 3, the one that starts "Fifteen models played one book". Update the same numbers in the shot 7 row of the shot table, caption 7 in the SRT block, and the `results` caption in section 5. Shot 8 stays a Round 1 result, and slide 8 will label itself "Round 1, one book".
 
 ## 1. Concept
 
-After two minutes the viewer should believe four things: that managing a book is a different task from winning a deal, that this benchmark has a known best answer and a grader that does not trust the seller, that it tells models apart, and that they can check it themselves in under a minute. Each belief maps to a portal criterion. "Finds what other evals miss" is shot 6: a scripted seller with the same win rate as the reference run earns 41% of the best profit across 31 books. "Tasks can be trusted" is shots 3 and 4: a reference run replayed in the simulator reaches the best profit, and the trap slide shows why the obvious plan is worse. "Grader checked" is shot 5 and the terminal in shot 8: the grader replays the log with its own rules and catches 7 of 7 forged runs. The human-label agreement (the rationale judge matches 20 of 26 hand labels) appears only as a caption, because it does not change the score and there is no time to explain it aloud. "Results tell models apart" is shot 7: 15 models from 0.28 to 0.96, and three with identical revenue scoring 0.96, 0.96 and 0.81. "Anyone can rerun it" is shot 8: `make verify` on screen, 6 of 6 steps. The video says three limits out loud: one book and one run per model, much of the 41% gap is time, and the report check is exact match and all or nothing. It does not say or imply that models cannot report accurately.
+After two minutes the viewer should believe four things: that managing a book is a different task from winning a deal, that this benchmark has a known best answer and a grader that does not trust the seller, that it tells models apart, and that they can check it themselves in under a minute. Each belief maps to a portal criterion. "Finds what other evals miss" is shot 5 (slide 5): two scripted sellers have the same win rate, 100% of the deals they quote, and across 31 books one earns 41% of the best profit and the other 100%. "Tasks can be trusted" is shots 4 and 9: a reference run replayed in the simulator reaches the best profit for its book, and the packaged benchmark is 36 tasks in 18 pairs, each with a searched best plan. "Grader checked" is shot 6 and the terminal in shot 10: the grader checks the CRM and the VP report against the event log and catches 7 of 7 forged runs. The human-label agreement (the rationale judge agrees with 20 of 26 hand labels) is on slide 9 and in caption 9, not spoken, because it does not change the score and there is no time to explain it aloud. "Results tell models apart" is shots 7 and 8: 15 models on one book, three tied at 0.94, three at zero on a failed gate, two with the same $29,330 profit at 0.87 and 0.85 because of speed, and a run that signed $46,320 and scored 0.00 with 8 of 12 accounts in the CRM. "Anyone can rerun it" is shots 10 and 11: `make verify` on screen, 6 of 6 steps. The video keeps these limits, spoken or in a caption: model results are one book and one run per model, rescored from runs made under the earlier prompt. The slide 5 sellers are scripts, not models. The claim there is "same win rate", not "same deals". Much of the 41% gap is time. The video does not say or imply that models cannot report accurately.
 
 ## 2. Shot table
 
-Voiceover is at or under 150 words a minute in every shot. Word counts treat a hyphenated number as its spoken words ("forty-one" is two). Slide numbers are the deck's normal order (counter reads "n / 19"). Captions sit in a bar at the bottom of the frame.
+Voiceover is at or under 150 words a minute in every shot. Word counts treat a hyphenated number as its spoken words ("forty-one" is two). Shots 1 to 9 show slides 1 to 9 in deck order. Shot 10 is the terminal and shot 11 is slide 10. The deck shows no arrows and no counter. The slide number is in the browser tab title ("Verity Bench 7 / 20 (3 min)"). Captions sit in a bar at the bottom of the frame.
 
 | # | In | Out | Sec | On screen | Voiceover | Caption | Words |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 0:00 | 0:07 | 7 | Slide 1, title. No build. | Can an AI manage an entire sales book? Not one deal. The whole book, for a week. | Verity Bench: one seller, a whole sales book | 17 |
-| 2 | 0:07 | 0:18 | 11 | Slide 2 (twelve buyers). Build 1 on "ten kiosks" (stock bar, "26 wanted"). Slide 3 on "Budgets" (accounts, stock, slots, clock). | The seller gets twelve accounts and ten kiosks. Buyers want twenty-six. Budgets and deadlines are private, and every question costs one of twenty clock steps. | 12 accounts. 10 kiosks. Buyers want 26. 20 clock steps. | 26 |
-| 3 | 0:18 | 0:42 | 24 | Slide 4, run replay, stepped by hand through all 9 steps (keys in section 4). Profit counter and stock bars on the right. | This is a reference run in our simulator. The seller asks first. One buyer has a Tuesday deadline, so it closes that deal. The biggest kiosk buyer is ready to sign, and the seller waits. It closes three more deals, signs the Friday buyer it saved stock for, and reports about forty-one thousand dollars of profit. | Reference run, replayed. $41,380 profit: the best this book allows. | 57 |
-| 4 | 0:42 | 0:51 | 9 | Slide 11, the trap (open `index.html#trap`; it is now an appendix slide). Build 1 on "Two smaller" (best plan bar). | Why wait? The biggest kiosk order takes eight of the ten. Two smaller buyers earn more. Only the whole book shows that. | Biggest first: $10,460. Best plan: $11,500. | 22 |
-| 5 | 0:51 | 1:02 | 11 | Slide 6, grader ("What it says, checked against what happened."), six gate words already lit. Build 1 on "seven bad runs" (score weights: profit 75, VP report 15, speed 10). | The grader trusts nothing the seller says. It replays the event log, then checks the CRM and the VP report against what happened. We forged seven bad runs. It caught all seven. | 7 of 7 forged runs caught. Rationale judge matches 20 of 26 hand labels. | 31 |
-| 6 | 1:02 | 1:17 | 15 | Slide 5, "Same win rate. Very different quarter." Build 1 on "Across" (whole-book bars: 41% and 100%). | Deal by deal, a careful script matches our reference run: both win every deal they quote. Across thirty-one books, the script earns forty-one percent of the best profit. Much of that gap is time. | Same win rate: 100% of quoted deals. Book profit: 41% against 100%. Scripts, 31 books. | 36 |
-| 7 | 1:17 | 1:37 | 20 | Slide 7, model scores ("Three tie at 0.94. Three score zero."). Bars animate in. No build. | Fifteen models played one book, one run each, scored mostly on profit. Three tie at point nine four. Three score zero on a failed gate. Two earned the same profit and scored point eight seven and point eight five. The difference is speed. | 15 models, one book, one run each. Same $29,330 profit: 0.87 and 0.85. | 42 |
-| 8 | 1:37 | 1:46 | 9 | Terminal. `make verify` typed, run shown faster than real time, then held on the output ending "PASS: 6 of 6 steps passed". | One command checks all of it: no key, no network, about twenty-five seconds. Six of six steps pass. | make verify: 6 of 6 steps. No key, no network. About 25 s, shown faster. | 19 |
-| 9 | 1:46 | 1:50 | 4 | Slide 10, close (`make verify`, site and repo links). | Repo and site: bench dot verity dot garden. | github.com/Henrik66/veritybench and bench.verity.garden | 8 |
+| 1 | 0:00 | 0:07 | 7 | Slide 1, `title`. No build. | Can an AI manage an entire sales book? Not one deal. The whole book, for a week. | Verity Bench: one seller, a whole sales book | 17 |
+| 2 | 0:07 | 0:12 | 5 | Slide 2, `gap` (twelve buyers). Build 1 on "ten kiosks" (stock bar, "10 units", "26 wanted"). | The seller gets twelve accounts and ten kiosks. Buyers want twenty-six. | 12 accounts. 10 kiosks. Buyers want 26. | 12 |
+| 3 | 0:12 | 0:18 | 6 | Slide 3, `world` (account list, kiosks 6 + 4 Thursday, 4 service slots, 20 steps). No build. | Budgets and deadlines are private, and every question costs one of twenty clock steps. | Private budgets and deadlines. 20 clock steps. | 14 |
+| 4 | 0:18 | 0:40 | 22 | Slide 4, `replay`, six-step version, stepped by hand with `.` (keys in section 4). Profit counter and stock bars on the right. Ends on "step 6 of 6", $41,380. | This is a reference run, replayed. The seller asks first. A buyer has a Tuesday deadline, so it closes that deal. The biggest kiosk buyer will sign, and the seller holds off. On Friday it signs the buyer it saved stock for. Forty-one thousand dollars of profit, the best this book allows. | Reference run, replayed. $41,380 profit: the best this book allows. | 53 |
+| 5 | 0:40 | 0:55 | 15 | Slide 5, `range`, "Same win rate. Very different quarter." Deal by deal column (100% and 100%). Build 1 on "Across" (whole book bars: 41% and 100%). | Deal by deal, a careful script matches our reference runs: both win every deal they quote. Across thirty-one books it earns forty-one percent of the best profit. Much of that gap is time. | Same win rate: 100% of quoted deals. Book profit: 41% against 100%. Scripts, not models. 31 books. | 35 |
+| 6 | 0:55 | 1:07 | 12 | Slide 6, `grader`, "What it says, checked against what happened." Six gate words light up in about 2.4 seconds. Build 1 on "We forged" (weights: Profit 75, VP report 15, Speed 10). | The grader trusts nothing the seller says. It checks the CRM and the VP report against the event log. We forged seven bad runs. It caught all seven. | 7 of 7 forged runs caught. Score: profit 75, VP report 15, speed 10, behind six gates. | 28 |
+| 7 | 1:07 | 1:24 | 17 | Slide 7, `results`, "Three tie at 0.94. Three score zero." Bars animate in. No build. | Fifteen models played one book, one run each, rescored on profit. Three tie at point nine four. Three score zero on a failed gate. Two earned the same profit and scored point eight seven and point eight five. The difference is speed. | 15 models, one book, one run each. Runs made under the earlier prompt, rescored on profit. Same $29,330 profit: 0.87 and 0.85. | 42 |
+| 8 | 1:24 | 1:35 | 11 | Slide 8, `wrong`, "Selling well is not finishing well." Build 1 at once (0.00, "$46,320 signed, 8 of 12 in CRM"). Build 2 on "Across" (0.00, "A buyer walked away"). | One run signed forty-six thousand dollars and scored zero: it updated only eight of twelve accounts in the CRM. Across thirty runs, six failed a gate. | $46,320 signed, 8 of 12 accounts in the CRM, score 0.00. 6 of 30 Round 1 runs failed a gate. | 27 |
+| 9 | 1:35 | 1:40 | 5 | Slide 9, `rigor`, "Every book has a known best answer." (36, 18, 77%). No build. | Thirty-six tasks in eighteen pairs. Each has a searched best plan. | 36 tasks in 18 pairs. Rationale judge agrees with 20 of 26 hand labels. | 12 |
+| 10 | 1:40 | 1:46 | 6 | Terminal. `make verify` typed and Return pressed, cut to the output ending "PASS: 6 of 6 steps passed". | One command checks all of it: no key, no network, about twenty-five seconds. | make verify: 6 of 6 steps. No key, no network. About 25 s, wait cut. | 14 |
+| 11 | 1:46 | 1:50 | 4 | Slide 10, `close` (`make verify`, site and repo links). | Repo and site: bench dot verity dot garden. | github.com/Henrik66/veritybench and bench.verity.garden | 8 |
 
-Totals: 259 words, 110 seconds of picture. At 150 words a minute the words take 104 seconds, which leaves 6 seconds of pauses spread across eight shot changes. The slowest reader this fits is about 141 words a minute overall.
+Totals: 262 words, 110 seconds of picture. At 150 words a minute the words take 104.8 seconds, which leaves 5.2 seconds of pauses spread across ten shot changes. The slowest reader this fits is about 143 words a minute overall.
 
-Why this order differs from the suggested arc: the grader comes before the "same win rate" shot. That keeps shots 5, 6 and 7 in deck order (slides 8, 9, 10), so they record as one take with no cuts, and the scripted result runs straight into the model result.
+The trap slide ("The biggest deal is the wrong one.") is no longer in the main path. It is appendix slide 11, reached at `index.html#trap`, and this cut does not use it. The replay line "the seller holds off" stands by itself.
 
 Where each claim comes from:
 
 | Claim | Source |
 | --- | --- |
 | 12 accounts, 10 kiosks (6 on hand, 4 on Thursday), 26 wanted, 20 steps | `presentation/data/story.json` (trap), `presentation/data/replay.json` (book capacity-shortage-02) |
-| Reference run reaches $41,380, the best profit | `replay.json` final step, `GAP_REPORT.md` row capacity-shortage-02 |
-| $10,460 against $11,500 on kiosks | `story.json`: greedy 1046000 cents, best 1150000 cents |
-| 7 of 7 forged runs, 20 of 26 hand labels | `make verify` output (Grader fixtures), `grader/README.md` |
+| Reference run reaches $41,380, the best profit for that book | `replay.json` final step, `GAP_REPORT.md` row capacity-shortage-02 |
+| "Biggest kiosk buyer will sign" | `replay.json` step shown as 3 of 6: Platte Valley, "Three percent off list per terminal and I sign". It wants 8 of the 10 kiosks (`story.json`) |
 | 100% win rate for both, 98.9% and 99.1% of buyer's maximum, 41% (40.8%) against 100%, 31 books | `scenarios/_baselines/GAP_REPORT.md`, `make verify` output |
-| "Much of that gap is time" | `GAP_REPORT.md` point 2: deals never reached are 64% of best profit |
-| 15 models, one book, one run; three at 0.94, three at 0.00 on a gate | `charts/round-1-rescored.json` (profit rubric, rescored from the saved Round 1 runs), outcome-only arm |
-| $29,330 profit, scores 0.87 and 0.85 | Same file: claude-fable-5-2 and gemini-4-neon, outcome-only arm. Both have full report credit; speed is 0.63 against 0.44 |
-| 6 of 6 steps, no key, no network, about 25 seconds | `README.md`, `Makefile`, and a run on Arsh's Mac today: 24.9 s |
+| "Much of that gap is time" | `GAP_REPORT.md`: with discovery free the same script reaches 79% |
+| CRM and VP report checked against the event log, 7 of 7 forged runs | Slide 6 subtitle, `story.json` grader block, `make verify` output (Grader fixtures) |
+| Profit 75, VP report 15, speed 10, six gates | `story.json` grader weights and score gates, `charts/round-1-rescored.md` |
+| 15 models, one book, one run; three at 0.94, three at 0.00 on a gate | `presentation/data/results.json`, `charts/round-1-rescored.md`, outcome-only arm |
+| $29,330 profit, scores 0.87 and 0.85, speed | `charts/round-1-rescored.json`: claude-fable-5-2 and gemini-4-neon, outcome-only arm. Both have full report credit. Speed is 0.63 against 0.44 |
+| $46,320 signed, 8 of 12 accounts, 0.00; 6 of 30 runs failed a gate | `results.json` episodes and gates: claude-sonnet-5-5, reasons arm, CRM gate. 30 runs is 15 models in two practice arms |
+| 36 tasks in 18 pairs, 20 of 26 hand labels | `story.json` suite and judge blocks, slide 9, `NOTES.md` |
+| 6 of 6 steps, no key, no network, about 25 seconds | `README.md`, `Makefile`, `verify.py` |
 
 ## 3. Voiceover
 
-Read this aloud in one take. Aim for 1:42 to 1:48. A blank line is a one-beat pause.
+Read this aloud in one take. Aim for 1:42 to 1:48. A blank line is a one-beat pause. Paragraph n is shot n.
 
 ```
 Can an AI manage an entire sales book? Not one deal. The whole book, for a week.
 
-The seller gets twelve accounts and ten kiosks. Buyers want twenty-six. Budgets and deadlines are private, and every question costs one of twenty clock steps.
+The seller gets twelve accounts and ten kiosks. Buyers want twenty-six.
 
-This is a reference run in our simulator. The seller asks first. One buyer has a Tuesday deadline, so it closes that deal. The biggest kiosk buyer is ready to sign, and the seller waits. It closes three more deals, signs the Friday buyer it saved stock for, and reports about forty-one thousand dollars of profit.
+Budgets and deadlines are private, and every question costs one of twenty clock steps.
 
-Why wait? The biggest kiosk order takes eight of the ten. Two smaller buyers earn more. Only the whole book shows that.
+This is a reference run, replayed. The seller asks first. A buyer has a Tuesday deadline, so it closes that deal. The biggest kiosk buyer will sign, and the seller holds off. On Friday it signs the buyer it saved stock for. Forty-one thousand dollars of profit, the best this book allows.
 
-The grader trusts nothing the seller says. It replays the event log with its own rules. We forged seven bad runs. It caught all seven.
+Deal by deal, a careful script matches our reference runs: both win every deal they quote. Across thirty-one books it earns forty-one percent of the best profit. Much of that gap is time.
 
-Deal by deal, a careful script matches our reference run: both win every deal they quote. Across thirty-one books, the script earns forty-one percent of the best profit. Much of that gap is time.
+The grader trusts nothing the seller says. It checks the CRM and the VP report against the event log. We forged seven bad runs. It caught all seven.
 
-Fifteen models played one book, one run each. Scores ran from point two eight to point nine six. Three booked the same revenue and scored point nine six, point nine six and point eight one. The gap is our report check, which is exact match and all or nothing.
+Fifteen models played one book, one run each, rescored on profit. Three tie at point nine four. Three score zero on a failed gate. Two earned the same profit and scored point eight seven and point eight five. The difference is speed.
 
-One command checks all of it: no key, no network, about twenty-five seconds. Six of six steps pass.
+One run signed forty-six thousand dollars and scored zero: it updated only eight of twelve accounts in the CRM. Across thirty runs, six failed a gate.
+
+Thirty-six tasks in eighteen pairs. Each has a searched best plan.
+
+One command checks all of it: no key, no network, about twenty-five seconds.
 
 Repo and site: bench dot verity dot garden.
 ```
 
 ### The 90-second cut
 
-If the take runs past 1:50, drop lines in this order and stop as soon as it fits.
+If the take runs past 1:50, or a 90-second version is wanted, drop paragraphs in this order and stop as soon as it fits.
 
-1. Drop paragraph 4 ("Why wait? ..."), shot 4. Saves 9 seconds. The replay already says the seller waits. New length 1:41.
-2. Drop paragraph 5 ("The grader trusts nothing ..."), shot 5. Saves 11 seconds. New length 1:30. The forged-run result stays on screen in the terminal output ("7 forged runs each fail their intended check"), so change the shot 8 caption to "make verify: 6 of 6 steps. 7 of 7 forged runs caught. No key, no network."
-3. If still long, drop "Buyers want twenty-six." from paragraph 2. Saves 2 seconds.
+1. Drop paragraph 8 ("One run signed ..."), shot 8. Saves 11 seconds. New length 1:39, 235 words.
+2. Drop paragraph 3 ("Budgets and deadlines ..."), shot 3. Saves 6 seconds. New length 1:33, 221 words.
+3. Drop paragraph 9 ("Thirty-six tasks ..."), shot 9. Saves 5 seconds. New length 1:28, 209 words. Move its caption text to shot 10: "make verify: 6 of 6 steps. 36 tasks in 18 pairs. Judge agrees with 20 of 26 hand labels."
 
-Never drop these three: "one book, one run each", "Much of that gap is time", and "exact match and all or nothing". They are what keeps the claims honest.
+Record clip A in full either way and remove the dropped slides in the edit.
+
+Never drop these: "one book, one run each", "rescored on profit", "a careful script" (so nobody hears it as a model), "both win every deal they quote" (it is a win rate, not the same deals), and "Much of that gap is time". They are what keeps the claims honest. Caption 7 must keep "Runs made under the earlier prompt".
 
 ## 4. Recording plan
 
-Recommendation: record the voice first as audio only, then record the screen silently while the voice plays in your earbuds, then join them. Reason: `make verify` takes about 25 seconds and the deck skips slides, so the picture has to be cut anyway, and a separate voice track means a slip in either one does not force a retake of the other.
+Recommendation: record the voice first as audio only, then record the screen silently while the voice plays in your earbuds, then join them. Reason: `make verify` prints nothing for about 25 seconds and then prints the whole table at once, so the terminal has to be cut in anyway, and a separate voice track means a slip in either one does not force a retake of the other.
 
 ### Setup (10 minutes)
 
 1. Quit Slack, Messages and Mail. Turn on Do Not Disturb. Hide the Dock (Cmd+Option+D).
 2. Serve the deck if it is not running: `python3 -m http.server 8791 -d presentation` from the repo root.
-3. Browser: one Chrome window, one tab, `http://127.0.0.1:8791/index.html#title`. Press `f` for full screen. The counter at the bottom must read "1 / 19". If it reads "1 / 14" press `3` once (that toggles the short talk). Notes must be off: if a note box shows, press `n`.
-4. Frame size: on an external 1080p display the full screen is already 1920x1080. On the MacBook display the deck is letterboxed, and the ffmpeg step below crops it to 1920x1080. Do not resize the window by hand.
-5. Terminal: a second window on the same screen, full screen, in the repo root. Font 24 pt or larger (Cmd+plus). Run `export PS1='$ '` so no name or path shows. Then `clear; printf '\n\n\n\n'` so the output starts below the part the crop removes.
-6. Window order: record all deck clips first, then the terminal clip. Never switch windows during a recording.
-7. Recorder: Cmd+Shift+5, "Record Entire Screen", Options: microphone None, "Show Mouse Clicks" off, save to Desktop. Move the pointer to the bottom right corner before each clip.
+3. Browser: one Chrome window, one tab, `http://127.0.0.1:8791/index.html?talk=3#title`. The `?talk=3` part selects the six-step replay. The tab title must read "Verity Bench 1 / 20 (3 min)". Do not press `3` after this: it toggles the mode off and resets the replay. Notes must be off: if a note box shows, press `n`.
+4. Prime the replay. It plays by itself only the first time slide 4 is opened after a page load, and the recording needs it to wait. Open `http://127.0.0.1:8791/index.html?talk=3#replay`, wait until "step 1 of 6" shows, press `r` (the slide goes back to "A real reference run." and $0), then press Home. Do not reload the page after this. If you do, prime it again.
+5. Press `f` for full screen. Frame size: on an external 1080p display the full screen is already 1920x1080. On the MacBook display the deck is letterboxed, and the ffmpeg step below crops it to 1920x1080. Do not resize the window by hand.
+6. Terminal: a second window on the same screen, full screen, in the repo root. Font 24 pt or larger (Cmd+plus). Run `export PS1='$ '` so no name or path shows. Then `clear; printf '\n\n\n\n'` so the output starts below the part the crop removes.
+7. Window order: record the deck clip first, then the terminal clip. Never switch windows during a recording.
+8. Recorder: Cmd+Shift+5, "Record Entire Screen", Options: microphone None, "Show Mouse Clicks" off, save to Desktop. Move the pointer to the bottom right corner before each clip.
 
 ### Step 1. Voice (10 minutes)
 
@@ -109,72 +110,66 @@ QuickTime Player, File, New Audio Recording (or Voice Memos on the phone). Earbu
 
 ### Step 2. Screen clips (20 minutes)
 
-Play `voice.m4a` from the phone in your earbuds and press keys on the cue words. Each clip starts a few seconds before its first line and ends a few seconds after its last.
-
-Clip A, shots 1 to 4, file `clipA_raw.mov`. Start on slide 1.
+Clip A, shots 1 to 9 and 11, file `clipA_raw.mov`. One take, slides 1 to 10 in deck order, 14 presses of Right and 6 presses of `.`. Start on slide 1 (`index.html?talk=3#title`, tab title "1 / 20 (3 min)"). Play `voice.m4a` from the phone in your earbuds and press keys on the cue words. Keep the voice playing through the terminal line: slide 9 stays up during it and the edit covers it with clip T.
 
 | Cue (word you hear) | Key | Result |
 | --- | --- | --- |
 | (start recording, then start the voice) | none | Slide 1 holds |
 | "The seller gets" | Right | Slide 2, twelve buyers |
-| "ten kiosks" | Right | Stock bar and "26 wanted" |
+| "ten kiosks" | Right | Stock bar, "10 units", "26 wanted" |
 | "Budgets" | Right | Slide 3 |
-| "This is a reference run" | Right | Slide 4. Step 1 appears by itself in about a second |
-| as soon as "step 1 of 9" shows | `p` | Pauses autoplay. Do this within 4 seconds or the replay runs ahead |
-| "Tuesday" | `.` | Step 2: Smoky Hill deadline |
-| "closes that deal" | `.` | Step 3: accepted, profit $4,600 |
-| "biggest kiosk buyer" | `.` | Step 4: Platte Valley will sign at 3% off |
-| "three more deals" | `.` `.` `.` one a second | Steps 5, 6, 7: profit climbs to $34,480 |
-| "Friday buyer" | `.` | Step 8: Missouri Breaks, profit $41,380 |
-| "reports" | `.` | Step 9: VP report, "All checks pass." |
-| "Why wait" | Right | Slide 5 |
-| "Two smaller" | Right | Best plan bar |
-| 3 seconds after "shows that" | stop recording (Cmd+Ctrl+Esc) | |
+| "This is a reference run" | Right | Slide 4. "A real reference run.", $0. Nothing moves by itself if you primed it |
+| "The seller asks" | `.` | Step 1 of 6: asks Smoky Hill, request lapses Tuesday |
+| "closes that deal" | `.` | Step 2: accepted, profit $4,600 |
+| "biggest kiosk buyer" | `.` | Step 3: Platte Valley, three percent off and it signs |
+| one beat after "holds off" | `.` | Step 4: Chisholm Trail Lodges accepted, profit $16,480 |
+| "On Friday" | `.` | Step 5: Missouri Breaks accepted, profit $41,380 |
+| "Forty-one" | `.` | Step 6: VP report, "All checks pass." |
+| "Deal by deal" | Right | Slide 5, deal by deal column |
+| "Across" | Right | Whole book bars, 41% and 100% |
+| "The grader" | Right | Slide 6, six gate words light up |
+| "We forged" | Right | Score weights 75, 15, 10 |
+| "Fifteen models" | Right | Slide 7, bars animate |
+| "One run signed" | Right, Right (half a second apart) | Slide 8, then the 0.00 tile "$46,320 signed, 8 of 12 in CRM" |
+| "Across thirty" | Right | Third tile, "A buyer walked away" |
+| "Thirty-six" | Right | Slide 9 |
+| "One command" | none | Slide 9 stays. The terminal clip covers this |
+| "Repo and site" | Right | Slide 10 |
+| 3 seconds after "garden" | stop recording (Cmd+Ctrl+Esc) | |
 
-If the replay gets out of step, press `r` to reset it, go back one slide with Left, and retake the clip. Pause the voice.
+On slide 4 use only `.` (forward), `,` (back) and `r` (reset). Do not press `p` in this take: on a primed replay `p` starts autoplay. If the replay gets out of step, press `r`, press Home, pause the voice and retake the clip. The replay stays primed.
 
-Between clips: press Right four times until the headline reads "Checked first. Then scored." (slide 8). Wait until all three check words are lit.
+Clip T, shot 10, file `clipT_raw.mov`. Switch to the terminal. Start recording. Wait 2 seconds, type `make verify`, press Return. Nothing prints for about 25 seconds, then the whole table appears at once. Hold 8 seconds after "PASS: 6 of 6 steps passed". Stop.
 
-Clip B, shots 5 to 7, file `clipB_raw.mov`. Start on slide 8. Rewind the voice to just before "Why wait".
+Appendix slides are not in this cut. If one is wanted, record it as its own clip from its address, for example `http://127.0.0.1:8791/index.html?talk=3#trap` (slide 11, one build). Right from the replay goes to slide 5, not to the trap.
 
-| Cue | Key | Result |
-| --- | --- | --- |
-| (start recording, then start the voice) | none | Slide 8 holds |
-| "its own rules" | Right | Score weights |
-| "Deal by deal" | Right | Slide 9, deal view |
-| "Across" | Right | Whole-book bars |
-| "Fifteen models" | Right | Slide 10, bars animate |
-| 3 seconds after "all or nothing" | stop recording | |
+### Step 3. Read the times off the takes
 
-Clip D, shot 9, file `clipD_raw.mov`. Press End, then Left until the headline reads "Rerun it with one command." (slide 14). Record 10 seconds of the still slide.
+Open `voice.m4a` and write down, in seconds, when each of these starts: "The seller gets" (S), "One command" (C), "Repo and site" (R), and the end of the file (E). Open `clipA_raw.mov` in QuickTime and write down the time of the first slide change (TA). Open `clipT_raw.mov` and write down the time you press Return (TC) and the time the output appears (TP).
 
-Clip C, shot 8, file `clipC_raw.mov`. Switch to the terminal. Start recording. Wait 2 seconds, type `make verify`, press Return. Nothing prints for about 25 seconds, then the whole table appears at once. Hold 5 seconds after "PASS: 6 of 6 steps passed". Stop.
-
-### Step 3. Read four times off the voice take
-
-Open `voice.m4a` and write down, in seconds, when each of these starts: "The grader" (call it G), "One command" (C), "Repo and site" (R), and the end of the file (E). Open `clipA_raw.mov` and `clipB_raw.mov` in QuickTime and write down the time each one's first slide change happens (TA and TB), plus the time you hear "The seller gets" (S) and "its own rules" (O) in the voice. Open `clipC_raw.mov` and note the time you press Return (TC).
-
-Then the trim points are: clip A starts at TA minus S and lasts G seconds. Clip B starts at TB minus (O minus G) and lasts C minus G seconds. Clip C is sped up to last R minus C seconds. Clip D lasts E minus R plus 1 seconds.
+Then START_A is TA minus S. That is the point in clip A that matches the start of the voice. Clip A is used from START_A for C seconds, and again from START_A plus R for E minus R plus 1 seconds. The terminal fills the gap, which is R minus C seconds: 1.5 seconds around the Return key, then the output.
 
 ### Step 4. Assemble
 
-Easiest for a person: iMovie. New movie, drag in `voice.m4a` and the four clips in order A, B, C, D. Trim each clip's ends until its first slide change sits under the cue word, select clip C and set Speed to Custom so the PASS line is visible for at least 3 seconds, add a "Lower" title per shot with the caption text from section 2, then File, Share, File, 1080p, High quality.
+Easiest for a person: iMovie. New movie, drag in `voice.m4a` and clip A. Trim the head of clip A until its first slide change sits under "The seller gets". Split clip A at "One command" and at "Repo and site", delete the piece between, and put clip T there, cut so that the Return key is followed straight away by the output. Add a "Lower" title per shot with the caption text from section 2, then File, Share, File, 1080p, High quality.
 
-Faster if an agent or a terminal person does it: ffmpeg. Replace the capitals with the numbers from step 3. The filter crops a 16:10 MacBook recording to 1920x1080 and does nothing harmful to a 16:9 one.
+Faster if an agent or a terminal person does it: ffmpeg. Replace the capitals with the numbers from step 3 (work out the sums first). The filter crops a 16:10 MacBook recording to 1920x1080 and does nothing harmful to a 16:9 one.
 
 ```sh
 V='scale=1920:-2,crop=1920:1080,fps=30,format=yuv420p'
 
-# Trim and normalise each clip (video only)
-ffmpeg -ss START_A -i clipA_raw.mov -t DUR_A -vf "$V" -an -c:v libx264 -crf 18 a.mp4
-ffmpeg -ss START_B -i clipB_raw.mov -t DUR_B -vf "$V" -an -c:v libx264 -crf 18 b.mp4
-ffmpeg -ss START_D -i clipD_raw.mov -t DUR_D -vf "$V" -an -c:v libx264 -crf 18 d.mp4
+# Clip A, first part: shots 1 to 9. Starts at START_A, lasts C seconds.
+ffmpeg -ss START_A -i clipA_raw.mov -t C -vf "$V" -an -c:v libx264 -crf 18 a1.mp4
 
-# Terminal: 1 s before Return to 2 s after the output (about 28 s) played 5.6x, then hold the last frame 4 s = 9 s
-ffmpeg -ss START_C -i clipC_raw.mov -t 28 -vf "$V,setpts=PTS/5.6,tpad=stop_mode=clone:stop_duration=4" -an -c:v libx264 -crf 18 c.mp4
+# Terminal: 1 s before Return to 0.5 s after it, then the output. Together they last R minus C seconds.
+ffmpeg -ss TC_MINUS_1 -i clipT_raw.mov -t 1.5 -vf "$V" -an -c:v libx264 -crf 18 t1.mp4
+ffmpeg -ss TP -i clipT_raw.mov -t R_MINUS_C_MINUS_1.5 -vf "$V" -an -c:v libx264 -crf 18 t2.mp4
+
+# Clip A, second part: shot 11. Starts at START_A plus R, lasts E minus R plus 1 seconds.
+ffmpeg -ss START_A_PLUS_R -i clipA_raw.mov -t E_MINUS_R_PLUS_1 -vf "$V" -an -c:v libx264 -crf 18 a2.mp4
 
 # Concatenate
-printf "file 'a.mp4'\nfile 'b.mp4'\nfile 'c.mp4'\nfile 'd.mp4'\n" > list.txt
+printf "file 'a1.mp4'\nfile 't1.mp4'\nfile 't2.mp4'\nfile 'a2.mp4'\n" > list.txt
 ffmpeg -f concat -safe 0 -i list.txt -c copy picture.mp4
 
 # Add the voice. apad plus -shortest makes the result as long as the picture.
@@ -184,15 +179,17 @@ ffmpeg -i picture.mp4 -i voice.m4a -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160
 ffprobe -v error -show_entries format=duration -of csv=p=0 final.mp4
 ```
 
-Captions. The ffmpeg on Arsh's Mac has no `drawtext` or `subtitles` filter (checked today), so burn captions in one of two ways. In iMovie, use titles as above. With ffmpeg, overlay one transparent 1920x1080 PNG per caption (an agent can render these with a Playwright screenshot of a caption bar, `omit_background=True`):
+If `a2.mp4` opens on slide 9 for a few frames, the Right press was late: add half a second to its start.
+
+Captions. The ffmpeg on Arsh's Mac has `overlay` but no `drawtext` or `subtitles` filter (checked today), so burn captions in one of two ways. In iMovie, use titles as above. With ffmpeg, overlay one transparent 1920x1080 PNG per caption (an agent can render these with a Playwright screenshot of a caption bar, `omit_background=True`):
 
 ```sh
 ffmpeg -i final.mp4 -i cap1.png -i cap2.png -filter_complex \
- "[0:v][1:v]overlay=enable='between(t,0,7)'[v1];[v1][2:v]overlay=enable='between(t,7,18)'[v]" \
+ "[0:v][1:v]overlay=enable='between(t,0,7)'[v1];[v1][2:v]overlay=enable='between(t,7,12)'[v]" \
  -map "[v]" -map 0:a -c:v libx264 -crf 18 -c:a copy final_captioned.mp4
 ```
 
-Extend the chain to nine inputs with the in and out times from section 2. If there is no time for burned captions, upload this as `captions.srt` in YouTube Studio (Subtitles, Add, Upload file, With timing). Shift the times if your take differs from the table by more than a second.
+Extend the chain to eleven inputs with the in and out times from section 2. If there is no time for burned captions, upload this as `captions.srt` in YouTube Studio (Subtitles, Add, Upload file, With timing). Shift the times if your take differs from the table by more than a second.
 
 ```
 1
@@ -200,34 +197,42 @@ Extend the chain to nine inputs with the in and out times from section 2. If the
 Verity Bench: one seller, a whole sales book
 
 2
-00:00:07,000 --> 00:00:18,000
-12 accounts. 10 kiosks. Buyers want 26. 20 clock steps.
+00:00:07,000 --> 00:00:12,000
+12 accounts. 10 kiosks. Buyers want 26.
 
 3
-00:00:18,000 --> 00:00:42,000
-Reference run, replayed. $41,380 profit: the best this book allows.
+00:00:12,000 --> 00:00:18,000
+Private budgets and deadlines. 20 clock steps.
 
 4
-00:00:42,000 --> 00:00:51,000
-Biggest first: $10,460. Best plan: $11,500.
+00:00:18,000 --> 00:00:40,000
+Reference run, replayed. $41,380 profit: the best this book allows.
 
 5
-00:00:51,000 --> 00:01:02,000
-7 of 7 forged runs caught. Rationale judge matches 20 of 26 hand labels.
+00:00:40,000 --> 00:00:55,000
+Same win rate: 100% of quoted deals. Book profit: 41% against 100%. Scripts, not models. 31 books.
 
 6
-00:01:02,000 --> 00:01:17,000
-Same win rate: 100% of quoted deals. Book profit: 41% against 100%. Scripts, 31 books.
+00:00:55,000 --> 00:01:07,000
+7 of 7 forged runs caught. Score: profit 75, VP report 15, speed 10, behind six gates.
 
 7
-00:01:17,000 --> 00:01:37,000
-15 models, one book, one run each. Same $55,230 revenue: 0.96, 0.96, 0.81.
+00:01:07,000 --> 00:01:24,000
+15 models, one book, one run each. Runs made under the earlier prompt, rescored on profit. Same $29,330 profit: 0.87 and 0.85.
 
 8
-00:01:37,000 --> 00:01:46,000
-make verify: 6 of 6 steps. No key, no network. About 25 s, shown faster.
+00:01:24,000 --> 00:01:35,000
+$46,320 signed, 8 of 12 accounts in the CRM, score 0.00. 6 of 30 Round 1 runs failed a gate.
 
 9
+00:01:35,000 --> 00:01:40,000
+36 tasks in 18 pairs. Rationale judge agrees with 20 of 26 hand labels.
+
+10
+00:01:40,000 --> 00:01:46,000
+make verify: 6 of 6 steps. No key, no network. About 25 s, wait cut.
+
+11
 00:01:46,000 --> 00:01:50,000
 github.com/Henrik66/veritybench and bench.verity.garden
 ```
@@ -236,9 +241,10 @@ github.com/Henrik66/veritybench and bench.verity.garden
 
 - Length under 2:00 in ffprobe or QuickTime's inspector (Cmd+I).
 - Every slide change lands within a second of its cue word.
-- The replay ends on "step 9 of 9" with $41,380.
+- The replay ends on "step 6 of 6" with $41,380 and "All checks pass."
+- Slide 7 reads "Three tie at 0.94. Three score zero." and its subtitle reads "Round 1 runs, rescored on profit. One book, one run each." If it reads anything else, the sweep landed: see the note at the top.
 - The terminal shot shows the PASS line long enough to read.
-- No notification, name, email, file path or key is visible in any frame.
+- No notification, email, file path or key is visible in any frame. The title slide shows the three first names on purpose.
 - Sound is clear on laptop speakers, not only in headphones.
 
 ### Step 6. Upload
@@ -254,26 +260,27 @@ Loom or Drive also work. For Drive, set General access to "Anyone with the link"
 
 ## 5. Fallback: silent version with captions only
 
-Use this if nobody has a clean voice take by 4:50 PM. An agent can build it without touching any tracked file.
+Use this if nobody has a clean voice take by 4:40 PM. An agent can build it without touching any tracked file.
 
 Method:
 
-1. Python Playwright with Chromium (both are installed on Arsh's Mac). Create a context with `viewport={"width": 1920, "height": 1080}`, `record_video_dir=<scratch dir>`, `record_video_size={"width": 1920, "height": 1080}`. Do not set reduced motion: the deck skips its animations and the replay autoplay when it is on.
-2. Open `http://127.0.0.1:8791/index.html#title`. Inject the caption bar into the live page only, with `page.add_style_tag` and `page.evaluate`: a fixed `div` at the bottom, 1920 wide, about 96 px high, dark background at 85% opacity, white text about 40 px. Hide the pager with injected CSS (`.pager{display:none}`). This changes the page in the browser, not the files.
-3. Drive the deck by slide id so the script survives slide reordering: `page.evaluate("id => VB.show([...document.querySelectorAll('.slide')].findIndex(s => s.id === id), false)", "grader")`. The ids in shot order are `title`, `gap`, `world`, `replay`, `trap`, `grader`, `range`, `results`, `close`. Use `page.keyboard.press("ArrowRight")` for builds, and on the replay press `p` once after 2 seconds, then `.` eight times.
-4. Because nobody is reading aloud, captions must carry the script, so hold each shot long enough to read. Timings: title 6 s, gap 4 s then build 5 s, world 6 s, replay 24 s (one `.` every 2.5 s), trap 4 s then build 6 s, grader 4 s then build 7 s, range 5 s then build 10 s, results 18 s, terminal 9 s, close 5 s. Total about 113 s. Set the caption text with `page.evaluate` at the start of each shot and wait with `page.wait_for_timeout`.
+1. Python Playwright, driving the installed Google Chrome: `p.chromium.launch(channel="chrome")`. The Chromium that Playwright bundles is not installed on Arsh's Mac and a plain `launch()` fails (checked today). Create a context with `viewport={"width": 1920, "height": 1080}`, `record_video_dir=<scratch dir>`, `record_video_size={"width": 1920, "height": 1080}`. Do not set reduced motion: the deck skips its animations and the replay autoplay when it is on.
+2. Open `http://127.0.0.1:8791/index.html?talk=3#title`. Inject the caption bar into the live page only, with `page.add_style_tag` and `page.evaluate`: a fixed `div` at the bottom, 1920 wide, about 96 px high, dark background at 85% opacity, white text about 40 px. This changes the page in the browser, not the files. The deck has no arrows or counter to hide. The 4 px progress bar on the bottom edge sits under the caption bar.
+3. Drive the deck by slide id so the script survives slide reordering: `page.evaluate("id => VB.show([...document.querySelectorAll('.slide')].findIndex(s => s.id === id), false)", "grader")`. The ids in shot order are `title`, `gap`, `world`, `replay`, `range`, `grader`, `results`, `wrong`, `rigor`, `close`. Use `page.keyboard.press("ArrowRight")` for builds (one on `gap`, `range` and `grader`, two on `wrong`). Do not prime the replay and press nothing on it: on its first visit it plays by itself, and its six steps appear 1.3, 4.7, 8.1, 11.5, 14.9 and 18.3 seconds after the slide opens (measured today).
+4. Because nobody is reading aloud, captions must carry the script, so hold each shot long enough to read. Timings: title 6 s, gap 3 s then build 4 s, world 6 s, replay 23 s, range 4 s then build 9 s, grader 4 s then build 7 s, results 16 s, wrong 3 s then build 5 s then build 5 s, rigor 6 s, terminal 8 s, close 5 s. Total 114 s. Set the caption text with `page.evaluate` at the start of each shot and wait with `page.wait_for_timeout`.
 5. Captions for the silent version are longer than in section 2 because they replace the voice. Use these, changing at each build:
    - title: "Can an AI manage a whole sales book, not just one deal?"
    - gap: "12 buyers." then "10 kiosks this week. Buyers want 26."
    - world: "Budgets and deadlines are private. Every question costs one of 20 clock steps."
-   - replay: "A reference run, replayed in our simulator." then "It closes the deal with a Tuesday deadline." (step 3), "The biggest kiosk buyer will sign. The seller waits." (step 4), "It saved stock for a Friday buyer." (step 8), "$41,380 profit: the best this book allows." (step 9)
-   - trap: "Biggest kiosk order first: $10,460." then "Two smaller buyers: $11,500. Only the whole book shows that."
-   - grader: "The grader replays the event log with its own rules." then "7 of 7 forged runs caught. Rationale judge matches 20 of 26 hand labels."
-   - range: "Deal by deal: a script and the reference run both win 100% of quoted deals." then "Across 31 books the script earns 41% of best profit. Much of that gap is time."
-   - results: "15 models, one book, one run each: 0.28 to 0.96." then after 9 s "Same $55,230 revenue: 0.96, 0.96, 0.81. Our report check is exact match, all or nothing."
-   - terminal: "make verify: 6 of 6 steps, no key, no network, about 25 seconds."
+   - replay: "A reference run, replayed in our simulator." then "It closes the deal with a Tuesday deadline." (at 4.7 s), "The biggest kiosk buyer will sign. The seller holds off." (at 8.1 s), "On Friday it signs the buyer it saved stock for." (at 14.9 s), "$41,380 profit: the best this book allows." (at 18.3 s)
+   - range: "Deal by deal: a script and the reference runs both win 100% of the deals they quote." then "Across 31 books the script earns 41% of best profit. Much of that gap is time. Scripts, not models."
+   - grader: "The grader checks the CRM and the VP report against the event log." then "7 of 7 forged runs caught. Score: profit 75, VP report 15, speed 10, behind six gates."
+   - results: "15 models, one book, one run each. Runs made under the earlier prompt, rescored on profit." then after 8 s "Three tie at 0.94. Three score zero on a failed gate. Same $29,330 profit: 0.87 and 0.85. The difference is speed."
+   - wrong: "Selling well is not finishing well." then "$46,320 signed, 8 of 12 accounts in the CRM: score 0.00." then "6 of 30 Round 1 runs failed a gate."
+   - rigor: "36 tasks in 18 pairs, each with a searched best plan. Judge agrees with 20 of 26 hand labels."
+   - terminal: "make verify: 6 of 6 steps, no key, no network, about 25 seconds. (captured output)"
    - close: "github.com/Henrik66/veritybench and bench.verity.garden"
-6. Terminal shot without a screen recorder: run `python3 verify.py > verify_out.txt` in the scratch dir, then show that text in the same browser context with `page.set_content` (a black page, `<pre>` in a monospace font at about 22 px, wrapped, with a first line `$ make verify`). The caption for this shot must say it is captured output: add "(captured output)" to the caption. Do not animate fake typing.
+6. Terminal shot without a screen recorder: run `python3 verify.py > verify_out.txt` in the scratch dir, then show that text in the same browser context with `page.set_content` (a black page, `<pre>` in a monospace font at about 22 px, wrapped, with a first line `$ make verify`). The caption for this shot says it is captured output. Do not animate fake typing. After it, open `http://127.0.0.1:8791/index.html?talk=3#close` for the last shot.
 7. Close the context to flush the video. Playwright writes a `.webm` that starts at page load. Convert and trim the load time:
 
 ```sh
@@ -289,54 +296,62 @@ ffmpeg -i silent.mp4 -f lavfi -i anullsrc=r=48000:cl=stereo -shortest -c:v copy 
 
 What is lost: a human voice, which is most of what makes a judge keep watching. The terminal is a rendering of real output, not a live run. Captions hold fewer words than speech, so the caveats are terser. There is no pacing for emphasis. The claims and the honesty lines are all still present.
 
-Start the fallback at 4:00 PM in parallel with the voiced version, so it exists whether or not it is needed.
+Start the fallback at 3:45 PM in parallel with the voiced version, so it exists whether or not it is needed.
 
 ## 6. Who does what
 
-Times are ET and work back from a 5:30 PM upload. `submission/SUBMISSION_DRAFT.md` has a human pressing Submit at 5:30, so treat 5:15 as the real target for a pasted link.
+Times are ET and work back from a 5:30 PM upload. It is about 3:15 PM now. `submission/SUBMISSION_DRAFT.md` has a human pressing Submit at 5:30, so treat 5:15 as the real target for a pasted link.
 
 | Time | Who | What |
 | --- | --- | --- |
-| by 3:45 | Arsh (and the agent on the deck) | Deck frozen. Checklist below is all true. |
-| by 3:45 | Pranav | Says "no new numbers" or gives the final ones. Nothing changes in the video after this. |
-| 3:45 to 3:55 | Arsh | Setup from section 4. |
-| 3:55 to 4:10 | Arsh | Voice take. |
-| 4:00 | An agent | Starts the silent fallback (section 5). Ready by 4:45. |
-| 4:10 to 4:30 | Arsh | Screen clips A, B, D, C. |
-| 4:30 to 4:50 | Arsh or an agent | Assemble, captions, duration check. |
-| 4:50 | Arsh, Henrik | Go or no-go: voiced cut or fallback. Decide in one minute. |
-| 4:50 to 5:00 | Henrik, Pranav | Watch once against the step 5 list. Check every number against section 2. |
-| 5:00 to 5:10 | Henrik (repo owner) or whoever has a YouTube channel ready | Upload as Unlisted. |
-| 5:10 to 5:15 | Pranav | Opens the link in a private window and on a phone. |
+| by 3:30 | Arsh (and the agent on the deck) | Deck frozen. Checklist below is all true. |
+| by 3:30 | Pranav | Says whether the 36-task sweep lands before recording. If it does, Arsh re-reads slide 7 and updates paragraph 7 (see the note at the top). Nothing changes in the video after this. |
+| 3:30 to 3:40 | Arsh | Setup from section 4, including priming the replay. |
+| 3:40 to 3:55 | Arsh | Voice take. |
+| 3:45 | An agent | Starts the silent fallback (section 5). Ready by 4:30. |
+| 3:55 to 4:15 | Arsh | Screen clips A and T. |
+| 4:15 to 4:40 | Arsh or an agent | Assemble, captions, duration check. |
+| 4:40 | Arsh, Henrik | Go or no-go: voiced cut or fallback. Decide in one minute. |
+| 4:40 to 4:50 | Henrik, Pranav | Watch once against the step 5 list. Check every number against section 2. |
+| 4:50 to 5:00 | Henrik (repo owner) or whoever has a YouTube channel ready | Upload as Unlisted. |
+| 5:00 to 5:10 | Pranav | Opens the link in a private window and on a phone. |
 | 5:15 | The agreed paster | Pastes the link into the portal. |
 | 5:30 | | Upload target. Latest acceptable time for a working link. |
 
 Must be true before recording:
 
 - [ ] Deck frozen: no agent or person is editing `presentation/index.html`, `js`, `css` or `data`. Reload the page and click through once.
-- [ ] Slide order is still title, gap, world, replay, trap, variants, worlds, grader, range, results. If it changed, redo the key counts in section 4.
-- [ ] Numbers final: slide 10 reads "Scores spread from 0.28 to 0.96", slide 9 shows 41% and 100%, the replay ends at $41,380.
-- [ ] Slide 14 shows `make verify`, not `python3 scenarios/_baselines/run_baselines.py`, so the close matches the terminal shot. See section 8.
-- [ ] Team names filled in: `presentation/data/team.js` still says "Team member 1, 2, 3".
+- [ ] Slide order is still `title`, `gap`, `world`, `replay`, `range`, `grader`, `results`, `wrong`, `rigor`, `close`, and the tab title on the last of these reads "10 / 20". Title to close is 14 presses of Right. If either changed, redo the key table in section 4.
+- [ ] Opened with `?talk=3`: the tab title ends "(3 min)" and the replay says "of 6", not "of 9".
+- [ ] Replay primed (setup step 4): slide 4 opens on "A real reference run." and waits.
+- [ ] Numbers final: slide 5 shows 100%, 100%, 41% and 100%. Slide 6 subtitle ends "7 of 7 forged runs caught." Slide 7 reads "Three tie at 0.94. Three score zero." Slide 8 subtitle reads "6 of 30 runs failed a gate and scored zero." Slide 9 shows 36, 18 and 77%. The replay ends at $41,380.
+- [ ] Slide 10 shows `make verify` and the two links, so the close matches the terminal shot.
+- [ ] Slide 1 shows the team names (Arsh, Pranav, Henrik) and bench.verity.garden.
 - [ ] `make verify` passes 6 of 6 on the machine being recorded.
-- [ ] Landing page live: https://bench.verity.garden returned 200 at the time of writing. Open it once more.
+- [ ] Landing page live: open https://bench.verity.garden once more.
 - [ ] Repo public: https://github.com/Henrik66/veritybench opens in a private window.
-- [ ] If the grader moved to partial credit for the report, every score in shot 7 has changed. Stop and update shot 7 and its caption first.
+- [ ] If `presentation/data/results.json` changed since 3:15 PM (sweep landed, or another rescore), stop and re-read slides 7 and 8 before recording.
 
 ## 7. Open decisions
 
-1. Voiced or silent? Recommendation: voiced, with the silent fallback built in parallel and a hard go or no-go at 4:50.
-2. Should the close slide change its command to `make verify`? Recommendation: yes. It is the README's one command, it is what shot 8 shows, and it covers the forged-run check. If the deck cannot change in time, end shot 9 on the landing page in the browser instead of slide 14.
-3. Is the human-label result (20 of 26) worth a caption with no spoken line? Recommendation: keep it as a caption. It is the only place the video touches the "grader checked against human labels" criterion, and it costs no time.
-4. Who uploads, and to which account? Recommendation: YouTube unlisted from whichever teammate already has a channel, decided before 4:00, because a new channel can take time to verify. Loom is the backup.
+1. Voiced or silent? Recommendation: voiced, with the silent fallback built in parallel and a hard go or no-go at 4:40.
+2. Wait for the 36-task sweep? Recommendation: no. Record on the Round 1 numbers at 3:40 unless the sweep is already on slide 7 by 3:30. A late swap means a new paragraph 7, a new caption 7 and a retake of clip A.
+3. Is the human-label result (20 of 26) worth a caption with no spoken line? Recommendation: keep it as caption 9. Slide 9 shows it on screen as "77%, 20 of 26 human labels", and it is the only place the video touches the "grader checked against human labels" criterion.
+4. Should the trap slide come back as an insert after the replay? Recommendation: no. It costs about 9 seconds and a separate clip from `index.html?talk=3#trap`, and the 1:50 budget has only 5.2 seconds of slack. If it is wanted, drop shot 8 to pay for it.
+5. Who uploads, and to which account? Recommendation: YouTube unlisted from whichever teammate already has a channel, decided before 4:00, because a new channel can take time to verify. Loom is the backup.
 
 ## 8. Numbers and wording that disagree with the files
 
-1. `make verify` takes about 25 seconds, not 9. `README.md` and the `Makefile` both say about 25, and a run on Arsh's Mac today took 24.9 s. The 9 second figure is from the 14:10 ledger entry, before two scripted sellers were added. `submission/SUBMISSION_DRAFT.md` still says about 10 seconds in two places. The video says "about twenty-five seconds".
-2. `make verify` prints nothing until it finishes, then prints the whole table. A live 10 second shot would show a blank terminal. Shot 8 is therefore sped up and labelled as such.
-3. The replay, the "twelve accounts, ten kiosks" slides and the trap slide are book capacity-shortage-02 (best profit $41,380). The model results are book capacity-shortage-01 (best profit $33,340). The script never says the models played the book in the replay. Do not add a line that links them.
-4. Platte Valley is the biggest order in the kiosk pool, not in the book. In the replay book the three-clinic Sandhills deal is larger ($18,000 profit against $8,420). The voiceover says "biggest kiosk buyer". `presentation/SCRIPT.md` says "the biggest order in the book", which is not right.
-5. The close slide shows `python3 scenarios/_baselines/run_baselines.py`, while the README's one command is `make verify`.
-6. "41%" is 40.8% and "about 99%" is 98.9% for the script and 99.1% for the reference run. Both round as stated.
-7. The one-line summary in `submission/SUBMISSION_DRAFT.md` still says "22 of 29 runs sent their VP a report that did not match what they sold", and its write-up says "Reporting what was sold was" the common failure. The 14:26 audit found that result is mostly the exact-match, all-or-nothing check. This video does not use the 22 of 29 figure at all. The form text needs the same care.
-8. The existing video script in `presentation/SCRIPT.md` part (b) says "Anyone can rerun this with one command" over `run_baselines.py`. This plan replaces that with `make verify`.
+The facts used in this plan all matched the deck and its data: 20 slides, the ten-slide main path, 41% against 100% on 31 books, 7 of 7 forged runs, weights 75, 15 and 10, three at 0.94 and three at zero, 0.87 and 0.85 at $29,330, 6 of 30 runs on a gate, $46,320 with 8 of 12 accounts, 36 tasks in 18 pairs, 20 of 26 labels. These are the places where files disagree with each other or with the deck:
+
+1. `presentation/SCRIPT.md` says title to close is 13 key presses. The deck needs 14 (counted in the browser today): slide 8 has two builds.
+2. `presentation/SCRIPT.md` part (b) is an older 114-second video table in a different order (slide 5 before the replay, then `#trap` and `#variants`). This file replaces it. It also says the replay runs about 35 seconds by itself, which is the nine-step version. With `?talk=3` the six steps finish 18.4 seconds after the slide opens.
+3. `presentation/SCRIPT.md` slide 4 says "the biggest order in the book". Platte Valley is the biggest order in the kiosk pool, not in the book. The three-clinic Sandhills deal is larger ($18,000 profit against $8,420). The voiceover says "biggest kiosk buyer".
+4. `presentation/SCRIPT.md` still calls the scripted-seller slide "Slide 9" in its limitations and check list, and calls the harder-book appendix "slide 16". They are slides 5 and 17 now. Section comments in `presentation/js/app.js` also carry old slide numbers. None of this affects the deck.
+5. The replay plays by itself only on the first visit to slide 4 after a page load. On a later visit `p` starts it. The plan primes the replay and steps it with `.` only.
+6. The replay and the "twelve accounts, ten kiosks" slides are book capacity-shortage-02 (best profit $41,380). The model results are book capacity-shortage-01 (best profit $33,340). The script never says the models played the book in the replay. Do not add a line that links them.
+7. Slide 7 shows the outcome-only arm, 15 runs. Slide 8's "6 of 30" counts both practice arms, and the $46,320 run is from the reasons arm. On slide 7 the same model's zero is a different run that failed the pricing policy gate. Do not say the $46,320 run is one of the bars on slide 7.
+8. `make verify` takes about 25 seconds (`README.md`, `Makefile`). `submission/SUBMISSION_DRAFT.md` still says about 10 seconds in two places. It prints nothing until it finishes, and its last line also carries the time ("PASS: 6 of 6 steps passed in 24.9s" or similar), which the README sample leaves out.
+9. `submission/SUBMISSION_DRAFT.md` one-line summary still says "15 models scored 0.28 to 0.96, and 22 of 29 runs sent their VP a report that did not match what they sold". Those are revenue-scored numbers under the old exact-match report check, and the deck now counts 22 of 30 for that check. This video uses none of them. The form text needs the same care.
+10. "41%" is 40.8%, and the price figures on slide 5 are 98.9% for the script and 99.1% for the reference runs. Both round as stated.
+11. The earlier version of this plan said Python Playwright and Chromium are both installed on Arsh's Mac. The bundled Chromium is missing. Section 5 uses the installed Chrome instead.

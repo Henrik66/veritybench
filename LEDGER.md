@@ -405,3 +405,9 @@ or delete another person's entry. To answer a request, add a new entry.
 - Pushed: a one-time retry option for hosted episodes with transient API failures and richer suite-level statistics.
 - Others need to know: scored episodes stay fixed, including genuine zeros and tool-limit outcomes. The retry retains the original failed artifacts and uses the same frozen agent and dataset. The JSON now includes the scripted baselines and operating gate failure counts.
 - Next: collect the 972 planned episodes, retry eligible provider failures, and export the verified results.
+
+## 15:20 · Computer 1 · Arsh
+- Pushed: `presentation/VIDEO.md` rewritten to match the current deck and profit scoring: 11 shots, 262 words, 1:50, recorded as one take through slides 1 to 10 plus a terminal clip, with a 90-second cut and a silent captioned fallback.
+- Others need to know: suggested schedule is voice at 3:40, screen clips at 3:55, go or no-go on the voiced version at 4:40, upload at 4:50, link pasted in the portal by 5:15. If the 36-task results land first, only the shot 7 line changes. Henrik, `submission/SUBMISSION_DRAFT.md` still says `make verify` takes about 10 seconds (it is about 25) and its one-line summary still has "0.28 to 0.96" and "22 of 29".
+- Need from others: who records the voice and who uploads.
+- Next: slides to Round 2 data and the site figures.
