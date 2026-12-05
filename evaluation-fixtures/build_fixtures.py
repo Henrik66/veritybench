@@ -58,17 +58,22 @@ def renumber(events: list[dict]) -> list[dict]:
     return events
 
 
+def write_oracles() -> None:
+    oracles = {}
+    for path in sorted(ROOT.glob("scenarios/*/scenario.json")):
+        scenario = load_scenario(path)
+        profit = solve(scenario)
+        revenue = solve(scenario, objective="revenue")
+        oracles[profit["case_id"]] = {"gross_profit_cents": profit["gross_profit_cents"], "orders": profit["orders"],
+                                      "best_revenue_cents": revenue["booked_revenue_cents"]}
+    (ROOT / "grader" / "oracles.json").write_text(json.dumps(oracles, indent=2, sort_keys=True) + "\n")
+
+
 def main() -> int:
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
-
-    # Best achievable profit per book, shipped beside the grader for pct_of_best.
-    oracles = {}
-    for path in sorted(ROOT.glob("scenarios/*/scenario.json")):
-        result = solve(load_scenario(path))
-        oracles[result["case_id"]] = {"gross_profit_cents": result["gross_profit_cents"], "orders": result["orders"]}
-    (ROOT / "grader" / "oracles.json").write_text(json.dumps(oracles, indent=2, sort_keys=True) + "\n")
+    write_oracles()
 
     # Good runs: every reference and alternate trace.
     for trace_path in sorted(ROOT.glob("scenarios/*/*_trace.json")):

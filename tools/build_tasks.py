@@ -7,7 +7,6 @@ from tempfile import TemporaryDirectory
 
 
 ROOT = Path(__file__).resolve().parent.parent
-SMOKE = ROOT / 'tools' / 'smoke'
 SCENARIOS = ROOT / 'scenarios'
 PRACTICE_FILES = ('practice_outcome_only.md', 'practice_reason.md')
 CASE_ID = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
@@ -86,7 +85,7 @@ def main():
     parser.add_argument('--smoke', action='store_true', help='Use the two-account smoke fixture and its verifier.')
     args = parser.parse_args()
     scenarios = SCENARIOS / 'fixture-two-account' if args.smoke else SCENARIOS
-    grader = SMOKE / 'grader' if args.smoke else ROOT / 'grader'
+    grader = ROOT / 'grader'
     practice = None if args.smoke else SCENARIOS / 'practice-01'
     try:
         count = package_tasks(args.scenarios or scenarios, args.grader or grader,

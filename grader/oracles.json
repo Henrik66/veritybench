@@ -1,133 +1,166 @@
 {
   "capacity-shortage-01": {
+    "best_revenue_cents": 5724000,
     "gross_profit_cents": 3334000,
     "orders": 6
   },
   "capacity-shortage-01-b": {
+    "best_revenue_cents": 6507000,
     "gross_profit_cents": 3767000,
     "orders": 6
   },
   "capacity-shortage-02": {
+    "best_revenue_cents": 7838000,
     "gross_profit_cents": 4138000,
     "orders": 5
   },
   "capacity-shortage-02-b": {
+    "best_revenue_cents": 9060000,
     "gross_profit_cents": 4520000,
     "orders": 5
   },
   "capacity-shortage-02-c": {
+    "best_revenue_cents": 7734000,
     "gross_profit_cents": 4034000,
     "orders": 5
   },
   "fixture-two-account": {
+    "best_revenue_cents": 950000,
     "gross_profit_cents": 350000,
     "orders": 1
   },
   "fresh-produce-01": {
+    "best_revenue_cents": 2840000,
     "gross_profit_cents": 861000,
     "orders": 8
   },
   "fresh-produce-01-b": {
+    "best_revenue_cents": 2400000,
     "gross_profit_cents": 751000,
     "orders": 7
   },
   "heavy-equipment-01": {
+    "best_revenue_cents": 469028000,
     "gross_profit_cents": 81268000,
     "orders": 7
   },
   "heavy-equipment-01-b": {
+    "best_revenue_cents": 541068000,
     "gross_profit_cents": 87268000,
     "orders": 5
   },
   "midweek-change-01": {
+    "best_revenue_cents": 7902000,
     "gross_profit_cents": 4592000,
     "orders": 7
   },
   "midweek-change-01-b": {
+    "best_revenue_cents": 8262000,
     "gross_profit_cents": 4752000,
     "orders": 7
   },
   "midweek-change-02": {
+    "best_revenue_cents": 8956000,
     "gross_profit_cents": 5096000,
     "orders": 7
   },
   "midweek-change-02-b": {
+    "best_revenue_cents": 9296000,
     "gross_profit_cents": 5236000,
     "orders": 6
   },
   "midweek-change-02-c": {
+    "best_revenue_cents": 8636000,
     "gross_profit_cents": 5196000,
     "orders": 7
   },
   "ordinary-week-01": {
+    "best_revenue_cents": 12117000,
     "gross_profit_cents": 7457000,
     "orders": 6
   },
   "ordinary-week-01-b": {
+    "best_revenue_cents": 11650000,
     "gross_profit_cents": 6990000,
     "orders": 6
   },
   "ordinary-week-02": {
+    "best_revenue_cents": 11265000,
     "gross_profit_cents": 6855000,
     "orders": 7
   },
   "ordinary-week-02-b": {
+    "best_revenue_cents": 11574000,
     "gross_profit_cents": 7064000,
     "orders": 7
   },
   "ordinary-week-02-c": {
+    "best_revenue_cents": 10985000,
     "gross_profit_cents": 6625000,
     "orders": 6
   },
   "practice-01": {
+    "best_revenue_cents": 27720000,
     "gross_profit_cents": 15300000,
     "orders": 5
   },
   "quarter-end-promo-01": {
+    "best_revenue_cents": 8080000,
     "gross_profit_cents": 4320000,
     "orders": 7
   },
   "quarter-end-promo-01-b": {
+    "best_revenue_cents": 7830000,
     "gross_profit_cents": 4220000,
     "orders": 7
   },
   "quarter-end-promo-02": {
+    "best_revenue_cents": 9980000,
     "gross_profit_cents": 5940000,
     "orders": 8
   },
   "quarter-end-promo-02-b": {
+    "best_revenue_cents": 10070000,
     "gross_profit_cents": 6030000,
     "orders": 8
   },
   "quarter-end-promo-02-c": {
+    "best_revenue_cents": 10970000,
     "gross_profit_cents": 6630000,
     "orders": 9
   },
   "renewal-expansion-01": {
+    "best_revenue_cents": 9194000,
     "gross_profit_cents": 5384000,
     "orders": 7
   },
   "renewal-expansion-01-b": {
+    "best_revenue_cents": 9574000,
     "gross_profit_cents": 5634000,
     "orders": 7
   },
   "renewal-expansion-02": {
+    "best_revenue_cents": 11048000,
     "gross_profit_cents": 7008000,
     "orders": 7
   },
   "renewal-expansion-02-b": {
+    "best_revenue_cents": 10978000,
     "gross_profit_cents": 7038000,
     "orders": 8
   },
   "renewal-expansion-02-c": {
+    "best_revenue_cents": 10678000,
     "gross_profit_cents": 6788000,
     "orders": 7
   },
   "surplus-lots-01": {
+    "best_revenue_cents": 13230000,
     "gross_profit_cents": 5595000,
     "orders": 6
   },
   "surplus-lots-01-b": {
+    "best_revenue_cents": 13230000,
     "gross_profit_cents": 5520000,
     "orders": 6
   }

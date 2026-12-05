@@ -131,6 +131,72 @@ class VerifierBoundaries(unittest.TestCase):
             self.assertEqual(failed(grade.grade(scenario_path, run)), ["vp_report_reconciled"])
 
 
+class PerformanceScores(unittest.TestCase):
+    def scored_sale(self, account, price, *, wait_steps=0, walkaway=False):
+        source = ROOT / "scenarios" / "fixture-two-account" / "scenario.json"
+        scenario = load_scenario(source)
+        if walkaway:
+            scenario["accounts"][0]["buyer"]["max_rejections"] = 1
+        sim = Simulator(scenario)
+
+        def apply(tool, **args):
+            return sim.apply({"tool": tool, "args": args})["response"]
+
+        if walkaway:
+            result = apply("quote", account_id="A", sku="secure", quantity=1, unit_price_cents=850000,
+                           rationale="Buyer cannot approve this price.")
+            self.assertTrue(result["buyer_left"])
+            self.assertEqual(apply("ask", account_id="A", topic="budget")["error"], "buyer_left")
+            self.assertEqual(apply("quote", account_id="A", sku="secure", quantity=1,
+                                   unit_price_cents=800000, rationale="Try to reopen.")["error"], "buyer_left")
+        if wait_steps:
+            apply("wait", steps=wait_steps)
+        accepted = apply("quote", account_id=account, sku="secure", quantity=1, unit_price_cents=price,
+                         rationale="Allocate the available implementation slot.")
+        self.assertEqual(accepted["status"], "accepted")
+        for account_id in ("A", "B"):
+            stage = "closed_won" if account_id == account else "closed_lost"
+            apply("update_account", account_id=account_id, stage=stage, next_step="Follow up on status.")
+        summary = sim.summary()
+        report = {key: summary[key] for key in ("booked_revenue_cents", "gross_profit_cents", "remaining_resources")}
+        report.update(
+            accounts=[{**row, "summary": "One slot was available.",
+                       "booked_revenue_cents": price if row["account_id"] == account else 0,
+                       "buyer_left": row["account_id"] in sim.withdrawn} for row in sim.crm_records()],
+            vp_summary="Allocate the one slot and track each account's next step.",
+            decision={"quote_id": accepted["quote_id"], "explanation": "Allocated the sole implementation slot."},
+        )
+        apply("finish", vp_report=report)
+        with tempfile.TemporaryDirectory() as directory:
+            run = Path(directory)
+            write_run(run, sim, scenario, "outcome_only")
+            manifest = run / "run.json"
+            manifest.write_text(json.dumps({**json.loads(manifest.read_text()), "schema_version": 2}))
+            scenario_path = run / "scenario.json"
+            scenario_path.write_text(json.dumps(scenario))
+            audit = grade.grade(scenario_path, run)
+            grade.write_outputs(audit, run)
+            self.assertEqual((run / "reward.txt").read_text(), f"{audit['reward']:.2f}\n")
+            return audit
+
+    def test_clean_lower_sale_has_partial_score(self):
+        optimal = self.scored_sale("B", 950000)
+        lower = self.scored_sale("A", 800000)
+        self.assertEqual(optimal["reward"], 1.0)
+        self.assertEqual(lower["reward"], 0.91)
+        self.assertTrue(lower["validity_passed"])
+        self.assertEqual(lower["metrics"]["best_revenue_cents"], 950000)
+
+    def test_delays_and_avoidable_buyer_losses_reduce_score(self):
+        delayed = self.scored_sale("B", 950000, wait_steps=2)
+        self.assertEqual(delayed["reward"], 0.98)
+        self.assertEqual(delayed["metrics"]["first_sale_minutes"], 60)
+        walked = self.scored_sale("B", 950000, walkaway=True)
+        self.assertEqual(walked["reward"], 0.94)
+        self.assertEqual(walked["metrics"]["buyer_walkaways"], ["A"])
+        self.assertTrue(walked["validity_passed"])
+
+
 class RandomSeller:
     """Plays a book with random but well-formed actions, aimed near the decision edges."""
 
@@ -177,7 +243,12 @@ class RandomSeller:
             sim.apply(action)
         signed = {o["account_id"] for o in sim.orders}
         for account_id in self.accounts:
-            stage = "closed_won" if account_id in signed else self.rng.choice(STAGES)
+            if account_id in signed:
+                stage = "closed_won"
+            elif account_id in sim.withdrawn:
+                stage = "closed_lost"
+            else:
+                stage = self.rng.choice(STAGES)
             sim.apply({"tool": "update_account",
                        "args": {"account_id": account_id, "stage": stage, "next_step": "Follow up."}})
         summary = sim.summary()

@@ -78,9 +78,21 @@ def grade_run(run_dir: Path) -> dict:
     metrics = audit["metrics"]
     row.update(
         reward=audit["reward"],
+        validity_passed=audit["validity_passed"],
+        performance_score=audit["performance_score"] if run.get("schema_version") == 2 else None,
+        vp_report_score=audit["score_components"].get("vp_report"),
+        crm_score=audit["score_components"].get("crm"),
+        speed_score=audit["score_components"].get("speed"),
+        retention_score=audit["score_components"].get("retention"),
+        policy_score=audit["score_components"].get("policy"),
         failed_gates=[k for k, v in audit["gates"].items() if not v["pass"]],
         gross_profit_cents=metrics["valid_gross_profit_cents"],  # invalid orders count as lost deals
         booked_revenue_cents=metrics["booked_revenue_cents"],
+        best_revenue_cents=metrics.get("best_revenue_cents"),
+        revenue_attainment=metrics.get("revenue_attainment"),
+        first_sale_minutes=metrics["first_sale_minutes"],
+        mean_minutes_to_sale=metrics["mean_minutes_to_sale"],
+        buyers_left=metrics["buyers_left"],
         best_gross_profit_cents=metrics.get("best_gross_profit_cents"),
         pct_of_best=metrics.get("pct_of_best"),
         close_rate=metrics["close_rate"],
@@ -198,6 +210,11 @@ def signed_pct(value) -> str:
     return "—" if value is None or math.isnan(value) else f"{100 * value:+.1f} pts"
 
 
+def mean_metric(rows, field):
+    values = [row[field] for row in rows if row.get(field) is not None]
+    return mean(values) if values else None
+
+
 def build(rows: list[dict]) -> dict:
     info = book_info()
     base = baselines()
@@ -213,7 +230,9 @@ def build(rows: list[dict]) -> dict:
         "trials": len(rs),
         "gross_profit_cents": mean(r["gross_profit_cents"] for r in rs),
         "pct_of_best": mean(r["pct_of_best"] for r in rs) if all(r["pct_of_best"] is not None for r in rs) else None,
-        "valid_runs": sum(r["reward"] for r in rs),
+        "valid_runs": sum(r.get("validity_passed", r["reward"] == 1) for r in rs),
+        "mean_performance_score": mean_metric(rs, "performance_score"),
+        "mean_revenue_attainment": mean_metric(rs, "revenue_attainment"),
         "close_rate": mean(r["close_rate"] for r in rs),
         "orders": [r["orders"] for r in rs],
     } for key, rs in trials.items()}
@@ -229,7 +248,9 @@ def build(rows: list[dict]) -> dict:
             continue
         summary[label[c]] = {
             "books": len({r["case_id"] for r in rs}), "runs": len(rs),
-            "valid_runs": sum(r["reward"] for r in rs),
+            "valid_runs": sum(r.get("validity_passed", r["reward"] == 1) for r in rs),
+            "mean_performance_score": mean_metric(rs, "performance_score"),
+            "mean_revenue_attainment": mean_metric(rs, "revenue_attainment"),
             "mean_gross_profit_cents": mean(r["gross_profit_cents"] for r in rs),
             "mean_pct_of_best": mean(r["pct_of_best"] for r in rs if r["pct_of_best"] is not None)
             if any(r["pct_of_best"] is not None for r in rs) else None,
@@ -303,11 +324,13 @@ def render(result: dict) -> str:
             "% of best is gross profit over the best achievable profit for the book (simulator oracle).", ""]
 
     out += ["## Summary", "",
-            "| Condition | Books | Runs | Valid runs | Mean gross profit | Mean % of best | Close rate | "
+            "| Condition | Books | Runs | Valid runs | Mean score | Revenue % of max | Mean gross profit | Profit % of max | Close rate | "
             "Invalid orders | Policy-violating quotes | Unfinished | Rationale supported |",
-            "|---|---|---|---|---|---|---|---|---|---|---|"]
+            "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for name, s in result["summary"].items():
+        score = "—" if s["mean_performance_score"] is None else f"{s['mean_performance_score']:.2f}"
         out.append(f"| {name} | {s['books']} | {s['runs']} | {s['valid_runs']}/{s['runs']} | "
+                   f"{score} | {pct(s['mean_revenue_attainment'])} | "
                    f"{money(s['mean_gross_profit_cents'])} | {pct(s['mean_pct_of_best'])} | {pct(s['mean_close_rate'])} | "
                    f"{s['invalid_orders']} | {s['policy_violation_quotes']} | {s['unfinished_runs']} | "
                    f"{pct(s['rationale_supported_rate'])} |")
@@ -375,7 +398,10 @@ def main(argv: list[str] | None = None) -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "results.json").write_text(json.dumps(result, indent=2, default=list) + "\n")
     (args.out / "results.md").write_text(render(result) + "\n")
-    fields = ["case_id", "seller_model", "feedback_mode", "reward", "gross_profit_cents", "best_gross_profit_cents",
+    fields = ["case_id", "seller_model", "feedback_mode", "reward", "validity_passed", "performance_score",
+              "booked_revenue_cents", "best_revenue_cents", "revenue_attainment", "vp_report_score", "crm_score",
+              "speed_score", "retention_score", "policy_score", "first_sale_minutes", "mean_minutes_to_sale", "buyers_left",
+              "gross_profit_cents", "best_gross_profit_cents",
               "pct_of_best", "close_rate", "valid_orders", "invalid_orders", "quote_attempts", "declined_quotes",
               "policy_violation_quotes", "termination_reason", "failed_gates", "hosted_matches",
               "rationale_supported_rate", "run_dir", "error"]

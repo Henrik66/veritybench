@@ -7,7 +7,7 @@ from pathlib import Path
 
 from grader.grade import Replay
 from seller.protocol import read_action
-from simulator import ASK_TOPICS, Simulator
+from simulator import ASK_TOPICS, Simulator, solve
 
 
 SCENARIOS = Path(__file__).resolve().parents[1] / 'scenarios'
@@ -184,3 +184,27 @@ class BuyerCoverage(unittest.TestCase):
         ):
             with self.subTest(text=text), self.assertRaises(ValueError):
                 read_action(text)
+
+    def test_revenue_oracle_uses_the_actual_action_limit_and_capacity(self):
+        case = self.fixture
+        case['resources']['implementation_slots'] = 0
+        case['events'] = [{'at_step': 2, 'type': 'resource_delta', 'resource': 'implementation_slots', 'delta': 1}]
+        case['clock']['max_tool_calls'] = 2
+        self.assertEqual(solve(case, objective='revenue')['booked_revenue_cents'], 0)
+        case['clock']['max_tool_calls'] = 3
+        plan = solve(case, objective='revenue')['plan']
+        self.assertEqual(len(plan), 1)
+        order = plan[0]
+        simulator = Simulator(case)
+        apply(simulator, 'wait', steps=order['step'])
+        response = apply(simulator, 'quote', account_id=order['account_id'], sku=order['sku'],
+                         quantity=order['quantity'], unit_price_cents=order['unit_price_cents'], rationale='Best sale.')
+        self.assertEqual(response['order_total_cents'], 950000)
+
+    def test_revenue_and_profit_can_prefer_different_deals(self):
+        path = SCENARIOS / 'heavy-equipment-01' / 'scenario.json'
+        scenario = json.loads(path.read_text())
+        revenue = solve(scenario, objective='revenue')
+        profit = solve(scenario)
+        self.assertGreater(revenue['booked_revenue_cents'], profit['booked_revenue_cents'])
+        self.assertGreater(profit['gross_profit_cents'], revenue['gross_profit_cents'])

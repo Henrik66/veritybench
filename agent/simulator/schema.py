@@ -143,6 +143,9 @@ def validate_scenario(scenario):
             add("account %s: buyer.quantity must be a positive integer" % account_id)
         if not _is_int(buyer.get("max_total_cents")) or buyer.get("max_total_cents") < 0:
             add("account %s: buyer.max_total_cents must be a whole number of cents" % account_id)
+        patience = buyer.get("max_rejections")
+        if patience is not None and (not _is_int(patience) or patience < 1):
+            add("account %s: buyer.max_rejections must be a positive integer" % account_id)
         for key in ("earliest_sign_at", "latest_sign_at"):
             if key in buyer and not _is_ts(buyer[key]):
                 add("account %s: buyer.%s must be a UTC timestamp" % (account_id, key))
@@ -170,6 +173,10 @@ def validate_scenario(scenario):
             event.get("patch"), dict
         ):
             add("%s: patch must be an object" % label)
+        if kind == "buyer_patch" and isinstance(event.get("patch"), dict):
+            patience = event["patch"].get("max_rejections")
+            if patience is not None and (not _is_int(patience) or patience < 1):
+                add("%s: max_rejections must be a positive integer" % label)
         if kind == "notice" and not event.get("notice"):
             add("%s: a notice event needs notice text" % label)
 

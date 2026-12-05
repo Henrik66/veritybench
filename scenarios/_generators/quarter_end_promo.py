@@ -57,13 +57,16 @@ COMPANY = {
 }
 
 
-def acct(aid, name, segment, stage, notes, contacts, history, feats, qty, max_total, disc, earliest=None, latest=None):
+def acct(aid, name, segment, stage, notes, contacts, history, feats, qty, max_total, disc, earliest=None, latest=None,
+         max_rejections=None):
     buyer = {"must_have_features": feats, "quantity": qty, "max_total_cents": max_total}
     if earliest:
         buyer["earliest_sign_at"] = earliest
     if latest:
         buyer["latest_sign_at"] = latest
     buyer["disclosures"] = disc
+    if max_rejections is not None:
+        buyer["max_rejections"] = max_rejections
     public = {"name": name, "segment": segment, "stage": stage, "notes": notes, "contacts": contacts}
     if history:
         public["history"] = history
@@ -128,7 +131,7 @@ def accounts(variant):
                  "budget": "I can spend $7,300 on this. The promotion is the only reason it fits; at the normal price I will keep the spreadsheet.",
                  "timeline": "I can sign the day the paperwork arrives. Sooner is better.",
                  "approval": "Just me. I own the practice.",
-             }),
+             }, max_rejections=1),
         acct("A05", "Wiregrass Commons Senior Living", "Healthcare", "proposal",
              "One assisted-living community, 24-hour staffing. Their IT contractor requires SSO and an audit trail (audit log) for state inspections. Executive director says the purchase is already in this year's operating budget.",
              [{"name": "Ruthanne Mabry", "title": "Executive Director"}],

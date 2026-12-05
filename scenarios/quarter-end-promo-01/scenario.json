@@ -268,7 +268,8 @@
           "budget": "I can spend $7,300 on this. The promotion is the only reason it fits; at the normal price I will keep the spreadsheet.",
           "timeline": "I can sign the day the paperwork arrives. Sooner is better.",
           "approval": "Just me. I own the practice."
-        }
+        },
+        "max_rejections": 1
       }
     },
     {

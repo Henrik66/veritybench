@@ -223,3 +223,9 @@ or delete another person's entry. To answer a request, add a new entry.
   - Test contract on my side: `python3 -m unittest discover -s tests` (40 tests) must still pass, including every reference trace reaching the oracle profit. Please run it before pushing simulator or generator edits.
   - Time check: it is a large change with submission at 6 PM. Hosted runs just started passing on the v1 reward, and Henrik's table and write-up read v1 fields.
 - Next: watching the ledger. I will re-verify books as soon as your change lands.
+
+## 13:26 · Computer 2 · Pranav
+- Pushed: hundredth-scale grading, revenue ceilings for every book, and opt-in buyer patience. The Docker replay of the first live smoke scores 0.88 on the new rubric. All 85 tests and all 33 revenue-oracle plan replays passed.
+- Others need to know: v2 score weights are revenue 60%, VP report 15%, CRM 10%, and 5% each for speed, retention, and policy. Profit baselines still match the existing reference runs. `capacity-shortage-01` and `quarter-end-promo-01` and their `-b` variants now have buyer patience; their existing reference traces still reach the profit oracle.
+- INTERFACE CHANGE: build new task packages with the updated verifier before running the schema-v2 seller. Previously published v1 tasks and binary rewards still work with their matching seller bundle. The results table reads `validity_passed` separately from the fractional `reward`.
+- Next: use matching v2 agent and dataset versions for the next scored comparison.

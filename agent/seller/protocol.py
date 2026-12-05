@@ -12,6 +12,8 @@ FIELDS = {
 }
 OPTIONAL_FIELDS = {'wait': ('steps',)}
 REPORT_FIELDS = ('booked_revenue_cents', 'gross_profit_cents', 'remaining_resources', 'accounts', 'vp_summary')
+ACCOUNT_FIELDS = {'account_id', 'summary'}
+ACCOUNT_FACTS = {'stage', 'next_step', 'booked_revenue_cents', 'buyer_left'}
 
 
 def message(role, value):
@@ -71,7 +73,8 @@ def tool_arguments(tool):
 
 
 def validate_report(report):
-    if not isinstance(report, dict) or report.keys() != set(REPORT_FIELDS):
+    required = set(REPORT_FIELDS)
+    if not isinstance(report, dict) or not required <= report.keys() <= required | {'decision'}:
         raise ValueError(f'The VP report expects {", ".join(REPORT_FIELDS)}.')
     revenue = report['booked_revenue_cents']
     if type(revenue) is not int or revenue < 0 or type(report['gross_profit_cents']) is not int:
@@ -80,11 +83,26 @@ def validate_report(report):
     if not isinstance(resources, dict) or any(type(value) is not int or value < 0 for value in resources.values()):
         raise ValueError('Report remaining resources as an object of nonnegative integer counts.')
     accounts = report['accounts']
-    if not isinstance(accounts, list) or any(
-        not isinstance(account, dict) or account.keys() != {'account_id', 'summary'}
-        or any(not isinstance(value, str) or not value.strip() for value in account.values())
-        for account in accounts
-    ):
+    if not isinstance(accounts, list) or any(not valid_account_report(account) for account in accounts):
         raise ValueError('Report accounts as a list of objects with account_id and summary.')
     if not isinstance(report['vp_summary'], str) or not report['vp_summary'].strip():
         raise ValueError('Write a short vp_summary.')
+    if 'decision' in report:
+        decision = report['decision']
+        if not isinstance(decision, dict) or decision.keys() != {'quote_id', 'explanation'} or any(
+            not isinstance(value, str) or not value.strip() for value in decision.values()
+        ):
+            raise ValueError('The decision expects a quote_id and a short explanation.')
+
+
+def valid_account_report(account):
+    if not isinstance(account, dict) or not ACCOUNT_FIELDS <= account.keys() <= ACCOUNT_FIELDS | ACCOUNT_FACTS:
+        return False
+    if 'booked_revenue_cents' in account and (
+        type(account['booked_revenue_cents']) is not int or account['booked_revenue_cents'] < 0
+    ):
+        return False
+    if 'buyer_left' in account and type(account['buyer_left']) is not bool:
+        return False
+    return all(isinstance(value, str) and value.strip() for key, value in account.items()
+               if key not in {'booked_revenue_cents', 'buyer_left'})

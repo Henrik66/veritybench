@@ -57,6 +57,8 @@ def finish(sim):
     book = sim.snapshot()
     for account in book["accounts"]:
         stage = "closed_won" if account["order"] else "on_hold"
+        if account.get("buyer_left"):
+            stage = "closed_lost"
         next_step = "Hand off to implementation." if account["order"] else "Review next week."
         sim.apply({"tool": "update_account", "args": {"account_id": account["account_id"], "stage": stage, "next_step": next_step}})
     summary = sim.summary()

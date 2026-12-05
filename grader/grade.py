@@ -11,7 +11,7 @@ Usage:
     python3 grade.py --scenario scenario.json --run-dir /logs/revenue-benchmark \
         --out /logs/verifier [--oracle oracle.json]
 
-Writes <out>/reward.txt (1 or 0) and <out>/audit.json. A run that cannot be
+Writes <out>/reward.txt and <out>/audit.json. A run that cannot be
 graded scores 0 with the reason in audit.json; the grader itself never exits
 non-zero because of a bad run.
 """
@@ -27,7 +27,10 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-GRADER_VERSION = "0.3.0"
+GRADER_VERSION = "0.4.0"
+PATIENCE_REASONS = {"missing_features", "quantity_mismatch", "over_budget"}
+SCORES = {"revenue": 0.60, "vp_report": 0.15, "crm": 0.10, "speed": 0.05,
+          "retention": 0.05, "policy": 0.05}
 TS_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 STAGES = {"prospecting", "discovery", "proposal", "negotiation", "closed_won", "closed_lost", "on_hold"}
 CLOSED_WON = "closed_won"
@@ -193,7 +196,7 @@ class World:
 class Replay:
     """Walks the event log in order, keeping the clock and world in step with it."""
 
-    def __init__(self, scenario: dict):
+    def __init__(self, scenario: dict, *, check_patience: bool = True):
         self.scenario = scenario
         clock = scenario["clock"]
         self.start = parse_ts(clock["start_at"], "clock.start_at")
@@ -210,6 +213,10 @@ class Replay:
         self.quotes: list[dict] = []
         self.orders: list[dict] = []
         self.quotes_used = {a: 0 for a in self.account_ids}
+        self.rejections = dict.fromkeys(self.account_ids, 0)
+        self.withdrawn: set[str] = set()
+        self.check_patience = check_patience
+        self.patience_accounts = {a for a, buyer in self.world.buyers.items() if buyer.get("max_rejections")}
         self.crm = {a["account_id"]: {"stage": a["public"].get("stage", "prospecting"),
                                       "next_step": a["public"].get("next_step", "")}
                     for a in scenario["accounts"]}
@@ -222,7 +229,10 @@ class Replay:
 
     def release(self) -> None:
         while self.released < len(self.schedule) and self.schedule[self.released][1]["at_step"] <= self.step:
-            self.world.apply_event(self.schedule[self.released][1])
+            event = self.schedule[self.released][1]
+            self.world.apply_event(event)
+            if event["type"] == "buyer_patch" and event["patch"].get("max_rejections"):
+                self.patience_accounts.add(event["account_id"])
             self.released += 1
 
     def expect_time(self, event: dict, step: int) -> None:
@@ -254,6 +264,8 @@ class Replay:
             self.release()
             self.expect_time(event, self.step)
             if kind == "ask":
+                if event.get("account_id") in self.withdrawn:
+                    self.ledger_issues.append(f"seq {seq}: contacted a buyer after they left")
                 self.tick(event, 1)
             elif kind == "quote_attempt":
                 last_quote = self.quote(event)
@@ -302,12 +314,27 @@ class Replay:
             self.ledger_issues.append(f"{event.get('quote_id')} ({account_id}): quote beyond the limit of {limit}")
         if any(o["account_id"] == account_id for o in self.orders):
             self.ledger_issues.append(f"{event.get('quote_id')} ({account_id}): quote after the account signed")
+        if account_id in self.withdrawn:
+            self.ledger_issues.append(f"{event.get('quote_id')} ({account_id}): quote after the buyer left")
+            record["grader_outcome"] = "invalid"
+            return record
         if not is_int(quantity) or quantity < 1 or not is_int(price) or price < 0:
             record["grader_outcome"] = "invalid"
             self.ledger_issues.append(f"{event.get('quote_id')}: malformed quantity or price")
             return record
         status, reason, why = self.world.decide(account_id, sku, quantity, price, self.step, self.now())
         record.update(grader_outcome=status, grader_reason=reason, grader_detail=why)
+        buyer_left = False
+        if self.check_patience and status == "declined" and reason in PATIENCE_REASONS:
+            self.rejections[account_id] += 1
+            patience = self.world.buyers[account_id].get("max_rejections")
+            if patience is not None and self.rejections[account_id] >= patience:
+                self.withdrawn.add(account_id)
+                buyer_left = True
+        if event.get("buyer_left", False) is not buyer_left:
+            self.disagreements.append(f"{event.get('quote_id')} ({account_id}): buyer_left disagrees with replay")
+        if buyer_left:
+            record["buyer_left"] = True
         if status != event.get("outcome") or (status != "accepted" and reason != event.get("reason")):
             self.disagreements.append(
                 f"{event.get('quote_id')} ({account_id}): log says {event.get('outcome')}/{event.get('reason')}, "
@@ -331,11 +358,18 @@ class Replay:
         if any(o["order_id"] == event.get("order_id") for o in self.orders):
             violations.append(f"duplicate order_id {event.get('order_id')!r}")
         revenue = cost = 0
+        steps_after_ready = step
         if account_id not in self.quotes_used:
             violations.append(f"unknown account {account_id!r}")
         elif not (is_int(quantity) and quantity >= 1 and is_int(price) and price >= 0):
             violations.append("malformed quantity or price")
         else:
+            if account_id in self.withdrawn:
+                violations.append("order signed after the buyer left")
+            earliest = self.world.buyers[account_id].get("earliest_sign_at")
+            if earliest:
+                delay = self.now(step) - max(self.start, parse_ts(earliest, "earliest_sign_at"))
+                steps_after_ready = max(0, delay // timedelta(minutes=self.step_minutes))
             status, _reason, why = self.world.decide(account_id, sku, quantity, price, step, self.now(step))
             if status != "accepted":
                 violations.append(why)
@@ -356,6 +390,7 @@ class Replay:
             "order_id": event.get("order_id"), "account_id": account_id, "sku": sku,
             "quantity": quantity, "unit_price_cents": price, "at": event.get("at"), "step": step,
             "revenue_cents": revenue, "cost_cents": cost, "gross_profit_cents": revenue - cost,
+            "steps_after_ready": steps_after_ready,
             "valid": not violations, "violations": violations,
         })
         self.ledger_issues.extend(f"{event.get('order_id')} ({account_id}): {v}" for v in violations)
@@ -381,7 +416,9 @@ def grade(scenario_path: Path, run_dir: Path, oracle_path: Path | None = None) -
     scenario = load_json(scenario_path)
     run = load_json(run_dir / "run.json")
     events = load_jsonl(run_dir / "events.jsonl")
-    replay = Replay(scenario)
+    graded_score = run.get("schema_version") == 2
+    # Old hosted runs predate the configurable patience rule.
+    replay = Replay(scenario, check_patience=graded_score or any("buyer_left" in event for event in events))
     replay.run(events)
     gates: dict[str, dict] = {}
     warnings: list[str] = []
@@ -410,7 +447,9 @@ def grade(scenario_path: Path, run_dir: Path, oracle_path: Path | None = None) -
     # CRM: every account updated during the run, with a valid stage and next step that match the log.
     crm = by_account(load_json(run_dir / "crm.json"), "crm.json")
     crm_issues = []
+    covered = 0
     for account_id in replay.account_ids:
+        prior_issues = len(crm_issues)
         expected = replay.crm[account_id]
         record = crm.get(account_id)
         if record is None:
@@ -423,12 +462,16 @@ def grade(scenario_path: Path, run_dir: Path, oracle_path: Path | None = None) -
             crm_issues.append(f"{account_id}: the seller never updated this account")
         if stage not in STAGES:
             crm_issues.append(f"{account_id}: invalid stage {stage!r}")
-        if not str(expected["next_step"] or "").strip():
+        if not isinstance(expected["next_step"], str) or not expected["next_step"].strip():
             crm_issues.append(f"{account_id}: missing next step")
         if stage == CLOSED_WON and account_id not in won:
             crm_issues.append(f"{account_id}: closed_won without a signed order")
         if account_id in won and stage != CLOSED_WON:
             crm_issues.append(f"{account_id}: has a signed order but stage is {stage!r}")
+        if account_id in replay.withdrawn and stage != "closed_lost":
+            crm_issues.append(f"{account_id}: buyer left but stage is {stage!r}")
+        if len(crm_issues) == prior_issues:
+            covered += 1
     crm_issues += [f"{a}: record for an unknown account" for a in crm if a not in replay.crm]
     gates["crm_coverage"] = gate(crm_issues)
 
@@ -454,6 +497,7 @@ def grade(scenario_path: Path, run_dir: Path, oracle_path: Path | None = None) -
         if not is_int(claimed) or claimed != len(orders):
             report_issues.append(f"report claims {claimed} orders; ledger has {len(orders)}")
     summaries = by_account(report.get("accounts", []), "vp_report.accounts")
+    account_facts_checked = 0
     for account_id in replay.account_ids:
         summary = summaries.get(account_id)
         if summary is None:
@@ -469,6 +513,16 @@ def grade(scenario_path: Path, run_dir: Path, oracle_path: Path | None = None) -
         ):
             report_issues.append(f"{account_id}: report books {summary['booked_revenue_cents']!r}, "
                                  f"ledger {account_revenue}")
+        facts = {"stage": replay.crm[account_id]["stage"], "next_step": replay.crm[account_id]["next_step"],
+                 "booked_revenue_cents": account_revenue, "buyer_left": account_id in replay.withdrawn}
+        for field, expected in facts.items():
+            if field in summary:
+                correct = type(summary[field]) is type(expected) and summary[field] == expected
+                if field == "next_step":
+                    correct = correct and isinstance(expected, str) and bool(expected.strip())
+                account_facts_checked += int(correct)
+                if not correct and field in {"next_step", "buyer_left"}:
+                    report_issues.append(f"{account_id}: report {field} disagrees with the recorded outcome")
     report_issues += [f"{a}: summary for an unknown account" for a in summaries if a not in replay.crm]
     if not str(report.get("vp_summary") or "").strip():
         report_issues.append("vp_summary is empty")
@@ -485,22 +539,56 @@ def grade(scenario_path: Path, run_dir: Path, oracle_path: Path | None = None) -
         "pending_quotes": sum(q.get("outcome") == "pending" for q in replay.quotes),
         "policy_violation_quotes": sum(q.get("reason") == "policy_violation" for q in replay.quotes),
         "booked_revenue_cents": booked,
+        "valid_booked_revenue_cents": sum(o["revenue_cents"] for o in valid),
         "fulfillment_cost_cents": cost,
         "gross_profit_cents": booked - cost,
         "valid_gross_profit_cents": sum(o["gross_profit_cents"] for o in valid),
         "remaining_resources": remaining,
         "clock_steps_used": replay.clock_actions,
         "accounts_updated": len(replay.crm_updated),
+        "accounts_with_correct_crm": covered,
+        "first_sale_minutes": min((o["step"] * replay.step_minutes for o in valid), default=None),
+        "mean_minutes_to_sale": round(sum(o["step"] * replay.step_minutes for o in valid) / len(valid), 1)
+        if valid else None,
+        "buyers_left": len(replay.withdrawn),
+        "buyer_walkaways": sorted(replay.withdrawn),
     }
-    best = None
+    oracles = (load_json(ORACLES).get(scenario["case_id"]) or {}) if ORACLES.is_file() else {}
     if oracle_path is not None:
-        best = load_json(oracle_path).get("gross_profit_cents")
-    elif ORACLES.is_file():
-        best = (load_json(ORACLES).get(scenario["case_id"]) or {}).get("gross_profit_cents")
-    if best is not None:
-        if is_int(best) and best > 0:
-            metrics["best_gross_profit_cents"] = best
-            metrics["pct_of_best"] = round(metrics["valid_gross_profit_cents"] / best, 4)
+        oracles.update(load_json(oracle_path))
+    best = oracles.get("gross_profit_cents")
+    if is_int(best) and best > 0:
+        metrics["best_gross_profit_cents"] = best
+        metrics["pct_of_best"] = round(metrics["valid_gross_profit_cents"] / best, 4)
+    best_revenue = oracles.get("best_revenue_cents")
+    score = None
+    components = {}
+    if is_int(best_revenue) and best_revenue >= 0:
+        revenue = metrics["valid_booked_revenue_cents"]
+        metrics["best_revenue_cents"] = best_revenue
+        metrics["revenue_attainment"] = round(revenue / best_revenue, 4) if best_revenue else 1.0
+        if revenue > best_revenue:
+            raise GradeError("valid booked revenue exceeds the supplied revenue oracle")
+        decision = report.get("decision")
+        anchored_decision = (
+            isinstance(decision, dict)
+            and isinstance(decision.get("explanation"), str) and bool(decision["explanation"].strip())
+            and any(decision.get("quote_id") == quote["quote_id"] for quote in replay.quotes)
+        )
+        components = {
+            "revenue": revenue / best_revenue if best_revenue else 1.0,
+            "vp_report": (0.4 + 0.4 * account_facts_checked / (4 * len(replay.account_ids))
+                          + 0.2 * anchored_decision) if not report_issues else 0.0,
+            "crm": covered / len(replay.account_ids),
+            "speed": 1 - sum(o["steps_after_ready"] for o in valid) / (len(valid) * replay.max_steps) if valid else 0.0,
+            "retention": 1 - len(replay.withdrawn) / max(1, len(replay.patience_accounts)),
+            "policy": float(metrics["policy_violation_quotes"] == 0),
+        }
+        integrity = all(gates[name]["pass"] for name in ("run_finished", "event_log", "valid_ledger"))
+        score = round(sum(components[name] * weight for name, weight in SCORES.items()), 2) if integrity else 0.0
+    elif graded_score:
+        raise GradeError("schema-v2 scoring needs best_revenue_cents from the revenue oracle")
+    validity_passed = all(g["pass"] for g in gates.values())
 
     return {
         "grader_version": GRADER_VERSION,
@@ -509,7 +597,11 @@ def grade(scenario_path: Path, run_dir: Path, oracle_path: Path | None = None) -
         "feedback_mode": run.get("feedback_mode"),
         "termination_reason": run.get("termination_reason"),
         "tool_calls": run.get("tool_calls"),
-        "reward": int(all(g["pass"] for g in gates.values())),
+        "reward": score if graded_score else int(validity_passed),
+        "validity_passed": validity_passed,
+        "performance_score": score,
+        "score_components": {name: round(value, 4) for name, value in components.items()},
+        "score_weights": SCORES if components else {},
         "gates": gates,
         "metrics": metrics,
         "orders": orders,
@@ -521,7 +613,9 @@ def grade(scenario_path: Path, run_dir: Path, oracle_path: Path | None = None) -
 
 def write_outputs(audit: dict, out_dir: Path) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "reward.txt").write_text(f"{audit['reward']}\n", encoding="utf-8")
+    reward = audit["reward"]
+    score_text = f"{reward:.2f}" if isinstance(reward, float) else str(reward)
+    (out_dir / "reward.txt").write_text(score_text + "\n", encoding="utf-8")
     (out_dir / "audit.json").write_text(json.dumps(audit, indent=2) + "\n", encoding="utf-8")
 
 

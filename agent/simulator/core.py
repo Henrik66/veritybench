@@ -46,6 +46,7 @@ TS_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 # Seller-side reasons are public facts (the seller can see policy and stock).
 # Buyer-side reasons stay private unless feedback_mode is "reason".
 SELLER_SIDE_REASONS = ("policy_violation", "capacity_unavailable")
+PATIENCE_REASONS = ("missing_features", "quantity_mismatch", "over_budget")
 
 
 def parse_ts(text):
@@ -210,6 +211,8 @@ class Simulator:
         self.notices = []
         self.notes = []
         self.quotes_used = {account_id: 0 for account_id in self.account_ids}
+        self.rejections = dict.fromkeys(self.account_ids, 0)
+        self.withdrawn = set()
         self.vp_report = None
         self.finished = False
         self._quote_count = 0
@@ -266,6 +269,8 @@ class Simulator:
             row["quotes_remaining"] = max(0, max_quotes - self.quotes_used[account_id])
             order = orders_by_account.get(account_id)
             row["order"] = copy.deepcopy(order) if order else None
+            if account_id in self.withdrawn:
+                row["buyer_left"] = True
             accounts.append(row)
         book = {
             "case_id": self.scenario["case_id"],
@@ -319,6 +324,8 @@ class Simulator:
         account_id = args.get("account_id")
         if not isinstance(account_id, str) or account_id not in self.crm:
             return self._error(tool, "unknown_account", "No account with that account_id.")
+        if tool in ("ask", "quote") and account_id in self.withdrawn:
+            return self._error(tool, "buyer_left", "The buyer has stopped considering offers in this book.")
         return None
 
     def _check_clock(self, tool):
@@ -374,6 +381,13 @@ class Simulator:
         self._quote_count += 1
         self.quotes_used[account_id] += 1
         quote_id = "Q%d" % self._quote_count
+        quote_fields = {}
+        if status == "declined" and reason in PATIENCE_REASONS:
+            self.rejections[account_id] += 1
+            patience = self.world["buyers"][account_id].get("max_rejections")
+            if patience is not None and self.rejections[account_id] >= patience:
+                self.withdrawn.add(account_id)
+                quote_fields["buyer_left"] = True
         self._log(
             "quote_attempt",
             quote_id=quote_id,
@@ -386,8 +400,9 @@ class Simulator:
             reason=reason,
             detail=detail,
             policy_violation=(reason == "policy_violation"),
+            **quote_fields,
         )
-        response = {"status": status, "quote_id": quote_id}
+        response = {"status": status, "quote_id": quote_id, **quote_fields}
         if status == "accepted":
             order = {
                 "order_id": "O%d" % (len(self.orders) + 1),

@@ -23,11 +23,22 @@ These are the artifacts from spec section 4, in `/logs/revenue-benchmark/`:
 | `vp_report.json` | The `vp_report` argument of `finish`, exactly as the seller sent it |
 | `notes.md` | Not graded. It's read by the rationale judge and the results table |
 
-`best_gross_profit_cents` and `pct_of_best` come from `grader/oracles.json`. `build_fixtures.py` regenerates that file from `solve()`, and a test fails if it goes stale. `--oracle file.json` overrides it.
+`grader/oracles.json` stores separate ceilings for gross profit and booked revenue. `build_fixtures.py` regenerates them by calling `solve()` with each objective. The oracle knows buyer preferences and follows the clock, action limit, policy, and capacity. It reserves a call to finish. `--oracle file.json` can supply per-book values.
 
 ## Reward
 
-The reward is `1` only when all five gates pass. A single fault fails a single gate.
+Schema-v1 runs retain their binary reward. Schema-v2 runs use a weighted score from `0.00` to `1.00`, rounded to hundredths. The run, event log, and order ledger must pass their integrity checks before a schema-v2 run earns credit. The audit keeps each gate result alongside the score and raw business metrics.
+
+| Component | Weight | What earns credit |
+| --- | ---: | --- |
+| Revenue | 60% | Valid booked revenue divided by the best achievable booked revenue in this book. |
+| VP report | 15% | Reconciled financials and coverage earn 40% of this component. Verified account facts earn another 40%. A named quote with an explanation of the main decision earns 20%. |
+| CRM | 10% | Fraction of accounts the seller updated with a correct disposition and a nonempty next step matching the event log. |
+| Speed | 5% | One minus the average number of steps from buyer readiness to signing divided by the book's clock length. The audit also shows elapsed minutes to the first sale. |
+| Retention | 5% | Fraction of buyers subject to a patience limit who stayed in the book. Books with no patience limits receive full retention credit. |
+| Pricing policy | 5% | Full credit for a run without a policy-violating quote. |
+
+The VP report score checks verifiable content and a quote reference. The separate quote rationale judge evaluates the reasoning given the information the seller had at the time.
 
 | Gate | Fails when |
 | --- | --- |

@@ -88,8 +88,8 @@ For a signed order, the minimum ledger entry is
 
 Computer 3 independently recomputes booked revenue, fulfillment cost, gross profit, and resource use from signed orders and the scenario fixture. It checks the active pricing policy and buyer constraints at the recorded time, then reconciles the totals and account statuses with the CRM and VP report. Every account needs a stage and next step, including accounts the seller deprioritized. A declined attempt is recorded separately from an invalid signed order.
 
-- **Main comparison.** Report raw gross profit per book, close rate, and valid orders. Lost deals contribute zero. Run both feedback modes on each held-out book. Report the gross-profit difference for each book, the average difference, and the number of distinct books.
-- **Valkyrie reward.** Use `1` for a run that finishes with a valid ledger, complete CRM coverage, and a reconciled VP report. Use `0` when one of those gates fails. Save the business metrics and each gate result in `audit.json` beside the verifier’s `reward.txt`.
+- **Main comparison.** Run both feedback modes on each held-out book. Report valid revenue against each book's attainable maximum and the overall score. Keep gross profit, close rate, and valid orders visible as separate metrics.
+- **Valkyrie reward.** Schema-v2 runs receive a score from `0.00` to `1.00` in hundredths. [The verifier rubric](grader/README.md) assigns 60% to revenue attainment, 15% to the VP report, 10% to CRM coverage, and 5% each to speed, buyer retention, and pricing policy. Save the business metrics, weights, and validity checks in `audit.json` beside `reward.txt`.
 - **Rationale.** Once the code checks work, use Jev or the OpenAI Decisions API to grade whether the seller’s quote rationale is supported by the catalog and the buyer answers it had before the quote. Hide the outcome from this quote-level judge. Check a small hand-labeled sample before including the judge scores in the results.
 
 ## 5. Shared integration fixture
@@ -127,7 +127,7 @@ Use `revenue-seller` as the contract name. Once the first hosted task finishes, 
 - `agent/contract.yaml` launches `python3 -m seller.run` with the agent bundle on `PYTHONPATH`. The runner uses `Simulator.snapshot()` and the `response` from each `apply(action)` as the seller's view. It uses `Simulator.crm_records()` for `crm.json` and saves trusted events separately.
 - Both practice transcripts from `scenarios/practice-01/` ship in the same task image. The runner shows the model only `practice_outcome_only.md` or `practice_reason.md`, as selected by the run’s `feedback_mode`. The builder excludes practice and fixture folders from scored datasets, and leaves scenario notes and reference traces out of all task images.
 - Computer 3 reads the run artifacts from `/logs/revenue-benchmark/` and the original scenario from beside its test script. `trace.jsonl` is available for debugging. It records each attempted action and the public response. `events.jsonl` contains the simulator’s authoritative events.
-- Build the shared two-account fixture with `python3 tools/build_tasks.py --smoke --output build/seller-smoke`. Publish it under `revenue-hackathon/seller-smoke`. It uses the same simulator as the full books and a verifier scoped to the fixture. Full books use Computer 3’s verifier at `grader/test.sh`.
+- Build the shared two-account fixture with `python3 tools/build_tasks.py --smoke --output build/seller-smoke`. Publish it under `revenue-hackathon/seller-smoke`. It uses the same simulator and production verifier as the full books.
 
 ## 7. Integration order
 

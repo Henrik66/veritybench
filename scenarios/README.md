@@ -41,6 +41,7 @@ python3 -m unittest discover -s tests                                           
 | `max_total_cents` | Most the buyer will pay in total. Never shown. |
 | `earliest_sign_at` | Optional. A good quote before this time comes back `pending`. |
 | `latest_sign_at` | Optional. Any quote after this time is declined. |
+| `max_rejections` | Optional positive integer. After this many buyer-side declines for price, fit, or quantity, the buyer leaves. Pending quotes and declines for policy, capacity, or a missed deadline leave the count unchanged. |
 | `disclosures {topic: text}` | What the buyer says when asked. Topics are lower case. Standard topics are `requirements`, `quantity`, `budget`, `timeline`, and `approval`. An exact authored topic takes precedence over a standard alias such as `who signs` for `approval`. An unknown topic returns the generic response. |
 
 ### Policy
@@ -84,6 +85,8 @@ Every processed quote uses one of the account's quotes and one clock step,
 whatever the result. `ask` also uses one clock step. `wait` (optional `steps`,
 default 1) lets time pass without contacting a buyer. Other tools use no time.
 One signed order per account.
+
+When a buyer walks away, its last quote response and the trusted `quote_attempt` record include `buyer_left: true`. Future question and quote attempts for that account are refused. The seller can still update the CRM and should record the buyer as `closed_lost`.
 
 ## Authoring rules
 

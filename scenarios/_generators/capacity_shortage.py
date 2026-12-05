@@ -88,6 +88,7 @@ ACCOUNTS = [
             "must_have_features": ["sso"],
             "quantity": 1,
             "max_total_cents": 616000,
+            "max_rejections": 2,
             "disclosures": {
                 "requirements": "Our franchise IT provider insists every staff tool logs in through SSO. Beyond that we just need the scheduling and the mobile app.",
                 "quantity": "Just the flagship club for now.",
