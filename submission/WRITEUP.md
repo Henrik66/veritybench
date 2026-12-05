@@ -24,7 +24,7 @@ The grader (`grader/grade.py`) never trusts the seller's numbers. It replays the
 
 - **Primary metric: gross profit across the book.** Booked revenue minus fulfillment cost, counting only valid orders. A lost or invalid deal is worth $0. We report it as % of the best achievable profit, which the simulator's oracle computes with full knowledge of every buyer.
 - **Valkyrie reward: 1 only if all five gates pass.** Run finished, event log intact, valid ledger, every account updated with a stage and next step, and a VP report whose revenue, profit and remaining capacity match the ledger.
-- **Rationale judge.** `grader/judge.py`, using OpenAI `gpt-5-mini`, decides whether each quote's rationale is supported by what the seller knew at the time. It never sees the outcome. Agreement with 26 hand labels: `TODO`.
+- **Rationale judge.** `grader/judge.py`, using OpenAI `gpt-5-mini`, decides whether each quote's rationale is supported by what the seller knew at the time. It never sees the outcome. It sees the book as it stood at that step, the buyer answers so far, and the seller-visible results of earlier quotes. On 26 hand labels (21 real quotes and 5 forged rationales) it agreed exactly on 20 (77%) and caught all 5 forgeries. All six disagreements were quotes we labeled supported and it called partly, so it is stricter than us and never more lenient. Because of that bias, compare its supported rate between conditions rather than reading it as an absolute score.
 
 **How we know the grader is right:**
 - All 25 optimal reference runs score 1 at exactly the best profit.
@@ -58,7 +58,7 @@ Here's an example from a scripted first-come seller in `capacity-shortage-01`. P
 - The buyers are deterministic and rule-based, not negotiating agents.
 - The practice set teaches the Brightlane world only, so new-world books test transfer.
 - `TODO`: the number of trials per condition and the variance between trials.
-- The rationale judge is validated on 26 labels, which is a small sample.
+- The rationale judge is validated on 26 labels, which is a small sample. One of its six disagreements is a real misread: it claimed the implementation slots were used up when three remained.
 
 ## Reproduce
 
