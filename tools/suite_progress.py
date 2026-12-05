@@ -6,9 +6,9 @@ import json
 from pathlib import Path
 
 if __package__:
-    from .run_suite import DEFAULT_CONFIG, ROOT, local_episode_folder, read_json
+    from .run_suite import DEFAULT_CONFIG, ROOT, hosted_recoveries, local_episode_folder, read_json
 else:
-    from run_suite import DEFAULT_CONFIG, ROOT, local_episode_folder, read_json
+    from run_suite import DEFAULT_CONFIG, ROOT, hosted_recoveries, local_episode_folder, read_json
 
 
 def read(path, default=None):
@@ -23,12 +23,13 @@ def snapshot(output, defaults, expected):
     config = suite.get('config', defaults)
     cases = list(suite.get('cases', expected))
     shard = read(output/'google-shard.json', {})
+    speed_up = read(output/'local-speed-up.json', {})
     rows = []
     for job in config['local']:
         progress = {'scored': 0, 'active': 0, 'errors': 0, 'checked': 0}
         scores = []
         for case in cases:
-            path = local_episode_folder(output, case, job, shard)
+            path = local_episode_folder(output, case, job, shard, speed_up)
             summary = read(path/'summary.json')
             if summary is not None:
                 progress['checked'] += 1
@@ -54,22 +55,30 @@ def snapshot(output, defaults, expected):
         errors = counts.get('error', 0)
         scored = min(len(cases), counts.get('finished', raw.get('finished_tasks', 0) - errors))
         active = sum(counts.get(name, 0) for name in ('building', 'in_progress', 'evaluating'))
+        recoveries = hosted_recoveries(output, job)
+        scores = {}
         if collected:
-            audits = (read(folder/case/'verifier_output/verifier/audit.json', {}) for case in cases)
-            scores = [audit['reward'] for audit in audits if audit.get('reward') is not None and 'error' not in audit]
-            recovery = read(output/'transport-recovery'/job['slug']/'recovery.json', {})
-            if recovery.get('status') == 'finished' and len(scores) < len(cases):
-                scores.append(recovery['score'])
-                errors = max(0, errors-1)
-            elif recovery.get('status') == 'running':
-                active = 1
+            for case in cases:
+                audit = read(folder/case/'verifier_output/verifier/audit.json', {})
+                if audit.get('reward') is not None and 'error' not in audit:
+                    scores[case] = audit['reward']
             scored = len(scores)
+        for case, (_, recovery) in recoveries.items():
+            if case in scores or case not in cases:
+                continue
+            if recovery['status'] == 'finished':
+                scores[case] = recovery['score']
+                scored += 1
+                errors = max(0, errors-1)
+            elif recovery['status'] == 'running':
+                active += 1
+                errors = max(0, errors-1)
         status = 'Complete' if collected and scored == len(cases) else (
             'Running' if collected and active else 'Needs attention' if collected or item.get('start_error') or item.get('collection_error') else (
                 'Running' if item.get('run_id') else 'Queued'))
         rows.append({'model': job['id'], 'route': 'Valkyrie · Modal', 'status': status, 'scored': scored,
                      'active': active, 'errors': errors, 'run_id': item.get('run_id'),
-                     'mean': sum(scores)/len(scores) if status == 'Complete' else None})
+                     'mean': sum(scores.values())/len(scores) if status == 'Complete' else None})
     external = read(output/'external-status.json', {})
     for job in config.get('external_models', []):
         result = external.get(job['id'], {})

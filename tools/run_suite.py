@@ -37,10 +37,31 @@ def save_json(path, payload):
     temporary.replace(path)
 
 
-def local_episode_folder(root, case, job, shard):
-    directory = ('google-fast/local' if case in shard.get('cases', ()) and job['id'] in shard.get('models', ())
-                 else 'local')
+def local_episode_folder(root, case, job, shard, speed_up=None):
+    if job['id'] in (speed_up or {}).get('assignments', {}).get(case, ()):
+        directory = 'speed-up/local'
+    elif case in shard.get('cases', ()) and job['id'] in shard.get('models', ()):
+        directory = 'google-fast/local'
+    else:
+        directory = 'local'
     return root/directory/case/job['slug']/job['mode']
+
+
+def hosted_recoveries(root, job):
+    folder = root/'transport-recovery'/job['slug']
+    files = [folder/'recovery.json', *sorted((folder/'batches').glob('*/recovery.json'))]
+    recovered = {}
+    for path in files:
+        if not path.is_file():
+            continue
+        record = read_json(path)
+        cases = record.pop('cases', {})
+        for case in record.get('case_ids', [record.get('case_id')]):
+            previous = recovered.get(case)
+            if previous and previous[1]['status'] == 'finished':
+                continue
+            recovered[case] = path.parent/case, {**record, 'case_id': case, **cases.get(case, {})}
+    return recovered
 
 
 def redact(text):

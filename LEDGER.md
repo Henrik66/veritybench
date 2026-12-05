@@ -473,3 +473,8 @@ or delete another person's entry. To answer a request, add a new entry.
 - Pushed: separate local provider queues for future sweeps, and deterministic assignment and reporting for the dedicated Google worker in the live suite.
 - Others need to know: 36 of the previously unstarted Google episodes were assigned to 12 dedicated workers before launch. The original workers still own the other cases. The dashboard and final export agree on which artifact is used for each model and case. Earlier honest zeros remain scores.
 - Next: finish the pinned suite and collect the isolated transport recoveries.
+
+## 15:45 · Computer 2 · Pranav
+- Pushed: `tools/run_local_models.py` can run an explicit case/model selection. The dashboard and report use the same fixed assignments and can collect hosted transport retries for multiple cases.
+- Others need to know: 142 untouched local episodes went to four dedicated provider queues. Valkyrie accepted higher concurrency for the two active Qwen and two DeepSeek models. Six Qwen Max transport failures are being rerun with a larger completion cap. The dataset, agent decisions, and grader are unchanged.
+- Next: verify the collected results against the pinned 36-case inventory, then export the leaderboard and full score JSON.

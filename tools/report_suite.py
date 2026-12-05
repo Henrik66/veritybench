@@ -7,10 +7,10 @@ from random import Random
 from statistics import mean, median, stdev
 
 if __package__:
-    from .run_suite import local_episode_folder, read_json, redact, save_json
+    from .run_suite import hosted_recoveries, local_episode_folder, read_json, redact, save_json
     from .suite_chart import render
 else:
-    from run_suite import local_episode_folder, read_json, redact, save_json
+    from run_suite import hosted_recoveries, local_episode_folder, read_json, redact, save_json
     from suite_chart import render
 
 
@@ -45,8 +45,9 @@ def episode(case, model, source, status, audit, artifacts, root, **extra):
 
 def local_episodes(root, cases, job):
     shard = read(root/'google-shard.json', {})
+    speed_up = read(root/'local-speed-up.json', {})
     for case in cases:
-        folder = local_episode_folder(root, case, job, shard)
+        folder = local_episode_folder(root, case, job, shard, speed_up)
         summary = read(folder/'summary.json', {})
         actual = summary.get('chosen_route') or job['routes'][0]['provider']
         artifacts = folder/actual
@@ -65,8 +66,7 @@ def hosted_episodes(root, cases, job, manifest):
     entry = manifest.get(job['id'], {})
     collected = read(folder/'collected.json', {})
     status_by_case = {row['task_id']: row for row in collected.get('tasks', [])}
-    recovery_folder = root/'transport-recovery'/job['slug']
-    recovery = read(recovery_folder/'recovery.json', {})
+    recoveries = hosted_recoveries(root, job)
     for case in cases:
         task = status_by_case.get(case, {})
         fallback = ('start_error' if entry.get('start_error') else 'collection_error' if entry.get('collection_error')
@@ -75,8 +75,8 @@ def hosted_episodes(root, cases, job, manifest):
         case_root = folder/case
         artifacts = case_root/'agent_output/logs/revenue-benchmark'
         audit = read(case_root/'verifier_output/verifier/audit.json')
-        if audit is None and recovery.get('case_id') == case and recovery.get('status') == 'finished':
-            recovered_root = recovery_folder/case
+        recovered_root, recovery = recoveries.get(case, (None, {}))
+        if (not audit or 'error' in audit) and recovery.get('status') == 'finished':
             recovered_audit = read(recovered_root/'verifier_output/verifier/audit.json')
             if not recovered_audit or recovered_audit.get('reward') != recovery.get('score'):
                 raise ValueError(f'{case}/{job["id"]}: recovered score and verifier disagree.')
@@ -84,6 +84,8 @@ def hosted_episodes(root, cases, job, manifest):
                           recovered_root/'agent_output/logs/revenue-benchmark', root, provider='modal',
                           valkyrie_run_id=recovery['run_id'], recovery=recovery)
             continue
+        if (not audit or 'error' in audit) and recovery.get('status') == 'running':
+            status = 'recovering'
         if status == 'finished' and audit is None:
             status = 'missing_audit'
         yield episode(case, job['id'], 'Valkyrie on Modal', status, audit, artifacts, root,
@@ -168,6 +170,7 @@ def report(root):
                'agent_sha256': config['agent_sha256'], 'practice_used': False, 'rollouts_per_case': 1,
                'scripted_baselines': read(root/'scripted-baselines.json'),
                'google_shard': read(root/'google-shard.json'),
+               'local_speed_up': read(root/'local-speed-up.json'),
                'cases': cases, 'models': models, 'episodes': episodes,
                'statistics': {'complete_models': len(ranks), 'planned_episodes': len(episodes),
                               'scored_episodes': sum(m['scored'] for m in models), 'best_mean_score': max(score, default=None),

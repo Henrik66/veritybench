@@ -297,6 +297,7 @@ def main():
     parser.add_argument('--max-output-tokens', type=int, default=1536)
     parser.add_argument('--workers', type=int, default=12)
     parser.add_argument('--provider-concurrency', type=int, default=3)
+    parser.add_argument('--selection', type=Path, help='Run only the assigned case and model pairs in this JSON file.')
     parser.add_argument('--retry-errors', action='store_true', help='Preserve prior artifacts and rerun failed episodes.')
     args = parser.parse_args()
     if min(args.workers, args.provider_concurrency, args.max_output_tokens) < 1:
@@ -304,15 +305,23 @@ def main():
     SLOTS.update({name: BoundedSemaphore(args.provider_concurrency) for name in KEY_NAMES})
     settings = read_settings(args.env_file)
     jobs = json.loads(args.manifest.read_text())
+    selection = json.loads(args.selection.read_text())['assignments'] if args.selection else None
     paths = [(args.task, args.output)] if args.task else [
         (path, args.output / path.name) for path in sorted(args.tasks.iterdir())
         if (path / 'environment/scenario.json').is_file()
     ]
     if not jobs or not paths:
         parser.error('The manifest and task selection must both be nonempty.')
+    if selection is not None:
+        valid_cases = {task.name for task, _ in paths}
+        valid_models = {job['id'] for job in jobs}
+        if selection.keys() - valid_cases or any(set(models) - valid_models for models in selection.values()):
+            parser.error('The selection contains a case or model outside the manifest.')
     pending = []
     for task, output in paths:
         for job in jobs:
+            if selection is not None and job['id'] not in selection.get(task.name, ()):
+                continue
             episode = output / job['slug'] / job['mode']
             summary = episode / 'summary.json'
             if summary.is_file():
