@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>make verify (captured output)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d1117; overflow: hidden; cursor: none; }
+  body { font: 25px/1.5 Menlo, Monaco, "SF Mono", monospace; color: #d7dde5; }
+  .bar { height: 54px; background: #161b22; border-bottom: 1px solid #2a313b; display: flex; align-items: center; padding: 0 24px; gap: 10px; }
+  .bar i { width: 15px; height: 15px; border-radius: 50%; background: #3a424d; display: block; }
+  .bar span { margin-left: 18px; color: #8b95a3; font-size: 20px; }
+  pre { margin: 0; padding: 44px 64px; white-space: pre-wrap; word-break: break-word; font: inherit; }
+  .line { display: block; padding-left: 2ch; text-indent: -2ch; margin-bottom: 6px; }
+  .prompt { color: #7ee787; }
+  .pass { color: #7ee787; font-weight: bold; }
+  .fail { color: #ff7b72; font-weight: bold; }
+  .dim { color: #8b95a3; }
+  .cursor { display: inline-block; width: 0.6ch; height: 1.1em; background: #d7dde5; vertical-align: text-bottom; }
+  #cut { position: fixed; left: 50%; transform: translateX(-50%); bottom: 40px; font-size: 20px; color: #0d1117; background: #e3b341; padding: 4px 16px; border-radius: 6px; visibility: hidden; }
+</style>
+</head>
+<body>
+<div class="bar"><i></i><i></i><i></i><span>veritybench</span></div>
+<pre id="term"></pre>
+<div id="cut">wait cut</div>
+<script>
+// A deterministic terminal animation. It types `make verify`, then shows the real output lines
+// captured in verify_output.txt. run(seconds) plays the whole thing in that many seconds.
+// Open terminal.html?dur=4 in a browser to preview it.
+(function () {
+  var term = document.getElementById("term"), cut = document.getElementById("cut");
+  var lines = [];
+  var ready = fetch("verify_output.txt").then(function (r) { return r.text(); }).then(function (t) {
+    lines = t.replace(/\s+$/, "").split("\n");
+  });
+  function esc(s) { return s.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+  function colour(s) {
+    return esc(s).replace(/\bPASS\b/g, '<span class="pass">PASS</span>').replace(/\bFAIL\b/g, '<span class="fail">FAIL</span>');
+  }
+  function draw(typed, shown, cursor) {
+    var html = '<span class="line"><span class="prompt">veritybench $</span> ' + esc(typed) + (cursor ? '<span class="cursor"></span>' : "") + "</span>";
+    for (var i = 0; i < shown; i++) html += '<span class="line' + (i === 0 ? " dim" : "") + '">' + (lines[i] ? colour(lines[i]) : "&nbsp;") + "</span>";
+    term.innerHTML = html;
+  }
+  window.run = function (seconds) {
+    var total = Math.max(1.2, seconds || 4) * 1000, cmd = "make verify";
+    var typeEnd = Math.min(900, total * 0.22), outStart = typeEnd + Math.min(250, total * 0.06), outEnd = total * 0.5;
+    var start = performance.now();
+    ready.then(function () {
+      function frame(now) {
+        var t = now - start;
+        var typed = cmd.slice(0, Math.min(cmd.length, Math.ceil((t / typeEnd) * cmd.length)));
+        var shown = 0;
+        if (t >= outStart) shown = Math.min(lines.length, 1 + Math.floor(((t - outStart) / (outEnd - outStart)) * (lines.length - 1)));
+        draw(typed, shown, t < outStart);
+        cut.style.visibility = t >= outStart && shown < lines.length ? "visible" : "hidden";
+        if (shown >= lines.length) { cut.style.visibility = "visible"; return; }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+  };
+  draw("", 0, true);
+  var m = /[?&]dur=([\d.]+)/.exec(location.search);
+  if (m) window.run(parseFloat(m[1]));
+})();
+</script>
+</body>
+</html>

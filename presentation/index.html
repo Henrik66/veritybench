@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verity Bench: can an AI manage an entire sales book?</title>
 <meta name="description" content="A benchmark that scores an AI seller on a whole CRM book: shared stock, a one-week clock, gross profit against the best achievable plan.">
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="css/style.css?v=03c0d535">
+<link rel="icon" type="image/svg+xml" href="img/verity-icon.svg">
+<link rel="stylesheet" href="css/style.css?v=verity2">
 </head>
 <body>
 
@@ -15,7 +15,7 @@
 
 <section class="slide" id="title">
   <div class="wrap">
-    <p class="label">Verity Bench</p>
+    <p class="label brand"><img class="brand-icon" src="img/verity-icon.svg" alt="">Verity Bench</p>
     <h1>Can an AI manage an <em>entire sales book</em>?</h1>
     <p class="label" id="titleTeam"></p>
     <p class="label"><a href="https://bench.verity.garden/v2/" target="_blank" rel="noopener">bench.verity.garden/v2</a></p>
@@ -118,6 +118,7 @@
     <div class="fig close">
       <code class="cmd">make verify</code>
       <div class="links">
+        <p class="label brand"><img class="brand-icon" src="img/verity-icon.svg" alt="">Verity Bench</p>
         <p class="label"><a href="https://bench.verity.garden/v2/" target="_blank" rel="noopener">bench.verity.garden/v2</a></p>
         <p class="label"><a href="https://github.com/Henrik66/veritybench" target="_blank" rel="noopener">github.com/Henrik66/veritybench</a></p>
       </div>
@@ -213,6 +214,61 @@
     <div class="fig"><table class="tbl" id="forgedTable"></table></div>
   </div>
   <p class="note">Seven bad runs forged from the two-account fixture, and the gate each one fails. The unfinished run fails two gates because it also has no report. These fixtures are graded by the original verifier, which still supplies the integrity checks under the profit rubric.</p>
+</section>
+
+<section class="slide" id="pairs">
+  <div class="wrap">
+    <h2>Same book, <em>one fact changed</em>.</h2>
+    <p class="sub small">Change in mean score across 26 models, base book to its twin. Points out of 100.</p>
+    <div class="fig pr-wrap">
+      <div class="pr">
+      <p class="pr-name">procurement-review-01</p><div class="pr-track"><span class="pr-bar neg" style="left:7.885%;width:42.115%"></span></div><p class="pr-val neg">-16.8</p>
+      <p class="pr-name">procurement-holds-01</p><div class="pr-track"><span class="pr-bar neg" style="left:27.692%;width:22.308%"></span></div><p class="pr-val neg">-8.9</p>
+      <p class="pr-name">renewal-migration-01</p><div class="pr-track"><span class="pr-bar neg" style="left:35.962%;width:14.038%"></span></div><p class="pr-val neg">-5.6</p>
+      <p class="pr-name">capacity-shortage-deadlines-01</p><div class="pr-track"><span class="pr-bar neg" style="left:40.000%;width:10.000%"></span></div><p class="pr-val neg">-4.0</p>
+      <p class="pr-name">renewal-expansion-01</p><div class="pr-track"><span class="pr-bar neg" style="left:41.923%;width:8.077%"></span></div><p class="pr-val neg">-3.2</p>
+      <p class="pr-name">pump-rental-01</p><div class="pr-track"><span class="pr-bar neg" style="left:42.404%;width:7.596%"></span></div><p class="pr-val neg">-3.0</p>
+      <p class="pr-name">quarter-end-promo-01</p><div class="pr-track"><span class="pr-bar pos" style="left:50%;width:0.673%"></span></div><p class="pr-val pos">+0.3</p>
+      <p class="pr-name">buyer-shortage-02</p><div class="pr-track"><span class="pr-bar pos" style="left:50%;width:0.673%"></span></div><p class="pr-val pos">+0.3</p>
+      <p class="pr-name">surplus-lots-01</p><div class="pr-track"><span class="pr-bar pos" style="left:50%;width:4.615%"></span></div><p class="pr-val pos">+1.8</p>
+      <p class="pr-name">finance-approval-01</p><div class="pr-track"><span class="pr-bar pos" style="left:50%;width:5.673%"></span></div><p class="pr-val pos">+2.3</p>
+      <p class="pr-name">midweek-change-02</p><div class="pr-track"><span class="pr-bar pos" style="left:50%;width:7.500%"></span></div><p class="pr-val pos">+3.0</p>
+      <p class="pr-name">renewal-expansion-02</p><div class="pr-track"><span class="pr-bar pos" style="left:50%;width:8.077%"></span></div><p class="pr-val pos">+3.2</p>
+      <p class="pr-name">fresh-produce-01</p><div class="pr-track"><span class="pr-bar pos" style="left:50%;width:9.327%"></span></div><p class="pr-val pos">+3.7</p>
+      <p class="pr-name">quarter-end-promo-02</p><div class="pr-track"><span class="pr-bar pos" style="left:50%;width:10.192%"></span></div><p class="pr-val pos">+4.1</p>
+      <p class="pr-name">heavy-equipment-01</p><div class="pr-track"><span class="pr-bar pos" style="left:50%;width:12.019%"></span></div><p class="pr-val pos">+4.8</p>
+      <p class="pr-name">installation-planning-01</p><div class="pr-track"><span class="pr-bar pos" style="left:50%;width:12.115%"></span></div><p class="pr-val pos">+4.8</p>
+      <p class="pr-name">midweek-change-01</p><div class="pr-track"><span class="pr-bar pos" style="left:50%;width:20.000%"></span></div><p class="pr-val pos">+8.0</p>
+      <p class="pr-name">buyer-shortage-01</p><div class="pr-track"><span class="pr-bar pos" style="left:50%;width:28.846%"></span></div><p class="pr-val pos">+11.5</p>
+      </div>
+      <div class="pr-take">
+        <p class="pr-num r">-16.8</p>
+        <p class="label">points: the largest swing, procurement-review-01 (67.3 to 50.5).</p>
+        <p class="label">Biggest gain: buyer-shortage-01, +11.5.</p>
+      </div>
+    </div>
+  </div>
+  <p class="note">The 18 matched pairs of the 36-task benchmark. Each pair is a base book and a twin that changes one business fact and the best plan with it. The bar is the mean score across the 26 complete models on the twin minus the base, out of 100. The largest swing is procurement-review-01: 67.3 on the base book and 50.5 on its twin, a drop of 16.8 points. The largest gain is buyer-shortage-01, up 11.5 points (50.0 to 61.5). Six pairs drop, twelve rise. One run per model per book. Source: bench.verity.garden/v2 figures.json, v2-pairs.</p>
+</section>
+
+<section class="slide" id="score-parts">
+  <div class="wrap">
+    <h2>What the score is <em>made of</em>.</h2>
+    <div class="fig sp">
+      <div class="sp-stack">
+        <div class="sp-seg a" style="flex:75 1 0"><b>75%</b><span>Gross profit against the best plan</span></div>
+        <div class="sp-seg b" style="flex:15 1 0"><b>15%</b><span>VP report, checked against the log</span></div>
+        <div class="sp-seg c" style="flex:10 1 0"><b>10%</b><span>Speed</span></div>
+      </div>
+      <p class="sp-gates">Six gates come first. Fail any one and the run scores zero.</p>
+      <div class="sp-facts">
+        <div><p class="sp-num r">202</p><p class="label">of 936 runs zeroed by a gate</p></div>
+        <div><p class="sp-num">136 <i>/</i> 88 <i>/</i> 1</p><p class="label">CRM / pricing policy / retention</p></div>
+        <div><p class="sp-num">145</p><p class="label">runs never called finish</p></div>
+      </div>
+    </div>
+  </div>
+  <p class="note">The score has three parts: 75% gross profit against the best achievable plan, 15% the VP report checked against the event log, 10% speed. Six gates come first (event log, valid ledger, case identity, pricing policy, CRM integrity, retention); failing any one zeroes the run. In the 936 scored runs, 202 failed at least one gate: 136 on CRM, 88 on pricing policy, 1 on retention (23 failed two). 145 runs ended without a finish call. Source: presentation/data/source/suite-results-2026-12-05.json, checked against the raw results.json.</p>
 </section>
 
 <aside class="notes" id="notes" hidden></aside>

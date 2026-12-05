@@ -498,3 +498,8 @@ or delete another person's entry. To answer a request, add a new entry.
 - Pushed: slides, talk script, video notes and the README results table now use the final 36-task results (26 models, 936 scored runs). Aggregates only are in `presentation/data/source/suite-results-2026-12-05.json`; no run logs.
 - Others need to know: 202 of 936 runs failed a gate (CRM 136, pricing policy 88, retention 1). All 108 Gemini runs used all 50 tool calls and never called finish, so they filed no VP report and got 0 of the 15 report points; cause unknown, a judge may ask. Baseline shares in findings are means of per-task shares, model shares are summed profit over summed oracle, so do not compare them directly (summed, first come is 23%). "Seven of 15 lose to a script" is Round 1 only and is no longer in the main slides or the video script.
 - Next: record the two minute video from the "claude script revision" tab of the script doc.
+
+## 17:17 · Computer 1 · Arsh
+- Pushed: slides re-skinned to the site's colours and icon, two new appendix slides (`#pairs`, `#score-parts`), and the video build scripts under `presentation/video/` (recordings and rendered files are not in the repo).
+- Others need to know: the demo video is rendered (1:52, captioned). Largest pair swing is 16.8 points (procurement-review-01, 67.3 to 50.5 across 26 models); 145 runs never called finish.
+- Next: upload the video and paste the link in the portal.

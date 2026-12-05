@@ -1,0 +1,10 @@
+Verity Bench verification (Python 3.10.7, no network, no API key)
+
+Unit tests          PASS   17.4s  104 tests in 4 suites (49 + 25 + 9 + 21)
+Books               PASS    0.1s  31 scored books valid with no lint warnings, 4 seller companies, 12 or 13 accounts each, plus 2 fixture and practice books
+Oracles             PASS    1.0s  grader/oracles.json matches solve() for profit and for revenue on 33 books; the two best plans earn different profit on 6 scored books
+Reference traces    PASS    0.5s  31 of 31 scored reference traces replay to the best profit; fixture traces earn $2,000 and $3,500 (best)
+Grader fixtures     PASS    0.0s  40 fixture runs regraded: 33 honest runs pass every check, 7 forged runs each fail their intended check
+Scripted baselines  PASS    6.2s  31 books, mean share of best profit: do_nothing 0.0%, first_come 31.2%, discount_first 25.2%, per_deal_expert 40.8%, greedy_by_value 38.2%, per_deal_expert_briefed 79.0%, greedy_by_value_briefed 88.2%
+
+PASS: 6 of 6 steps passed in 25.2s
