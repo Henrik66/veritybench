@@ -29,6 +29,8 @@ The runner starts 12 model routes in Docker and 15 through Valkyrie on Modal. It
 
 When the hosted run has finished, `--provider modal --retry-modal-errors` retries episodes that failed with a transient provider response. The runner saves their original artifacts and retries each eligible episode once.
 
+Docker runs the simulator while the model providers handle inference. The local scheduler reserves episode workers for each provider and limits the number of simultaneous API calls per provider. `--local-workers` sets the total episode workers and `--provider-concurrency` sets the API call limit. Increase these together if your provider quotas allow. `--modal-concurrency` sets the number of active tasks in each hosted run.
+
 Open the live progress page in another terminal.
 
 ```sh

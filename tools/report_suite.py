@@ -7,10 +7,10 @@ from random import Random
 from statistics import mean, median, stdev
 
 if __package__:
-    from .run_suite import read_json, redact, save_json
+    from .run_suite import local_episode_folder, read_json, redact, save_json
     from .suite_chart import render
 else:
-    from run_suite import read_json, redact, save_json
+    from run_suite import local_episode_folder, read_json, redact, save_json
     from suite_chart import render
 
 
@@ -44,8 +44,9 @@ def episode(case, model, source, status, audit, artifacts, root, **extra):
 
 
 def local_episodes(root, cases, job):
+    shard = read(root/'google-shard.json', {})
     for case in cases:
-        folder = root/'local'/case/job['slug']/job['mode']
+        folder = local_episode_folder(root, case, job, shard)
         summary = read(folder/'summary.json', {})
         actual = summary.get('chosen_route') or job['routes'][0]['provider']
         artifacts = folder/actual
@@ -166,6 +167,7 @@ def report(root):
                'source_revision': suite['source_revision'], 'agent_release': config['agent_release'],
                'agent_sha256': config['agent_sha256'], 'practice_used': False, 'rollouts_per_case': 1,
                'scripted_baselines': read(root/'scripted-baselines.json'),
+               'google_shard': read(root/'google-shard.json'),
                'cases': cases, 'models': models, 'episodes': episodes,
                'statistics': {'complete_models': len(ranks), 'planned_episodes': len(episodes),
                               'scored_episodes': sum(m['scored'] for m in models), 'best_mean_score': max(score, default=None),

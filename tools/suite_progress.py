@@ -6,9 +6,9 @@ import json
 from pathlib import Path
 
 if __package__:
-    from .run_suite import DEFAULT_CONFIG, ROOT, read_json
+    from .run_suite import DEFAULT_CONFIG, ROOT, local_episode_folder, read_json
 else:
-    from run_suite import DEFAULT_CONFIG, ROOT, read_json
+    from run_suite import DEFAULT_CONFIG, ROOT, local_episode_folder, read_json
 
 
 def read(path, default=None):
@@ -22,12 +22,13 @@ def snapshot(output, defaults, expected):
     suite = read(output/'suite.json', {})
     config = suite.get('config', defaults)
     cases = list(suite.get('cases', expected))
+    shard = read(output/'google-shard.json', {})
     rows = []
     for job in config['local']:
         progress = {'scored': 0, 'active': 0, 'errors': 0, 'checked': 0}
         scores = []
         for case in cases:
-            path = output/'local'/case/job['slug']/job['mode']
+            path = local_episode_folder(output, case, job, shard)
             summary = read(path/'summary.json')
             if summary is not None:
                 progress['checked'] += 1

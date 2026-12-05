@@ -37,6 +37,12 @@ def save_json(path, payload):
     temporary.replace(path)
 
 
+def local_episode_folder(root, case, job, shard):
+    directory = ('google-fast/local' if case in shard.get('cases', ()) and job['id'] in shard.get('models', ())
+                 else 'local')
+    return root/directory/case/job['slug']/job['mode']
+
+
 def redact(text):
     text = re.sub(r'(?i)(bearer\s+|(?:token|key|secret)=)\S+', r'\1[redacted]', text or '')
     return re.sub(r'\b(?:sk-|cog_|AIza|AKIA|ASIA)[\w-]{12,}', '[redacted]', text)

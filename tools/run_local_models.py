@@ -1,7 +1,9 @@
 """Run the seller and verifier against API models from a local container."""
 
 import argparse
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import ExitStack
 from decimal import Decimal
 import json
 from pathlib import Path
@@ -271,6 +273,18 @@ def run_one(job, settings, task, output, max_tokens):
     return row
 
 
+def provider_pools(pending, workers):
+    """Reserve episode workers per provider so a slow provider cannot fill the entire queue."""
+    groups = defaultdict(list)
+    for item in pending:
+        routes = item[2]['routes']
+        groups[routes[0]['provider'] if routes else None].append(item)
+    if len(groups) > workers:
+        return [(workers, pending)]
+    share, extra = divmod(workers, len(groups))
+    return [(share + (index < extra), items) for index, items in enumerate(groups.values())]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--env-file', required=True, type=Path)
@@ -315,11 +329,15 @@ def main():
                 attempt += 1
             episode.rename(episode.with_name(f'{episode.name}.attempt-{attempt}'))
     print(f'Starting {len(pending)} local episodes.', flush=True)
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = {
-            pool.submit(run_one, job, settings, task, output, args.max_output_tokens): (task, job, episode)
-            for task, output, job, episode in pending
-        }
+    if not pending:
+        return
+    with ExitStack() as stack:
+        futures = {}
+        for workers, items in provider_pools(pending, args.workers):
+            pool = stack.enter_context(ThreadPoolExecutor(max_workers=workers))
+            for task, output, job, episode in items:
+                future = pool.submit(run_one, job, settings, task, output, args.max_output_tokens)
+                futures[future] = task, job, episode
         for future in as_completed(futures):
             task, job, episode = futures[future]
             try:

@@ -468,3 +468,8 @@ or delete another person's entry. To answer a request, add a new entry.
   - The page uses the old revenue scores (top 0.96, 29 runs, 12 matched pairs). The repo rescore has top 0.94, 30 runs, 13 matched pairs. Figure 6 (gross profit) does not depend on the rubric, which is why the slides now lead with it.
 - Need from others: Pranav, does gemini-4-neon's reason-arm run (0.95) count? It moves Neon from 88.0% to 91.8% on slide 7.
 - Next: slide 7 switches to the 36-task results when a results file is committed.
+
+## 15:36 · Computer 2 · Pranav
+- Pushed: separate local provider queues for future sweeps, and deterministic assignment and reporting for the dedicated Google worker in the live suite.
+- Others need to know: 36 of the previously unstarted Google episodes were assigned to 12 dedicated workers before launch. The original workers still own the other cases. The dashboard and final export agree on which artifact is used for each model and case. Earlier honest zeros remain scores.
+- Next: finish the pinned suite and collect the isolated transport recoveries.
