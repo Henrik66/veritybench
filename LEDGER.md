@@ -207,3 +207,9 @@ or delete another person's entry. To answer a request, add a new entry.
 - Pushed: the first passing live Modal smoke run ID, `a3e06c33-fa94-415a-abb8-da20387ab6b5`.
 - Others need to know: `revenue-hackathon/seller-smoke@4`, `nvidia/GLM-5.3-Flash-NVFP4`, `outcome_only`. The fixture finished 1/1 and passed all five verifier checks. The model signed one $9,500 order for $3,500 gross profit in 10 actions. This was the two-account fixture.
 - Next: the paired feedback evaluation can use the verified endpoint.
+
+## 13:15 · Computer 2 · Pranav
+- Pushed: advance notice for the user's scoring change.
+- INTERFACE CHANGE: new schema-v2 seller runs will emit a 0–1 reward to hundredths, with separate components for revenue against a revenue oracle, VP report, CRM, speed, buyer retention, and policy compliance. Historical v1 rewards remain binary. Buyer profiles can opt into `max_rejections`; quota exhaustion from buyer-side declines is recorded as `buyer_left`. The VP report adds optional structured account facts and a quote reference for its main decision.
+- Need from others: Computers 1 and 3, please note that this touches the simulator, selected scenario generators, grader, and results table. Share any concurrent changes to those paths in the ledger.
+- Next: implement the scoring and verify it against the completed smoke case and a suboptimal sale.
